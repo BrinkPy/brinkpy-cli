@@ -230,14 +230,14 @@ The numerical derivatives of a vectorized limit state function or design objecti
 |--------|------|---------|--------|-------------|
 | `check_lsf_diffs_wrtx` | bool | `false` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. real-space variables |
 | `check_lsf_diffs_wrtu` | bool | `true` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. standard-normal (U-space) variables |
-| `lsf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"`, `"complex"` | Method for LSF derivative checks |
+| `lsf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for LSF derivative checks |
 | `check_varscf_diffs_wrtx` | bool | `false` | - | Validate user-provided stochastic variables constraints (real-space) |
 | `check_varscf_diffs_wrtu` | bool | `true` | - | Validate user-provided stochastic variables constraints (U-space) |
-| `varscf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"`, `"complex"` | Method for stochastic variables constraint derivative checks |
+| `varscf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for stochastic variables constraint derivative checks |
 | `check_dof_diffs` | bool | `true` | - | Validate user-provided design objective function derivatives against numerical diffs |
-| `dof_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"`, `"complex"` | Method for design objective function derivative checks |
+| `dof_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for design objective function derivative checks |
 | `check_dcf_diffs` | bool | `true` | - | Validate user-provided design constraint function derivatives against numerical diffs |
-| `dcf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"`, `"complex"` | Method for design constraint function derivative checks |
+| `dcf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for design constraint function derivative checks |
 
 ### Example
 
