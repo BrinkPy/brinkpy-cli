@@ -31,7 +31,7 @@ Recorded result sets:
 Profile and run modes from the saved profiles:
 
 - Profile used: `default`
-- Design: `run_type: design`, `include_sorm: false`, `include_mc: false`
+- Design: `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
 - Monte Carlo: `run_type: analyze`, `include_sorm: false`, `include_mc: true`
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
