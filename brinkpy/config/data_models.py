@@ -84,7 +84,6 @@ class DiffsCheckMethodEnum(StrEnum):
     central = "central"
     forward = "forward"
     backward = "backward"
-    complex = "complex"
 
 
 class SORFiniteDiffHessFormEnum(StrEnum):
@@ -264,7 +263,7 @@ class ReliabilityOptions(BaseEnumModel):
     - check_lsf_diffs_wrtu: bool
         Validate user-provided LSF derivatives against numerical diffs w.r.t. standard-normal (U-space) variables. Default: True.
     - lsf_diffs_check_method: DiffsCheckMethodEnum
-        Method for LSF derivative checks (central / forward / backward / complex). Default: forward.
+        Method for LSF derivative checks (central / forward / backward). Default: forward.
     - check_varscf_diffs_wrtx: bool
         Validate user-provided stochastic variables constraints (real-space). Default: False.
     - check_varscf_diffs_wrtu: bool
