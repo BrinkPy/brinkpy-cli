@@ -213,9 +213,9 @@ The same as Figure 7, in the original variable space.
 
 ![Dai 1 MCMC limit state function histogram with IS](../images/dai1-c9a73-11-lsf-histogram.png)
 
-## Parts at the Same Distance: AU2
+## Second Problem: AU2 (Parts at the Same Distance)
 
-The `AU2` problem from the [Importance Sampling](importance-sampling.md) example shows the opposite case. Its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with `is_method: mcmc` and the default MCMC settings (`results/2026-11-18/19-28-30/AU2-57473.xlsx`) gave:
+This section runs a different problem, `AU2` (`problems/AU2Problem.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with `is_method: mcmc` and the default MCMC settings (`results/2026-11-18/19-28-30/AU2-57473.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
