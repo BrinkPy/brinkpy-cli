@@ -42,8 +42,7 @@ Profile and run mode from saved profile:
 
 - Profile used: `default`
 - `run_type: design`
-- `include_sorm: false`
-- `include_mc: false`
+- `use_sorm: false`, because the command was run without `--use-sorm`. The saved profile records it as `include_sorm: false`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
