@@ -88,7 +88,7 @@ Used by: `analyze --include-sorm`, `simulate --include-sorm`, and `design --use-
 | `sor_fit_method` | str or null | `null` | `"FiniteDiff"`, `"ZhaoPF"`, `"Kiureghian"`, `"SR1"`, `"AnalyticAll"`, `null` (auto) | Method for SORM limit state function fitting |
 | `sor_fit_delta_factor` | float | `1.0` | [0.1, 10.0] | Factor used to scale the method-recommended delta when numerically estimating SORM fit parameters for ZhaoPF and Kiureghian methods |
 | `sor_fdm` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Finite-difference method for gradient and Hessian (used when `sor_fit_method` is `FiniteDiff` and `LSFisVectorized` is `False`) |
-| `sor_fdm_hess_form` | str | `"full"` | `"full"`, `"diagonal"` | Hessian form for finite-difference approximation (used when `sor_fit_method` is `FiniteDiff`) |
+| `sor_fdm_hess_form` | str | `"full"` | `"full"`, `"diagonal"` | Hessian form for finite-difference approximation (used when `sor_fit_method` is `FiniteDiff`). `"diagonal"` computes only the second derivatives along each variable, so its cost grows in proportion to the number of variables instead of its square. It leaves out the cross derivatives, which matter when the variables are correlated or the limit state function has terms that combine them. |
 | `force_curvatures` | bool | `false` | - | Force curvature computations even if not strictly required by selected SORM options, for example with `ZhaoEmpirical`. Set it to `true` to have the curvatures and the minimum and maximum radii of curvature reported in the Excel file. |
 | `qn_epsilon` | float | `1e-8` | [1e-8, 1e-2] | Tolerance used by the quasi-Newton SR1 (Symmetric Rank 1) update when `sor_fit_method` is set to `SR1` |
 
@@ -115,8 +115,10 @@ Use these references as starting points for method details and derivation nuance
 
 **`sor_approximation`**
 
-- `Paraboloid`: Local quadratic fit of the failure surface at the design point, using principal curvatures.
-- `Taylor2`: Second-order Taylor expansion of the limit-state function at the design point.
+- `Paraboloid`: Local quadratic fit of the failure surface at the design point, using principal curvatures. G ≈ β − uₙ + ½ Σ kᵢ uᵢ², with i from 1 to n − 1, where uₙ points from the origin to the design point, the uᵢ follow the principal directions, and the kᵢ are the principal curvatures. A positive curvature bends the surface away from the origin and lowers the probability of failure.
+- `Taylor2`: Second-order Taylor expansion of the limit-state function at the design point. G ≈ a0 + Σ γᵢ yᵢ + Σ λᵢ yᵢ², with i from 1 to n, where the yᵢ are standard normal variables. What the yᵢ are depends on the fit method (see [SORM Results](../problem-authoring/results-tables.md#sorm-results)).
+
+In the Paraboloid, β is the reliability index from FORM. The values of k, a0, γ, and λ appear in the results, in the table `SORM limit state function fit parameters:`.
 
 Both approximations are described in Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
 
