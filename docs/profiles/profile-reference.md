@@ -17,6 +17,8 @@ A profile YAML file starts with two identifying fields, followed by four option 
 - `rfad_plot_options`: Reliability-based failure assessment diagram (RFAD) settings
 - `reporting_options`: Report generation settings
 
+Text values can be written with or without quotes, so `sor_approximation: Paraboloid` and `sor_approximation: "Paraboloid"` are the same. `brinkpy profile new` writes them without quotes. Write `null` without quotes, because `"null"` is text, not an empty value.
+
 ---
 
 ## Reliability Options
@@ -27,7 +29,7 @@ Options for reliability calculations and related numerical settings. This sectio
 
 | Option | Type | Default | Values | Description |
 |--------|------|---------|--------|-------------|
-| `alpha_direction` | str | `"outward"` | `"outward"`, `"inward"` | Sign convention for the alpha vector (see [Alpha Direction](#alpha-direction)) |
+| `alpha_direction` | str | `outward` | `outward`, `inward` | Sign convention for the alpha vector (see [Alpha Direction](#alpha-direction)) |
 | `use_nearest_correlation` | bool | `false` | - | Controls fallback behavior when Cholesky decomposition of the correlation matrix fails. If `false`, the run stops with an error. If `true`, Brinkpy replaces the matrix with a nearby positive definite correlation matrix, using the spectral method of [Rebonato and Jäckel (2000)](https://doi.org/10.21314/JOR.2000.023). See also [Correlation Matrix Conditioning](../problem-authoring/recommended-texts.md#correlation-matrix-conditioning). |
 | `max_minimize_attempts` | int | `8` | [1, 12] | Maximum number of attempts for each FORM, Inverse FORM, and design optimization. An attempt that fails is followed by a new one from a random starting point, and a result that is not yet accurate enough is refined by a restart. Both count as attempts. |
 
@@ -35,8 +37,8 @@ Options for reliability calculations and related numerical settings. This sectio
 
 The alpha vector is the unit vector normal to the limit state surface at the failure point in standard normal space (see [FORM Results](../problem-authoring/results-tables.md#form-results)). Authors define it with either sign. The choice is a convention and does not depend on how the limit state function is written.
 
-- `"outward"`: alpha is the negative gradient of the limit state function divided by its length. It points from the origin toward the failure point, so the failure point is β times alpha. Tvedt (1990, Equation 6) uses this definition.
-- `"inward"`: alpha is the gradient divided by its length. It points from the failure point back toward the origin, so the failure point is −β times alpha. Ang and Tang (1990, Equation 6.16b) use this definition.
+- `outward`: alpha is the negative gradient of the limit state function divided by its length. It points from the origin toward the failure point, so the failure point is β times alpha. Tvedt (1990, Equation 6) uses this definition.
+- `inward`: alpha is the gradient divided by its length. It points from the failure point back toward the origin, so the failure point is −β times alpha. Ang and Tang (1990, Equation 6.16b) use this definition.
 
 The setting changes the signs of the alpha values and the importance factors only. It does not change β, the probability of failure, or the failure point.
 
@@ -83,12 +85,12 @@ Used by: `analyze --include-sorm`, `simulate --include-sorm`, and `design --use-
 
 | Option | Type | Default | Values | Description |
 |--------|------|---------|--------|-------------|
-| `sor_method` | str | `"SOSPA_H"` | `"Breitung"`, `"Tvedt3T"`, `"TvedtSI"`, `"TvedtDI"`, `"Hohenbichler"`, `"Koyluoglu"`, `"ZhaoEmpirical"`, `"SOSPA_L"`, `"SOSPA_H"`, `"IFFT"` | SORM method to use |
-| `sor_approximation` | str | `"Paraboloid"` | `"Paraboloid"`, `"Taylor2"` | SORM approximation type |
-| `sor_fit_method` | str or null | `null` | `"FiniteDiff"`, `"ZhaoPF"`, `"Kiureghian"`, `"SR1"`, `"AnalyticAll"`, `null` (auto) | Method for SORM limit state function fitting |
+| `sor_method` | str | `SOSPA_H` | `Breitung`, `Tvedt3T`, `TvedtSI`, `TvedtDI`, `Hohenbichler`, `Koyluoglu`, `ZhaoEmpirical`, `SOSPA_L`, `SOSPA_H`, `IFFT` | SORM method to use |
+| `sor_approximation` | str | `Paraboloid` | `Paraboloid`, `Taylor2` | SORM approximation type |
+| `sor_fit_method` | str or null | `null` | `FiniteDiff`, `ZhaoPF`, `Kiureghian`, `SR1`, `AnalyticAll`, `null` (auto) | Method for SORM limit state function fitting |
 | `sor_fit_delta_factor` | float | `1.0` | [0.1, 10.0] | Factor used to scale the method-recommended delta when numerically estimating SORM fit parameters for ZhaoPF and Kiureghian methods |
-| `sor_fdm` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Finite-difference method for gradient and Hessian (used when `sor_fit_method` is `FiniteDiff` and `LSFisVectorized` is `False`) |
-| `sor_fdm_hess_form` | str | `"full"` | `"full"`, `"diagonal"` | Hessian form for finite-difference approximation (used when `sor_fit_method` is `FiniteDiff`). `"diagonal"` computes only the second derivatives along each variable, so its cost grows in proportion to the number of variables instead of its square. It leaves out the cross derivatives, which matter when the variables are correlated or the limit state function has terms that combine them. |
+| `sor_fdm` | str | `forward` | `central`, `forward`, `backward` | Finite-difference method for gradient and Hessian (used when `sor_fit_method` is `FiniteDiff` and `LSFisVectorized` is `False`) |
+| `sor_fdm_hess_form` | str | `full` | `full`, `diagonal` | Hessian form for finite-difference approximation (used when `sor_fit_method` is `FiniteDiff`). `diagonal` computes only the second derivatives along each variable, so its cost grows in proportion to the number of variables instead of its square. It leaves out the cross derivatives, which matter when the variables are correlated or the limit state function has terms that combine them. |
 | `force_curvatures` | bool | `false` | - | Force curvature computations even if not strictly required by selected SORM options, for example with `ZhaoEmpirical`. Set it to `true` to have the curvatures and the minimum and maximum radii of curvature reported in the Excel file. |
 | `qn_epsilon` | float | `1e-8` | [1e-8, 1e-2] | Tolerance used by the quasi-Newton SR1 (Symmetric Rank 1) update when `sor_fit_method` is set to `SR1` |
 
@@ -98,17 +100,17 @@ Use these references as starting points for method details and derivation nuance
 
 **`sor_method`**
 
-- `"Breitung"`: Breitung, K. (1984). "Asymptotic approximations for multinormal integrals." *J. Eng. Mech.*, ASCE, 110(3), 357–366. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281984%29110%3A3%28357%29)
-- `"Tvedt3T"`, `"TvedtSI"`, `"TvedtDI"`: Although not the original reference, Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987) provides a thorough description of these methods in Appendix I — "Second-order reliability approximations." *J. Eng. Mech.*, ASCE, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
-- `"Hohenbichler"`: Hohenbichler, M., and Rackwitz, R. (1988). "Improvement of second-order reliability estimates by importance sampling." *J. Eng. Mech.*, ASCE, 114(12), 2195–2199. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281988%29114%3A12%282195%29)
-- `"Koyluoglu"`: Köylüoğlu, H. U., and Nielsen, S. R. K. (1994). "New approximations for SORM integrals." *Structural Safety*, 13(4), 235–246. [→](https://www.sciencedirect.com/science/article/pii/0167473094900310)
-- `"ZhaoEmpirical"`: Zhao, Y.-G., and Ono, T. (1999a). "New approximations for SORM: Part 1." *J. Eng. Mech.*, ASCE, 125(1), 79–85. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2879%29)
-- `"SOSPA_L"`, `"SOSPA_H"`:
+- `Breitung`: Breitung, K. (1984). "Asymptotic approximations for multinormal integrals." *J. Eng. Mech.*, ASCE, 110(3), 357–366. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281984%29110%3A3%28357%29)
+- `Tvedt3T`, `TvedtSI`, `TvedtDI`: Although not the original reference, Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987) provides a thorough description of these methods in Appendix I — "Second-order reliability approximations." *J. Eng. Mech.*, ASCE, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
+- `Hohenbichler`: Hohenbichler, M., and Rackwitz, R. (1988). "Improvement of second-order reliability estimates by importance sampling." *J. Eng. Mech.*, ASCE, 114(12), 2195–2199. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281988%29114%3A12%282195%29)
+- `Koyluoglu`: Köylüoğlu, H. U., and Nielsen, S. R. K. (1994). "New approximations for SORM integrals." *Structural Safety*, 13(4), 235–246. [→](https://www.sciencedirect.com/science/article/pii/0167473094900310)
+- `ZhaoEmpirical`: Zhao, Y.-G., and Ono, T. (1999a). "New approximations for SORM: Part 1." *J. Eng. Mech.*, ASCE, 125(1), 79–85. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2879%29)
+- `SOSPA_L`, `SOSPA_H`:
     - Hu, Z., and Du, X. (2018). "Saddlepoint approximation reliability method for quadratic functions in normal variables." *Structural Safety*, 71, 24–32. [→](https://www.sciencedirect.com/science/article/pii/S0167473017301169)
     - Du, X., and Sudjianto, A. (2004). "A saddlepoint approximation method for uncertainty analysis." *Proc. ASME IDETC/CIE 2004*, Paper DETC2004-57269, pp. 445–452. [→](https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings-abstract/IDETC-CIE2004/46946/445/308224)
     - Daniels, H. E. (1987). "Tail probability approximations." *International Statistical Review*, 55(1), 37–48. [→](https://doi.org/10.2307/1403269)
     - Chen, Q., and Giles, D. E. (2008). "General saddlepoint approximations: Application to the Anderson-Darling test statistic." *Communications in Statistics – Simulation and Computation*, 37(4), 789–804. [→](https://doi.org/10.1080/03610910701730141)
-- `"IFFT"`:
+- `IFFT`:
     - Zhao, Y.-G., and Ono, T. (1999b). "New approximations for SORM: Part 2." *J. Eng. Mech.*, ASCE, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
     - Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
     - Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987). "Second-order reliability approximations." *J. Eng. Mech.*, ASCE, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
@@ -125,7 +127,7 @@ Both approximations are described in Tvedt, L. (1990). "Distribution of quadrati
 **`sor_fit_method`**
 
 - `FiniteDiff`: numerical gradient and Hessian from [`scipy.differentiate`](https://docs.scipy.org/doc/scipy/reference/differentiate.html) when `LSFisVectorized` is `True`, and from [numdifftools](https://pypi.org/project/numdifftools/) otherwise. `scipy.differentiate` chooses its own step sizes, so `sor_fdm` applies only to numdifftools.
-- `SR1`: quasi-Newton symmetric rank-one update — [Wikipedia: Symmetric rank-one](https://en.wikipedia.org/wiki/Symmetric_rank-one). It builds the Hessian from the gradients computed during FORM, so it needs no extra limit state function calls. The gradients come from the points FORM visits on its way to the design point, so the curvatures are approximate, even when every direction is measured. To check an SR1 result, run SORM again with `sor_fit_method: "FiniteDiff"` and compare. It requires `LSFisSmooth = True` (see [Smooth and Non-Smooth Functions](../problem-authoring/index.md#smooth-and-non-smooth-functions)).
+- `SR1`: quasi-Newton symmetric rank-one update — [Wikipedia: Symmetric rank-one](https://en.wikipedia.org/wiki/Symmetric_rank-one). It builds the Hessian from the gradients computed during FORM, so it needs no extra limit state function calls. The gradients come from the points FORM visits on its way to the design point, so the curvatures are approximate, even when every direction is measured. To check an SR1 result, run SORM again with `sor_fit_method: FiniteDiff` and compare. It requires `LSFisSmooth = True` (see [Smooth and Non-Smooth Functions](../problem-authoring/index.md#smooth-and-non-smooth-functions)).
 - `Kiureghian`: point-fitting procedure following Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press. [→](https://doi.org/10.1017/9781108991889)
 - `ZhaoPF`: point-fitting procedure following Zhao, Y.-G., and Ono, T. (1999b). "New approximations for SORM: Part 2." *J. Eng. Mech.*, ASCE, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
 - `AnalyticAll`: uses user-provided analytic gradient and Hessian from the problem definition.
@@ -136,7 +138,7 @@ Both approximations are described in Tvedt, L. (1990). "Distribution of quadrati
     A validation note in the results reports which method was used.
 
 !!! note "Cost of the default fit method"
-    With the default `sor_fdm_hess_form` of `"full"`, `FiniteDiff` estimates the full Hessian, so its cost grows roughly with the square of the number of variables: in the number of limit state function calls for a function that is not vectorized, and in the number of points evaluated in each call for a vectorized one. With `"diagonal"`, its cost grows roughly in proportion to the number of variables, but it leaves out the cross derivatives. `Kiureghian` fits points along each principal direction, so its cost grows roughly in proportion to the number of variables, but it can be less accurate on some problems. To compare the cost of two runs, use the run time in the header of the `Results` worksheet, or the `lsf_count` column of the SORM results for a function that is not vectorized. If you run the same problem many times, for example in a parametric study, you can run it once with each method and use `Kiureghian` if the results agree.
+    With the default `sor_fdm_hess_form` of `full`, `FiniteDiff` estimates the full Hessian, so its cost grows roughly with the square of the number of variables: in the number of limit state function calls for a function that is not vectorized, and in the number of points evaluated in each call for a vectorized one. With `diagonal`, its cost grows roughly in proportion to the number of variables, but it leaves out the cross derivatives. `Kiureghian` fits points along each principal direction, so its cost grows roughly in proportion to the number of variables, but it can be less accurate on some problems. To compare the cost of two runs, use the run time in the header of the `Results` worksheet, or the `lsf_count` column of the SORM results for a function that is not vectorized. If you run the same problem many times, for example in a parametric study, you can run it once with each method and use `Kiureghian` if the results agree.
 
 **`sor_fit_delta_factor`**
 
@@ -144,7 +146,7 @@ Both approximations are described in Tvedt, L. (1990). "Distribution of quadrati
 
 ### IFFT Settings (for IFFT-based SORM)
 
-Used by: SORM runs with `sor_method: "IFFT"`.
+Used by: SORM runs with `sor_method: IFFT`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
@@ -154,7 +156,7 @@ Used by: SORM runs with `sor_method: "IFFT"`.
 
 ### SOSPA Settings (for SOSPA-based SORM)
 
-Used by: SORM runs with `sor_method: "SOSPA_L"` or `"SOSPA_H"`.
+Used by: SORM runs with `sor_method: SOSPA_L` or `SOSPA_H`.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -184,15 +186,15 @@ Used by: `analyze --mc-with-is` and `simulate --mc-with-is`.
 
 | Option | Type | Default | Values/Range | Description |
 |--------|------|---------|--------------|-------------|
-| `is_method` | str | `"kde"` | `"kde"`, `"mixture"`, `"mcmc"`, `"mpp_normal"` | Importance sampling proposal method: kernel density estimation (`kde`), Gaussian mixture (`mixture`), Markov chain Monte Carlo (`mcmc`), or a normal distribution centered at the most probable point (`mpp_normal`) |
-| `is_kde_bandwidth` | str or float | `"scott"` | `"scott"`, `"silverman"` or positive float | Bandwidth selection method for KDE or numeric value |
+| `is_method` | str | `kde` | `kde`, `mixture`, `mcmc`, `mpp_normal` | Importance sampling proposal method: kernel density estimation (`kde`), Gaussian mixture (`mixture`), Markov chain Monte Carlo (`mcmc`), or a normal distribution centered at the most probable point (`mpp_normal`) |
+| `is_kde_bandwidth` | str or float | `scott` | `scott`, `silverman` or positive float | Bandwidth selection method for KDE or numeric value |
 | `is_mixture_components` | int | `6` | [1, 16] | Number of mixture components for mixture importance sampling methods |
-| `is_mixture_cov_type` | str | `"full"` | `"full"`, `"tied"`, `"diag"`, `"spherical"` | Covariance type for mixture importance sampling methods |
+| `is_mixture_cov_type` | str | `full` | `full`, `tied`, `diag`, `spherical` | Covariance type for mixture importance sampling methods |
 | `is_fit_samples` | int | `2000` | [100, 100000] | Number of samples to collect for fitting the proposal distribution (for KDE and mixture importance sampling) |
 
 ### MCMC Importance Sampling Settings
 
-Used by: importance sampling runs with `is_method: "mcmc"`.
+Used by: importance sampling runs with `is_method: mcmc`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
@@ -200,27 +202,27 @@ Used by: importance sampling runs with `is_method: "mcmc"`.
 | `is_mcmc_chain_length` | int | `500` | [100, 10000] | Number of samples kept from each MCMC chain after burn-in and thinning. Each chain runs `is_mcmc_burnin + is_mcmc_chain_length × is_mcmc_thinning` steps |
 | `is_mcmc_thinning` | int | `3` | [1, 100] | Thinning interval: after burn-in, every `is_mcmc_thinning`-th step of each chain is kept. `1` keeps every step |
 | `is_mcmc_burnin` | int | `200` | [100, 1000] | Number of initial steps discarded from each MCMC chain as burn-in |
-| `is_mcmc_fit_method` | str | `"kde"` | `"kde"`, `"mixture"` | Method used to fit the MCMC proposal distribution |
+| `is_mcmc_fit_method` | str | `kde` | `kde`, `mixture` | Method used to fit the MCMC proposal distribution |
 
 #### Importance Sampling References
 
 Use these references as starting points for method details and implementation background. Keep in mind that explanations on this page are intentionally brief and implementation-focused.
 
-**`is_method: "kde"`**
+**`is_method: kde`**
 
-- `KernelDensity` from scikit-learn — [sklearn.neighbors.KernelDensity](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KernelDensity.html). Bandwidth selection follows the `is_kde_bandwidth` option (`"scott"` or `"silverman"` rules, or a numeric value).
+- `KernelDensity` from scikit-learn — [sklearn.neighbors.KernelDensity](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KernelDensity.html). Bandwidth selection follows the `is_kde_bandwidth` option (`scott` or `silverman` rules, or a numeric value).
 
-**`is_method: "mixture"`**
+**`is_method: mixture`**
 
 - `BayesianGaussianMixture` from scikit-learn — [sklearn.mixture.BayesianGaussianMixture](https://scikit-learn.org/stable/modules/generated/sklearn.mixture.BayesianGaussianMixture.html). Number of components and covariance type are controlled by `is_mixture_components` and `is_mixture_cov_type`.
 
-**`is_method: "mcmc"`**
+**`is_method: mcmc`**
 
 - Xiao, S., and Nowak, W. (2022). "Reliability sensitivity analysis based on a two-stage Markov chain Monte Carlo simulation." *Aerospace Science and Technology*, 130, 107938. [→](https://doi.org/10.1016/j.ast.2022.107938)
 - Cotter, S. L., Roberts, G. O., Stuart, A. M., and White, D. (2013). "MCMC methods for functions: modifying old algorithms to make them faster." *Statistical Science*, 28(3), 424–446. [→](https://doi.org/10.1214/13-STS421)
 - Roberts, G. O., and Rosenthal, J. S. (2007). "Coupling and ergodicity of adaptive Markov chain Monte Carlo algorithms." *Journal of Applied Probability*, 44(2), 458–475. [→](https://www.jstor.org/stable/27595854)
 
-**`is_method: "mpp_normal"`**
+**`is_method: mpp_normal`**
 
 - Centers the importance sampling proposal distribution on the Most Probable Point (MPP), also called the design point or failure point. The MPP is the point on the limit-state surface closest to the origin in standard normal space, found by FORM. A Gaussian proposal centered there concentrates samples near the dominant failure region. See the FORM method and the references listed on [Recommended Texts and References](../problem-authoring/recommended-texts.md).
 
@@ -239,14 +241,14 @@ The numerical derivatives of a vectorized limit state function or design objecti
 |--------|------|---------|--------|-------------|
 | `check_lsf_diffs_wrtx` | bool | `false` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. real-space variables |
 | `check_lsf_diffs_wrtu` | bool | `true` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. standard-normal (U-space) variables |
-| `lsf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for LSF derivative checks |
+| `lsf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for LSF derivative checks |
 | `check_varscf_diffs_wrtx` | bool | `false` | - | Validate user-provided stochastic variables constraints (real-space) |
 | `check_varscf_diffs_wrtu` | bool | `true` | - | Validate user-provided stochastic variables constraints (U-space) |
-| `varscf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for stochastic variables constraint derivative checks |
+| `varscf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for stochastic variables constraint derivative checks |
 | `check_dof_diffs` | bool | `true` | - | Validate user-provided design objective function derivatives against numerical diffs |
-| `dof_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for design objective function derivative checks |
+| `dof_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for design objective function derivative checks |
 | `check_dcf_diffs` | bool | `true` | - | Validate user-provided design constraint function derivatives against numerical diffs |
-| `dcf_diffs_check_method` | str | `"forward"` | `"central"`, `"forward"`, `"backward"` | Method for design constraint function derivative checks |
+| `dcf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for design constraint function derivative checks |
 
 ### Example
 
@@ -255,7 +257,7 @@ A complete `reliability_options` section with the default values:
 ```yaml
 reliability_options:
   # General
-  alpha_direction: "outward"
+  alpha_direction: outward
   use_nearest_correlation: false
   max_minimize_attempts: 8
 
@@ -274,14 +276,14 @@ reliability_options:
   design_seed: null
 
   # SORM
-  sor_method: "SOSPA_H"
-  sor_approximation: "Paraboloid"
+  sor_method: SOSPA_H
+  sor_approximation: Paraboloid
   sor_fit_method: null
   sor_fit_delta_factor: 1.0
-  sor_fdm: "forward"
-  sor_fdm_hess_form: "full"
+  sor_fdm: forward
+  sor_fdm_hess_form: full
   force_curvatures: false
-  qn_epsilon: 1e-8
+  qn_epsilon: 1.0e-08
 
   # IFFT
   ifft_std_domain: 16.0
@@ -298,28 +300,28 @@ reliability_options:
   mc_remove_oob: true
 
   # Importance Sampling
-  is_method: "kde"
-  is_kde_bandwidth: "scott"
+  is_method: kde
+  is_kde_bandwidth: scott
   is_mixture_components: 6
-  is_mixture_cov_type: "full"
+  is_mixture_cov_type: full
   is_fit_samples: 2000
   is_mcmc_chains: 5
   is_mcmc_chain_length: 500
   is_mcmc_thinning: 3
   is_mcmc_burnin: 200
-  is_mcmc_fit_method: "kde"
+  is_mcmc_fit_method: kde
 
   # Derivative checking
   check_lsf_diffs_wrtx: false
   check_lsf_diffs_wrtu: true
-  lsf_diffs_check_method: "forward"
+  lsf_diffs_check_method: forward
   check_varscf_diffs_wrtx: false
   check_varscf_diffs_wrtu: true
-  varscf_diffs_check_method: "forward"
+  varscf_diffs_check_method: forward
   check_dof_diffs: true
-  dof_diffs_check_method: "forward"
+  dof_diffs_check_method: forward
   check_dcf_diffs: true
-  dcf_diffs_check_method: "forward"
+  dcf_diffs_check_method: forward
 ```
 
 ---
@@ -338,9 +340,9 @@ Used by: `analyze --plot-lsf` and `simulate --plot-lsf`.
 | `plot_failure_point` | bool | `true` | - | Whether to plot the design point (Most Probable Point of Failure) on the LSF surface |
 | `with_labels` | bool | `true` | - | Whether to add text labels to the base and failure points |
 | `ignore_axis_funcs` | bool | `false` | - | Whether to ignore axis transformation functions and plot in original variable space |
-| `view` | str or tuple | `"auto"` | `"auto"`, `"default"`, `"XY"`, `"XZ"`, `"YZ"`, `"-XY"`, `"-XZ"`, `"-YZ"` (case-insensitive) or tuple of 3 floats (elevation, azimuth, roll) in degrees | View orientation for 3D perspective |
-| `cmap` | str or list | `"plasma"` | Valid matplotlib colormap name or list of shape (n, 4) with RGBA values in [0, 1] where 1 ≤ n ≤ 256 | Colormap specification |
-| `type` | str | `"surface"` | `"contour"`, `"surface"` | Plot visualization type |
+| `view` | str or tuple | `auto` | `auto`, `default`, `XY`, `XZ`, `YZ`, `-XY`, `-XZ`, `-YZ` (case-insensitive) or tuple of 3 floats (elevation, azimuth, roll) in degrees | View orientation for 3D perspective |
+| `cmap` | str or list | `plasma` | Valid matplotlib colormap name or list of shape (n, 4) with RGBA values in [0, 1] where 1 ≤ n ≤ 256 | Colormap specification |
+| `type` | str | `surface` | `contour`, `surface` | Plot visualization type |
 
 **Example:**
 ```yaml
@@ -351,9 +353,9 @@ lsf_plot_options:
   plot_failure_point: true
   with_labels: true
   ignore_axis_funcs: false
-  view: "auto"
-  cmap: "plasma"
-  type: "surface"
+  view: auto
+  cmap: plasma
+  type: surface
 ```
 
 ---
@@ -373,9 +375,9 @@ Used by: `analyze --plot-rfad`.
 | `plot_base_point` | bool | `true` | - | Whether to plot the base point (mean of input variables) on the diagram |
 | `with_labels` | bool | `true` | - | Whether to add text labels to the base point on the diagram |
 | `ignore_axis_funcs` | bool | `false` | - | Whether to ignore axis transformation functions and plot in original variable space |
-| `view` | str or tuple | `"auto"` | `"auto"`, `"default"`, `"XY"`, `"XZ"`, `"YZ"`, `"-XY"`, `"-XZ"`, `"-YZ"` (case-insensitive) or tuple of 3 floats (elevation, azimuth, roll) in degrees | View orientation for 3D perspective |
-| `cmap` | str or list | `"plasma"` | Valid matplotlib colormap name or list of shape (n, 4) with RGBA values in [0, 1] where 1 ≤ n ≤ 256 | Colormap specification |
-| `type` | str | `"surface"` | `"contour"`, `"surface"` | Plot visualization type |
+| `view` | str or tuple | `auto` | `auto`, `default`, `XY`, `XZ`, `YZ`, `-XY`, `-XZ`, `-YZ` (case-insensitive) or tuple of 3 floats (elevation, azimuth, roll) in degrees | View orientation for 3D perspective |
+| `cmap` | str or list | `plasma` | Valid matplotlib colormap name or list of shape (n, 4) with RGBA values in [0, 1] where 1 ≤ n ≤ 256 | Colormap specification |
+| `type` | str | `surface` | `contour`, `surface` | Plot visualization type |
 
 **Example:**
 ```yaml
@@ -387,9 +389,9 @@ rfad_plot_options:
   plot_base_point: true
   with_labels: true
   ignore_axis_funcs: false
-  view: "auto"
-  cmap: "plasma"
-  type: "surface"
+  view: auto
+  cmap: plasma
+  type: surface
 ```
 
 ---
