@@ -127,7 +127,14 @@ Both approximations are described in Tvedt, L. (1990). "Distribution of quadrati
 - `Kiureghian`: point-fitting procedure following Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press. [→](https://doi.org/10.1017/9781108991889)
 - `ZhaoPF`: point-fitting procedure following Zhao, Y.-G., and Ono, T. (1999b). "New approximations for SORM: Part 2." *J. Eng. Mech.*, ASCE, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
 - `AnalyticAll`: uses user-provided analytic gradient and Hessian from the problem definition.
-- `null` (auto): Brinkpy uses `AnalyticAll` if the limit state function returns both its gradient and Hessian, because exact derivatives give the most accurate fit. Otherwise it uses the most accurate of the remaining methods for the chosen approximation: `Kiureghian` for `Paraboloid` and `ZhaoPF` for `Taylor2`. A validation note in the results reports which method was used.
+- `null` (auto): Brinkpy uses the most accurate method that the other SORM settings allow:
+    - `AnalyticAll` when the limit state function returns both its gradient and Hessian, and `FiniteDiff` otherwise.
+    - `ZhaoPF` when `sor_approximation` is `Taylor2` and `sor_method` is not `SOSPA_L`, `SOSPA_H`, or `IFFT`, because those combinations can't use `AnalyticAll` or `FiniteDiff`.
+
+    A validation note in the results reports which method was used.
+
+!!! note "Cost of the default fit method"
+    `FiniteDiff` estimates the full Hessian, so its cost grows roughly with the square of the number of variables: in the number of limit state function calls for a function that is not vectorized, and in the number of points evaluated in each call for a vectorized one. `Kiureghian` fits points along each principal direction, so its cost grows roughly in proportion to the number of variables, but it can be less accurate on some problems. To compare the cost of two runs, use the run time in the header of the `Results` worksheet, or the `lsf_count` column of the SORM results for a function that is not vectorized. If you run the same problem many times, for example in a parametric study, you can run it once with each method and use `Kiureghian` if the results agree.
 
 **`sor_fit_delta_factor`**
 

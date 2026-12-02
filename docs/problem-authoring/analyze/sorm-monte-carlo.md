@@ -18,12 +18,12 @@ Problem module:
 
 Recorded result set:
 
-- `results/2026-11-17/22-17-47/Chan3-26e7a.xlsx`
-- `results/2026-11-17/22-17-47/Chan3-26e7a.json`
-- `results/2026-11-17/22-17-47/Chan3-26e7a.py`
-- `results/2026-11-17/22-17-47/Chan3-26e7a.pickle`
-- `results/2026-11-17/22-17-47/Chan3-26e7a.pdf`
-- `results/2026-11-17/22-17-47/profile-26e7a.yaml`
+- `results/2026-12-01/18-25-59/Chan3-1fd16.xlsx`
+- `results/2026-12-01/18-25-59/Chan3-1fd16.json`
+- `results/2026-12-01/18-25-59/Chan3-1fd16.py`
+- `results/2026-12-01/18-25-59/Chan3-1fd16.pickle`
+- `results/2026-12-01/18-25-59/Chan3-1fd16.pdf`
+- `results/2026-12-01/18-25-59/profile-1fd16.yaml`
 
 Profile and run mode from saved profile:
 
@@ -66,15 +66,15 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Chan3-26e7a.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `Chan3-1fd16.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Chan3` |
-| Request ID | `47a65660a15a41a9b7c269b5df826e7a` |
-| Run time | `00 min 00.96 sec` |
+| Request ID | `13c56ae58392425caaf0bed2ea21fd16` |
+| Run time | `00 min 00.34 sec` |
 
 ### Deterministic Variables
 
@@ -92,15 +92,15 @@ The tables below are transcribed from the `Results` worksheet in `Chan3-26e7a.xl
 
 ### SORM Results
 
-| beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | fit_radius | lsf_count |
-|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|---:|
-| 1.1671 | 0.1216 | 2.6167 | 3.9465 | 8.0246 | 2.6167 | 0.5068 | Convex ellipsoid | SOSPA_H | Paraboloid | Kiureghian | 1 | 20 |
+| beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
+|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
+| 1.1566 | 0.1237 | 2.2173 | 3.9750 | 19.1745 | 2.2173 | 0.5032 | Convex ellipsoid | SOSPA_H | Paraboloid | FiniteDiff | 30 |
 
 ### Monte Carlo Results
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1.1750 | 0.1200 | 0.04944 | 0.05 | 3000 | 0 | 3 | True | False |
+| 1.1520 | 0.1247 | 0.04838 | 0.05 | 3000 | 0 | 3 | True | False |
 
 ### Stochastic Variable Inputs and FORM Failure Point Outputs
 
@@ -113,44 +113,44 @@ The tables below are transcribed from the `Results` worksheet in `Chan3-26e7a.xl
 ### Notes Reported by Brinkpy
 
 1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
-2. Validation: SORM used the 'Kiureghian' fit method because 'AnalyticAll' requires the limit state function to return both its gradient and Hessian.
+2. Validation: SORM used sor_fit_method = 'FiniteDiff' because the limit state function does not return both its gradient and Hessian.
 3. Validation: Validation of the limit state function analytic gradient required 4 function calls.
 4. Monte Carlo: Completed 3 cycles with `1.00e+03` samples per cycle.
 
 ## Interpretation Snapshot
 
-- FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.167` and `1.175`) and therefore a smaller probability of failure (`pf ≈ 0.12`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
-- Monte Carlo (`pf = 0.1200` with `cv = 0.0494`, so a standard error of about 0.006) agrees with SORM (`pf = 0.1216`) within its sampling error, while FORM (`pf = 0.1700`) lies far outside it. The SORM estimate is more accurate than FORM for this problem.
-- With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 3,000 samples in three cycles and reached `cv = 0.0494`, below the target of 0.05, so it stopped. See [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot) for a more precise run.
+- FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.157` and `1.152`) and therefore a smaller probability of failure (`pf ≈ 0.12`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
+- Monte Carlo (`pf = 0.1247` with `cv = 0.0484`, so a standard error of about 0.006) agrees with SORM (`pf = 0.1237`) within its sampling error, while FORM (`pf = 0.1700`) lies far outside it. The SORM estimate is more accurate than FORM for this problem.
+- With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 3,000 samples in three cycles and reached `cv = 0.0484`, below the target of 0.05, so it stopped. See [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot) for a more precise run.
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-17/22-17-47/Chan3-26e7a.pdf`.
+The PDF result file for this run is saved as `results/2026-12-01/18-25-59/Chan3-1fd16.pdf`.
 
 ### Figure 1: Importance Factors
 
-![Chan3 importance factors](../images/chan3-26e7a-01.png)
+![Chan3 importance factors](../images/chan3-1fd16-01.png)
 
 ### Figure 2: SORM SOSPA Cumulant Generating Function and Derivatives
 
-![Chan3 SORM SOSPA cumulant generating function and derivatives](../images/chan3-26e7a-02.png)
+![Chan3 SORM SOSPA cumulant generating function and derivatives](../images/chan3-1fd16-02.png)
 
 ### Figure 3: Monte Carlo Histogram - Qv (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for Qv](../images/chan3-26e7a-03.png)
+![Chan3 Monte Carlo histogram for Qv](../images/chan3-1fd16-03.png)
 
 ### Figure 4: Monte Carlo Histogram - cp (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for cp](../images/chan3-26e7a-04.png)
+![Chan3 Monte Carlo histogram for cp](../images/chan3-1fd16-04.png)
 
 ### Figure 5: Monte Carlo Histogram - cs (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for cs](../images/chan3-26e7a-05.png)
+![Chan3 Monte Carlo histogram for cs](../images/chan3-1fd16-05.png)
 
 ### Figure 6: Histogram of Limit State Function Values
 
-![Chan3 limit state function histogram](../images/chan3-26e7a-06.png)
+![Chan3 limit state function histogram](../images/chan3-1fd16-06.png)
 
 ### Figure 7: Load and Resistance Histogram
 
-![Chan3 load and resistance histogram](../images/chan3-26e7a-07.png)
+![Chan3 load and resistance histogram](../images/chan3-1fd16-07.png)
