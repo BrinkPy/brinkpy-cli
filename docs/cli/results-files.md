@@ -33,7 +33,7 @@ The profile file is the exception. It is saved as `profile-<suffix>.yaml`.
 | `.xlsx` | Summary of the results for the command you ran | `save_excel_summary` is `true` (default) |
 | `.pdf` | All plots generated during the run | `save_plots_to_pdf` is `true` (default) and the run produces plots |
 | `.pickle` | The same plots as Matplotlib figure objects, which you can reopen and edit | `save_plots_to_pickle` is `true` (default) and the run produces plots |
-| `.json` | The problem definition as you entered it, plus all results | Always |
+| `.json` | The problem definition, the values and settings Brinkpy derived from it (such as distribution parameters and correlation matrices), and all results | Always |
 | `.py` | A copy of your original problem file | Always |
 | `profile-<suffix>.yaml` | The profile used for the run | Always |
 
