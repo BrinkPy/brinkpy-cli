@@ -97,8 +97,8 @@ The tables below are transcribed from the `Results` worksheet in `AT610-58ff5.xl
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
-2. Validation: Validation of the limit state function's analytic gradient and Hessian required 31 function calls.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
+2. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 31 function calls.
 
 Brinkpy reports no note about active bounds because the problem does not define bounds for any variable. See [Bounds and Truncation](../index.md#bounds-and-truncation).
 

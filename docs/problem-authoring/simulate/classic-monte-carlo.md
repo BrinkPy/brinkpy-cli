@@ -133,7 +133,7 @@ The sampled statistics confirm the input distributions and correlation structure
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Monte Carlo: Completed 3 cycles with `3.00e+04` samples in total, sizing each cycle from the pf estimated so far.
 
 ## Interpretation Snapshot
