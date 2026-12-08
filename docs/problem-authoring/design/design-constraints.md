@@ -146,7 +146,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
 3. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
 
@@ -247,7 +247,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
 2. Monte Carlo: Completed 3 cycles with 1.00e+05 samples per cycle.
 3. Monte Carlo: Load and resistance histograms are not available since the limit state function does not return load and resistance values.
 

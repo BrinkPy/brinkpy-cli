@@ -214,9 +214,9 @@ See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'corrosion_func' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of the limit state function analytic gradient required 4 function calls.
+3. Validation: Validation of limit state function 'corrosion_func' analytic gradient required 4 function calls.
 4. Validation: Validation of stochastic variables constraint function 'ratios' analytic gradient and Hessian required 624 function calls.
 5. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
 
@@ -253,8 +253,8 @@ The `analyze` run uses the top-level `StochasticVariables`, which hold the Low G
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
-2. Validation: Validation of the limit state function analytic gradient required 4 function calls.
+1. Validation: Limit state function 'corrosion_func' output shape validation required 2 function calls.
+2. Validation: Validation of limit state function 'corrosion_func' analytic gradient required 4 function calls.
 3. Validation: Validation of stochastic variables constraint function 'ratios' analytic gradient and Hessian required 624 function calls.
 4. Monte Carlo: Completed 3 cycles with 3.00e+04 samples per cycle.
 5. Monte Carlo: 2.88% and 0.07% of samples violated the following constraints: 'ratios' (output 1) and 'ratios' (output 2) out of 9.00e+04 total samples. In total, 2.95% of the samples violated the constraints and were excluded from the Monte Carlo statistics.

@@ -112,9 +112,9 @@ The tables below are transcribed from the `Results` worksheet in `Chan3-1fd16.xl
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: SORM used sor_fit_method = 'FiniteDiff' because the limit state function does not return both its gradient and Hessian.
-3. Validation: Validation of the limit state function analytic gradient required 4 function calls.
+3. Validation: Validation of limit state function 'LSF' analytic gradient required 4 function calls.
 4. Monte Carlo: Completed 3 cycles with `1.00e+03` samples per cycle.
 
 ## Interpretation Snapshot

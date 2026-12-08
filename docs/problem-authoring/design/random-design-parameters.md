@@ -166,9 +166,9 @@ Partial factors are not calculated because `Ji1Problem.py` does not define `frac
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of the limit state function's analytic gradient and Hessian required 49 function calls.
+3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 49 function calls.
 4. Validation: Validation of the design objective function's analytic gradient and Hessian required 36 function calls.
 
 ## Interpretation Snapshot

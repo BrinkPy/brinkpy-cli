@@ -128,9 +128,9 @@ The tables below are transcribed from the `Results` worksheet in `Sorensen_8_1-9
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Stochastic variables definition and limit state function validation required 2 function calls.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of the limit state function's analytic gradient and Hessian required 37 function calls.
+3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 37 function calls.
 4. Validation: Validation of the design objective function's analytic gradient and Hessian required 18 function calls.
 
 ## Interpretation Snapshot
