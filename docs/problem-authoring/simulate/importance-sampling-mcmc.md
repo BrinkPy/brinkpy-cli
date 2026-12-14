@@ -18,16 +18,16 @@ Problem module:
 
 Recorded result set:
 
-- `results/2026-11-18/19-28-40/Dai_1-c9a73.xlsx`
-- `results/2026-11-18/19-28-40/Dai_1-c9a73.json`
-- `results/2026-11-18/19-28-40/Dai_1-c9a73.py`
-- `results/2026-11-18/19-28-40/Dai_1-c9a73.pickle`
-- `results/2026-11-18/19-28-40/Dai_1-c9a73.pdf`
-- `results/2026-11-18/19-28-40/profile-c9a73.yaml`
+- `results/2026-12-14/15-26-35/Dai_1-24dbb.xlsx`
+- `results/2026-12-14/15-26-35/Dai_1-24dbb.json`
+- `results/2026-12-14/15-26-35/Dai_1-24dbb.py`
+- `results/2026-12-14/15-26-35/Dai_1-24dbb.pickle`
+- `results/2026-12-14/15-26-35/Dai_1-24dbb.pdf`
+- `results/2026-12-14/15-26-35/profile-24dbb.yaml`
 
 Profile and run mode from saved profile:
 
-- Profile used: `custom`
+- Profile used: `mcmc`
 - `run_type: simulate`
 - `include_mc: true`
 - `mc_with_is: true`
@@ -38,12 +38,12 @@ For results-folder and filename conventions, see [CLI Result Files](../../cli/re
 Equivalent command:
 
 ```bash
-brinkpy simulate custom -i
+brinkpy simulate mcmc -i
 ```
 
 ## Profile Customization
 
-The importance sampling method is set in the profile, not on the command line. This run uses a profile named `custom` with these importance sampling settings:
+The importance sampling method is set in the profile, not on the command line. This run uses a profile named `mcmc` with these importance sampling settings:
 
 ```yaml
 reliability_options:
@@ -70,18 +70,17 @@ With `is_mcmc_fit_method: kde`, the MCMC samples are fitted with a kernel densit
 
 - Stochastic variables: `X1`, `X2`, both standard normal (μ = 0, σ = 1)
 - No deterministic variables
-- `LSFisSmooth: False`, `LSFreturnsGradient: False`, `LSFreturnsHessian: False`, `LSFreturnsLandR: False`
-- A series system of four components, combined with `numpy.minimum()`:
+- A series system of four components, defined with the `SystemProblem` key by one function that returns the value of each component:
 
 ```python
-g1 = 3 + (X1 - X2)**2/10 - (X1 + X2) / np.sqrt(2)
-g2 = 3 + (X1 - X2)**2/10 + (X1 + X2) / np.sqrt(2)
+g1 = 3 + (X1 - X2) ** 2 / 10 - (X1 + X2) / np.sqrt(2)
+g2 = 3 + (X1 - X2) ** 2 / 10 + (X1 + X2) / np.sqrt(2)
 g3 = X1 - X2 + 7 / np.sqrt(2)
 g4 = X2 - X1 + 7 / np.sqrt(2)
-g = np.minimum(np.minimum(g1, g2), np.minimum(g3, g4))
+g = [g1, g2, g3, g4]
 ```
 
-Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin. Components 3 and 4 fail in two straight bands, each 3.5 from the origin. For series systems, see [Series and Parallel Systems](../index.md#series-and-parallel-systems).
+Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin. Components 3 and 4 fail in two straight bands, each 3.5 from the origin. Importance sampling evaluates the four components at each sample and takes the smallest value as the value of the system. For the keys of a system, see [Systems: Overview and Keys](../systems/index.md), and for this problem with the `mpp_normal` method, see the [Systems Simulate Example](../systems/simulate.md).
 
 The problem also defines the `ISplot` key, which turns on the importance sampling proposal diagnostic figures (see [`ISplot`](../index.md#isplot)):
 
@@ -96,15 +95,15 @@ The problem also defines the `ISplot` key, which turns on the importance samplin
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Dai_1-c9a73.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
+The tables below are transcribed from the `Results` worksheet in `Dai_1-24dbb.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Dai 1` |
-| Request ID | `522419e5262046348c20e5cf39dc9a73` |
-| Run time | `00 min 03.10 sec` |
+| Request ID | `d70ca7e6dc7443ca94af80adbb624dbb` |
+| Run time | `00 min 04.79 sec` |
 
 ### Stochastic Variables Definition
 
@@ -117,7 +116,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-c9a73.xl
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method | bandwidth | chains | length | burn_in | thinning |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|---:|
-| 2.8469 | 2.207e−3 | 0.01676 | 0.05 | 6,000 | 0 | 3 | True | True | mcmc+kde | 0.2510 | 8 | 500 | 200 | 3 |
+| 2.8415 | 2.245e−3 | 0.02275 | 0.05 | 6,000 | 0 | 3 | True | True | mcmc+kde | 0.2510 | 8 | 500 | 200 | 3 |
 
 The `method` value `mcmc+kde` combines the sampling method (`is_method`) and the fitting method (`is_mcmc_fit_method`). The columns `chains`, `length`, `burn_in`, and `thinning` appear only for MCMC runs.
 
@@ -128,8 +127,8 @@ The `method` value `mcmc+kde` combines the sampling method (`is_method`) and the
 
 | var_name | mean | std | %_oob | cor_x | X1 | X2 |
 |---|---:|---:|---:|---|---:|---:|
-| X1 | −0.1289 | 2.4131 | 0 | X1 | 1.0000 | −0.1085 |
-| X2 | −0.03760 | 2.5136 | 0 | X2 | −0.1085 | 1.0000 |
+| X1 | 0.02862 | 2.5336 | 0 | X1 | 1.0000 | −0.3344 |
+| X2 | −0.5746 | 2.4252 | 0 | X2 | −0.3344 | 1.0000 |
 
 ### MCMC Diagnostics
 
@@ -137,101 +136,101 @@ This table appears in the worksheet under **Importance sampling method-specific 
 
 | mean | sd | eti89_lb | eti89_ub | ess_bulk | ess_tail | r_hat | mcse_mean | mcse_sd |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3.4590 | 0.2876 | 3.0481 | 3.9170 | 13.81 | 70.51 | 1.583 | 0.08392 | 0.005841 |
+| 3.5243 | 0.2785 | 3.0634 | 3.9338 | 14.26 | 40.36 | 1.532 | 0.08052 | 0.01989 |
 
 For what each column means and how to use it, see [MCMC Diagnostics](../results-tables.md#mcmc-diagnostics).
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
-2. Monte Carlo: Creation of importance sampling proposal distribution required 13,703 calls to the limit state function.
+1. Validation (components 'g1', 'g2', 'g3', 'g4'): Limit state function 'LSF' output shape validation required 2 function calls.
+2. Monte Carlo: Creation of importance sampling proposal distribution required 13702 calls to the limit state function.
 3. Monte Carlo: Completed 3 cycles with `2.00e+03` samples per cycle.
-4. Monte Carlo: Load and resistance histograms are not available since the limit state function does not return load and resistance values.
+4. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 ## Interpretation Snapshot
 
-- The probability of failure is `pf ≈ 2.21 × 10⁻³` (`beta ≈ 2.85`), and `cv = 0.0168` is well below `max_cv = 0.05`. A classic Monte Carlo simulation of the same function with 10⁸ samples gives `pf ≈ 2.22 × 10⁻³`, within the precision that `cv` reports.
-- **Figure 5** shows where each chain went. Every part of the failure region has two chains: chains 2 and 4 in the lower-left curved part, chains 3 and 5 in the upper-right curved part, chains 0 and 6 in the lower-right band, and chains 1 and 7 in the upper-left band.
-- `r_hat = 1.583` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 14. Both come from the two distances: the chains in the curved parts stay near 3, and those in the bands near 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 2 to 5 hold all the low ranks and the other chains all the high ranks.
+- The probability of failure is `pf ≈ 2.25 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0228` is well below `max_cv = 0.05`. The exact value, from numerical integration, is `2.22 × 10⁻³`, 1% lower, about 0.4 times the standard error (`cv` × `pf`).
+- **Figure 5** shows where each chain went. Every part of the failure region has at least one chain: chain 5 in the upper-right curved part, chains 0 and 6 in the lower-left curved part, chains 2 and 4 in the upper-left band, and chains 1, 3, and 7 in the lower-right band.
+- `r_hat = 1.532` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 14. Both come from the two distances: the chains in the curved parts stay near 3, and those in the bands near 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 0, 5, and 6 hold all the low ranks and the other chains all the high ranks.
 - Each chain mixes well within its part: its trace moves around a stable level without trends, and its autocorrelation decays quickly (**Figure 4**). Longer chains would not lower `r_hat`, because the chains would still sample different parts.
 - A high `r_hat` from separate parts does not make the result wrong. The MCMC samples only build the proposal distribution, and `cv` measures the precision of the probability of failure (see [MCMC Diagnostics](../results-tables.md#mcmc-diagnostics)).
-- The proposal distribution weights the samples of every chain equally, so each part gets a share of the proposal in proportion to its number of chains. The curved parts hold about 80% of the probability of failure, and here they have half of the chains. In runs where fewer chains reach them, the proposal places fewer samples there and `cv` tends to be larger. The importance sampling weights keep the estimate correct either way.
+- The proposal distribution weights the samples of every chain equally, so each part gets a share of the proposal in proportion to its number of chains. The curved parts hold about 80% of the probability of failure, and here they have 3 of the 8 chains. In runs where fewer chains reach them, the proposal places fewer samples there and `cv` tends to be larger. The importance sampling weights keep the estimate correct either way.
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-18/19-28-40/Dai_1-c9a73.pdf`.
+The PDF result file for this run is saved as `results/2026-12-14/15-26-35/Dai_1-24dbb.pdf`.
 
 ### Figures 1 to 3: Trace of Sample Norms in u-space
 
 Each row shows one chain. The left plot traces the norm of the chain's samples at each MCMC step, with the burn-in steps shaded gray. The right plot shows the distribution of the norms after burn-in. Well-mixed chains move up and down around a stable level, without long trends.
 
-![Dai 1 MCMC trace plots for chains 0 to 2](../images/dai1-c9a73-01-mcmc-trace-chains-0-2.png)
+![Dai 1 MCMC trace plots for chains 0 to 2](../images/dai1-24dbb-01-mcmc-trace-chains-0-2.png)
 
-![Dai 1 MCMC trace plots for chains 3 to 5](../images/dai1-c9a73-02-mcmc-trace-chains-3-5.png)
+![Dai 1 MCMC trace plots for chains 3 to 5](../images/dai1-24dbb-02-mcmc-trace-chains-3-5.png)
 
-![Dai 1 MCMC trace plots for chains 6 and 7](../images/dai1-c9a73-03-mcmc-trace-chains-6-7.png)
+![Dai 1 MCMC trace plots for chains 6 and 7](../images/dai1-24dbb-03-mcmc-trace-chains-6-7.png)
 
 ### Figure 4: Chain Convergence Diagnostics
 
 The rank plot shows, for each chain, how its samples rank among the samples of all chains. When the chains sample the same distribution, the bars of every chain are roughly level. The autocorrelation plot shows how strongly each sample depends on earlier samples in the same chain. Faster decay toward zero means more independent information per sample, which gives a larger effective sample size (`ess_bulk`, `ess_tail`).
 
-![Dai 1 MCMC chain convergence diagnostics](../images/dai1-c9a73-04-mcmc-convergence.png)
+![Dai 1 MCMC chain convergence diagnostics](../images/dai1-24dbb-04-mcmc-convergence.png)
 
 ### Figure 5: MCMC Samples by Chain (u-space)
 
 The MCMC samples kept after burn-in and thinning, in standard normal space, with one color per chain (the same colors as in Figure 4). The red curve is the limit state surface, and the dash-dot curves are contours of the standard normal probability density.
 
-![Dai 1 MCMC samples by chain u-space](../images/dai1-c9a73-05-mcmc-chains-u-space.png)
+![Dai 1 MCMC samples by chain u-space](../images/dai1-24dbb-05-mcmc-chains-u-space.png)
 
 ### Figure 6: MCMC Samples by Chain (x-space)
 
 The same samples in the original variable space (`X1`, `X2`). Because both variables are standard normal, this figure matches Figure 5.
 
-![Dai 1 MCMC samples by chain x-space](../images/dai1-c9a73-06-mcmc-chains-x-space.png)
+![Dai 1 MCMC samples by chain x-space](../images/dai1-24dbb-06-mcmc-chains-x-space.png)
 
 ### Figure 7: IS Proposal Diagnostics (u-space)
 
 The same MCMC samples, colored by the density of the proposal distribution fitted to them.
 
-![Dai 1 MCMC-KDE proposal diagnostics u-space](../images/dai1-c9a73-07-is-proposal-u-space.png)
+![Dai 1 MCMC-KDE proposal diagnostics u-space](../images/dai1-24dbb-07-is-proposal-u-space.png)
 
 ### Figure 8: IS Proposal Diagnostics (x-space)
 
 The same as Figure 7, in the original variable space.
 
-![Dai 1 MCMC-KDE proposal diagnostics x-space](../images/dai1-c9a73-08-is-proposal-x-space.png)
+![Dai 1 MCMC-KDE proposal diagnostics x-space](../images/dai1-24dbb-08-is-proposal-x-space.png)
 
 ### Figure 9: IS Histogram — `X1`
 
-![Dai 1 MCMC IS histogram for X1](../images/dai1-c9a73-09-X1-histogram.png)
+![Dai 1 MCMC IS histogram for X1](../images/dai1-24dbb-09-X1-histogram.png)
 
 ### Figure 10: IS Histogram — `X2`
 
-![Dai 1 MCMC IS histogram for X2](../images/dai1-c9a73-10-X2-histogram.png)
+![Dai 1 MCMC IS histogram for X2](../images/dai1-24dbb-10-X2-histogram.png)
 
 ### Figure 11: Limit State Function Histogram (Importance Sampling)
 
-![Dai 1 MCMC limit state function histogram with IS](../images/dai1-c9a73-11-lsf-histogram.png)
+![Dai 1 MCMC limit state function histogram with IS](../images/dai1-24dbb-11-lsf-histogram.png)
 
 ## Second Problem: AU2 (Parts at the Same Distance)
 
-This section runs a different problem, `AU2` (`problems/AU2Problem.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with `is_method: mcmc` and the default MCMC settings (`results/2026-11-18/19-28-30/AU2-57473.xlsx`) gave:
+This section runs a different problem, `AU2` (`problems/AU2Problem.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`results/2026-12-14/15-26-56/AU2-4fdb0.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
-| 4.7876 | 8.439e−7 | 0.02441 | 1.023 | 410.9 | 660.8 |
+| 4.7819 | 8.681e−7 | 0.01463 | 1.033 | 229.2 | 731.6 |
 
-- **Figure 12** shows that the chains split over the three parts: chains 0 and 3 in the lower-left corner, chains 1 and 4 on the arc along the top (component 1), and chain 2 on the arc and in the upper-right corner (component 2). The arc and the upper-right branch meet, so a chain can move from one to the other, as chain 2 did.
-- `r_hat = 1.023` is still close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **Figure 12** shows that.
-- The KDE run on the [Importance Sampling](importance-sampling.md) page gives a similar probability of failure, `8.919e−7`, with `cv = 0.033`. Building the proposal with MCMC took 8,587 limit state function calls, about 13 times fewer than with KDE. That matters most when each call is expensive.
+- **Figure 12** shows that the chains split over the three parts: chains 2, 3, 4, and 6 on the arc along the top (component `g1`), chains 0 and 5 in the upper-right part (component `g2`), and chains 1 and 7 in the lower-left part (also `g2`). The arc and the upper-right part meet, so a chain can move from one to the other.
+- `r_hat = 1.033` is still close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **Figure 12** shows that.
+- The KDE run on the [Importance Sampling](importance-sampling.md) page gives a similar probability of failure, `8.919e−7`, with `cv = 0.033`. Building the proposal with MCMC took 13,914 limit state function calls, about 8 times fewer than with KDE. That matters most when each call is expensive.
 
 !!! note "Comparison with the paper"
     Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **Figure 12**.
 
-    Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.439e−7`, is 6% lower, about 2.6 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same MCMC settings (`results/2026-11-25/10-21-26/AU2-c60e4.xlsx`) give `pf = 6.979e−7` with `cv = 0.0191`, within 0.2% of the integrated value and the published one.
+    Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.681e−7`, is 3.3% lower, about 2.4 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same profile (`results/2026-12-14/15-27-14/AU2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, within 0.8% of the integrated value and the published one.
 
     **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
 ### Figure 12: AU2 MCMC Samples by Chain (u-space)
 
-![AU2 MCMC samples by chain u-space](../images/au2-57473-01-mcmc-chains-u-space.png)
+![AU2 MCMC samples by chain u-space](../images/au2-4fdb0-01-mcmc-chains-u-space.png)
