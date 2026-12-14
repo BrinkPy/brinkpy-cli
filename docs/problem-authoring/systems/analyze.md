@@ -1,0 +1,192 @@
+---
+title: "Systems Analyze Example: AU3 (FORM, SORM, and Monte Carlo)"
+description: "A worked example of a series system with three failure modes, the AU3 problem: component and system reliability from FORM and SORM, the correlation between components, and a Monte Carlo check, from one brinkpy analyze run."
+---
+
+# Systems Analyze Example: AU3 (FORM, SORM, and Monte Carlo)
+
+This page documents an `analyze` run of a series system with SORM and Monte Carlo enabled (`-s -m`). The system has three failure modes, each defined by its own limit state function. For the keys of a system problem, see [Systems: Overview and Keys](index.md).
+
+!!! note "About the tables on this page"
+    - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
+    - The worksheet has one section per component. The tables below put the components side by side, one row or column per component.
+
+## Run Context
+
+Problem module:
+
+- `problems/AU3Problem.py`
+
+Recorded result set:
+
+- `results/2026-12-14/12-09-04/AU3-39d0c.xlsx`
+- `results/2026-12-14/12-09-04/AU3-39d0c.json`
+- `results/2026-12-14/12-09-04/AU3-39d0c.py`
+- `results/2026-12-14/12-09-04/AU3-39d0c.pickle`
+- `results/2026-12-14/12-09-04/AU3-39d0c.pdf`
+- `results/2026-12-14/12-09-04/profile-39d0c.yaml`
+
+Profile and run mode from saved profile:
+
+- Profile used: `default`
+- `run_type: analyze`
+- `include_sorm: true`
+- `include_mc: true`
+- `mc_with_is: false`
+
+For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
+
+Equivalent command:
+
+```bash
+brinkpy analyze -s -m
+```
+
+Option meaning in this command:
+
+- `-s` enables SORM (second-order reliability analysis) for each component.
+- `-m` enables Monte Carlo simulation of the system.
+
+## Profile Customization
+
+This example uses the `default` profile. SORM and Monte Carlo behavior can be adjusted in a custom profile, as for a problem with one limit state function. See [SORM Settings](../../profiles/profile-reference.md#sorm-settings) and [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings).
+
+## Problem File Used
+
+**Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, 1999, vol. 21, no. 2, p. 135–158, Example 3. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+
+`AU3Problem.py` defines:
+
+- Stochastic variables: `T1` to `T5` (lognormal, mean 60, standard deviation 6) and `T6`, `T7` (Gumbel, means 20 and 25, standard deviations 6 and 7.5)
+- No deterministic variables
+- A series system of three components, each with its own function that returns its gradient and Hessian:
+
+```python
+def mode1(X, D):
+    T1, T2, T3, T4, T5, T6, T7 = X
+    g = T1 + 2 * T3 + 2 * T4 + T5 - 5 * T6 - 5 * T7
+    ...
+
+def mode2(X, D):
+    ...
+    g = T1 + 2 * T2 + T4 + T5 - 5 * T6
+    ...
+
+def mode3(X, D):
+    ...
+    g = T2 + 2 * T3 + T4 - 5 * T7
+    ...
+```
+
+Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doesn't use `T3` and `T7`, and `mode3` doesn't use `T1`, `T5`, and `T6`. The `SystemProblem` key of the file is shown in [A Separate Function for Each Component](index.md#a-separate-function-for-each-component).
+
+## Extracted Results Worksheet Tables
+
+The tables below are transcribed from the `Results` worksheet in `AU3-39d0c.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+
+### Header Information
+
+| Field | Value |
+|---|---|
+| Problem | `AU3` |
+| Request ID | `12f9aed822bf435b88bf14595cc39d0c` |
+| Run time | `00 min 03.59 sec` |
+
+### System Results
+
+| beta | pf | use_sorm | logic | lsf_calls |
+|---:|---:|---|---|---:|
+| 2.0476 | 0.02030 | True | series | 429 |
+
+| component_cor | mode1 | mode2 | mode3 |
+|---|---:|---:|---:|
+| mode1 | 1 | 0.5156 | 0.8516 |
+| mode2 | 0.5156 | 1 | 0.01452 |
+| mode3 | 0.8516 | 0.01452 | 1 |
+
+### FORM Results of Each Component
+
+| component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| mode1 | 2.3235 | 0.01008 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05643 |
+| mode2 | 3.6293 | 1.421e-4 | 17 | 13 | 10 | 10 | 10 | 10 | 1 | equality_constrained_sqp | 0.07997 |
+| mode3 | 2.2376 | 0.01262 | 24 | 19 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
+
+### SORM Results of Each Component
+
+| component | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
+| mode1 | 2.1958 | 0.01405 | -734.3 | -31.85 | 2.079e15 | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode2 | 3.6415 | 1.356e-4 | -1.827e15 | 243.9 | 2.834e30 | 97.39 | 0.02460 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode3 | 2.2468 | 0.01233 | -2977 | 322.7 | 1.411e19 | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+
+The very large radii come from curvatures that are 0 to rounding, in the directions of the variables a component doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
+
+### Monte Carlo Results
+
+| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
+|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2.0439 | 0.02048 | 0.04209 | 0.05 | 27000 | 0 | 3 | True | False |
+
+### Stochastic Variable Inputs and FORM Failure Point Outputs
+
+The worksheet gives this table for each component. The `alpha` columns of the three components are side by side here.
+
+| var_name | var_type | mean | std | alpha (mode1) | alpha (mode2) | alpha (mode3) |
+|---|---|---:|---:|---:|---:|---:|
+| T1 | LogNormal | 60 | 6 | -0.07113 | -0.06411 | 0 |
+| T2 | LogNormal | 60 | 6 | 0 | -0.1254 | -0.07661 |
+| T3 | LogNormal | 60 | 6 | -0.1400 | 0 | -0.1507 |
+| T4 | LogNormal | 60 | 6 | -0.1400 | -0.06411 | -0.07661 |
+| T5 | LogNormal | 60 | 6 | -0.07113 | -0.06411 | 0 |
+| T6 | GumbelMax | 20 | 6 | 0.5046 | 0.9859 | 0 |
+| T7 | GumbelMax | 25 | 7.5 | 0.8343 | 0 | 0.9826 |
+
+### Notes Reported by Brinkpy
+
+1. Validation (component 'mode1'): Limit state function 'mode1' output shape validation required 2 function calls.
+2. Validation (component 'mode2'): Limit state function 'mode2' output shape validation required 2 function calls.
+3. Validation (component 'mode3'): Limit state function 'mode3' output shape validation required 2 function calls.
+4. Validation (component 'mode1'): Validation of limit state function 'mode1' analytic gradient and Hessian required 133 function calls.
+5. Validation (component 'mode2'): Validation of limit state function 'mode2' analytic gradient and Hessian required 133 function calls.
+6. Validation (component 'mode3'): Validation of limit state function 'mode3' analytic gradient and Hessian required 133 function calls.
+7. Validation (component 'mode1'): SORM used sor_fit_method = 'AnalyticAll' because the limit state function returns both its gradient and Hessian.
+8. SORM (component 'mode1'): Some alpha components are zero (variables with no influence at the design point), so a tiny perturbation (about 1e-8) was added to alpha to compute the rotation matrix. Its effect on the results is negligible.
+9. Validation (component 'mode2'): SORM used sor_fit_method = 'AnalyticAll' because the limit state function returns both its gradient and Hessian.
+10. SORM (component 'mode2'): Some alpha components are zero (variables with no influence at the design point), so a tiny perturbation (about 1e-8) was added to alpha to compute the rotation matrix. Its effect on the results is negligible.
+11. Validation (component 'mode3'): SORM used sor_fit_method = 'AnalyticAll' because the limit state function returns both its gradient and Hessian.
+12. SORM (component 'mode3'): Some alpha components are zero (variables with no influence at the design point), so a tiny perturbation (about 1e-8) was added to alpha to compute the rotation matrix. Its effect on the results is negligible.
+13. Monte Carlo: Completed 3 cycles with `9.00e+03` samples per cycle.
+14. Monte Carlo: Load and resistance histograms are not available for system problems.
+
+## Interpretation Snapshot
+
+- The system reliability index from SORM, `beta = 2.048` (`pf = 0.0203`), agrees with Monte Carlo, `beta = 2.044` (`pf = 0.0205` with `cv = 0.042`, a standard error of about 0.0009).
+- The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 30%. The sum of the three components' probabilities, 0.0265, would overestimate it by about 30%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the load `T7`, so they tend to fail together. `mode2`, which depends mostly on `T6`, adds little, because its probability of failure is about 100 times smaller.
+- A variable that a component doesn't use has `alpha = 0` in that component, for example `T2` in `mode1`. SORM then perturbs the zero components of `alpha` slightly, which notes 8, 10, and 12 report. The correlations between components come from these `alpha` vectors, so components that share no variable are uncorrelated.
+- For `mode1`, SORM gives a larger probability of failure than FORM (`0.0141` against `0.0101`), because its limit state surface curves toward the origin in one direction (radius `-4.6`). For `mode2` and `mode3`, SORM and FORM agree closely.
+- `lsf_calls = 429` is the cost of the run. Most of it, 399 calls, went to checking the analytic gradients and Hessians that each component returns (notes 4 to 6, see [Derivative Checking](../../profiles/profile-reference.md#derivative-checking)). FORM needed 7 to 10 calls per component, and SORM none, because it used the returned Hessians.
+
+## Generated Figures
+
+The PDF result file for this run is saved as `results/2026-12-14/12-09-04/AU3-39d0c.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
+
+### Figure 1: Importance Factors of `mode1`
+
+![AU3 importance factors of mode1](../images/au3-39d0c-01-importance-mode1.png)
+
+### Figure 2: Importance Factors of `mode2`
+
+![AU3 importance factors of mode2](../images/au3-39d0c-02-importance-mode2.png)
+
+### Figure 3: Importance Factors of `mode3`
+
+![AU3 importance factors of mode3](../images/au3-39d0c-03-importance-mode3.png)
+
+Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
+
+### Figure 4: Histogram of the System Limit State Function Values
+
+![AU3 system limit state function histogram](../images/au3-39d0c-04-lsf-histogram.png)
+
+For a series system, the value at each Monte Carlo sample is the smallest of the three components' values. The blue bars (`g < 0`) are the failed samples, whatever mode failed.

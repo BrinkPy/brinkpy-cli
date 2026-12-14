@@ -73,6 +73,7 @@ nav:
       - Failure Assessment Diagram: problem-authoring/plots/rfad.md
     - Systems:
       - Overview and Keys: problem-authoring/systems/index.md
+      - Analyze Example: problem-authoring/systems/analyze.md
     - Recommended Texts and References: problem-authoring/recommended-texts.md
   - Software References:
     - Overview: software-references/index.md
