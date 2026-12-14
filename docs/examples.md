@@ -68,7 +68,7 @@ Every example works with `analyze` and `simulate`. Examples marked in the **Desi
 | `AU1dProblem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 1 | | |
 | `AU2Problem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2 | | [Importance Sampling](problem-authoring/simulate/importance-sampling.md), [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md) |
 | `AU3Problem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 3 | | [Systems Analyze Example](problem-authoring/systems/analyze.md) |
-| `CantileverBeamProblem` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | [Design Constraints](problem-authoring/design/design-constraints.md) |
+| `CantileverBeamProblem` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | |
 | `Chan1Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 1 | | |
 | `Chan2Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 2 | | [Classic Monte Carlo](problem-authoring/simulate/classic-monte-carlo.md) |
 | `Chan3Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 3 | | [SORM + Monte Carlo](problem-authoring/analyze/sorm-monte-carlo.md) |
@@ -76,6 +76,7 @@ Every example works with `analyze` and `simulate`. Examples marked in the **Desi
 | `Ji1Problem` | [Ji et al. (2023)](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524), Problem 1 | ✓ | [Random Design Parameters](problem-authoring/design/random-design-parameters.md) |
 | `Ji2Problem` | [Ji et al. (2023)](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524), Problem 2 | ✓ | |
 | `PipecorrProblem` | [Netto et al. (2005)](https://www.sciencedirect.com/science/article/pii/S0143974X05000453) | ✓ | [Stochastic Variable Constraints](problem-authoring/design/stochastic-constraints.md) |
+| `ShortColumnProblem` | [Kuschel and Rackwitz (1997)](https://doi.org/10.1007/BF01194859), short column | ✓ | [Design Constraints](problem-authoring/design/design-constraints.md) |
 | `Sorensen81Problem` | [Sørensen (2004)](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf), Chapter 8, Problem 1 | ✓ | [Optimization](problem-authoring/design/optimization.md) |
 
 The Ang and Tang examples come from *Probability Concepts in Engineering Planning and Design, Vol. II*, by A. H.-S. Ang and W. H. Tang (John Wiley and Sons, 1990).
