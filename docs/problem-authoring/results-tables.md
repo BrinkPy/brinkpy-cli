@@ -20,7 +20,7 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 |---|---|
 | `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables) |
 | `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together) |
-| `Component '...' results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm) |
+| `Component ... results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm). In a calibration, the Inverse FORM tables (see [Calibration of a Series System](#calibration-of-a-series-system)). |
 | `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design |
 | `Stochastic variables data and most probable point (failure point) results from FORM:` | [Stochastic Variable Inputs and FORM Failure Point Outputs](#stochastic-variable-inputs-and-form-failure-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
 | `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints) |
@@ -357,7 +357,7 @@ The **FORM Results (At Optimum)** table uses the same columns as [FORM Results](
 
 ## System
 
-These tables appear only for a system problem (see [Systems: Overview and Keys](systems/index.md)). Its worksheet shows them first, before the results of the components. Each component then has its own section, headed `Component '...' results:`, with the same [FORM](#form) and [SORM](#sorm) tables as a problem with one limit state function.
+These tables appear only for a system problem (see [Systems: Overview and Keys](systems/index.md)). Its worksheet shows them first, before the results of the components. Each component then has its own section, headed with its name, such as `Component stress results:`, with the same [FORM](#form) and [SORM](#sorm) tables as a problem with one limit state function.
 
 With importance sampling and the `mpp_normal` method, the Monte Carlo section of a system also describes the design points of the proposal distribution (see [Design Points of a System](#design-points-of-a-system)).
 
@@ -369,7 +369,7 @@ With importance sampling and the `mpp_normal` method, the Monte Carlo section of
 | `pf` | Probability of failure of the system |
 | `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM |
 | `logic` | System logic: `series`, `parallel`, or `cut_sets` |
-| `lsf_calls` | Number of calls to the limit state functions during the run, for all components, including the derivative checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM. |
+| `lsf_calls` | Number of calls to the limit state functions, for all components. In an analysis, it counts the whole run, including the derivative checks. In a design, it counts the calls of the design search, and the notes give those of the checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM, and in a design only in its last search. |
 
 ### Component Correlations
 
@@ -390,6 +390,31 @@ For a parallel system, and for each cut set with more than one component, Brinkp
 | `joint_beta` | Distance of the joint design point from the origin in standard normal space. Empty when no joint point was found. |
 | `pf` | Probability that all the components of the group fail, from their linearizations at the joint design point. It is 0 when no joint point was found. |
 | `method` | Optimizer used for the joint design point |
+
+### Calibration of a Series System
+
+A calibration of a series system (a `DesignProblem` with no `DesignObjectiveFunction`) gives every component the same reliability index, chosen so that the system reaches the target (see the [Systems Calibration Example](systems/calibration.md)). Its design case has these tables:
+
+| Heading in the worksheet | Contents |
+|---|---|
+| `Design data:` | The columns below |
+| `Design point stochastic variables result:` | `var_name`, `fractile`, and `char_value` as in [Design Point Stochastic Variables](#design-point-stochastic-variables), then an `x` and a `partial_factor` column for each component, such as `x (stress)` and `partial_factor (stress)`. A partial factor is empty for a variable the component's limit state function doesn't use. |
+| `Load and resistance partial factors:` | The columns of [Load and Resistance Partial Factors](#load-and-resistance-partial-factors), with one row per component, named in a `component` column |
+| `System results:` | [System Results](#system-results) and [Component Correlations](#component-correlations), with the components at their common reliability index |
+| `Component ... results:` | Each component's `Inverse FORM results:` and `Stochastic variables data and most probable point (failure point) results from Inverse FORM:`, described in [Inverse FORM Results](#inverse-form-results) and [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). With `--use-sorm`, the titles say `Inverse FORM with SORM beta shift`, and a `SORM results:` table follows. |
+
+The `Design data:` table has these columns:
+
+| Column | Meaning |
+|---|---|
+| `target_beta`, `target_pf` | The reliability target of the system (`TargetBeta` or `TargetPf`) |
+| `actual_beta`, `actual_pf` | The reliability of the system with every component at the common reliability index |
+| `beta_shift (...)` | With `--use-sorm`, one column per component: the shift of the component's limit state function that makes its SORM reliability index equal the common one |
+| `use_sorm` | Whether Inverse SORM was used (`--use-sorm`) |
+| `nit` | Number of iterations of the search for the common reliability index |
+| `root_method` | How the common reliability index was found: `fixed_point` when the repeated update converged, `brentq` when Brinkpy used a root search instead |
+
+The common reliability index is the `beta` of each component's Inverse FORM results, or of its SORM results with `--use-sorm`.
 
 ## Lagrange Multipliers for Bounds and Constraints
 

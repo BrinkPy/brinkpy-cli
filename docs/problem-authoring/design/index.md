@@ -14,8 +14,8 @@ This section covers problem definition for the `design` command. Design problems
 | Use it for | Code calibration, load and resistance factor calibration, or back-calculating characteristic values | Minimizing cost, weight, or another performance measure, with reliability as a constraint |
 | Target reliability | `TargetBeta` or `TargetPf` | `TargetBeta` or `TargetPf`, as a constraint |
 | With `--use-sorm` | Inverse SORM instead of Inverse FORM | SORM instead of FORM for the reliability constraint |
-| Packaged examples | `AT624Problem` | `AT622Problem`, `CantileverBeamProblem`, `Ji1Problem`, `Ji2Problem`, `PipecorrProblem`, `ShortColumnProblem`, `Sorensen81Problem` |
-| Worked example | [Inverse FORM Example](inverse-form.md) | [Objective Optimization Example](optimization.md) |
+| Packaged examples | `AT624Problem`, `CantileverBeamCalibrationProblem`, `LinearSeriesCalibrationProblem` | `AT622Problem`, `CantileverBeamProblem`, `Ji1Problem`, `Ji2Problem`, `PipecorrProblem`, `ShortColumnProblem`, `Sorensen81Problem` |
+| Worked example | [Inverse FORM Example](inverse-form.md), [Systems Calibration Example](../systems/calibration.md) | [Objective Optimization Example](optimization.md) |
 
 See [Packaged Examples](../../examples.md) for how to copy the examples into your project folder.
 
