@@ -57,7 +57,7 @@ To see the files copied into your project folder, open `problems/` directly.
 
 ## Available Examples
 
-Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Eleven examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
+Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Twelve examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
 
 | Example | Source | Design | Walkthrough |
 |---|---|:-:|---|
@@ -68,7 +68,7 @@ Every example works with `analyze` and `simulate`. Examples marked in the **Desi
 | `AU1dProblem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 1 | | |
 | `AU2Problem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2 | | [Importance Sampling](problem-authoring/simulate/importance-sampling.md), [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md) |
 | `AU3Problem` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 3 | | [Systems Analyze Example](problem-authoring/systems/analyze.md) |
-| `CantileverBeamProblem` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | |
+| `CantileverBeamProblem` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | [Systems Design Example](problem-authoring/systems/design.md) |
 | `Chan1Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 1 | | |
 | `Chan2Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 2 | | [Classic Monte Carlo](problem-authoring/simulate/classic-monte-carlo.md) |
 | `Chan3Problem` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Problem 3 | | [SORM + Monte Carlo](problem-authoring/analyze/sorm-monte-carlo.md) |
