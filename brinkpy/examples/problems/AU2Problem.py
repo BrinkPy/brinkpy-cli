@@ -1,4 +1,6 @@
 # https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
+# Au and Beck (1999), Example 2: a series system of two components, defined by one limit state function that returns
+# the value of each component.
 
 import numpy as np
 
@@ -7,13 +9,17 @@ def Problem():
 
     Problem = {
         "Name": "AU2",
-        "LimitStateFunction": LSF,
-        "LSFisVectorized": True,
-        "LSFisSmooth": False,
-        "LSFisParallelizable": True,
-        "LSFreturnsGradient": False,
-        "LSFreturnsHessian": False,
-        "LSFreturnsLandR": False,
+        "SystemProblem": {
+            "logic": "series",
+            "components": ["g1", "g2"],
+            "LimitStateFunction": LSF,
+            "LSFisVectorized": True,
+            "LSFisSmooth": True,
+            "LSFisParallelizable": True,
+            "LSFreturnsGradient": False,
+            "LSFreturnsHessian": False,
+            "LSFreturnsLandR": False,
+        },
         "DeterministicVariables": {
             "name": ["c"],
             "value": [5],
@@ -42,7 +48,7 @@ def Problem():
 
 
 def LSF(X, D):
-    # X is a (n, m) matrix where n is the number of stochatic variables and
+    # X is a (n, m) matrix where n is the number of stochastic variables and
     # m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of
     # stochastic variables
@@ -50,10 +56,10 @@ def LSF(X, D):
     T1, T2 = X
     c = D
 
-    # Limit state
+    # Limit state of each component, in the order of "components"
     g1 = c - 1 - T2 + np.exp(-(T1**2) / 10) + (T1 / 5) ** 4
     g2 = (c**2) / 2 - T1 * T2
-    g = np.minimum(g1, g2)
+    g = [g1, g2]
 
     # Load and resistance
     L = []

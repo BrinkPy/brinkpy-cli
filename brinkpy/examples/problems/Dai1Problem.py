@@ -1,4 +1,6 @@
 # https://www.sciencedirect.com/science/article/pii/S0167473014000162
+# Dai et al. (2015), Example 1: a series system of four components, defined by one limit state function that returns
+# the value of each component.
 
 import numpy as np
 
@@ -7,13 +9,17 @@ def Problem():
 
     Problem = {
         "Name": "Dai 1",
-        "LimitStateFunction": LSF,
-        "LSFisVectorized": True,
-        "LSFisSmooth": False,
-        "LSFisParallelizable": True,
-        "LSFreturnsGradient": False,
-        "LSFreturnsHessian": False,
-        "LSFreturnsLandR": False,
+        "SystemProblem": {
+            "logic": "series",
+            "components": ["g1", "g2", "g3", "g4"],
+            "LimitStateFunction": LSF,
+            "LSFisVectorized": True,
+            "LSFisSmooth": True,
+            "LSFisParallelizable": True,
+            "LSFreturnsGradient": False,
+            "LSFreturnsHessian": False,
+            "LSFreturnsLandR": False,
+        },
         "DeterministicVariables": {
             "name": [],
             "value": [],
@@ -42,19 +48,19 @@ def Problem():
 
 
 def LSF(X, D):
-    # X is a (n, m) matrix where n is the number of stochatic variables and
+    # X is a (n, m) matrix where n is the number of stochastic variables and
     # m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of
     # stochastic variables
     # D is a (n,) array where n is the number of deterministic variables
     X1, X2 = X
 
-    # Limit state
-    g1 = 3 + (X1 - X2)**2/10 - (X1 + X2) / np.sqrt(2)
-    g2 = 3 + (X1 - X2)**2/10 + (X1 + X2) / np.sqrt(2)
+    # Limit state of each component, in the order of "components"
+    g1 = 3 + (X1 - X2) ** 2 / 10 - (X1 + X2) / np.sqrt(2)
+    g2 = 3 + (X1 - X2) ** 2 / 10 + (X1 + X2) / np.sqrt(2)
     g3 = X1 - X2 + 7 / np.sqrt(2)
     g4 = X2 - X1 + 7 / np.sqrt(2)
-    g = np.minimum(np.minimum(g1, g2), np.minimum(g3, g4))
+    g = [g1, g2, g3, g4]
 
     # Load and resistance
     L = []
