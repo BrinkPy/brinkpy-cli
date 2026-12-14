@@ -92,9 +92,14 @@ Each function follows the [Limit State Function Contract](../index.md#limit-stat
 | `components` | Yes | `list` or `dict` | The component names in the order one function returns them (`list`), or each component name with its function and flags (`dict`) |
 | `cut_sets` | When `logic` is `"cut_sets"` | `list` of `list` of `str` | The cut sets, each a list of component names |
 | `LimitStateFunction` | With a `list` of components | callable | The function that returns the value of every component |
-| `LSFisVectorized`, `LSFisSmooth`, `LSFisParallelizable`, `LSFreturnsGradient`, `LSFreturnsHessian`, `LSFreturnsLandR` | With a `list` of components | `bool` | The flags of the function, as described in [Top-Level Problem Keys](../index.md#top-level-problem-keys). `LSFisParallelizable` is optional. |
+| `LSFisVectorized` | With a `list` of components | `bool` | Whether the function can process batched samples |
+| `LSFisSmooth` | With a `list` of components | `bool` | Whether the function is smooth |
+| `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate the function at several samples at the same time |
+| `LSFreturnsGradient` | With a `list` of components | `bool` | Whether the function returns the gradients `gg` |
+| `LSFreturnsHessian` | With a `list` of components | `bool` | Whether the function returns the Hessians `gh` |
+| `LSFreturnsLandR` | With a `list` of components | `bool` | Whether the function returns the loads `L` and resistances `R` |
 
-With a `dict` of components, each component's dictionary holds its `LimitStateFunction` and the same flags.
+The flags mean the same as for a problem with one limit state function (see [Top-Level Problem Keys](../index.md#top-level-problem-keys)). With a `dict` of components, each component's dictionary holds its `LimitStateFunction` and the same flags.
 
 A system problem must follow these rules:
 
@@ -115,6 +120,8 @@ The plot keys (`LSFplot`, `RFADplot`, `ISplot`) and `DesignProblem` stay at the 
 
 Series and parallel systems are special cases of cut sets: a series system has one cut set per component, and a parallel system has one cut set with all components. A component that is in no cut set does not affect the system.
 
+A system can have up to 10 components and 8 failure events, the components of a series system or the cut sets (see [Problem Size Limits](../index.md#problem-size-limits)).
+
 ## How Brinkpy Computes the System Reliability
 
 - **FORM and SORM:** Brinkpy runs FORM, and SORM if requested, for each component. The correlation between two components comes from their sensitivity vectors at their MPPs, ρ = α₁ · α₂. Brinkpy then combines the components' probabilities of failure with the multivariate normal distribution, by inclusion and exclusion over the failure events: the components of a series system, or the cut sets.
@@ -132,17 +139,3 @@ Each component's notes are tagged with its name, for example `SORM (component 'g
 | `design` with a design objective function | The system reliability index is the reliability constraint. It always uses the reliability index approach (RIA), because the performance measure approach (PMA) has no system form. |
 | `design` without a design objective function (calibration) | Series systems only. Every component gets the same reliability index, chosen so that the system reaches the target, and the partial factors are given for each component. |
 | Plots | The limit state function plot and the failure assessment diagram show the system. The probability density function plots leave out the MPP, since a system has none. |
-
-## Problem Size Limits
-
-To keep runs responsive for everyone, the Brinkpy service accepts problems up to a given size. These limits are a choice about the computing time of each run on the server, not limits of the methods, which work with larger problems. The values may be raised over time.
-
-| Limit | Value |
-|---|---|
-| Problem file size | 100 KB |
-| Stochastic variables | 20 |
-| Design variables | 10 |
-| Components of a system | 10 |
-| Failure events of a system (components of a series system, or cut sets) | 8 |
-
-The number of failure events has its own limit because the system probability of failure sums one term for each combination of failure events: 255 terms for 8 events, 1,023 for 10. A parallel system is one failure event. A problem above a limit is rejected before the run starts, with a message that names the limit.
