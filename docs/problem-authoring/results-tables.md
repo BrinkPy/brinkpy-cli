@@ -19,6 +19,8 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 | Heading in the worksheet | Section on this page |
 |---|---|
 | `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables) |
+| `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together) |
+| `Component '...' results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm) |
 | `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design |
 | `Stochastic variables data and most probable point (failure point) results from FORM:` | [Stochastic Variable Inputs and FORM Failure Point Outputs](#stochastic-variable-inputs-and-form-failure-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
 | `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints) |
@@ -49,6 +51,40 @@ The `bnds_mult` and `constr_mult` columns appear in several tables, with a diffe
 | `value` | Value from the problem file |
 
 In objective optimization, the table leaves out the design variables, because their values are results of the run (see [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result)). A note under the table names them. When every deterministic variable is a design variable, the worksheet has no deterministic variables table.
+
+## System
+
+A system problem (see [Systems: Overview and Keys](systems/index.md)) starts with the results of the system. Each component then has its own section, headed `Component '...' results:`, with the same FORM and SORM tables as a problem with one limit state function.
+
+### System Results
+
+| Column | Meaning |
+|---|---|
+| `beta` | Reliability index (β) of the system |
+| `pf` | Probability of failure of the system |
+| `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM |
+| `logic` | System logic: `series`, `parallel`, or `cut_sets` |
+| `lsf_calls` | Number of calls to the limit state functions during the run, for all components, including the derivative checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM. |
+
+### Component Correlations
+
+The `component_cor` table is the correlation between each pair of components, ρ = α₁ · α₂, from their sensitivity vectors at their most probable points. Components that depend on the same variables in the same way are strongly correlated, and fail together more often than independent components would.
+
+### Cut Sets
+
+For `cut_sets` logic, the `cut_sets` table lists the cut sets of the problem.
+
+### Groups of Components That Fail Together
+
+For a parallel system, and for each cut set with more than one component, Brinkpy finds the joint design point of the components that must fail together (see [How Brinkpy Computes the System Reliability](systems/index.md#how-brinkpy-computes-the-system-reliability)).
+
+| Column | Meaning |
+|---|---|
+| `group` | The components of the group |
+| `joint_point_found` | `true` when Brinkpy found a point where all the components of the group fail |
+| `joint_beta` | Distance of the joint design point from the origin in standard normal space. Empty when no joint point was found. |
+| `pf` | Probability that all the components of the group fail, from their linearizations at the joint design point. It is 0 when no joint point was found. |
+| `method` | Optimizer used for the joint design point |
 
 ## FORM
 
@@ -128,7 +164,7 @@ This table appears when `StochasticVariables` defines `constraints` (see [Constr
 |---|---|
 | `beta` | Reliability index (β) from SORM |
 | `pf` | Probability of failure from SORM |
-| `minR`, `Ravg`, `maxR` | Minimum, average, and maximum radius of curvature of the limit state surface at the design point |
+| `minR`, `Ravg`, `maxR` | Minimum, average, and maximum radius of curvature of the limit state surface at the design point. A curvature of 0, for example in the direction of a variable that a system component doesn't use, has an infinite radius, which can appear as a very large number. |
 | `minabsR` | Smallest absolute radius of curvature |
 | `Ks` | Sum of the curvatures |
 | `lsf_class` | Shape classification of the limit state surface (for example, `Convex ellipsoid`) |
