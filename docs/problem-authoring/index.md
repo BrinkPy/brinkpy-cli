@@ -77,6 +77,7 @@ The sections below describe each key in detail. The keys of type `bool` are call
 | `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) | present in `AT610` |
 | `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) | present in `AT610` |
 | `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) | not used in `AT610` |
+| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) | not used in `AT610` |
 
 ## Limit State Function Contract
 
@@ -210,23 +211,9 @@ The flag changes the following:
 
 ## Series and Parallel Systems
 
-A problem file defines one limit state function, which returns one value of `g` per point. A structure with several failure modes, such as a beam that fails in bending or in deflection, still fits in one function: combine the limit states of the modes into one value.
+A structure with several failure modes, such as a beam that fails in bending or in deflection, is a system. Define it with the `SystemProblem` key, which gives each failure mode its own limit state function and says how they combine: in series, in parallel, or by cut sets. FORM and SORM then analyze each mode and Brinkpy combines them into the probability of failure of the system. See [Systems: Overview and Keys](systems/index.md).
 
-| System | Fails when | Limit state function |
-|---|---|---|
-| Series | Any mode fails | `g = numpy.minimum(g1, g2)` |
-| Parallel | All modes fail | `g = numpy.maximum(g1, g2)` |
-
-The two can be nested for more complex systems. Use the element-wise functions `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()` or the NumPy reductions `numpy.min()` and `numpy.max()`, because in a vectorized call `g1` and `g2` hold one value per sample. When the modes have different units, scale each limit state first, for example as a fraction of its capacity, so that the comparison picks the mode closest to failure (see the [cantilever beam example](design/design-constraints.md#the-modeling-problem)). The combination creates kinks where the modes meet, so set `LSFisSmooth` to `False` (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
-
-!!! warning "Only simulation gives the probability of failure of a system"
-    FORM, Inverse FORM, and SORM find a single most probable point (MPP), so they describe only the failure mode around it:
-
-    - For a series system, FORM and SORM give the probability of failure of the weakest mode and leave out the others, so they underestimate the probability of failure of the system.
-    - For a parallel system, FORM and SORM approximate the failure region around one point where the modes meet, so they can underestimate or overestimate the probability of failure of the system.
-    - Inverse FORM, Inverse SORM, and design optimization reach the target reliability for that one mode, not for the system.
-
-    Monte Carlo simulation counts every sample that fails, whatever the mode, so it gives the probability of failure of the system. Importance sampling does too with the `kde`, `mixture`, and `mcmc` proposals, which are built from samples of the whole failure region. The `mpp_normal` proposal is centered on the single MPP and has the same limitation as FORM (see [Importance Sampling Settings](../profiles/profile-reference.md#importance-sampling-settings)). For a system, check FORM, SORM, and design results with a simulation. In the [cantilever beam example](design/design-constraints.md#monte-carlo-results), Monte Carlo gives a probability of failure 1.5 times the FORM value at the optimal design.
+Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one most probable point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
 
 ## Worked LSF Example (`AT610Problem.py`)
 
