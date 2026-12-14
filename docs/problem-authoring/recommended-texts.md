@@ -31,13 +31,16 @@ The packaged example problems come from these sources. [Packaged Example Problem
 - Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 - Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
 - Ji, J., Wang, Z., Zhang, Z., and Liao, W. (2023). Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm. *International Journal for Numerical and Analytical Methods in Geomechanics*, 47(8), 1481–1495. [→](https://doi.org/10.1002/nag.3524)
+- Kuschel, N., and Rackwitz, R. (1997). Two basic problems in reliability-based structural optimization. *Mathematical Methods of Operations Research*, 46(3), 309–333. [→](https://doi.org/10.1007/BF01194859)
 - Netto, T. A., Ferraz, U. S., and Estefen, S. F. (2005). The effect of corrosion defects on the burst pressure of pipelines. *Journal of Constructional Steel Research*, 61(8), 1185–1204. [→](https://doi.org/10.1016/j.jcsr.2005.02.010)
 - Sørensen, J. D. (2004). *Notes in Structural Reliability Theory and Risk Analysis*. Aalborg University. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
 
 ### Reliability-Based Design
 
+- Dubourg, V., Sudret, B., and Bourinet, J.-M. (2011). Reliability-based design optimization using kriging surrogates and subset simulation. *Structural and Multidisciplinary Optimization*, 44(5), 673–690. [→](https://doi.org/10.1007/s00158-011-0653-8)
 - Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
 - Sørensen, J. D. (2004). *Notes in Structural Reliability Theory and Risk Analysis*. Aalborg University. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
+- Royset, J. O., Der Kiureghian, A., and Polak, E. (2001). Reliability-based optimal structural design by the decoupling approach. *Reliability Engineering & System Safety*, 73, 213–221. [→](https://doi.org/10.1016/S0951-8320(01)00048-5)
 - Tu, J., Choi, K. K., and Park, Y. H. (1999). A new study on reliability-based design optimization. *Journal of Mechanical Design*, 121(4), 557–564. [→](https://doi.org/10.1115/1.2829499)
 
 ### SORM and Approximation Methods

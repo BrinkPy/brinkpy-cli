@@ -1,57 +1,49 @@
 ---
-title: "Design Constraints Example: CantileverBeamProblem.py"
-description: "A design optimization of a cantilever beam with two failure modes, first as Hu and Du (2019) define it and then with a constraint on the design variables."
+title: "Design Constraints Example: ShortColumnProblem.py"
+description: "A design optimization of a short column for the smallest cross section, first as Kuschel and Rackwitz (1997) define it and then with a constraint on the aspect ratio of the section."
 ---
 
-# Design Constraints Example: `CantileverBeamProblem.py`
+# Design Constraints Example: `ShortColumnProblem.py`
 
-This page shows a design optimization with two failure modes in one limit state function, and then adds a constraint on the design variables. The example finds the cross section of a cantilever beam with the smallest volume for a target probability of failure, first as Hu and Du (2019) define the problem and then with the height at least twice the width. A Monte Carlo run then checks the probability of failure of the optimal design.
+This page shows a design optimization and then adds a constraint on the design variables. The example finds the rectangular cross section of a short column with the smallest area for a target reliability index, first as Kuschel and Rackwitz (1997) define the problem and then with a limit on the aspect ratio of the section.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
-    - Advanced solver diagnostics (for example `br_mult`, `lsf_mult`, `bnds_mult`, and `constr_mult` Lagrange multipliers) are included in the Excel/JSON result files and are not shown in the tables below.
+    - The `br_mult` and `lsf_mult` Lagrange multipliers are included in the Excel/JSON result files and are not shown in the tables below. The `bnds_mult` and `constr_mult` multipliers are shown, because they tell which limit is active.
 
 ## The Modeling Problem
 
-Hu and Du (2019) use this cantilever beam as an example of reliability-based design optimization, in which the design must reach a target probability of failure. They compare several methods, some based on FORM and some on second-order approximations. This page compares Brinkpy with their FORM results. The full reference is in [Problem File Used](#problem-file-used).
+A short column with a rectangular cross section of width `b` and height `h` carries an axial load `P` and a bending moment `M`. The material is elastic perfectly plastic with yield stress `Y`. The column fails when the combined axial load and bending reach the plastic capacity of the section:
 
-A cantilever beam of length `L` carries a horizontal load `Px` and a vertical load `Py` at its free end. The beam fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The design variables are the mean width `mb` and the mean height `mh` of the cross section, and the objective is the volume `mb mh L`. Hu and Du (2019) call it the weight, which for a given material is proportional to the volume.
+g = 1 − 4M / (b h² Y) − P² / (b² h² Y²)
 
-Hu and Du (2019) treat the two failure modes as two separate reliability constraints. Brinkpy takes one limit state function, and a failure in either mode is a failure of the beam, so the beam is a series system. The limit state function returns the smaller of the two limit states, `g = min(g1, g2)`, written `numpy.minimum(g1, g2)` in the problem file (see [Series and Parallel Systems](../index.md#series-and-parallel-systems)). This has two consequences:
+The design variables are `b` and `h`, and the objective is the area of the section, `b h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
 
-- `g` has a kink where `g1 = g2`, so the problem sets `LSFisSmooth` to `False`. FORM then uses COBYQA, which does not need derivatives (see [Smooth and Non-Smooth Functions](../index.md#smooth-and-non-smooth-functions)).
-- `min` compares the values of `g1` and `g2`, so both must have similar scales. The problem file divides the stress limit state by `Sy` and the deflection limit state by `Do`, so that both are fractions of the capacity. Without the division, `g1` would be in psi and `g2` in inches, and `min` would pick a failure mode by its units instead of by how close it is to failure.
-
-As in any series system, FORM gives the reliability index of the weakest mode only. The [Monte Carlo Results](#monte-carlo-results) section shows what this means for the probability of failure of the beam.
+This problem is a common benchmark for reliability-based design optimization. Kuschel and Rackwitz (1997) define it with bounds on `b` and `h` only. Royset et al. (2001) solve a version of the column with two bending moments that also limits the aspect ratio of the section, 1/2 ≤ b/h ≤ 2. The second part of this page adds that limit to the problem of Kuschel and Rackwitz.
 
 ## Run Context
 
 Problem module:
 
-- `problems/CantileverBeamProblem.py`
+- `problems/ShortColumnProblem.py`
 
 Recorded result sets:
 
-- Design as defined by Hu and Du (2019): `results/2026-11-16/14-04-19/Cantilever_Beam-98cf1.xlsx`, `.json`, `.py`, and `profile-98cf1.yaml`
-- Design with the `h_over_b` constraint: `results/2026-11-16/14-04-36/Cantilever_Beam-14d53.xlsx`, `.json`, `.py`, and `profile-14d53.yaml`
-- Monte Carlo at the optimal design: `results/2026-11-17/18-30-27/Cantilever_Beam-19a15.xlsx`, `.json`, `.py`, `.pickle`, `.pdf`, and `profile-19a15.yaml`
+- Design as defined by Kuschel and Rackwitz (1997): `results/2026-12-14/12-14-43/Short_Column-ee927.xlsx`, `.json`, `.py`, and `profile-ee927.yaml`
+- Design with the aspect ratio constraint: `results/2026-12-14/12-15-08/Short_Column-1a992.xlsx`, `.json`, `.py`, and `profile-1a992.yaml`
 
-Profile and run modes from the saved profiles:
+Profile and run mode from the saved profiles:
 
 - Profile used: `default`
-- Design: `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
-- Monte Carlo: `run_type: analyze`, `include_sorm: false`, `include_mc: true`
+- `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
-Equivalent commands:
+Equivalent command:
 
 ```bash
 brinkpy design
-brinkpy analyze -m
 ```
-
-`-m` enables Monte Carlo simulation.
 
 ## Profile Customization
 
@@ -59,31 +51,23 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 ## Problem File Used
 
-The problem file follows Hu and Du (2019), the source of the variables, the target probability of failure, and the bounds of the design variables:
+**Source:** Kuschel, N. and Rackwitz, R., "Two basic problems in reliability-based structural optimization," *Mathematical Methods of Operations Research*, 1997, vol. 46, no. 3, p. 309–333. [→](https://doi.org/10.1007/BF01194859)
 
-**Source:** Hu, Z. and Du, X., "Efficient reliability-based design with second order approximations," *Engineering Optimization*, vol. 51, no. 1, 2019, pp. 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
-
-The stochastic variables are the deviations `b` and `h` of the width and height from their means (in), the loads `Px` and `Py` (lb), the modulus of elasticity `E` (psi), and the yield strength `Sy` (psi). All are normal and uncorrelated. Hu and Du (2019) give `b` and `h` a standard deviation of 0.01 in around the design values, so the problem file models them as deviations with a mean of 0 and adds them to `mb` and `mh`. The length `L` is 100 in and the allowed deflection `Do` is 2.25 in. The limit state function computes the actual width and height, the two normalized limit states, and the smaller of the two with `np.minimum`:
+The stochastic variables are the yield stress `Y` (lognormal, mean 5, standard deviation 0.5), the bending moment `M` (normal, mean 2000, standard deviation 400), and the axial load `P` (normal, mean 500, standard deviation 100). `M` and `P` have a correlation of 0.5. The limit state function computes `g` from them and from the design variables `b` and `h`, which are deterministic variables:
 
 ```python
-b, h, Px, Py, E, Sy = X
-mb, mh, L, Do = D
+def short_column_func(X, D):
+    Y, M, P = X
+    b, h = D
 
-b = mb + b  # b is the deviation from the design mean mb
-h = mh + h
-
-# Two limit states:
-# 1) Maximum bending stress at the fixed end of the cantilever beam < Sy (normalized)
-# 2) Maximum deflection at the free end of the cantilever beam < Do (normalized)
-g1 = (Sy - (6 * L) / (b * h) * (Px / b + Py / h)) / Sy
-g2 = (Do - (4 * L**3 / E) * ((Px / (b**3 * h)) ** 2 + (Py / (b * h**3)) ** 2) ** 0.5) / Do
-
-g = np.minimum(g1, g2)
+    # Fails when the combined bending and axial stress reaches the yield stress (elastic-perfectly plastic material)
+    g = 1.0 - 4.0 * M / (b * h**2 * Y) - P**2 / (b**2 * h**2 * Y**2)
+    ...
 ```
 
 ### Design Keys
 
-`mb` and `mh` are deterministic variables, listed first in `DeterministicVariables`, and the design variables. `TargetPf` and the bounds `lb` and `ub` are those of Hu and Du (2019). A target probability of failure of 1.35e-3 corresponds to a reliability index of 3:
+`b` and `h` are the deterministic variables and the design variables. The bounds `lb` and `ub` and the target reliability index are those of Kuschel and Rackwitz (1997):
 
 ```python
 "DesignProblem": {
@@ -92,169 +76,138 @@ g = np.minimum(g1, g2)
     "DOFisSmooth": True,
     "DOFreturnsGradient": True,
     "DOFreturnsHessian": True,
-    "DesignVariables": ["mb", "mh"],
-    "InitialGuess": [1.5, 3.0],
-    "lb": [1.0, 1.0],
-    "ub": [4.0, 4.0],
-    "TargetPf": 1.35e-3,
+    "DesignVariables": ["b", "h"],
+    "InitialGuess": [10.0, 20.0],
+    "lb": [5.0, 15.0],
+    "ub": [15.0, 25.0],
+    "TargetBeta": 2.5,
 },
 ```
 
-The volume is smooth, and `DOF` returns its gradient and Hessian, so `DOFisSmooth` is `True` and the design search uses the trust-region interior point method (`tr_interior_point`).
+The area is smooth, and `DOF` returns its gradient and Hessian, so `DOFisSmooth` is `True` and the design search uses the trust-region interior point method (`tr_interior_point`).
 
 ## Design Results
 
-The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-98cf1.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Short_Column-ee927.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Cantilever Beam` |
-| Request ID | `e46fff3d1bfa43b390f46ee5edc98cf1` |
-| Run time | `00 min 40.17 sec` |
+| Problem | `Short Column` |
+| Request ID | `6d4c59713d8a404c92db4638d6aee927` |
+| Run time | `00 min 00.70 sec` |
 
 ### Design Data (Default Case)
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 891.0 | 3.000 | 2.999 | 0.00135 | 0.001353 | False | 70 | 213 | 97 | 1 | tr_interior_point |
+| 216.7 | 2.5 | 2.500 | 0.006210 | 0.006210 | False | 6 | 21 | 9 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
-| var_name | opt_value | lb | ub |
-|---|---:|---:|---:|
-| mb | 2.261 | 1 | 4 |
-| mh | 3.940 | 1 | 4 |
+| var_name | opt_value | lb | ub | bnds_mult |
+|---|---:|---:|---:|---:|
+| b | 8.669 | 5 | 15 | -6.483e-8 |
+| h | 25.00 | 15 | 25 | 2.456 |
 
 ### Design Point Stochastic Variables Result
 
 | var_name | x |
 |---|---:|
-| b | -0.003195 |
-| h | -0.001932 |
-| Px | 595.5 |
-| Py | 1219 |
-| E | 2.900e+07 |
-| Sy | 38680 |
+| Y | 4.278 |
+| M | 2583 |
+| P | 690.3 |
 
 ### FORM Results (At Optimum)
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.999 | 0.001353 | 48 | 0 | 13192 | 0 | 0 | COBYQA |
+| 2.500 | 0.006210 | 7 | 7 | 446 | 0 | 0 | equality_constrained_sqp |
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
+1. Validation: Limit state function 'short_column_func' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
+3. Validation: Validation of the design objective function analytic gradient and Hessian required 19 function calls.
+4. Design case 'default': The upper bound of design variable 'h' is active. Relaxing it would reduce the design objective function by about 2.46 per unit change in the bound. If values beyond this bound are physically possible, widen it.
 
 !!! note "Comparison with the paper"
-    Hu and Du (2019) require a reliability index of 3 for each failure mode. A FORM reliability index of 3 for `min(g1, g2)` means the same thing, since it is the reliability index of the weakest mode. With FORM, they report a volume of 890.77 at `mb = 2.2507` and `mh = 3.9577`. Brinkpy finds 890.96 at `mb = 2.2612` and `mh = 3.9402`, 0.02% more. At the published optimum, both failure modes have a reliability index of 3, so the optimum lies on the kink of `min(g1, g2)`. Brinkpy stops near it, where only the stress mode is at the target. Near the kink the gradient of the reliability constraint changes direction, which slows the design search. The exact stopping point can differ slightly between computers, and so can the results that depend on it, including the Lagrange multipliers in the Excel and JSON result files. Near the kink, the multiplier of a bound can be far from zero even when the bound is not active. In this run, `bnds_mult` for `mh` is −539, and on another computer the same problem gives −10.4.
+    Kuschel and Rackwitz (1997) report the optimum `b = 8.668`, `h = 25.0`, with an area of 216.7. Brinkpy finds `b = 8.669` and `h = 25.00`, with the same area.
 
 ## Adding a Design Constraint
 
-The constraint in this section is not part of Hu and Du (2019), who do not limit the shape of the cross section. It was chosen arbitrarily, only to show how `DesignConstraints` works, and its results can't be compared with the paper. To require the height to be at least twice the width, add a `DesignConstraints` key to `DesignProblem` with the function `h_over_b`, which returns `mh / mb`, and raise the upper bounds so that they do not stop the search first. These are the only changes to the problem file:
+The optimum above is a narrow, deep section, with `b/h = 0.35`. To keep the aspect ratio between 1/2 and 2, as Royset et al. (2001) do, add a `DesignConstraints` key to `DesignProblem` with the function `b_over_h`, which returns `b / h`. This is the only change to the problem file:
 
 ```python
-"ub": [10.0, 10.0],
-"TargetPf": 1.35e-3,
-"DesignConstraints": [{"fun": h_over_b, "lb": [2.0], "jac": h_over_b_jacobian, "hess": h_over_b_hessian}],
+"TargetBeta": 2.5,
+"DesignConstraints": [
+    {"fun": b_over_h, "lb": [0.5], "ub": [2.0], "jac": b_over_h_jacobian, "hess": b_over_h_hessian}
+],
 ```
 
-The constraint functions, already in the problem file, take the design variables `d` and the remaining deterministic variables `D`, as the design objective function does. `h_over_b_jacobian` returns a 1 × 2 matrix, one row per output. `h_over_b_hessian` also receives `v`, which holds one Lagrange multiplier per output, and returns the 2 × 2 Hessian of `v[0] (mh / mb)`:
+**Source of the constraint:** Royset, J. O., Der Kiureghian, A. and Polak, E., "Reliability-based optimal structural design by the decoupling approach," *Reliability Engineering & System Safety*, 2001, vol. 73, p. 213–221. [→](https://doi.org/10.1016/S0951-8320(01)00048-5) Their problem is the column with two bending moments, as given in section 5.2 of Dubourg, V., Sudret, B. and Bourinet, J.-M., "Reliability-based design optimization using kriging surrogates and subset simulation," *Structural and Multidisciplinary Optimization*, 2011, vol. 44, no. 5, p. 673–690. [→](https://doi.org/10.1007/s00158-011-0653-8)
+
+The constraint functions, already in the problem file, take the design variables `d` and the remaining deterministic variables `D`, as the design objective function does. `b_over_h_jacobian` returns a 1 × 2 matrix, one row per output. `b_over_h_hessian` also receives `v`, which holds one Lagrange multiplier per output, and returns the 2 × 2 Hessian of `v[0] (b / h)`:
 
 ```python
-def h_over_b(d, D):
-    mb, mh = d
-    return mh / mb
+def b_over_h(d, D):
+    b, h = d
+    return b / h
 
 
-def h_over_b_jacobian(d, D):
-    mb, mh = d
-    return np.array([[-mh / (mb**2), 1.0 / mb]])
+def b_over_h_jacobian(d, D):
+    b, h = d
+    return np.array([[1.0 / h, -b / h**2]])
 
 
-def h_over_b_hessian(d, v, D):
-    mb, mh = d
-    return v * np.array([[2 * mh / (mb**3), -1.0 / (mb**2)], [-1.0 / (mb**2), 0.0]])
+def b_over_h_hessian(d, v, D):
+    b, h = d
+    return v * np.array([[0.0, -1.0 / h**2], [-1.0 / h**2, 2.0 * b / h**3]])
 ```
 
 See [Design Constraints](design-keys.md#design-constraints) for the keys.
 
 ### Results With the Constraint
 
-The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-14d53.xlsx`. The run took `00 min 04.28 sec`.
+The tables below are transcribed from the `Results` worksheet in `Short_Column-1a992.xlsx` (Request ID `cab7dddf02b0444184fbc9e1b851a992`). The run took `00 min 06.24 sec`.
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 927.7 | 3.000 | 2.999 | 0.00135 | 0.001354 | False | 9 | 27 | 11 | 2 | tr_interior_point |
+| 227.6 | 2.5 | 2.499 | 0.006210 | 0.006226 | False | 58 | 174 | 60 | 2 | tr_interior_point |
 
-| var_name | opt_value | lb | ub |
-|---|---:|---:|---:|
-| mb | 2.154 | 1 | 10 |
-| mh | 4.307 | 1 | 10 |
+| var_name | opt_value | lb | ub | bnds_mult |
+|---|---:|---:|---:|---:|
+| b | 10.67 | 5 | 15 | 5.447e-10 |
+| h | 21.33 | 15 | 25 | 1.150e-9 |
 
 See [Design Constraints Result](../results-tables.md#objective-optimization-design-constraints-result) for the columns:
 
-| constr_name | constr_row | lb | ub | value | constr_count |
-|---|---:|---:|---:|---:|---:|
-| h_over_b | 1 | 2 | inf | 2.000 | 9 |
+| constr_name | constr_row | lb | ub | value | constr_count | constr_mult |
+|---|---:|---:|---:|---:|---:|---:|
+| b_over_h | 1 | 0.5 | 2 | 0.5001 | 58 | -65.39 |
 
 | var_name | x |
 |---|---:|
-| b | -0.005476 |
-| h | -0.001296 |
-| Px | 644.1 |
-| Py | 1059 |
-| E | 2.899e+07 |
-| Sy | 39000 |
+| Y | 4.276 |
+| M | 2608 |
+| P | 686.5 |
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.999 | 0.001354 | 48 | 0 | 1285 | 0 | 0 | COBYQA |
+| 2.499 | 0.006226 | 7 | 7 | 3425 | 0 | 0 | equality_constrained_sqp |
 
-The notes repeat notes 1 to 3 of the first run and add:
+The notes repeat notes 1 and 2 of the first run, and continue:
 
-4. Validation: Validation of design constraint function 'h_over_b' analytic gradient and Hessian required 104 function calls.
-5. Design case 'default': The lower limit of design constraint 'h_over_b' is active. Relaxing it would reduce the design objective function by about 166 per unit change in the limit. If values beyond this limit are acceptable, widen it.
+3. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
+4. Validation: Validation of design constraint function 'b_over_h' analytic gradient and Hessian required 104 function calls.
+5. Design case 'default': The lower limit of design constraint 'b_over_h' is active. Relaxing it would reduce the design objective function by about 65.4 per unit change in the limit. If values beyond this limit are acceptable, widen it.
 
-## Monte Carlo Results
-
-To check the probability of failure of the optimal design, set `mb` and `mh` in `DeterministicVariables` to the optimal values of the first run, rounded to 4 decimals, and run `analyze` with Monte Carlo:
-
-```python
-"DeterministicVariables": {
-    "name": ["mb", "mh", "L", "Do"],
-    "value": [2.2612, 3.9402, 100.0, 2.25],
-},
-```
-
-The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-19a15.xlsx`. The run took `00 min 01.79 sec`.
-
-### FORM Results
-
-| beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 2.999 | 0.001352 | 48 | 0 | 48 | 0 | 0 | 43 | 1 | COBYQA |
-
-### Monte Carlo Results
-
-| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
-|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.866 | 0.002077 | 0.04002 | 0.05 | 300000 | 0 | 3 | True | False |
-
-### Notes Reported by Brinkpy
-
-1. Validation: Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
-2. Monte Carlo: Completed 3 cycles with 1.00e+05 samples per cycle.
-3. Monte Carlo: Load and resistance histograms are not available since the limit state function does not return load and resistance values.
+The derivative checks use a random point, so their number of calls changes from run to run (19 in the first run, 37 here).
 
 ## Interpretation Snapshot
 
-- The design reaches the target reliability index of 3 within the 0.001 tolerance, with a volume within 0.02% of the one Hu and Du (2019) report.
-- At the optimum, the most probable failure point is a stress failure: `Px` and `Py` are about 2 standard deviations above their means and `Sy` is below its mean, while `E` stays at its mean.
-- With the `h_over_b` constraint, the deeper section shifts the most probable failure to the deflection mode: `Sy` stays at its mean, because the stress limit state plays no part, and `Px` rises to almost 3 standard deviations above its mean. The constraint is active, and the volume rises from 891.0 to 927.7. Relaxing the limit of 2 by 0.1 would save about 17 (note 5).
-- The constrained run took 4 seconds instead of 40, because its optimum lies away from the kink of `min(g1, g2)`.
-- Monte Carlo gives a probability of failure of 0.002077 (`beta = 2.866`), about 1.5 times the FORM value. At this design the deflection mode also has a reliability index close to 3, and FORM leaves it out. To reach the target probability of failure for the whole beam, the design would need a higher target reliability index, checked with a simulation.
+- The first design reproduces the published optimum. Its active limit is the upper bound of `h`: a deeper section resists the bending moment with less area, so the search pushes `h` to its bound. Its `bnds_mult` of 2.46 means that raising the bound by 1 would reduce the area by about 2.46 (note 4).
+- With the aspect ratio constraint, the active limit moves from the bound to the constraint. The section is now as narrow as allowed, `b/h = 0.5`, and `h = 21.33` is below its bound, whose multiplier is now zero. The area rises by 5%, from 216.7 to 227.6. Its `constr_mult` of −65.4 means that lowering the limit of 0.5 by 0.01 would reduce the area by about 0.65 (note 5).
+- Both designs reach the target reliability index of 2.5 within the 0.001 tolerance. The design points are almost the same, because the failure mode is the same: the yield stress about 1.4 standard deviations below its mean, and the moment and the load about 1.5 and 1.9 standard deviations above theirs.
+- The constrained search took 60 iterations and 3,425 limit state function calls in FORM, against 9 and 446 without the constraint, because the optimizer moves along the constraint to the optimum.
