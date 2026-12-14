@@ -226,8 +226,10 @@ Use these references as starting points for method details and implementation ba
 
 - Centers the importance sampling proposal distribution on the Most Probable Point (MPP), also called the design point or failure point. The MPP is the point on the limit-state surface closest to the origin in standard normal space, found by FORM. A Gaussian proposal centered there concentrates samples near the dominant failure region. See the FORM method and the references listed on [Recommended Texts and References](../problem-authoring/recommended-texts.md).
 
-!!! warning "Limitation: one most probable point"
-    FORM finds a single MPP, so `mpp_normal` covers only the failure region around it. When the failure region has several separate parts, such as in series systems built with `numpy.minimum()`, the proposal distribution misses the other parts and the probability of failure is underestimated. For the series problem `AU2Problem`, `mpp_normal` gave β = 4.839, while `kde`, `mixture`, and `mcmc` all gave β ≈ 4.78. It also needed 1,264,000 samples to reach the target coefficient of variation, compared with 6,000 to 8,000 for the other methods. For such problems, use `kde`, `mixture`, or `mcmc`.
+- For a system problem (`SystemProblem`), the proposal is a mixture of standard normal distributions, one centered at each design point of the system (each component's for a series system), weighted by their probabilities of failure. See the [Systems Simulate Example](../problem-authoring/systems/simulate.md).
+
+!!! warning "Limitation: one most probable point for each limit state function"
+    FORM finds one MPP for each limit state function, so `mpp_normal` covers only the failure region around it. When one function fails in several separate parts of the variable space, the proposal distribution misses the other parts, and the probability of failure is underestimated with a small coefficient of variation that doesn't show it. This happens with a series system combined into one function with `numpy.minimum()`, which should be defined with `SystemProblem` instead (see [Systems: Overview and Keys](../problem-authoring/systems/index.md)), and with a component that has more than one design point of its own, as the `AU2` example on the [Systems Simulate Example](../problem-authoring/systems/simulate.md#second-problem-au2-a-component-with-two-design-points) page shows. For such problems, use `kde`, `mixture`, or `mcmc`.
 
 ### Derivative Checking
 

@@ -1,5 +1,5 @@
 ---
-description: "The meaning of each column in the Results worksheet of the Brinkpy Excel result file, for FORM, SORM, Monte Carlo, and design results."
+description: "The meaning of each column in the Results worksheet of the Brinkpy Excel result file, for FORM, SORM, Monte Carlo, design, and system results."
 ---
 
 # Results Tables Reference
@@ -51,40 +51,6 @@ The `bnds_mult` and `constr_mult` columns appear in several tables, with a diffe
 | `value` | Value from the problem file |
 
 In objective optimization, the table leaves out the design variables, because their values are results of the run (see [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result)). A note under the table names them. When every deterministic variable is a design variable, the worksheet has no deterministic variables table.
-
-## System
-
-A system problem (see [Systems: Overview and Keys](systems/index.md)) starts with the results of the system. Each component then has its own section, headed `Component '...' results:`, with the same FORM and SORM tables as a problem with one limit state function.
-
-### System Results
-
-| Column | Meaning |
-|---|---|
-| `beta` | Reliability index (β) of the system |
-| `pf` | Probability of failure of the system |
-| `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM |
-| `logic` | System logic: `series`, `parallel`, or `cut_sets` |
-| `lsf_calls` | Number of calls to the limit state functions during the run, for all components, including the derivative checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM. |
-
-### Component Correlations
-
-The `component_cor` table is the correlation between each pair of components, ρ = α₁ · α₂, from their sensitivity vectors at their most probable points. Components that depend on the same variables in the same way are strongly correlated, and fail together more often than independent components would.
-
-### Cut Sets
-
-For `cut_sets` logic, the `cut_sets` table lists the cut sets of the problem.
-
-### Groups of Components That Fail Together
-
-For a parallel system, and for each cut set with more than one component, Brinkpy finds the joint design point of the components that must fail together (see [How Brinkpy Computes the System Reliability](systems/index.md#how-brinkpy-computes-the-system-reliability)).
-
-| Column | Meaning |
-|---|---|
-| `group` | The components of the group |
-| `joint_point_found` | `true` when Brinkpy found a point where all the components of the group fail |
-| `joint_beta` | Distance of the joint design point from the origin in standard normal space. Empty when no joint point was found. |
-| `pf` | Probability that all the components of the group fail, from their linearizations at the joint design point. It is 0 when no joint point was found. |
-| `method` | Optimizer used for the joint design point |
 
 ## FORM
 
@@ -233,7 +199,7 @@ With importance sampling, more columns appear. Which ones depend on the proposal
 | `burn_in` | `mcmc` | Number of initial steps discarded from each chain (profile option `is_mcmc_burnin`) |
 | `thinning` | `mcmc` | Thinning interval: after burn-in, every `thinning`-th step of each chain is kept (profile option `is_mcmc_thinning`) |
 
-The `mpp_normal` method adds no columns to this table. Its proposal distribution is a normal distribution centered at the most probable point (MPP), so Brinkpy first runs FORM to find the MPP, and the worksheet also includes a [FORM Results](#form-results) table.
+The `mpp_normal` method adds no columns to this table. Its proposal distribution is a normal distribution centered at the most probable point (MPP), so Brinkpy first runs FORM to find the MPP, and the worksheet also includes a [FORM Results](#form-results) table. For a system, the proposal is a mixture of normal distributions centered at the design points of the system (see [Design Points of a System](#design-points-of-a-system)).
 
 ### Stochastic Variables Definition
 
@@ -258,7 +224,16 @@ With importance sampling, these statistics describe the samples drawn from the p
 
 ### Importance Sampling Method-Specific Results
 
-For the `mixture` and `mcmc` methods, the worksheet adds a section titled **Importance sampling method-specific results**, followed by the method name. The `kde` and `mpp_normal` methods do not add this section.
+For the `mixture` and `mcmc` methods, and for `mpp_normal` with a system, the worksheet adds a section titled **Importance sampling method-specific results**, followed by the method name. The `kde` method does not add this section, nor does `mpp_normal` with one limit state function.
+
+#### Design Points of a System
+
+With `mpp_normal` and a system problem, the section describes the mixture of standard normal distributions centered at the design points of the system: the design point of each component for a series system, the joint design point of all the components for a parallel system, and the design point of each cut set for cut sets. Each column after `var_name` is a design point, named after its component or after the components of its cut set, such as `g1 and g3`. See the [Systems Simulate Example](systems/simulate.md).
+
+| Table | Meaning |
+|---|---|
+| Weight (per design point) | Weight of each design point in the mixture, proportional to its probability of failure from FORM, or from SORM if the run includes it. The weights add up to 1. |
+| Design points on the u-space (centers of the standard normals) | Each design point in standard normal space (u-space), one column per design point |
 
 #### Gaussian Mixture Components
 
@@ -379,6 +354,42 @@ This table appears when `DesignProblem` defines `DesignConstraints` (see [Design
 | `constr_mult` | For an active limit, about how much the design objective function changes per unit change in the limit, in the units of the constraint's output. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
 The **FORM Results (At Optimum)** table uses the same columns as [FORM Results](#form-results), evaluated at the optimal design.
+
+## System
+
+These tables appear only for a system problem (see [Systems: Overview and Keys](systems/index.md)). Its worksheet shows them first, before the results of the components. Each component then has its own section, headed `Component '...' results:`, with the same [FORM](#form) and [SORM](#sorm) tables as a problem with one limit state function.
+
+With importance sampling and the `mpp_normal` method, the Monte Carlo section of a system also describes the design points of the proposal distribution (see [Design Points of a System](#design-points-of-a-system)).
+
+### System Results
+
+| Column | Meaning |
+|---|---|
+| `beta` | Reliability index (β) of the system |
+| `pf` | Probability of failure of the system |
+| `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM |
+| `logic` | System logic: `series`, `parallel`, or `cut_sets` |
+| `lsf_calls` | Number of calls to the limit state functions during the run, for all components, including the derivative checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM. |
+
+### Component Correlations
+
+The `component_cor` table is the correlation between each pair of components, ρ = α₁ · α₂, from their sensitivity vectors at their most probable points. Components that depend on the same variables in the same way are strongly correlated, and fail together more often than independent components would.
+
+### Cut Sets
+
+For `cut_sets` logic, the `cut_sets` table lists the cut sets of the problem.
+
+### Groups of Components That Fail Together
+
+For a parallel system, and for each cut set with more than one component, Brinkpy finds the joint design point of the components that must fail together (see [How Brinkpy Computes the System Reliability](systems/index.md#how-brinkpy-computes-the-system-reliability)).
+
+| Column | Meaning |
+|---|---|
+| `group` | The components of the group |
+| `joint_point_found` | `true` when Brinkpy found a point where all the components of the group fail |
+| `joint_beta` | Distance of the joint design point from the origin in standard normal space. Empty when no joint point was found. |
+| `pf` | Probability that all the components of the group fail, from their linearizations at the joint design point. It is 0 when no joint point was found. |
+| `method` | Optimizer used for the joint design point |
 
 ## Lagrange Multipliers for Bounds and Constraints
 
