@@ -5,7 +5,7 @@ description: "How to plot a limit state function over two stochastic variables w
 
 # Plot Example: AT68 (Limit State Function)
 
-This page shows how to plot the limit state function over two stochastic variables and how to read the plots. Brinkpy has no separate plotting command, so the plots come from an `analyze` or `simulate` run with the `--plot-lsf` (`-l`) flag. This page covers only the plots. For the reliability results of an `analyze` run, see [FORM Only](../analyze/form-only.md).
+This page shows how to plot the limit state function over two stochastic variables and how to read the plots. Brinkpy has no separate plotting command, so the plots come from an `analyze` or `simulate` run with the `--plot-lsf` (`-l`) flag. This page covers only the plots. For the reliability results of an `analyze` run, see [FORM Only](../analyze/form-only.md). For a system problem with several components, see [Systems Plot Examples](../systems/plots.md).
 
 ## How to Generate the Plots
 

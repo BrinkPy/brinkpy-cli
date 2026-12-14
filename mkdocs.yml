@@ -73,6 +73,7 @@ nav:
       - Simulate Example: problem-authoring/systems/simulate.md
       - Design Example: problem-authoring/systems/design.md
       - Calibration Example: problem-authoring/systems/calibration.md
+      - Plot Examples: problem-authoring/systems/plots.md
     - Plots:
       - Probability Density Functions: problem-authoring/plots/probability-density-functions.md
       - Limit State Function: problem-authoring/plots/limit-state-function.md
