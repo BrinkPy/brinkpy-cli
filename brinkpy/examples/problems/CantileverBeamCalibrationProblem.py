@@ -36,6 +36,14 @@ def Problem():
             "TargetPf": 1.35e-3,
             "fractiles": [0.5, 0.5, 0.95, 0.95, 0.05, 0.05],
         },
+        "RFADplot": {
+            "x_var": "b",
+            "x_param": "mean",
+            "x_lim": [2.1, 2.6],
+            "y_var": "h",
+            "y_param": "mean",
+            "y_lim": [3.6, 4.2],
+        },
     }
 
     return Problem
