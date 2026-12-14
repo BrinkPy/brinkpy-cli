@@ -70,6 +70,7 @@ nav:
     - Systems:
       - Overview and Keys: problem-authoring/systems/index.md
       - Analyze Example: problem-authoring/systems/analyze.md
+      - Simulate Example: problem-authoring/systems/simulate.md
       - Design Example: problem-authoring/systems/design.md
     - Plots:
       - Probability Density Functions: problem-authoring/plots/probability-density-functions.md
