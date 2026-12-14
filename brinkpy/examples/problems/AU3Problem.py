@@ -1,4 +1,6 @@
 # https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
+# Au and Beck (1999), Example 3: a series system of three failure modes, each defined by its own limit state
+# function, with its own flags.
 
 import numpy as np
 
@@ -7,20 +9,45 @@ def Problem():
 
     Problem = {
         "Name": "AU3",
-        "LimitStateFunction": LSF,
-        "LSFisVectorized": True,
-        "LSFisSmooth": False,
-        "LSFisParallelizable": True,
-        "LSFreturnsGradient": False,
-        "LSFreturnsHessian": False,
-        "LSFreturnsLandR": False,
+        "SystemProblem": {
+            "logic": "series",
+            "components": {
+                "mode1": {
+                    "LimitStateFunction": mode1,
+                    "LSFisVectorized": True,
+                    "LSFisSmooth": True,
+                    "LSFisParallelizable": True,
+                    "LSFreturnsGradient": True,
+                    "LSFreturnsHessian": True,
+                    "LSFreturnsLandR": False,
+                },
+                "mode2": {
+                    "LimitStateFunction": mode2,
+                    "LSFisVectorized": True,
+                    "LSFisSmooth": True,
+                    "LSFisParallelizable": True,
+                    "LSFreturnsGradient": True,
+                    "LSFreturnsHessian": True,
+                    "LSFreturnsLandR": False,
+                },
+                "mode3": {
+                    "LimitStateFunction": mode3,
+                    "LSFisVectorized": True,
+                    "LSFisSmooth": True,
+                    "LSFisParallelizable": True,
+                    "LSFreturnsGradient": True,
+                    "LSFreturnsHessian": True,
+                    "LSFreturnsLandR": False,
+                },
+            },
+        },
         "DeterministicVariables": {
             "name": [],
             "value": [],
         },
         "StochasticVariables": {
             "name": ["T1", "T2", "T3", "T4", "T5", "T6", "T7"],
-            "type": ["normal", "normal", "normal", "normal", "normal", "gumbelmax", "gumbelmax"],
+            "type": ["lognormal", "lognormal", "lognormal", "lognormal", "lognormal", "gumbelmax", "gumbelmax"],
             "mean": [60.0, 60.0, 60.0, 60.0, 60.0, 20.0, 25.0],
             "std": [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 7.5],
         },
@@ -39,8 +66,8 @@ def Problem():
     return Problem
 
 
-def LSF(X, D):
-    # X is a (n, m) matrix where n is the number of stochatic variables and
+def mode1(X, D):
+    # X is a (n, m) matrix where n is the number of stochastic variables and
     # m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of
     # stochastic variables
@@ -48,10 +75,27 @@ def LSF(X, D):
     T1, T2, T3, T4, T5, T6, T7 = X
 
     # Limit state
-    g1 = T1 + 2 * T3 + 2 * T4 + T5 - 5 * T6 - 5 * T7
-    g2 = T1 + 2 * T2 + T4 + T5 - 5 * T6
-    g3 = T2 + 2 * T3 + T4 - 5 * T7
-    g = np.minimum(g1, np.minimum(g2, g3))
+    g = T1 + 2 * T3 + 2 * T4 + T5 - 5 * T6 - 5 * T7
+
+    # Load and resistance
+    L = []
+    R = []
+
+    # Gradient and Hessian of limit state (linear: constant gradient, zero Hessian)
+    gg = []
+    gh = []
+    if X.ndim == 1:
+        gg = np.array([1.0, 0.0, 2.0, 2.0, 1.0, -5.0, -5.0])
+        gh = np.zeros((7, 7))
+
+    return g, gg, gh, L, R
+
+
+def mode2(X, D):
+    T1, T2, T3, T4, T5, T6, T7 = X
+
+    # Limit state
+    g = T1 + 2 * T2 + T4 + T5 - 5 * T6
 
     # Load and resistance
     L = []
@@ -60,5 +104,28 @@ def LSF(X, D):
     # Gradient and Hessian of limit state
     gg = []
     gh = []
+    if X.ndim == 1:
+        gg = np.array([1.0, 2.0, 0.0, 1.0, 1.0, -5.0, 0.0])
+        gh = np.zeros((7, 7))
+
+    return g, gg, gh, L, R
+
+
+def mode3(X, D):
+    T1, T2, T3, T4, T5, T6, T7 = X
+
+    # Limit state
+    g = T2 + 2 * T3 + T4 - 5 * T7
+
+    # Load and resistance
+    L = []
+    R = []
+
+    # Gradient and Hessian of limit state
+    gg = []
+    gh = []
+    if X.ndim == 1:
+        gg = np.array([0.0, 1.0, 2.0, 1.0, 0.0, 0.0, -5.0])
+        gh = np.zeros((7, 7))
 
     return g, gg, gh, L, R
