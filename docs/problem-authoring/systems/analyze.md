@@ -19,12 +19,12 @@ Problem module:
 
 Recorded result set:
 
-- `results/2026-12-14/12-09-04/AU3-39d0c.xlsx`
-- `results/2026-12-14/12-09-04/AU3-39d0c.json`
-- `results/2026-12-14/12-09-04/AU3-39d0c.py`
-- `results/2026-12-14/12-09-04/AU3-39d0c.pickle`
-- `results/2026-12-14/12-09-04/AU3-39d0c.pdf`
-- `results/2026-12-14/12-09-04/profile-39d0c.yaml`
+- `results/2026-12-14/12-43-10/AU3-52628.xlsx`
+- `results/2026-12-14/12-43-10/AU3-52628.json`
+- `results/2026-12-14/12-43-10/AU3-52628.py`
+- `results/2026-12-14/12-43-10/AU3-52628.pickle`
+- `results/2026-12-14/12-43-10/AU3-52628.pdf`
+- `results/2026-12-14/12-43-10/profile-52628.yaml`
 
 Profile and run mode from saved profile:
 
@@ -82,15 +82,15 @@ Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doe
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `AU3-39d0c.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `AU3-52628.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `AU3` |
-| Request ID | `12f9aed822bf435b88bf14595cc39d0c` |
-| Run time | `00 min 03.59 sec` |
+| Request ID | `7bd608fecc7d466da4add88439f52628` |
+| Run time | `00 min 02.11 sec` |
 
 ### System Results
 
@@ -109,8 +109,8 @@ The tables below are transcribed from the `Results` worksheet in `AU3-39d0c.xlsx
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
 | mode1 | 2.3235 | 0.01008 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05643 |
-| mode2 | 3.6293 | 1.421e-4 | 17 | 13 | 10 | 10 | 10 | 10 | 1 | equality_constrained_sqp | 0.07997 |
-| mode3 | 2.2376 | 0.01262 | 24 | 19 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
+| mode2 | 3.6293 | 1.421e-4 | 10 | 7 | 10 | 10 | 10 | 10 | 1 | equality_constrained_sqp | 0.07997 |
+| mode3 | 2.2376 | 0.01262 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
 
 ### SORM Results of Each Component
 
@@ -126,7 +126,7 @@ The very large radii come from curvatures that are 0 to rounding, in the directi
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.0439 | 0.02048 | 0.04209 | 0.05 | 27000 | 0 | 3 | True | False |
+| 2.0757 | 0.01896 | 0.04377 | 0.05 | 27000 | 0 | 3 | True | False |
 
 ### Stochastic Variable Inputs and FORM Failure Point Outputs
 
@@ -161,7 +161,7 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Interpretation Snapshot
 
-- The system reliability index from SORM, `beta = 2.048` (`pf = 0.0203`), agrees with Monte Carlo, `beta = 2.044` (`pf = 0.0205` with `cv = 0.042`, a standard error of about 0.0009).
+- The system reliability index from SORM, `beta = 2.048` (`pf = 0.0203`), agrees with Monte Carlo, `beta = 2.076` (`pf = 0.0190` with `cv = 0.044`, a standard error of about 0.0008). The two probabilities differ by 1.6 standard errors, within the sampling error of the default Monte Carlo precision.
 - The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 30%. The sum of the three components' probabilities, 0.0265, would overestimate it by about 30%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the load `T7`, so they tend to fail together. `mode2`, which depends mostly on `T6`, adds little, because its probability of failure is about 100 times smaller.
 - A variable that a component doesn't use has `alpha = 0` in that component, for example `T2` in `mode1`. SORM then perturbs the zero components of `alpha` slightly, which notes 8, 10, and 12 report. The correlations between components come from these `alpha` vectors, so components that share no variable are uncorrelated.
 - For `mode1`, SORM gives a larger probability of failure than FORM (`0.0141` against `0.0101`), because its limit state surface curves toward the origin in one direction (radius `-4.6`). For `mode2` and `mode3`, SORM and FORM agree closely.
@@ -169,24 +169,24 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/12-09-04/AU3-39d0c.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
+The PDF result file for this run is saved as `results/2026-12-14/12-43-10/AU3-52628.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
 
 ### Figure 1: Importance Factors of `mode1`
 
-![AU3 importance factors of mode1](../images/au3-39d0c-01-importance-mode1.png)
+![AU3 importance factors of mode1](../images/au3-52628-01-importance-mode1.png)
 
 ### Figure 2: Importance Factors of `mode2`
 
-![AU3 importance factors of mode2](../images/au3-39d0c-02-importance-mode2.png)
+![AU3 importance factors of mode2](../images/au3-52628-02-importance-mode2.png)
 
 ### Figure 3: Importance Factors of `mode3`
 
-![AU3 importance factors of mode3](../images/au3-39d0c-03-importance-mode3.png)
+![AU3 importance factors of mode3](../images/au3-52628-03-importance-mode3.png)
 
 Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
 
 ### Figure 4: Histogram of the System Limit State Function Values
 
-![AU3 system limit state function histogram](../images/au3-39d0c-04-lsf-histogram.png)
+![AU3 system limit state function histogram](../images/au3-52628-04-lsf-histogram.png)
 
 For a series system, the value at each Monte Carlo sample is the smallest of the three components' values. The blue bars (`g < 0`) are the failed samples, whatever mode failed.
