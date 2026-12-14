@@ -642,6 +642,20 @@ Functions that read or write files, such as `numpy.loadtxt` and `numpy.save`, ar
 
 For platform safety, Brinkpy checks each problem module before running it and rejects it if it contains unsafe patterns. When a module is rejected, the error names what was rejected. Keep problem modules to plain numerical code: use f-strings, such as `f"{x:.3f}"`, rather than `str.format`, and don't use `eval`, `exec`, or `getattr`.
 
+## Problem Size Limits
+
+To keep runs responsive for everyone, the Brinkpy service accepts problems up to a given size. These limits are a choice about the computing time of each run on the server, not limits of the methods, which work with larger problems. The values may be raised over time.
+
+| Limit | Value |
+|---|---|
+| Problem file size | 100 KB |
+| Stochastic variables | 20 |
+| Design variables | 10 |
+| Components of a system | 10 |
+| Failure events of a system (components of a series system, or cut sets) | 8 |
+
+A problem above a limit is rejected before the run starts, with a message that names the limit. The two system limits apply to problems with several failure modes (see [Systems: Overview and Keys](systems/index.md)). The number of failure events has its own limit because the system probability of failure sums one term for each combination of failure events: 255 terms for 8 events, 1,023 for 10. A parallel system is one failure event.
+
 ## Common Authoring Pitfalls
 
 - Variable order mismatch between `StochasticVariables.name` and `X` unpacking in `LSF`.
