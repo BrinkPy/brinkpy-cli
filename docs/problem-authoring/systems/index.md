@@ -1,6 +1,6 @@
 ---
 title: "Systems: Overview and Keys"
-description: "How to define a Brinkpy system problem with several failure modes: the SystemProblem keys, series, parallel, and cut set logic, one function or separate functions, and how Brinkpy computes the system reliability."
+description: "Define a system with several failure modes in Brinkpy: the SystemProblem keys, series, parallel, and cut set logic, and how system reliability is computed."
 ---
 
 # Systems: Overview and Keys

@@ -1,6 +1,6 @@
 ---
 title: "Systems Calibration Example: Cantilever Beam (Partial Factors)"
-description: "A partial factor calibration of a series system, a cantilever beam with two failure modes: a common reliability index for the components that gives the beam its target, the design point and partial factors of each mode, and a check against an exact solution."
+description: "Partial factor calibration of a series system: a common reliability index for its components, partial factors for each mode, and an exact solution check."
 ---
 
 # Systems Calibration Example: Cantilever Beam (Partial Factors)
