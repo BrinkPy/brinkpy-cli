@@ -5,7 +5,7 @@ description: "Run brinkpy design to calibrate partial factors with inverse FORM 
 
 # Design: Factor Calibration and Reliability-Based Design Optimization
 
-Run design workflows that support two distinct modes depending on the problem definition: code calibration and partial factor derivation using Inverse FORM or Inverse SORM when no objective function is defined, or reliability-based design optimization (RBDO) when an objective function is defined to minimize cost, weight, or another performance metric while satisfying reliability constraints.
+Run design workflows that support two distinct modes depending on the problem definition: partial factor calibration using Inverse FORM or Inverse SORM when no objective function is defined, or reliability-based design optimization (RBDO) when an objective function is defined to minimize cost, weight, or another performance metric while satisfying reliability constraints.
 
 !!! info "Before your first run"
 	To try this command with the packaged example problems, first copy them into your project folder:

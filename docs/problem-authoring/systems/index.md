@@ -11,7 +11,7 @@ A system problem uses the same variables, profiles, and commands as a problem wi
 
 ## Why Not Combine the Components in One Function
 
-The components can be combined into one limit state function, for example `g = numpy.minimum(g1, g2)` for a beam that fails when either mode fails. Monte Carlo simulation counts every failed sample, so it gives the right probability of failure with that function. FORM and SORM do not. They find one most probable point (MPP), so they describe only the mode around it and leave out the others. Inverse FORM and design optimization then reach the target for that one mode, not for the system.
+The components can be combined into one limit state function, for example `g = numpy.minimum(g1, g2)` for a system that fails when either component fails. Monte Carlo simulation counts every failed sample, so it gives the right probability of failure with that function. FORM and SORM do not. They find one most probable point (MPP), so they describe only the mode around it and leave out the others. Inverse FORM and design optimization then reach the target for that one mode, not for the system.
 
 With `SystemProblem`, Brinkpy keeps the components apart. FORM and SORM analyze each component at its own MPP, and Brinkpy combines the results into the probability of failure of the system, as described in [How Brinkpy Computes the System Reliability](#how-brinkpy-computes-the-system-reliability).
 

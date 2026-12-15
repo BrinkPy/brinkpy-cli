@@ -11,7 +11,7 @@ This section covers problem definition for the `design` command. Design problems
 |---|---|---|
 | Brinkpy runs it when | `DesignProblem` has no `DesignObjectiveFunction` | `DesignProblem` defines a `DesignObjectiveFunction` |
 | Computes | Partial factors and design point values that reach the target reliability | Design variable values that minimize the objective while reaching the target reliability |
-| Use it for | Code calibration, load and resistance factor calibration, or back-calculating characteristic values | Minimizing cost, weight, or another performance measure, with reliability as a constraint |
+| Use it for | Partial factors for design codes and standards, load and resistance factors, or back-calculating characteristic values | Minimizing cost, weight, or another performance measure, with reliability as a constraint |
 | Target reliability | `TargetBeta` or `TargetPf` | `TargetBeta` or `TargetPf`, as a constraint |
 | With `--use-sorm` | Inverse SORM instead of Inverse FORM | SORM instead of FORM for the reliability constraint |
 | Packaged examples | `CantileverBeamCalibration`, `FoundationSettlementDesign`, `LinearSeriesCalibration` | `CantileverBeam`, `CorrodedPipeBurst`, `Ji1`, `Ji2`, `MemberDesignDeadLive`, `ShortColumn`, `TravelTimeDesign` |

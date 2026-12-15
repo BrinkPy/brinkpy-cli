@@ -211,7 +211,7 @@ The flag changes the following:
 
 ## Series and Parallel Systems
 
-A structure with several failure modes, such as a beam that fails in bending or in deflection, is a system. Define it with the `SystemProblem` key, which gives each failure mode its own limit state function and says how they combine: in series, in parallel, or by cut sets. FORM and SORM then analyze each mode and Brinkpy combines them into the probability of failure of the system. See [Systems: Overview and Keys](systems/index.md).
+A problem with several failure modes, such as a pipeline that can burst or leak, or a beam that fails in bending or in deflection, is a system. Define it with the `SystemProblem` key, which gives each failure mode its own limit state function and says how they combine: in series, in parallel, or by cut sets. FORM and SORM then analyze each mode and Brinkpy combines them into the probability of failure of the system. See [Systems: Overview and Keys](systems/index.md).
 
 Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one most probable point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
 
@@ -683,4 +683,4 @@ A problem above a limit is rejected before the run starts, with a message that n
 - [MCMC Importance Sampling](simulate/importance-sampling-mcmc.md): simulation example using importance sampling with a Markov chain Monte Carlo (MCMC) proposal distribution, for a failure region with four separate parts (`Dai1`), with a short comparison for `AuBeck2`.
 - [Probability Density Functions](plots/probability-density-functions.md): plots of the probability density function of each stochastic variable (`BeamPlasticMoment`).
 - [Limit State Function](plots/limit-state-function.md): plots of the limit state function in x-space and u-space, with the profile options that control them (`BeamPlasticMoment`).
-- [Failure Assessment Diagram](plots/rfad.md): reliability-based failure assessment diagram (RFAD) plots of the probability of failure, the reliability index, and the alpha values over a grid of mean resistance and mean load (`BeamPlasticMoment`).
+- [Failure Assessment Diagram](plots/rfad.md): reliability-based failure assessment diagram (RFAD) plots of the probability of failure, the reliability index, and the alpha values over a grid of two parameters, here the mean resistance and the mean load (`BeamPlasticMoment`).
