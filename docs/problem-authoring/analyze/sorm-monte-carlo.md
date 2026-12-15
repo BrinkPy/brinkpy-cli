@@ -57,6 +57,11 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 - Correlation: `corr(cp, cs) = 0.5`
 - Limit state: `g = Resistance - Load`
 
+!!! note "Comparison with the paper"
+    Chan and Low (2012) give β = 0.9554 and pf = 0.1697 from FORM, with the design point (400.83, 31.80, 21.94), pf = 0.1248 from SORM, and pf = 0.1229 from Monte Carlo. Brinkpy's FORM gives β = 0.9543 and the design point (400.78, 31.77, 21.94). The small difference comes from the correlation of 0.5 between `cp` and `cs`. The paper applies it to the equivalent normal variables. Brinkpy applies it to the variables themselves, and the Nataf transformation turns it into 0.5145 in standard normal space. With a correlation that gives exactly 0.5 in standard normal space, Brinkpy reproduces the paper's FORM results to every printed digit.
+
+    A Monte Carlo simulation of this problem file with 4 million samples gives pf = 0.1237, with a standard error of 0.0002. Brinkpy's SORM result, 0.1237, matches it, and the 3,000-sample estimate below, 0.1290, is within one of its standard errors. The paper's SORM result, 0.1248, is 0.9% higher. Its curvatures, 0.387 and 0.121, come from the paper's own fitting procedure, while Brinkpy's, 0.451 and 0.052, come from the Hessian at the design point.
+
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Capacity-cbd0a.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).

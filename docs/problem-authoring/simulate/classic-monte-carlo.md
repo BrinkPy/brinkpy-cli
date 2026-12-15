@@ -75,6 +75,11 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 
 Because `LSFreturnsLandR: True`, Brinkpy generates a **Load and Resistance Histogram** in addition to the per-variable and LSF histograms.
 
+!!! note "Comparison with the paper"
+    Chan and Low (2012) estimate the probability of failure with 600,000 Monte Carlo samples as 0.06137. Brinkpy's estimate below, 0.06147 with `cv = 0.023` from 30,000 samples, agrees with it within 0.1 standard errors.
+
+    The paper also gives FORM and SORM results. Brinkpy's FORM (`brinkpy analyze`) reproduces them exactly: β = 1.641, pf = 0.05042, and the same design point. FORM underestimates the probability of failure by 18% here, because the limit state surface curves toward the origin. Brinkpy's SORM gives 0.0597 with its default method (`SOSPA_H`), within the range of the paper's SORM formulas, 0.0586 to 0.0611. For the same formula, Brinkpy's results differ from the paper's by 1% to 2%, because Brinkpy computes the curvatures from the Hessian at the design point, while the paper fits them with its own procedure.
+
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Footing_Bearing_Capacity-04cd2.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
