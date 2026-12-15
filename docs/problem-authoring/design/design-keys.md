@@ -20,6 +20,8 @@ This page documents the design-specific dictionary keys, which a design problem 
 
 In objective optimization, `fractiles` is optional because calibrating partial factors is not the main goal. When `fractiles` is provided, the results also include characteristic values and partial factors.
 
+A fractile p gives the characteristic value x_k of a variable, the value with P(X ≤ x_k) = p. For example, 0.05 gives the value a strength falls below with a probability of 5%, and 0.95 the value a load stays below with a probability of 95%. Fractile is the term of ISO 2394 and the Eurocodes (EN 1990). Other texts call the same value a quantile, or a percentile when it is written in percent (the 95th percentile for 0.95), and some codes speak of an exclusion limit, such as the 5% exclusion limit of a strength.
+
 `cases` is not limited to Inverse FORM. It can be used in both Inverse FORM and objective optimization runs.
 If `cases` is omitted, Brinkpy builds a `default` case from the top-level `StochasticVariables` definition.
 

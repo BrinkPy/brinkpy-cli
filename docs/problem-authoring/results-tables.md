@@ -289,7 +289,7 @@ The table also has the columns `lsf_count`, `glsf_count`, `hlsf_count`, `beta_co
 |---|---|
 | `var_name` | Stochastic variable name |
 | `x` | Design point value |
-| `fractile` | Fractile used for the characteristic value (from `fractiles`) |
+| `fractile` | Fractile used for the characteristic value (from `fractiles`): the probability that the variable is at most its characteristic value (see [Core `DesignProblem` Keys](design/design-keys.md#core-designproblem-keys)) |
 | `char_value` | Characteristic value, the variable's value at that fractile |
 | `partial_factor` | Partial factor: `x` divided by `char_value` |
 
@@ -436,4 +436,4 @@ The same rules apply in every table:
 - **Sign.** Negative for an active lower bound or limit, positive for an active upper one. Relaxing an active bound or limit lowers the quantity being minimized: the design objective function, the limit state function at the Inverse FORM design point, or a positive reliability index in FORM. A negative reliability index rises toward zero instead.
 - **Active or inactive.** Brinkpy decides from the distance to the bound, not from the size of the multiplier. A bound counts as active when the point lies within 1% of the bound, or within 0.01 if that is larger, which matters only for bounds near zero. For a constraint, the same rule applies to the constraint's `value`. For an inactive bound or limit, the value is close to zero but not exactly zero. Brinkpy lists the active bounds and limits, with these values, in a note.
 - **Equalities.** A design constraint whose `lb` equals its `ub` is always active, so its multiplier is usually not zero. The note does not list it.
-- **Empty values.** The values are empty when the function is not smooth (`LSFisSmooth` is `False` for the FORM and Inverse FORM tables, or `DOFisSmooth` is `False` for the design tables), in FORM when β is zero, for a stochastic variable with no bounds other than the natural limits of its distribution, and for design variables when none has a finite bound.
+- **Empty values.** The values are empty when the function is not smooth (`LSFisSmooth` is `False` for the FORM and Inverse FORM tables, or `DOFisSmooth` is `False` for the design tables), in FORM when β is zero, for a stochastic variable with no bounds other than the natural limits of its distribution, and for all design variables when `DesignProblem` gives none of them a finite bound in `lb` or `ub`.
