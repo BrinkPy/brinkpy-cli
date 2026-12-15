@@ -1,6 +1,6 @@
 ---
 title: "Systems Design Example: Cantilever Beam"
-description: "A design optimization of a cantilever beam with two failure modes as a series system: the smallest volume for a target reliability of the whole beam, compared with a target for each mode, and checked with Monte Carlo."
+description: "Design optimization of a cantilever beam with two failure modes, for a target reliability of the whole beam instead of each mode, checked by Monte Carlo."
 ---
 
 # Systems Design Example: Cantilever Beam

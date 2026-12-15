@@ -1,6 +1,6 @@
 ---
 title: "Systems Analyze Example: RigidPlasticFrame (FORM, SORM, and Monte Carlo)"
-description: "A worked example of a series system with three failure modes, the RigidPlasticFrame problem: component and system reliability from FORM and SORM, the correlation between components, and a Monte Carlo check, from one brinkpy analyze run."
+description: "A worked series system example with three failure modes: component and system reliability from FORM and SORM, component correlations, and a Monte Carlo check."
 ---
 
 # Systems Analyze Example: RigidPlasticFrame (FORM, SORM, and Monte Carlo)

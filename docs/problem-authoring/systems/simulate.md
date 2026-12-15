@@ -1,6 +1,6 @@
 ---
 title: "Systems Simulate Example: Dai 1 (Importance Sampling at the Design Points)"
-description: "Importance sampling of a series system with four components, the Dai 1 problem: a proposal distribution centered on the design point of each component, its accuracy, and its limit when a component has more than one design point."
+description: "Importance sampling of a series system with four components, with a proposal centered on each design point, and its limit when a component has two of them."
 ---
 
 # Systems Simulate Example: Dai 1 (Importance Sampling at the Design Points)

@@ -1,6 +1,6 @@
 ---
 title: "Systems Plot Examples: Limit State Function and Failure Assessment Diagram"
-description: "How Brinkpy plots a system problem: the system limit state function of Dai 1 with four failure regions, and the reliability-based failure assessment diagram of a cantilever beam with two failure modes over its cross section."
+description: "How Brinkpy plots a system: the system limit state function with four failure regions, and a failure assessment diagram of the system reliability of a beam."
 ---
 
 # Systems Plot Examples: Limit State Function and Failure Assessment Diagram
