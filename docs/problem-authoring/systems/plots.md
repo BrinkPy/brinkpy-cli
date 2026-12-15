@@ -93,7 +93,7 @@ Problem module:
 
 - `problems/CantileverBeamCalibration.py`
 
-Recorded result set: `Cantilever_Beam_Calibration-77c03` (.xlsx, .json, .py, .pickle, .pdf) and `profile-77c03.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Cantilever_Beam_Calibration-26ed4` (.xlsx, .json, .py, .pickle, .pdf) and `profile-26ed4.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -122,7 +122,7 @@ brinkpy analyze -r
 },
 ```
 
-At every grid point, Brinkpy runs FORM for both components and computes the reliability of the system. With the default profile, the grid has 30 × 29 = 870 points, and the run took 3 min 43 s.
+At every grid point, Brinkpy runs FORM for both components and computes the reliability of the system. With the default profile, the grid has 30 × 29 = 870 points, and the run took 1 min 6 s.
 
 ### System Results at the Base Point
 
@@ -134,15 +134,15 @@ The notes include `RFADplot: Alpha plots are not available for system problems, 
 
 ### Figure 3: Probability of Failure of the System
 
-The PDF result file of this run is `Cantilever_Beam_Calibration-77c03.pdf`. It starts with the importance factors of the two components as Figures 1 and 2, followed by the two RFAD plots shown here.
+The PDF result file of this run is `Cantilever_Beam_Calibration-26ed4.pdf`. It starts with the importance factors of the two components as Figures 1 and 2, followed by the two RFAD plots shown here.
 
-![Cantilever beam RFAD probability of failure of the system](../images/cantilever-calibration-77c03-01-rfad-pf.png)
+![Cantilever beam RFAD probability of failure of the system](../images/cantilever-calibration-26ed4-01-rfad-pf.png)
 
 The probability of failure of the system is close to 0 over most of the grid and rises toward 0.9 at the smallest cross section, 2.1 in by 3.6 in. As for one limit state function, the reliability index in Figure 4 is easier to read.
 
 ### Figure 4: Reliability Index of the System
 
-![Cantilever beam RFAD reliability index of the system](../images/cantilever-calibration-77c03-02-rfad-beta.png)
+![Cantilever beam RFAD reliability index of the system](../images/cantilever-calibration-26ed4-02-rfad-beta.png)
 
 - The reliability index of the system runs from about −1.3 at the smallest cross section to about 8.7 at the largest, and it is 3.116 at the base point. The contour lines are drawn at whole numbers.
 - The `β = 3` contour is the set of cross sections where the beam as a whole reaches the target of the [Systems Design Example](design.md). That example's `b` and `h` have the same standard deviation, so this contour is its reliability constraint, and its optimal design, `mb = 2.318` and `mh = 3.851`, lies on it: an analysis there gives `β = 2.9997`. With the height at 3.9 in, the width must be at least 2.290 in.
