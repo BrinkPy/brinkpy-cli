@@ -70,6 +70,9 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 
 The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`.
 
+!!! note "Comparison with the book"
+    Brinkpy's results agree with the book's. Ang and Tang (1990) solve this example by hand, with equivalent normal distributions at each assumed failure point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the failure point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the failure point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
+
 ## How to Read the Plots
 
 Each figure shows one stochastic variable:
