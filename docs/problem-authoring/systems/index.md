@@ -5,7 +5,7 @@ description: "How to define a Brinkpy system problem with several failure modes:
 
 # Systems: Overview and Keys
 
-A structure often has more than one way to fail. A beam can fail in bending or by deflecting too much, and a frame can collapse through several plastic mechanisms. Each failure mode has its own limit state function, called a component, and the system fails when a given combination of components fails. This page describes how to define such a problem with the `SystemProblem` key and how Brinkpy computes its reliability.
+Many engineered systems can fail in more than one way. Each way of failing, called a failure mode, has its own limit state function, and the system fails when a given combination of these components fails: any one of them, all of them, or all the components of one group. Examples come from many fields: a pipeline can burst or leak, a slope can slide along different surfaces, a machine part can fail by fatigue or by wear, and a supply network fails when enough of its lines are cut. In structures, a beam can fail in bending or by deflecting too much, and a frame can collapse through several plastic mechanisms, as in the examples on these pages. This page describes how to define such a problem with the `SystemProblem` key and how Brinkpy computes its reliability.
 
 A system problem uses the same variables, profiles, and commands as a problem with one limit state function. Only the definition of the limit state functions changes. Everything else on the [Problem Definition](../index.md) page applies.
 
@@ -114,8 +114,8 @@ The plot keys (`LSFplot`, `RFADplot`, `ISplot`) and `DesignProblem` stay at the 
 
 | `logic` | The system fails when | Example |
 |---|---|---|
-| `"series"` | Any component fails | A beam that fails in bending or in deflection |
-| `"parallel"` | Every component fails | A structure with redundant load paths |
+| `"series"` | Any component fails | A system that stops when any part fails, such as a beam that fails in bending or in deflection |
+| `"parallel"` | Every component fails | Redundant parts, such as backup pumps or a structure with redundant load paths |
 | `"cut_sets"` | Every component of at least one cut set fails | `"cut_sets": [["mode1", "mode3"], ["mode2"]]` |
 
 Series and parallel systems are special cases of cut sets: a series system has one cut set per component, and a parallel system has one cut set with all components. A component that is in no cut set does not affect the system.
