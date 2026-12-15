@@ -68,7 +68,7 @@ brinkpy analyze default --include-sorm --plot-rfad
 
 The `analyze`, `design`, and `simulate` commands print the same kind of output while they run. This is a first analysis with the `default` profile and the packaged `BeamPlasticMoment.py`:
 
-![Terminal output of a brinkpy analyze run: the profile notice, the command and profile, the options table, the file picker prompt, validation, the request ID, the results folder, the saved and downloaded files, and the closing line](images/run-terminal.svg)
+![Terminal output of a brinkpy analyze run: the profile notice, the command and profile, the options table, the file picker prompt, validation, the request ID, the results folder, the saved and downloaded files, and the closing line](images/run-terminal-eb002.svg)
 
 From top to bottom:
 
