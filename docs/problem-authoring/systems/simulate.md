@@ -88,6 +88,10 @@ def LSF(X, D):
 
 Each component fails in its own part of the variable space. `g1` and `g2` fail on opposite sides of the origin along the diagonal `X1 = X2`, at a distance of 3, and their limit state surfaces curve away from the origin. `g3` and `g4` fail on opposite sides along the other diagonal, at a distance of 3.5, and their surfaces are flat. The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-mcmc-samples-by-chain-u-space) example shows the four parts in a figure.
 
+!!! note "Comparison with the exact solution"
+    The parts of the failure region overlap only with probabilities below 10⁻¹¹, so the exact probability of failure is the sum of the four components' probabilities. `g3` and `g4` are linear, each with a probability of failure of Φ(−3.5) = 2.326 × 10⁻⁴. For `g1` and `g2`, numerical integration over the rotated variables (X1 + X2)/√2 and (X1 − X2)/√2 gives 8.788 × 10⁻⁴ each. The total is 2.2228 × 10⁻³.
+    The `mpp_normal` importance sampling estimate below, 0.002111, is 5% lower, 1.4 standard errors. FORM gives 0.003164, 42% too high, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
+
 ## How the Proposal Is Built
 
 For a problem with one limit state function, `mpp_normal` samples a standard normal distribution centered at the most probable point (MPP) that FORM finds. For a system, the proposal is a mixture of standard normal distributions, one centered at each design point that leads to failure:
@@ -182,7 +186,7 @@ The worksheet also gives the design point and `alpha` of each component. The des
 
 ## Interpretation Snapshot
 
-- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`. The exact probability of failure, from numerical integration, is `0.002223`, 1.4 standard errors away. The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
+- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 1.4 standard errors below the exact value, 0.002223 (see the comparison under [Problem File Used](#problem-file-used)). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
 - The four components count 44 calls (`lsf_count`), more than the 31 actual calls, because they share one function, and a call at a point gives the values of all four (see [System Results](../results-tables.md#system-results)).
 - The FORM system probability of failure, `0.003164`, is 42% too high. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact. The surfaces of `g1` and `g2` curve away from the origin, so the plane FORM puts in their place also includes points that don't fail: FORM gives `0.001350` for `g1`, while its exact value is `8.788e-4`. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
 - The weights come from the FORM probabilities of failure, so they share this error: `g1` and `g2` get 0.43 each, while they hold about 0.40 each of the system probability of failure. The importance sampling weights of the samples correct for that, so the estimate is unbiased. The mixture only needs to put enough samples in every part.

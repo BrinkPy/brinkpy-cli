@@ -33,6 +33,7 @@ The packaged example problems come from these sources. [Packaged Example Problem
 - Ji, J., Wang, Z., Zhang, Z., and Liao, W. (2023). Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm. *International Journal for Numerical and Analytical Methods in Geomechanics*, 47(8), 1481–1495. [→](https://doi.org/10.1002/nag.3524)
 - Kuschel, N., and Rackwitz, R. (1997). Two basic problems in reliability-based structural optimization. *Mathematical Methods of Operations Research*, 46(3), 309–333. [→](https://doi.org/10.1007/BF01194859)
 - Netto, T. A., Ferraz, U. S., and Estefen, S. F. (2005). The effect of corrosion defects on the burst pressure of pipelines. *Journal of Constructional Steel Research*, 61(8), 1185–1204. [→](https://doi.org/10.1016/j.jcsr.2005.02.010)
+- Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W. (1989). On efficient computational schemes to calculate structural failure probabilities. *Probabilistic Engineering Mechanics*, 4(1), 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
 - Sørensen, J. D. (2004). *Notes in Structural Reliability Theory and Risk Analysis*. Aalborg University. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
 
 ### Reliability-Based Design
