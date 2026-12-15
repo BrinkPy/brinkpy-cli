@@ -162,23 +162,23 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Generated Figures
 
-The PDF result file of this run is `Rigid_Plastic_Frame-52628.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
+The PDF result file of this run is `Rigid_Plastic_Frame-52628.pdf`. It also has the SORM saddlepoint plot of each component as Figures 1 to 3 and the Monte Carlo histogram of each variable as Figures 7 to 13, not shown here.
 
-### Figure 1: Importance Factors of `mode1`
+### Figure 4: Importance Factors of `mode1`
 
 ![RigidPlasticFrame importance factors of mode1](../images/au3-52628-01-importance-mode1.png)
 
-### Figure 2: Importance Factors of `mode2`
+### Figure 5: Importance Factors of `mode2`
 
 ![RigidPlasticFrame importance factors of mode2](../images/au3-52628-02-importance-mode2.png)
 
-### Figure 3: Importance Factors of `mode3`
+### Figure 6: Importance Factors of `mode3`
 
 ![RigidPlasticFrame importance factors of mode3](../images/au3-52628-03-importance-mode3.png)
 
 Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
 
-### Figure 4: Histogram of the System Limit State Function Values
+### Figure 14: Histogram of the System Limit State Function Values
 
 ![RigidPlasticFrame system limit state function histogram](../images/au3-52628-04-lsf-histogram.png)
 

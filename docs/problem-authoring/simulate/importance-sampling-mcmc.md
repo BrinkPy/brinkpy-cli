@@ -207,23 +207,23 @@ The same as Figure 7, in the original variable space.
 
 ## Second Problem: AuBeck2 (Parts at the Same Distance)
 
-This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. `AuBeck2` shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`Au_and_Beck_2-4fdb0.xlsx`) gave:
+This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. `AuBeck2` shows the opposite case: its failure region has three parts, all about 5 from the origin (**AuBeck2 Figure 5**, Figure 5 of this run's PDF result file, `Au_and_Beck_2-4fdb0.pdf`). A run with the same `mcmc` profile (`Au_and_Beck_2-4fdb0.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
 | 4.7819 | 8.681e−7 | 0.01463 | 1.033 | 229.2 | 731.6 |
 
-- **Figure 12** shows that the chains split over the three parts: chains 2, 3, 4, and 6 on the arc along the top (component `g1`), chains 0 and 5 in the upper-right part (component `g2`), and chains 1 and 7 in the lower-left part (also `g2`). The arc and the upper-right part meet, so a chain can move from one to the other.
-- `r_hat = 1.033` is still close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **Figure 12** shows that.
+- **AuBeck2 Figure 5** shows that the chains split over the three parts: chains 2, 3, 4, and 6 on the arc along the top (component `g1`), chains 0 and 5 in the upper-right part (component `g2`), and chains 1 and 7 in the lower-left part (also `g2`). The arc and the upper-right part meet, so a chain can move from one to the other.
+- `r_hat = 1.033` is still close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **AuBeck2 Figure 5** shows that.
 - The KDE run on the [Importance Sampling](importance-sampling.md) page gives a similar probability of failure, `8.919e−7`, with `cv = 0.033`. Building the proposal with MCMC took 13,914 limit state function calls, about 8 times fewer than with KDE. That matters most when each call is expensive.
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **Figure 12**.
+    Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **AuBeck2 Figure 5**.
 
     Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.681e−7`, is 3.3% lower, about 2.4 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same profile (`Au_and_Beck_2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, within 0.8% of the integrated value and the published one.
 
     **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
-### Figure 12: AuBeck2 MCMC Samples by Chain (u-space)
+### AuBeck2 Figure 5: MCMC Samples by Chain (u-space)
 
 ![AuBeck2 MCMC samples by chain u-space](../images/au2-4fdb0-01-mcmc-chains-u-space.png)

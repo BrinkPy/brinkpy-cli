@@ -37,6 +37,8 @@ The profile file is the exception. It is saved as `profile-<suffix>.yaml`.
 | `.py` | A copy of your original problem file | Always |
 | `profile-<suffix>.yaml` | The profile used for the run | Always |
 
+The PDF file has one page per plot, in the order Brinkpy made them. The worked examples in this documentation number their figures by these pages, so a page that shows only some of the plots skips numbers.
+
 The Excel file is the main place to read your results. The JSON file contains the same results in raw form, so most users will not need it.
 
 The `.py` and `.yaml` files are saved so that each results folder is self-contained. They let you check the problem setup and settings that produced the results, and reproduce the run later. They are also a useful reference when learning how problem files and profiles work.
