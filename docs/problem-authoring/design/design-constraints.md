@@ -1,9 +1,9 @@
 ---
-title: "Design Constraints Example: ShortColumnProblem.py"
+title: "Design Constraints Example: ShortColumn.py"
 description: "A design optimization of a short column for the smallest cross section, first as Kuschel and Rackwitz (1997) define it and then with a constraint on the aspect ratio of the section."
 ---
 
-# Design Constraints Example: `ShortColumnProblem.py`
+# Design Constraints Example: `ShortColumn.py`
 
 This page shows a design optimization and then adds a constraint on the design variables. The example finds the rectangular cross section of a short column with the smallest area for a target reliability index, first as Kuschel and Rackwitz (1997) define the problem and then with a limit on the aspect ratio of the section.
 
@@ -25,7 +25,7 @@ This problem is a common benchmark for reliability-based design optimization. Ku
 
 Problem module:
 
-- `problems/ShortColumnProblem.py`
+- `problems/ShortColumn.py`
 
 Recorded result sets:
 

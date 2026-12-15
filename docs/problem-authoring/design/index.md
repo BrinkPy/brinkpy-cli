@@ -14,7 +14,7 @@ This section covers problem definition for the `design` command. Design problems
 | Use it for | Code calibration, load and resistance factor calibration, or back-calculating characteristic values | Minimizing cost, weight, or another performance measure, with reliability as a constraint |
 | Target reliability | `TargetBeta` or `TargetPf` | `TargetBeta` or `TargetPf`, as a constraint |
 | With `--use-sorm` | Inverse SORM instead of Inverse FORM | SORM instead of FORM for the reliability constraint |
-| Packaged examples | `AT624Problem`, `CantileverBeamCalibrationProblem`, `LinearSeriesCalibrationProblem` | `AT622Problem`, `CantileverBeamProblem`, `Ji1Problem`, `Ji2Problem`, `PipecorrProblem`, `ShortColumnProblem`, `Sorensen81Problem` |
+| Packaged examples | `CantileverBeamCalibration`, `FoundationSettlementDesign`, `LinearSeriesCalibration` | `CantileverBeam`, `CorrodedPipeBurst`, `Ji1`, `Ji2`, `MemberDesignDeadLive`, `ShortColumn`, `TravelTimeDesign` |
 | Worked example | [Inverse FORM Example](inverse-form.md), [Systems Calibration Example](../systems/calibration.md) | [Objective Optimization Example](optimization.md) |
 
 See [Packaged Examples](../../examples.md) for how to copy the examples into your project folder.
@@ -22,11 +22,11 @@ See [Packaged Examples](../../examples.md) for how to copy the examples into you
 ## Design Documentation Layout
 
 - [Design Keys Reference](design-keys.md): full `DesignProblem` dictionary reference and validation rules.
-- [Inverse FORM Example](inverse-form.md): a worked Inverse FORM example with multiple design cases (`AT624Problem`).
-- [Objective Optimization Example](optimization.md): worked objective optimization example (`Sorensen81Problem`) including additional optimization keys.
-- [Random Design Parameters Example](random-design-parameters.md): how to model a design parameter that is also a random variable (`Ji1Problem`), with limitations and exceptions.
-- [Stochastic Variable Constraints Example](stochastic-constraints.md): how to keep the search for the design point inside the range where the limit state function is valid, with constraints on the stochastic variables (`PipecorrProblem`), including a Monte Carlo run.
-- [Design Constraints Example](design-constraints.md): a design whose optimum lies on a bound, and the same design with a constraint on the design variables, which becomes the active limit (`ShortColumnProblem`).
+- [Inverse FORM Example](inverse-form.md): a worked Inverse FORM example with multiple design cases (`FoundationSettlementDesign`).
+- [Objective Optimization Example](optimization.md): worked objective optimization example (`MemberDesignDeadLive`) including additional optimization keys.
+- [Random Design Parameters Example](random-design-parameters.md): how to model a design parameter that is also a random variable (`Ji1`), with limitations and exceptions.
+- [Stochastic Variable Constraints Example](stochastic-constraints.md): how to keep the search for the design point inside the range where the limit state function is valid, with constraints on the stochastic variables (`CorrodedPipeBurst`), including a Monte Carlo run.
+- [Design Constraints Example](design-constraints.md): a design whose optimum lies on a bound, and the same design with a constraint on the design variables, which becomes the active limit (`ShortColumn`).
 
 ## Notes On Cases
 
@@ -34,4 +34,4 @@ See [Packaged Examples](../../examples.md) for how to copy the examples into you
 - This applies to both workflows: Inverse FORM and objective optimization.
 - If `DesignProblem.cases` is omitted, Brinkpy creates a `default` case from the top-level `StochasticVariables` definition.
 - Multi-case definitions are useful when target reliability remains fixed but statistical definitions or design context vary per scenario.
-- Packaged examples with multiple cases: `AT624Problem` (Inverse FORM) and `PipecorrProblem` (objective optimization).
+- Packaged examples with multiple cases: `FoundationSettlementDesign` (Inverse FORM) and `CorrodedPipeBurst` (objective optimization).

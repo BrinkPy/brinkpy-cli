@@ -61,9 +61,9 @@ def LSF(X, D):
 
 The sections below describe each key in detail. The keys of type `bool` are called flags on these pages. A flag must be `True` or `False`. Any other value, such as the string `"False"`, stops the run with an error.
 
-| Key | Required | Type | Purpose | Example (`AT610`) |
+| Key | Required | Type | Purpose | Example (`BeamPlasticMomentCorrelated`) |
 |---|---|---|---|---|
-| `Name` | Yes | `str` | Human-readable problem name used in outputs | `"AT610"` |
+| `Name` | Yes | `str` | Human-readable problem name used in outputs | `"Beam Plastic Moment Correlated"` |
 | `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)) | `LSF` |
 | `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) | `True` |
 | `LSFisSmooth` | Yes | `bool` | Whether the limit state function is smooth. Selects the optimizer for FORM and Inverse FORM (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)). | `True` |
@@ -71,13 +71,13 @@ The sections below describe each key in detail. The keys of type `bool` are call
 | `LSFreturnsGradient` | Yes | `bool` | Whether `LSF` returns the gradient `gg` for a single point. If `False`, Brinkpy ignores `gg` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). | `True` |
 | `LSFreturnsHessian` | Yes | `bool` | Whether `LSF` returns the Hessian `gh` for a single point. If `False`, Brinkpy ignores `gh` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). | `True` |
 | `LSFreturnsLandR` | Yes | `bool` | Whether `LSF` returns the load `L` and resistance `R`, used for the load and resistance histogram and partial factors. If `False`, Brinkpy ignores `L` and `R` (see [Required Return Values](#required-return-values)). | `True` |
-| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)) | empty in `AT610` |
+| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)) | empty in `BeamPlasticMomentCorrelated` |
 | `StochasticVariables` | Yes | `dict` | Random variable definition: names, distributions, moments, and correlations (see [`StochasticVariables` Keys](#stochasticvariables-keys)) | `Y,Z,M` |
-| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)) | present in `AT610` |
-| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) | present in `AT610` |
-| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) | present in `AT610` |
-| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) | not used in `AT610` |
-| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) | not used in `AT610` |
+| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)) | present in `BeamPlasticMomentCorrelated` |
+| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) | present in `BeamPlasticMomentCorrelated` |
+| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) | present in `BeamPlasticMomentCorrelated` |
+| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) | not used in `BeamPlasticMomentCorrelated` |
+| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) | not used in `BeamPlasticMomentCorrelated` |
 
 ## Limit State Function Contract
 
@@ -215,9 +215,9 @@ A structure with several failure modes, such as a beam that fails in bending or 
 
 Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one most probable point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
 
-## Worked LSF Example (`AT610Problem.py`)
+## Worked LSF Example (`BeamPlasticMomentCorrelated.py`)
 
-In `AT610Problem.py`, the stochastic variables are `Y`, `Z`, and `M`, and there are no deterministic variables:
+In `BeamPlasticMomentCorrelated.py`, the stochastic variables are `Y`, `Z`, and `M`, and there are no deterministic variables:
 
 - `StochasticVariables.name = ["Y", "Z", "M"]`
 - `DeterministicVariables.name = []`
@@ -278,7 +278,7 @@ gh = np.array([
 ])
 ```
 
-`AT610` sets both derivative flags to `True`, so Brinkpy uses the analytic gradient and Hessian during FORM convergence and SORM curvature fitting.
+`BeamPlasticMomentCorrelated` sets both derivative flags to `True`, so Brinkpy uses the analytic gradient and Hessian during FORM convergence and SORM curvature fitting.
 
 ## `DeterministicVariables` Keys
 
@@ -379,7 +379,7 @@ When `truncated[i]` is `True`, `keep_feasible[i]` has no effect, because the tru
 
 ### Constraints on Stochastic Variables
 
-Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In `PipecorrProblem.py`, the ratio of the defect depth to the wall thickness, `d / t`, must stay between 0.1 and 0.8, and the ratio of the defect length to the outer diameter, `l / Do`, must stay below 1.5, the range where the limit state function is valid. One function, `ratios`, returns both ratios (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
+Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In `CorrodedPipeBurst.py`, the ratio of the defect depth to the wall thickness, `d / t`, must stay between 0.1 and 0.8, and the ratio of the defect length to the outer diameter, `l / Do`, must stay below 1.5, the range where the limit state function is valid. One function, `ratios`, returns both ratios (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
 
 ```python
 "StochasticVariables": {
@@ -542,7 +542,7 @@ These blocks are optional for computation but needed for plot commands and riche
 - Return a scalar value or array to be plotted.
 - Typical use: combine multiple variables (e.g., `lambda S, D: S[0] * S[1]` for resistance as product) or apply scaling/Log transforms.
 
-**Example from `AT68Problem.py`:**
+**Example from `BeamPlasticMoment.py`:**
 
 ```python
 "LSFplot": {
@@ -580,7 +580,7 @@ Here, stochastic variables are indexed as `S[0]` for Y, `S[1]` for Z, and `S[2]`
 
 `x_func` and `y_func` follow the same signature as in `LSFplot`: they receive `S` (stochastic variable values array in `StochasticVariables.name` order) and `D` (deterministic variable values array) and return the quantity to plot.
 
-**Example from `AT68Problem.py`:**
+**Example from `BeamPlasticMoment.py`:**
 
 ```python
 "RFADplot": {
@@ -672,15 +672,15 @@ A problem above a limit is rejected before the run starts, with a message that n
 
 ## Next Pages
 
-- [FORM Only](analyze/form-only.md): analyze example using FORM only (`AT610`).
-- [SORM and Monte Carlo](analyze/sorm-monte-carlo.md): analyze example using `-s -m` (`Chan3`).
+- [FORM Only](analyze/form-only.md): analyze example using FORM only (`BeamPlasticMomentCorrelated`).
+- [SORM and Monte Carlo](analyze/sorm-monte-carlo.md): analyze example using `-s -m` (`PileAxialCapacity`).
 - [Design Overview](design/index.md): design authoring overview and workflow split (Inverse FORM vs objective optimization).
 - [Design Keys Reference](design/design-keys.md): `DesignProblem` key reference and validation checklist.
 - [Inverse FORM Example](design/inverse-form.md): a worked inverse FORM example with multiple design cases (`AT624`).
 - [Objective Optimization](design/optimization.md): objective optimization example and checklist.
-- [Classic Monte Carlo](simulate/classic-monte-carlo.md): simulation example using plain Monte Carlo (Chan2).
-- [Importance Sampling](simulate/importance-sampling.md): simulation example using importance sampling (AU2).
-- [MCMC Importance Sampling](simulate/importance-sampling-mcmc.md): simulation example using importance sampling with a Markov chain Monte Carlo (MCMC) proposal distribution, for a failure region with four separate parts (Dai1), with a short comparison for AU2.
-- [Probability Density Functions](plots/probability-density-functions.md): plots of the probability density function of each stochastic variable (`AT68`).
-- [Limit State Function](plots/limit-state-function.md): plots of the limit state function in x-space and u-space, with the profile options that control them (`AT68`).
-- [Failure Assessment Diagram](plots/rfad.md): reliability-based failure assessment diagram (RFAD) plots of the probability of failure, the reliability index, and the alpha values over a grid of mean resistance and mean load (`AT68`).
+- [Classic Monte Carlo](simulate/classic-monte-carlo.md): simulation example using plain Monte Carlo (`FootingBearingCapacity`).
+- [Importance Sampling](simulate/importance-sampling.md): simulation example using importance sampling (`AuBeck2`).
+- [MCMC Importance Sampling](simulate/importance-sampling-mcmc.md): simulation example using importance sampling with a Markov chain Monte Carlo (MCMC) proposal distribution, for a failure region with four separate parts (`Dai1`), with a short comparison for `AuBeck2`.
+- [Probability Density Functions](plots/probability-density-functions.md): plots of the probability density function of each stochastic variable (`BeamPlasticMoment`).
+- [Limit State Function](plots/limit-state-function.md): plots of the limit state function in x-space and u-space, with the profile options that control them (`BeamPlasticMoment`).
+- [Failure Assessment Diagram](plots/rfad.md): reliability-based failure assessment diagram (RFAD) plots of the probability of failure, the reliability index, and the alpha values over a grid of mean resistance and mean load (`BeamPlasticMoment`).

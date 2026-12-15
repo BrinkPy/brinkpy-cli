@@ -29,7 +29,7 @@ class _DummyModel:
 class TestCliProblemFileOption(unittest.TestCase):
     def setUp(self):
         self.runner = CliRunner()
-        self.problem_file = Path("problems/AT610Problem.py")
+        self.problem_file = Path("problems/BeamPlasticMomentCorrelated.py")
 
     @staticmethod
     def _build_profile_models():

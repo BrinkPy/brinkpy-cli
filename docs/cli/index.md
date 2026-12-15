@@ -66,7 +66,7 @@ brinkpy analyze default --include-sorm --plot-rfad
 
 ## What the Terminal Shows
 
-The `analyze`, `design`, and `simulate` commands print the same kind of output while they run. This is a first analysis with the `default` profile and the packaged `AT68Problem.py`:
+The `analyze`, `design`, and `simulate` commands print the same kind of output while they run. This is a first analysis with the `default` profile and the packaged `BeamPlasticMoment.py`:
 
 ![Terminal output of a brinkpy analyze run: the profile notice, the command and profile, the options table, the file picker prompt, validation, the request ID, the results folder, the saved and downloaded files, and the closing line](images/run-terminal.svg)
 
@@ -78,7 +78,7 @@ From top to bottom:
 4. **Sign-in.** On your first run, Brinkpy asks you to sign in through your browser. Later, when your sign-in has expired, it prints `Refreshing access token...` and renews it.
 5. **Problem file.** A file picker opens in the `problems/` folder. If the folder has no problem files, or you close the picker without choosing one, Brinkpy stops with a message.
 6. **Validated problem module.** Before sending the problem, Brinkpy loads the module and calls its `Problem()` function. If that fails, the message points to the line of your module that caused the error, and nothing is sent.
-7. **Processing.** While the problem runs, a spinner shows `Processing AT68Problem.py...`. It disappears when the run finishes, so it isn't in the picture above.
+7. **Processing.** While the problem runs, a spinner shows `Processing BeamPlasticMoment.py...`. It disappears when the run finishes, so it isn't in the picture above.
 8. **Run completed.** The problem name and the request ID of the run. The last five characters of the request ID end the names of the result files. Include the request ID when you contact support about a run.
 9. **Results folder.** The timestamped folder in `results/` where the files are saved.
 10. **Saved and downloaded files.** The problem JSON file, then the files downloaded from Brinkpy: the Excel workbook, and the PDF and pickle files when the run produced figures. A run without figures, such as a design without plots, has no PDF or pickle file. See [Result Files](results-files.md).

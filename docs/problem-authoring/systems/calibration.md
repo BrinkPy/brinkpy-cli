@@ -36,7 +36,7 @@ With `--use-sorm`, Brinkpy runs Inverse SORM for each component instead, so that
 
 Problem module:
 
-- `problems/CantileverBeamCalibrationProblem.py`
+- `problems/CantileverBeamCalibration.py`
 
 Recorded result set:
 
@@ -195,7 +195,7 @@ The empty partial factors are those of variables a component doesn't use: the st
 
 ## Check With an Exact Solution: Linear Series
 
-`LinearSeriesCalibrationProblem.py` is a series system whose calibration can be solved exactly: two resistances share one load, `g1 = R1 - S` and `g2 = R2 - S`, with `R1` normal (10, 1), `R2` normal (12, 1.5), and `S` normal (5, 1), all uncorrelated. Each component has its own function, which returns its gradient and Hessian, and its load `S` and resistance:
+`LinearSeriesCalibration.py` is a series system whose calibration can be solved exactly: two resistances share one load, `g1 = R1 - S` and `g2 = R2 - S`, with `R1` normal (10, 1), `R2` normal (12, 1.5), and `S` normal (5, 1), all uncorrelated. Each component has its own function, which returns its gradient and Hessian, and its load `S` and resistance:
 
 ```python
 def g1(X, D):

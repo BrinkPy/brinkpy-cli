@@ -15,7 +15,7 @@ This page documents an `analyze` run of a series system with SORM and Monte Carl
 
 Problem module:
 
-- `problems/AU3Problem.py`
+- `problems/RigidPlasticFrame.py`
 
 Recorded result set:
 
@@ -55,7 +55,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, 1999, vol. 21, no. 2, p. 135–158, Example 3. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
-`AU3Problem.py` defines:
+`RigidPlasticFrame.py` defines:
 
 - Stochastic variables: `T1` to `T5` (lognormal, mean 60, standard deviation 6) and `T6`, `T7` (Gumbel, means 20 and 25, standard deviations 6 and 7.5)
 - No deterministic variables

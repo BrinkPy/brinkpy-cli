@@ -1,14 +1,17 @@
 # Author: Cesar Carrasco
-# Description: Chan and Low 2012 problem 1 page 1392
-# https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057
-
+# Description: Settlement of a rectangular footing. The settlement under the foundation pressure q, computed from
+# elastic theory with the influence factors I1, I2 and If, the Poisson's ratio v and the Young's modulus E of the
+# soil, must not exceed the limit dHlim: g = dHlim - settlement. q, v and E are normal.
+# Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
+# Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
+# Problem 1, p. 1392
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "Chan1",
+        "Name": "Rectangular Footing Settlement",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -73,4 +76,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: Problems/Chan1Problem.py
+# Path: problems/RectangularFootingSettlement.py

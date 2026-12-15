@@ -27,7 +27,7 @@ Unlike the limit state function plot and the reliability-based failure assessmen
 
 Problem module:
 
-- `problems/AT68Problem.py`
+- `problems/BeamPlasticMoment.py`
 
 Recorded result set:
 
@@ -60,7 +60,7 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 
 **Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Problem 6.8.
 
-`AT68Problem.py` defines three uncorrelated stochastic variables:
+`BeamPlasticMoment.py` defines three uncorrelated stochastic variables:
 
 ```python
 "StochasticVariables": {

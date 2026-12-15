@@ -15,7 +15,7 @@ This page documents a `simulate` run of a series system with importance sampling
 
 Problem module:
 
-- `problems/Dai1Problem.py`
+- `problems/Dai1.py`
 
 Recorded result set:
 
@@ -59,7 +59,7 @@ To create and edit a profile, see [Profiles](../../profiles/index.md). For every
 
 **Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
-`Dai1Problem.py` defines:
+`Dai1.py` defines:
 
 - Stochastic variables: `X1`, `X2`, both standard normal (μ = 0, σ = 1)
 - No deterministic variables
@@ -208,7 +208,7 @@ For a series system, the value at each sample is the smallest of the four compon
 
 ## Second Problem: AU2 (A Component with Two Design Points)
 
-This section runs the `AU2` problem (`problems/AU2Problem.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components), with the same profile. The run (`results/2026-12-14/13-14-45/AU2-2fd77.xlsx`) gave:
+This section runs the `AU2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components), with the same profile. The run (`results/2026-12-14/13-14-45/AU2-2fd77.xlsx`) gave:
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|

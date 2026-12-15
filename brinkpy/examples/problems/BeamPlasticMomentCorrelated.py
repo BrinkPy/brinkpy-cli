@@ -1,13 +1,14 @@
-# Description: Ang and Tang Vol II 1990 pg. 368 problem 6.10
-
-
+# Description: Plastic moment capacity of a steel beam, as in BeamPlasticMoment.py, with the yield strength Y and the
+# plastic section modulus Z correlated (0.4): g = Y * Z - M.
+# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# p. 368, Problem 6.10
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "AT610",
+        "Name": "Beam Plastic Moment Correlated",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -77,4 +78,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: Problems/AT610Problem.py
+# Path: problems/BeamPlasticMomentCorrelated.py

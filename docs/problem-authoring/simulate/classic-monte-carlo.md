@@ -14,7 +14,7 @@ This page documents a simulate run in plain Monte Carlo mode (without importance
 
 Problem module:
 
-- `problems/Chan2Problem.py`
+- `problems/FootingBearingCapacity.py`
 
 Recorded result set:
 
@@ -50,7 +50,7 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 
 **Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Problem 2, p. 1397. [→](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057)
 
-`Chan2Problem.py` defines:
+`FootingBearingCapacity.py` defines:
 
 - Stochastic variables: `cp`, `fp`, `g`, `Ph`, `Pv` — all Normal
 - Correlation: full 5 × 5 matrix defined using the `cor` key (see note below)
@@ -59,7 +59,7 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 - Limit state returns load (`Pv / Bp`, where `Bp = B - 2 * eb` is the effective width) and resistance (bearing-capacity formula)
 
 !!! note "Using `cor` vs `cor_list`"
-    `Chan2Problem.py` specifies the correlation matrix as a full **n × n list of lists** under the `cor` key.
+    `FootingBearingCapacity.py` specifies the correlation matrix as a full **n × n list of lists** under the `cor` key.
     This is an alternative to `cor_list`, which accepts a list of `[var1, var2, value]` entries.
     If neither `cor` nor `cor_list` is supplied, Brinkpy assumes zero correlation for all variables.
     Either key may be used; the full matrix form is convenient when many off-diagonal correlations are non-zero.

@@ -1,18 +1,19 @@
-# Description: Sorensen, Notes in Structural Reliability Theory And Risk Analysis Problem 1, chapter 8, page 141
+# Description: Design of a structural member with a resistance R, a permanent load G and a variable load Q:
+# g = z * R - G - Q, where z is the design variable (an area). The design finds the smallest z for a target
+# reliability index of 3.8, and the partial factors at the characteristic values: the 5% fractile of R, the 50%
+# fractile of G and the 98% fractile of Q. Sorensen finds z = 15.6 and the partial factors 1.01, 1.02 and 1.61.
+# Sorensen (2004), Notes in Structural Reliability Theory and Risk Analysis, Aalborg University, Note 8 (Structural
+# reliability: Level 1 approaches), Example 1, pp. 141-142:
 # https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf
-
-# Note: Partial safety factors in Sorensen depend on weather the variables are a load or a resistance effect
-# If a variable is a load, the partial safety factor is calculated by dividing the design value by the characteristic value
-# If a variable is a resistance effect, the partial safety factor is calculated by dividing the characteristic value by the its design value
-# However, in this code the partial safety factors are calculated by dividing the design value by the characteristic value regardless of the variable type
-
+# Sorensen gives a resistance partial factor as the characteristic value divided by the design value. Brinkpy divides
+# the design value by the characteristic value for every variable, so its resistance factor is the reciprocal.
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "Sorensen 8.1",
+        "Name": "Member Design Dead Live",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -101,4 +102,4 @@ def LSF(X, D):
     return g, gg, gh, Load, Resistance
 
 
-# Path: ./problems/Sorensen81Problem.py
+# Path: problems/MemberDesignDeadLive.py

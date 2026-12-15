@@ -14,7 +14,7 @@ This page documents a simulate run with importance sampling enabled (`-i`).
 
 Problem module:
 
-- `problems/AU2Problem.py`
+- `problems/AuBeck2.py`
 
 Recorded result set:
 
@@ -56,7 +56,7 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 
 **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
-`AU2Problem.py` defines:
+`AuBeck2.py` defines:
 
 - Stochastic variables: `T1`, `T2`, both standard normal (μ = 0, σ = 1)
 - Deterministic variables: `c = 5`

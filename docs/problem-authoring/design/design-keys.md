@@ -25,7 +25,7 @@ If `cases` is omitted, Brinkpy builds a `default` case from the top-level `Stoch
 
 ## Additional Keys For Objective Optimization
 
-When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in `Sorensen81Problem.py`), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
+When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in `MemberDesignDeadLive.py`), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
 
 | Key | Required | Type | Meaning |
 |---|---|---|---|
@@ -186,9 +186,9 @@ Brinkpy does not check for the combination of `DOFreturnsGradient=False` with `D
 
 Brinkpy checks a provided gradient or Hessian against finite differences before using it (see [Derivative Checking](../../profiles/profile-reference.md#derivative-checking)).
 
-## Worked DOF Example (`Sorensen81Problem.py`)
+## Worked DOF Example (`MemberDesignDeadLive.py`)
 
-In `Sorensen81Problem.py`, the only design variable is `z`, so:
+In `MemberDesignDeadLive.py`, the only design variable is `z`, so:
 
 - `DesignVariables = ["z"]`
 - `d = [z]`

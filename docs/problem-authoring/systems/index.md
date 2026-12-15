@@ -19,7 +19,7 @@ With `SystemProblem`, Brinkpy keeps the components apart. FORM and SORM analyze 
 
 ### One Function for All Components
 
-When the components share most of their calculations, one limit state function can return the value of every component. List the component names under `components`, in the order the function returns them, and put the function and its flags inside `SystemProblem`. `AU2Problem.py` ([Au and Beck, 1999](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2) has two components:
+When the components share most of their calculations, one limit state function can return the value of every component. List the component names under `components`, in the order the function returns them, and put the function and its flags inside `SystemProblem`. `AuBeck2.py` ([Au and Beck, 1999](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2) has two components:
 
 ```python
 "SystemProblem": {
@@ -61,7 +61,7 @@ The function returns one row per component in each of its outputs:
 
 ### A Separate Function for Each Component
 
-When the components are computed separately, give each one its own function and flags. `components` is then a dictionary from each component name to its function and flags. `AU3Problem.py` ([Au and Beck, 1999](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 3) has three failure modes of a frame, and each function returns its gradient and Hessian:
+When the components are computed separately, give each one its own function and flags. `components` is then a dictionary from each component name to its function and flags. `RigidPlasticFrame.py` ([Au and Beck, 1999](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 3) has three failure modes of a frame, and each function returns its gradient and Hessian:
 
 ```python
 "SystemProblem": {

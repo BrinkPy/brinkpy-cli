@@ -1,15 +1,20 @@
-# Description: The effect of corrosion defects on the burst pressure of pipelines, Netto et al. 2005
-# https://www.sciencedirect.com/science/article/pii/S0143974X05000453
-#
-# Data from:
-# Uncertainty in the Estimation of Partial Safety Factors for Different Steel-Grade Corroded Pipelines
-# https://www.mdpi.com/2077-1312/11/1/177
+# Description: Burst of a pipeline with a corrosion defect. The burst pressure from the model of Netto, Ferraz and
+# Estefen (2005), scaled by the model uncertainty Xm and by the strength factor Xr, must exceed the operating pressure
+# Po. The other variables are the yield strength Y, the wall thickness t, the outer diameter Do, and the depth d and
+# length l of the defect. The design finds the smallest Xr that gives a reliability index of 2.47. Netto et al.
+# fitted their model for 0.1 <= d / t <= 0.8 and l / Do <= 1.5, so constraints on the stochastic variables keep the
+# design point in that range.
+# Netto, Ferraz and Estefen (2005), The effect of corrosion defects on the burst pressure of pipelines, Journal of
+# Constructional Steel Research 61(8), 1185-1204: https://doi.org/10.1016/j.jcsr.2005.02.010
+# Variables and target from Bhardwaj, Teixeira and Guedes Soares (2023), Uncertainty in the estimation of partial
+# safety factors for different steel-grade corroded pipelines, Journal of Marine Science and Engineering 11(1), 177:
+# https://doi.org/10.3390/jmse11010177 (the low steel grade)
 import numpy as np
 
 
 def Problem():
     Problem = {
-        "Name": "Pipe Corrosion",
+        "Name": "Corroded Pipe Burst",
         "LimitStateFunction": corrosion_func,
         "LSFisVectorized": True,
         "LSFisSmooth": True,

@@ -10,7 +10,7 @@ Usage, from the project root (the folder with problems/):
         Only the opening lines: the profile notice, the command and profile line, any warnings, and the options
         table. Nothing is sent to the API.
 
-    python scripts/terminal_svg.py --run-with problems/AT68Problem.py OUTPUT.svg analyze
+    python scripts/terminal_svg.py --run-with problems/BeamPlasticMoment.py OUTPUT.svg analyze
         A full run against the API with that problem file. The file picker is replaced by the file given, so the
         image still shows the "Please select a problem file" line a user sees. The run's results are saved in
         results/ as usual. Set BRINKPY_API_URL to choose the API.

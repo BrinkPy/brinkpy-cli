@@ -1,13 +1,16 @@
 # Author: Cesar Carrasco
-# Description: Ang and Tang Vol II 1990 pg. 363 problem 6.8
-
+# Description: Plastic moment capacity of a steel beam. The beam fails when the applied bending moment M exceeds its
+# plastic moment capacity Y * Z, the yield strength Y times the plastic section modulus Z: g = Y * Z - M. Y and Z are
+# lognormal and M is a Gumbel (largest) variable, all uncorrelated.
+# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# p. 363, Problem 6.8
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "AT68",
+        "Name": "Beam Plastic Moment",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -82,4 +85,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: Problems/AT68Problem.py
+# Path: problems/BeamPlasticMoment.py

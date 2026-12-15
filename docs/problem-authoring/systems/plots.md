@@ -32,7 +32,7 @@ The system limit state function combines the values of the components by the sys
 
 Problem module:
 
-- `problems/Dai1Problem.py`
+- `problems/Dai1.py`
 
 Recorded result set:
 
@@ -59,7 +59,7 @@ brinkpy analyze -l
 
 **Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
-`Dai1Problem.py` is the series system of four components of the [Simulate Example](simulate.md#problem-file-used), with two standard normal variables, `X1` and `X2`. Its `LSFplot` block covers both variables from −8 to 8:
+`Dai1.py` is the series system of four components of the [Simulate Example](simulate.md#problem-file-used), with two standard normal variables, `X1` and `X2`. Its `LSFplot` block covers both variables from −8 to 8:
 
 ```python
 "LSFplot": {
@@ -96,7 +96,7 @@ The PDF result file for this run is saved as `results/2026-12-14/15-13-16/Dai_1-
 
 Problem module:
 
-- `problems/CantileverBeamCalibrationProblem.py`
+- `problems/CantileverBeamCalibration.py`
 
 Recorded result set:
 
@@ -121,7 +121,7 @@ brinkpy analyze -r
 
 ### Problem File Used
 
-`CantileverBeamCalibrationProblem.py` is the cantilever beam of the [Calibration Example](calibration.md#problem-file-used), a series system of two components: bending stress and deflection. Its width `b` and height `h` are normal random variables with means of 2.3 in and 3.9 in and a standard deviation of 0.01 in. `analyze` ignores the `DesignProblem` key. The `RFADplot` block sweeps the mean width from 2.1 to 2.6 in and the mean height from 3.6 to 4.2 in:
+`CantileverBeamCalibration.py` is the cantilever beam of the [Calibration Example](calibration.md#problem-file-used), a series system of two components: bending stress and deflection. Its width `b` and height `h` are normal random variables with means of 2.3 in and 3.9 in and a standard deviation of 0.01 in. `analyze` ignores the `DesignProblem` key. The `RFADplot` block sweeps the mean width from 2.1 to 2.6 in and the mean height from 3.6 to 4.2 in:
 
 ```python
 "RFADplot": {

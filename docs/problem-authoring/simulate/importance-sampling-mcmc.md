@@ -14,7 +14,7 @@ This page documents a simulate run with importance sampling (`-i`) where the pro
 
 Problem module:
 
-- `problems/Dai1Problem.py`
+- `problems/Dai1.py`
 
 Recorded result set:
 
@@ -66,7 +66,7 @@ With `is_mcmc_fit_method: kde`, the MCMC samples are fitted with a kernel densit
 
 **Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
-`Dai1Problem.py` defines:
+`Dai1.py` defines:
 
 - Stochastic variables: `X1`, `X2`, both standard normal (μ = 0, σ = 1)
 - No deterministic variables
@@ -214,7 +214,7 @@ The same as Figure 7, in the original variable space.
 
 ## Second Problem: AU2 (Parts at the Same Distance)
 
-This section runs a different problem, `AU2` (`problems/AU2Problem.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`results/2026-12-14/15-26-56/AU2-4fdb0.xlsx`) gave:
+This section runs a different problem, `AU2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`results/2026-12-14/15-26-56/AU2-4fdb0.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
