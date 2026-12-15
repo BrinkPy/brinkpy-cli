@@ -20,7 +20,7 @@ Inside that folder, files are named:
 <ProblemName>-<suffix>.<ext>
 ```
 
-- `<ProblemName>` is the `Name` key of the problem definition, with each space, dot, slash (`/`), and colon (`:`) replaced by an underscore. For example, `"Sorensen 8.1"` becomes `Sorensen_8_1`.
+- `<ProblemName>` is the `Name` key of the problem definition, with each space, dot, slash (`/`), and colon (`:`) replaced by an underscore. For example, `"Pile Axial Capacity"` becomes `Pile_Axial_Capacity`.
 - `<suffix>` is the last 5 characters of the server request ID. It changes on every run.
 - `<ext>` is the file type (see below).
 
@@ -67,7 +67,7 @@ brinkpy plots
 A file picker opens at the most recent run in `results/`, where you choose a `.pickle` file. The figures open in Matplotlib windows. Press Enter in the terminal to close them. To skip the file picker, give the path of the file:
 
 ```bash
-brinkpy plots results/2026-10-30/14-05-12/AT610-ab12c.pickle
+brinkpy plots results/2026-10-30/14-05-12/Beam_Plastic_Moment_Correlated-ab12c.pickle
 ```
 
 !!! warning "Open only pickle files that Brinkpy created"
@@ -81,7 +81,7 @@ To edit the figures, for example to change labels or styles for a report, load t
 import pickle
 import matplotlib.pyplot as plt
 
-with open("results/2026-10-30/14-05-12/AT610-ab12c.pickle", "rb") as f:
+with open("results/2026-10-30/14-05-12/Beam_Plastic_Moment_Correlated-ab12c.pickle", "rb") as f:
     figures = pickle.load(f)  # a list of Matplotlib figures
 
 for fig in figures:

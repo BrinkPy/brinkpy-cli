@@ -1,7 +1,11 @@
-# Description: A cantilever beam design problem. The objective is to minimize the weight.
-# https://www.tandfonline.com/doi/full/10.1080/0305215X.2018.1440292
-# The beam fails in bending stress or in deflection: a series system of two components, defined by one limit state
-# function that returns the value of each component.
+# Description: Cantilever beam design. A beam of length L with a horizontal load Px and a vertical load Py at its free
+# end fails in bending stress (the stress at the fixed end exceeds the yield strength Sy) or in deflection (the
+# deflection at the free end exceeds Do): a series system of two components, defined by one limit state function
+# that returns the value of each component. The design finds the mean width mb and height mh with the smallest volume
+# for a probability of failure of 1.35e-3 for the beam as a whole. Hu and Du (2019) require that probability of
+# each failure mode instead.
+# Hu and Du (2019), Efficient reliability-based design with second order approximations, Engineering Optimization
+# 51(1), 101-119: https://doi.org/10.1080/0305215X.2018.1440292
 import numpy as np
 
 

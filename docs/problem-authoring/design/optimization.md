@@ -1,9 +1,9 @@
 ---
-title: "Objective Optimization Example: Sorensen81Problem.py"
+title: "Objective Optimization Example: MemberDesignDeadLive.py"
 description: "A worked reliability-based design optimization example that minimizes a design objective function subject to a target reliability index with brinkpy design."
 ---
 
-# Objective Optimization Example: `Sorensen81Problem.py`
+# Objective Optimization Example: `MemberDesignDeadLive.py`
 
 This page documents a full `design` run where the objective function is minimized subject to a target reliability constraint.
 
@@ -17,7 +17,7 @@ This page documents a full `design` run where the objective function is minimize
 
 Problem module:
 
-- `problems/Sorensen81Problem.py`
+- `problems/MemberDesignDeadLive.py`
 
 Recorded result set:
 
@@ -53,7 +53,7 @@ This example uses the `default` profile. Objective optimization can be adjusted 
 
 ## Problem File Used
 
-**Source:** Sørensen, J. D., *Notes in Structural Reliability Theory and Risk Analysis*, Aalborg University, ch. 8, p. 141, Problem 8.1. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
+**Source:** Sørensen, J. D., *Notes in Structural Reliability Theory and Risk Analysis*, Aalborg University, 2004, Note 8, Example 1, pp. 141–142. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
 
 ### `DesignProblem` Keys Used in This Example
 
@@ -80,7 +80,7 @@ Keys shared with Inverse FORM (the reliability target and the fractiles for char
 
 In this example, the objective function is `DOF(d, D) = z`, so the solver seeks the minimum feasible value of `z` while satisfying the reliability target.
 
-`DesignProblem.cases` is not explicitly defined in `Sorensen81Problem.py`, so Brinkpy creates a `default` case from `StochasticVariables`.
+`DesignProblem.cases` is not explicitly defined in `MemberDesignDeadLive.py`, so Brinkpy creates a `default` case from `StochasticVariables`.
 
 ## Extracted Results Worksheet Tables
 

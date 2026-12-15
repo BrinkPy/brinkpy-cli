@@ -27,7 +27,7 @@ Brinkpy draws two plots of the same limit state function: one in the original va
 
 Problem module:
 
-- `problems/AT68Problem.py`
+- `problems/BeamPlasticMoment.py`
 
 Recorded result set:
 
@@ -56,7 +56,7 @@ brinkpy analyze -l
 
 **Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Problem 6.8.
 
-`AT68Problem.py` defines three uncorrelated stochastic variables, `Y` and `Z` (lognormal) and `M` (Gumbel maximum). The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`. See [Probability Density Functions](probability-density-functions.md#problem-file-used) for the full definition.
+`BeamPlasticMoment.py` defines three uncorrelated stochastic variables, `Y` and `Z` (lognormal) and `M` (Gumbel maximum). The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`. See [Probability Density Functions](probability-density-functions.md#problem-file-used) for the full definition.
 
 The `LSFplot` block puts the resistance on the x axis and the load on the y axis:
 

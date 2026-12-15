@@ -1,6 +1,11 @@
-# Description: Chan and Low 2012 problem 2 page 1397
-# https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057
-
+# Description: Bearing capacity of a rectangular footing, B wide, L long and embedded D deep, under an inclined,
+# eccentric load. The bearing pressure of the vertical load Pv on the effective width B - 2e, where the horizontal
+# load Ph applied at a height h causes the eccentricity e, must not exceed the bearing capacity, computed with shape
+# and inclination factors from the effective cohesion cp, the friction angle fp and the unit weight g of the soil.
+# The five variables are normal and correlated (cp with fp, fp with g, and Ph with Pv).
+# Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
+# Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
+# Problem 2, p. 1397
 import math
 
 import numpy as np
@@ -9,7 +14,7 @@ import numpy as np
 def Problem():
 
     Problem = {
-        "Name": "Chan2",
+        "Name": "Footing Bearing Capacity",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -91,4 +96,4 @@ def LSF(X, D):
     return g, gg, gh, Load, Resistance
 
 
-# Path: Problems/Chan2Problem.py
+# Path: problems/FootingBearingCapacity.py

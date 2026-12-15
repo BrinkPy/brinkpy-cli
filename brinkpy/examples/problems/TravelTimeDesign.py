@@ -1,13 +1,16 @@
 # Author: Cesar Carrasco
-# Description: Ang and Tang Vol II 1990 pg. 423 problem 6.22
-
+# Description: Design of a travel time. A trip has three legs with correlated normal travel times x1, x2 and x3
+# (correlation 0.5 between each pair). The design finds the smallest time To allowed for the whole trip such that the
+# total travel time x1 + x2 + x3 stays within To with a reliability index of 1.96: g = To - (x1 + x2 + x3).
+# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# p. 423, Problem 6.22
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "AT6.22",
+        "Name": "Travel Time Design",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -98,4 +101,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: ./Problems/AT622Problem.py
+# Path: problems/TravelTimeDesign.py

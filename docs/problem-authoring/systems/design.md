@@ -21,7 +21,7 @@ Hu and Du (2019) use this beam as an example of reliability-based design optimiz
 
 Problem module:
 
-- `problems/CantileverBeamProblem.py`
+- `problems/CantileverBeam.py`
 
 Recorded result sets:
 

@@ -1,14 +1,18 @@
-# https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
-# Au and Beck (1999), Example 3: a series system of three failure modes, each defined by its own limit state
-# function, with its own flags.
-
+# Description: A rigid-plastic single-bay portal frame, 10 m wide and 5 m high, Example 3 of Au and Beck (1999), who
+# take it from Schueller, Bucher, Bourgund and Quypornprasert (1989), Probabilistic Engineering Mechanics 4(1), 10-18.
+# T1 to T5 are the plastic moment capacities at the joints (lognormal, mean 60, standard deviation 6), T6 a
+# horizontal load at a height of 5 m and T7 a vertical load at midspan (Gumbel). The frame has three collapse
+# mechanisms, each defined here by its own limit state function, and fails when any of them forms (a series
+# system). The paper gives the exact probability of failure as 2.0e-2.
+# Au and Beck (1999), A new adaptive importance sampling scheme for reliability calculations, Structural Safety
+# 21(2), 135-158: https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "AU3",
+        "Name": "Rigid Plastic Frame",
         "SystemProblem": {
             "logic": "series",
             "components": {

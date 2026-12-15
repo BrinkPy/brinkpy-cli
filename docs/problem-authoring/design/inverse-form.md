@@ -23,13 +23,13 @@ If you need plots, use the resulting design parameters in a follow-up `analyze` 
 
 This example uses the `default` profile. Inverse FORM behavior can be adjusted in a custom profile through `reliability_options.form_xtol`, `form_gtol`, `form_maxiter`, and `form_random_start`. See [FORM and Inverse FORM Settings](../../profiles/profile-reference.md#form-and-inverse-form-settings). When using Inverse SORM (`--use-sorm`), the [SORM Settings](../../profiles/profile-reference.md#sorm-settings) also apply.
 
-## Example: `AT624Problem.py` (Multiple Cases)
+## Example: `FoundationSettlementDesign.py` (Multiple Cases)
 
 ### Run Context
 
 Problem module:
 
-- `problems/AT624Problem.py`
+- `problems/FoundationSettlementDesign.py`
 
 Recorded result set:
 

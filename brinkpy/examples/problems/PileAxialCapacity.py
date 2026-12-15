@@ -1,6 +1,10 @@
-# Description: Chan and Low 2012 problem 3 page 1399
-# https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057
-
+# Description: Axial capacity of a pile in clay. The capacity, end bearing 9 * cp * Ap plus shaft adhesion
+# a * cs * As, must exceed the vertical load Qv, where cp and cs are the undrained shear strengths at the base and
+# along the shaft (correlated, 0.5) and Ap and As the base and shaft areas of a pile of diameter d and length L. The
+# three variables have beta distributions bounded below and above.
+# Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
+# Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
+# Problem 3, p. 1399
 import math
 
 import numpy as np
@@ -9,7 +13,7 @@ import numpy as np
 def Problem():
 
     Problem = {
-        "Name": "Chan3",
+        "Name": "Pile Axial Capacity",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -79,4 +83,4 @@ def LSF(X, D):
     return g, gg, gh, Load, Resistance
 
 
-# Path: Problems/Chan3Problem.py
+# Path: problems/PileAxialCapacity.py

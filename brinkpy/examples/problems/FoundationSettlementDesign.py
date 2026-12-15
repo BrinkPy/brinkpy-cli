@@ -1,12 +1,15 @@
-# Description: Ang and Tang Vol II 1990 pg. 428 problem 6.24
-
+# Description: Design of a foundation for settlement, with inverse FORM: the design point values of N, M and Y and
+# their partial factors for a target probability of failure of 0.02275 (a reliability index of 2), in four design
+# cases with different means of M and Y: g = 1 - N * Y * log10(1 + M).
+# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# p. 428, Problem 6.24
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "Ang and Tang 6.24",
+        "Name": "Foundation Settlement Design",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -101,4 +104,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: Problems/AT624Problem.py
+# Path: problems/FoundationSettlementDesign.py

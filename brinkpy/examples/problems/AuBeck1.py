@@ -1,12 +1,15 @@
-# https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
-
+# Description: A test function with a highly concave failure boundary, Example 1(d) of Au and Beck (1999):
+# g = 3 - T2 + (4 * T1)**4, with T1 and T2 standard normal. The failure region is a narrow tip around the design point
+# (0, 3), so an importance sampling density centered at the design point puts few samples in it.
+# Au and Beck (1999), A new adaptive importance sampling scheme for reliability calculations, Structural Safety
+# 21(2), 135-158: https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "AU1d",
+        "Name": "Au and Beck 1",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,

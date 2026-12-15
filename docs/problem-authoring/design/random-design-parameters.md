@@ -1,9 +1,9 @@
 ---
-title: "Random Design Parameters Example: Ji1Problem.py"
+title: "Random Design Parameters Example: Ji1.py"
 description: "How to model a design parameter that is also a random variable, such as a dimension whose mean is chosen by the designer while its scatter stays random."
 ---
 
-# Random Design Parameters Example: `Ji1Problem.py`
+# Random Design Parameters Example: `Ji1.py`
 
 This page shows how to model a design problem where the design parameter is also a random variable. The usual case is a variable whose mean is chosen by the designer while its scatter stays random, for example a dimension or a material property with a fixed coefficient of variation.
 
@@ -43,7 +43,7 @@ The transformation to standard normal space gives the same result as well. A poi
 
 Problem module:
 
-- `problems/Ji1Problem.py`
+- `problems/Ji1.py`
 
 Recorded result set:
 
@@ -116,7 +116,7 @@ Lambda = D
 g = np.exp(-t * Lambda * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 ```
 
-The gradient and Hessian in `Ji1Problem.py` are derived from this expression, so they also include `Lambda`.
+The gradient and Hessian in `Ji1.py` are derived from this expression, so they also include `Lambda`.
 
 The objective function is `DOF(d, D) = Lambda`. `DesignProblem.cases` is not defined, so Brinkpy creates a `default` case from `StochasticVariables`.
 
@@ -156,7 +156,7 @@ The tables below are transcribed from the `Results` worksheet in `Ji_Example_1-8
 
 The value for `t` is the normalized variable `t0`. The physical design point value is 0.3993 × 1.069 ≈ 0.4268.
 
-Partial factors are not calculated because `Ji1Problem.py` does not define `fractiles`.
+Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 
 ### FORM Results (At Optimum)
 

@@ -1,14 +1,16 @@
 # Author: Cesar Carrasco
-# Description: Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm, Ji et al. Problem 2
-# https://onlinelibrary.wiley.com/doi/10.1002/nag.3524
-
+# Description: A design problem, Problem 2 of Ji et al. (2023): find the smallest Lambda that gives a reliability
+# index of 2.3 for g = (x1 * Lambda)**3 + (x1 * Lambda)**2 * x2 + x2**3 - C, with x1 and x2 normal.
+# Ji, Wang, Zhang and Liao (2023), Robust reliability-based design approach by inverse FORM with adaptive conjugate
+# search algorithm, International Journal for Numerical and Analytical Methods in Geomechanics 47(8), 1481-1495:
+# https://doi.org/10.1002/nag.3524
 import numpy as np
 
 
 def Problem():
 
     Problem = {
-        "Name": "Ji Example 2",
+        "Name": "Ji 2",
         "LimitStateFunction": LSF,
         "LSFisVectorized": True,
         "LSFisSmooth": True,
@@ -98,4 +100,4 @@ def LSF(X, D):
     return g, gg, gh, L, R
 
 
-# Path: Problems/Ji2Problem.py
+# Path: problems/Ji2.py

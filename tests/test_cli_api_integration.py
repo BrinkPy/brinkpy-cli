@@ -28,7 +28,7 @@ RUN_API_TESTS = os.getenv("BRINKPY_RUN_API_TESTS", "0") == "1"
 # API rate limit is 10 req/min; wait this many seconds between requests.
 _API_RATE_LIMIT_DELAY = 7
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PROBLEMS_DIR = REPO_ROOT / "problems"
+PROBLEMS_DIR = REPO_ROOT / "brinkpy" / "examples" / "problems"  # the packaged examples
 
 
 def _xlsx_contains_text(xlsx_path: Path, text: str) -> bool:
@@ -86,7 +86,7 @@ class TestCliApiIntegration(unittest.TestCase):
 
     def test_analyze_examples(self):
         examples = [
-            (["analyze", "default", "--problem-file", str(PROBLEMS_DIR / "AT610Problem.py")], True),
+            (["analyze", "default", "--problem-file", str(PROBLEMS_DIR / "BeamPlasticMomentCorrelated.py")], True),
             (
                 [
                     "analyze",
@@ -94,7 +94,7 @@ class TestCliApiIntegration(unittest.TestCase):
                     "--include-sorm",
                     "--include-mc",
                     "--problem-file",
-                    str(PROBLEMS_DIR / "Chan3Problem.py"),
+                    str(PROBLEMS_DIR / "PileAxialCapacity.py"),
                 ],
                 True,
             ),
@@ -109,8 +109,8 @@ class TestCliApiIntegration(unittest.TestCase):
 
     def test_design_examples(self):
         examples = [
-            ["design", "default", "--problem-file", str(PROBLEMS_DIR / "AT624Problem.py")],
-            ["design", "default", "--problem-file", str(PROBLEMS_DIR / "Sorensen81Problem.py")],
+            ["design", "default", "--problem-file", str(PROBLEMS_DIR / "FoundationSettlementDesign.py")],
+            ["design", "default", "--problem-file", str(PROBLEMS_DIR / "MemberDesignDeadLive.py")],
         ]
 
         for args in examples:
@@ -123,14 +123,14 @@ class TestCliApiIntegration(unittest.TestCase):
 
     def test_simulate_examples(self):
         examples = [
-            (["simulate", "default", "--problem-file", str(PROBLEMS_DIR / "Chan2Problem.py")], True),
+            (["simulate", "default", "--problem-file", str(PROBLEMS_DIR / "FootingBearingCapacity.py")], True),
             (
                 [
                     "simulate",
                     "default",
                     "--mc-with-is",
                     "--problem-file",
-                    str(PROBLEMS_DIR / "AU2Problem.py"),
+                    str(PROBLEMS_DIR / "AuBeck2.py"),
                 ],
                 True,
             ),

@@ -15,7 +15,7 @@ This page documents a basic `analyze` run without SORM or Monte Carlo.
 
 Problem module:
 
-- `problems/AT610Problem.py`
+- `problems/BeamPlasticMomentCorrelated.py`
 
 Recorded result set:
 
@@ -50,7 +50,7 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 
 **Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 368, Problem 6.10.
 
-`AT610Problem.py` defines:
+`BeamPlasticMomentCorrelated.py` defines:
 
 - Stochastic variables: `Y`, `Z`, `M`
 - Distributions: `lognormal`, `lognormal`, `gumbelmax`
