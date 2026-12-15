@@ -4,9 +4,9 @@ description: "The Python packages used by the Brinkpy API, with their published 
 
 # API Library Credits
 
-This page lists the top-level Python packages used by the Brinkpy API. These are documented for software attribution and citation purposes only — they are not installation requirements for the CLI.
+This page lists the top-level Python packages used by the Brinkpy API. These are documented for software attribution and citation purposes only. They are not installation requirements for the CLI.
 
-Only direct, top-level dependencies are listed — transitive packages installed automatically as dependencies of these libraries are not included.
+Only direct, top-level dependencies are listed. Transitive packages installed automatically as dependencies of these libraries are not included.
 
 ## Packages with a Published Citation
 
