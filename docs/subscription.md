@@ -1,6 +1,6 @@
 ---
 title: "Plans and Subscription"
-description: "Brinkpy's Academic and Professional plans, the 14-day free trial, how students and teachers qualify for the Academic plan, and how to subscribe, check, manage, or cancel a subscription from the CLI."
+description: "Brinkpy's Academic and Professional plans, the 14-day free trial, who qualifies for the Academic plan, and how to subscribe, check, or cancel from the CLI."
 ---
 
 # Plans and Subscription
