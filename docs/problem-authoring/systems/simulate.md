@@ -5,7 +5,7 @@ description: "Importance sampling of a series system with four components, the D
 
 # Systems Simulate Example: Dai 1 (Importance Sampling at the Design Points)
 
-This page documents a `simulate` run of a series system with importance sampling (`-i`) and the `mpp_normal` proposal method. For a system, this proposal is centered on the design point of each component, so it reaches every part of the failure region without a search. A short section at the end runs the `AU2` problem, where one component has two design points and the proposal misses one of them. For the keys of a system problem, see [Systems: Overview and Keys](index.md).
+This page documents a `simulate` run of a series system with importance sampling (`-i`) and the `mpp_normal` proposal method. For a system, this proposal is centered on the design point of each component, so it reaches every part of the failure region without a search. A short section at the end runs the `AuBeck2` problem, where one component has two design points and the proposal misses one of them. For the keys of a system problem, see [Systems: Overview and Keys](index.md).
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
@@ -17,14 +17,7 @@ Problem module:
 
 - `problems/Dai1.py`
 
-Recorded result set:
-
-- `results/2026-12-14/13-14-33/Dai_1-4fd55.xlsx`
-- `results/2026-12-14/13-14-33/Dai_1-4fd55.json`
-- `results/2026-12-14/13-14-33/Dai_1-4fd55.py`
-- `results/2026-12-14/13-14-33/Dai_1-4fd55.pickle`
-- `results/2026-12-14/13-14-33/Dai_1-4fd55.pdf`
-- `results/2026-12-14/13-14-33/profile-4fd55.yaml`
+Recorded result set: `Dai_1-4fd55` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4fd55.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -198,7 +191,7 @@ The worksheet also gives the design point and `alpha` of each component. The des
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/13-14-33/Dai_1-4fd55.pdf`. It also has the importance factors of each component and the histogram of each variable, not shown here. The `mpp_normal` method draws no proposal diagnostics figures, because it isn't fitted to samples. The [`ISplot`](../index.md#isplot) key is used only by the other methods.
+The PDF result file of this run is `Dai_1-4fd55.pdf`. It also has the importance factors of each component and the histogram of each variable, not shown here. The `mpp_normal` method draws no proposal diagnostics figures, because it isn't fitted to samples. The [`ISplot`](../index.md#isplot) key is used only by the other methods.
 
 ### Figure 1: Histogram of the System Limit State Function Values (Importance Sampling)
 
@@ -206,9 +199,9 @@ The PDF result file for this run is saved as `results/2026-12-14/13-14-33/Dai_1-
 
 For a series system, the value at each sample is the smallest of the four components' values. A large share of the proposal samples fail (blue bars, `g < 0`), because the proposal is centered on the limit state surfaces. Each sample's importance sampling weight then turns the failed samples into the probability of failure.
 
-## Second Problem: AU2 (A Component with Two Design Points)
+## Second Problem: AuBeck2 (A Component with Two Design Points)
 
-This section runs the `AU2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components), with the same profile. The run (`results/2026-12-14/13-14-45/AU2-2fd77.xlsx`) gave:
+This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components), with the same profile. The run (`Au_and_Beck_2-2fd77.xlsx`) gave:
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|
@@ -222,7 +215,7 @@ The mixture has two centers, one for each component, each with a weight of 0.5:
 | T2 | 5.0000 | 3.5355 |
 
 - The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (-3.54, -3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
-- Integrating the probability of failure numerically gives `8.98e-7` for the whole failure region, and `6.968e-7` without the part where both variables are negative. The estimate, `7.205e-7`, is 1.3 standard errors from the second value and 9.5 standard errors below the first: it leaves out the part the mixture misses. These values come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-au2-parts-at-the-same-distance) example, whose Figure 12 shows the three parts of this failure region.
+- Integrating the probability of failure numerically gives `8.98e-7` for the whole failure region, and `6.968e-7` without the part where both variables are negative. The estimate, `7.205e-7`, is 1.3 standard errors from the second value and 9.5 standard errors below the first: it leaves out the part the mixture misses. These values come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose Figure 12 shows the three parts of this failure region.
 - The small `cv` doesn't reveal the missing part. It measures the precision of the estimate over the parts the proposal reaches. Few samples ever land in a part the proposal leaves out, so the estimate is too low with a small `cv`.
 
 !!! tip "When to use `mpp_normal` for a system"

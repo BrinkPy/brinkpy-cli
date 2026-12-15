@@ -19,12 +19,7 @@ Problem module:
 
 - `problems/MemberDesignDeadLive.py`
 
-Recorded result set:
-
-- `results/2026-11-04/22-34-41/Sorensen_8_1-90946.xlsx`
-- `results/2026-11-04/22-34-41/Sorensen_8_1-90946.json`
-- `results/2026-11-04/22-34-41/Sorensen_8_1-90946.py`
-- `results/2026-11-04/22-34-41/profile-90946.yaml`
+Recorded result set: `Member_Design_Dead_Live-90946` (.xlsx, .json, .py) and `profile-90946.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -84,13 +79,13 @@ In this example, the objective function is `DOF(d, D) = z`, so the solver seeks 
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Sorensen_8_1-90946.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Member_Design_Dead_Live-90946.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Sorensen 8.1` |
+| Problem | `Member Design Dead Live` |
 | Request ID | `1881bff564cd4a5797f61f8ed5790946` |
 | Run time | `00 min 00.15 sec` |
 

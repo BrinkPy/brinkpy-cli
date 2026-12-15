@@ -1,9 +1,9 @@
 ---
-title: "Analyze Example: AT610 (FORM Only)"
-description: "A worked first-order reliability method (FORM) example: the AT610 problem file, the brinkpy analyze run, and the reliability index and failure probability it reports."
+title: "Analyze Example: BeamPlasticMomentCorrelated (FORM Only)"
+description: "A worked first-order reliability method (FORM) example: the BeamPlasticMomentCorrelated problem file, the brinkpy analyze run, and the reliability index and failure probability it reports."
 ---
 
-# Analyze Example: AT610 (FORM Only)
+# Analyze Example: BeamPlasticMomentCorrelated (FORM Only)
 
 This page documents a basic `analyze` run without SORM or Monte Carlo.
 
@@ -17,14 +17,7 @@ Problem module:
 
 - `problems/BeamPlasticMomentCorrelated.py`
 
-Recorded result set:
-
-- `results/2026-11-04/22-29-07/AT610-58ff5.xlsx`
-- `results/2026-11-04/22-29-07/AT610-58ff5.json`
-- `results/2026-11-04/22-29-07/AT610-58ff5.py`
-- `results/2026-11-04/22-29-07/AT610-58ff5.pickle`
-- `results/2026-11-04/22-29-07/AT610-58ff5.pdf`
-- `results/2026-11-04/22-29-07/profile-58ff5.yaml`
+Recorded result set: `Beam_Plastic_Moment_Correlated-58ff5` (.xlsx, .json, .py, .pickle, .pdf) and `profile-58ff5.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -65,13 +58,13 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `AT610-58ff5.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#form).
+The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_Moment_Correlated-58ff5.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#form).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `AT610` |
+| Problem | `Beam Plastic Moment Correlated` |
 | Request ID | `59bf3ac3d4b7459c94862f4256758ff5` |
 | Run time | `00 min 00.05 sec` |
 
@@ -110,8 +103,8 @@ Brinkpy reports no note about active bounds because the problem does not define 
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-04/22-29-07/AT610-58ff5.pdf`.
+The PDF result file of this run is `Beam_Plastic_Moment_Correlated-58ff5.pdf`.
 
 ### Figure 1: Importance Factors
 
-![AT610 FORM importance factors](../images/at610-58ff5-01.png)
+![BeamPlasticMomentCorrelated FORM importance factors](../images/at610-58ff5-01.png)

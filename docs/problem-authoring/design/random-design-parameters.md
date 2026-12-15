@@ -45,12 +45,7 @@ Problem module:
 
 - `problems/Ji1.py`
 
-Recorded result set:
-
-- `results/2026-11-04/22-36-05/Ji_Example_1-8a722.xlsx`
-- `results/2026-11-04/22-36-05/Ji_Example_1-8a722.json`
-- `results/2026-11-04/22-36-05/Ji_Example_1-8a722.py`
-- `results/2026-11-04/22-36-05/profile-8a722.yaml`
+Recorded result set: `Ji_1-8a722` (.xlsx, .json, .py) and `profile-8a722.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -122,13 +117,13 @@ The objective function is `DOF(d, D) = Lambda`. `DesignProblem.cases` is not def
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Ji_Example_1-8a722.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Ji_1-8a722.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Ji Example 1` |
+| Problem | `Ji 1` |
 | Request ID | `ee92706d2ba4449f84f527b08b18a722` |
 | Run time | `00 min 00.11 sec` |
 

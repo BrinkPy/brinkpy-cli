@@ -31,12 +31,7 @@ Problem module:
 
 - `problems/FoundationSettlementDesign.py`
 
-Recorded result set:
-
-- `results/2026-11-04/22-33-27/Ang_and_Tang_6_24-bb301.xlsx`
-- `results/2026-11-04/22-33-27/Ang_and_Tang_6_24-bb301.json`
-- `results/2026-11-04/22-33-27/Ang_and_Tang_6_24-bb301.py`
-- `results/2026-11-04/22-33-27/profile-bb301.yaml`
+Recorded result set: `Foundation_Settlement_Design-bb301` (.xlsx, .json, .py) and `profile-bb301.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 

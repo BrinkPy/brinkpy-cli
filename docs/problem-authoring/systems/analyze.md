@@ -1,9 +1,9 @@
 ---
-title: "Systems Analyze Example: AU3 (FORM, SORM, and Monte Carlo)"
-description: "A worked example of a series system with three failure modes, the AU3 problem: component and system reliability from FORM and SORM, the correlation between components, and a Monte Carlo check, from one brinkpy analyze run."
+title: "Systems Analyze Example: RigidPlasticFrame (FORM, SORM, and Monte Carlo)"
+description: "A worked example of a series system with three failure modes, the RigidPlasticFrame problem: component and system reliability from FORM and SORM, the correlation between components, and a Monte Carlo check, from one brinkpy analyze run."
 ---
 
-# Systems Analyze Example: AU3 (FORM, SORM, and Monte Carlo)
+# Systems Analyze Example: RigidPlasticFrame (FORM, SORM, and Monte Carlo)
 
 This page documents an `analyze` run of a series system with SORM and Monte Carlo enabled (`-s -m`). The system has three failure modes, each defined by its own limit state function. For the keys of a system problem, see [Systems: Overview and Keys](index.md).
 
@@ -17,14 +17,7 @@ Problem module:
 
 - `problems/RigidPlasticFrame.py`
 
-Recorded result set:
-
-- `results/2026-12-14/12-43-10/AU3-52628.xlsx`
-- `results/2026-12-14/12-43-10/AU3-52628.json`
-- `results/2026-12-14/12-43-10/AU3-52628.py`
-- `results/2026-12-14/12-43-10/AU3-52628.pickle`
-- `results/2026-12-14/12-43-10/AU3-52628.pdf`
-- `results/2026-12-14/12-43-10/profile-52628.yaml`
+Recorded result set: `Rigid_Plastic_Frame-52628` (.xlsx, .json, .py, .pickle, .pdf) and `profile-52628.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -82,13 +75,13 @@ Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doe
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `AU3-52628.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_Frame-52628.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `AU3` |
+| Problem | `Rigid Plastic Frame` |
 | Request ID | `7bd608fecc7d466da4add88439f52628` |
 | Run time | `00 min 02.11 sec` |
 
@@ -169,24 +162,24 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/12-43-10/AU3-52628.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
+The PDF result file of this run is `Rigid_Plastic_Frame-52628.pdf`. It also has the SORM saddlepoint plot of each component and the Monte Carlo histogram of each variable, not shown here.
 
 ### Figure 1: Importance Factors of `mode1`
 
-![AU3 importance factors of mode1](../images/au3-52628-01-importance-mode1.png)
+![RigidPlasticFrame importance factors of mode1](../images/au3-52628-01-importance-mode1.png)
 
 ### Figure 2: Importance Factors of `mode2`
 
-![AU3 importance factors of mode2](../images/au3-52628-02-importance-mode2.png)
+![RigidPlasticFrame importance factors of mode2](../images/au3-52628-02-importance-mode2.png)
 
 ### Figure 3: Importance Factors of `mode3`
 
-![AU3 importance factors of mode3](../images/au3-52628-03-importance-mode3.png)
+![RigidPlasticFrame importance factors of mode3](../images/au3-52628-03-importance-mode3.png)
 
 Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
 
 ### Figure 4: Histogram of the System Limit State Function Values
 
-![AU3 system limit state function histogram](../images/au3-52628-04-lsf-histogram.png)
+![RigidPlasticFrame system limit state function histogram](../images/au3-52628-04-lsf-histogram.png)
 
 For a series system, the value at each Monte Carlo sample is the smallest of the three components' values. The blue bars (`g < 0`) are the failed samples, whatever mode failed.

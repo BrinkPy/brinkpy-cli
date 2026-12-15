@@ -23,10 +23,10 @@ Problem module:
 
 - `problems/CorrodedPipeBurst.py`
 
-Recorded result sets:
+Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design: `results/2026-11-14/22-29-27/Pipe_Corrosion-45372.xlsx`, `.json`, `.py`, and `profile-45372.yaml`
-- Monte Carlo: `results/2026-11-17/18-30-35/Pipe_Corrosion-a94bc.xlsx`, `.json`, `.py`, `.pickle`, `.pdf`, and `profile-a94bc.yaml`
+- Design: `Corroded_Pipe_Burst-45372` (.xlsx, .json, .py) and `profile-45372.yaml`
+- Monte Carlo: `Corroded_Pipe_Burst-a94bc` (.xlsx, .json, .py, .pickle, .pdf) and `profile-a94bc.yaml`
 
 Profile and run modes from the saved profiles:
 
@@ -151,13 +151,13 @@ Bhardwaj et al. ran several FORM analyses to find the value of `Xr` that gives t
 
 ## Design Results
 
-The tables below are transcribed from the `Results` worksheet in `Pipe_Corrosion-45372.xlsx`, with the two cases combined. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Burst-45372.xlsx`, with the two cases combined. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Pipe Corrosion` |
+| Problem | `Corroded Pipe Burst` |
 | Request ID | `b0b9efde143a4aca93ebfd1411f45372` |
 | Run time | `00 min 01.89 sec` |
 
@@ -222,13 +222,13 @@ See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables
 
 ## Monte Carlo Results
 
-The `analyze` run uses the top-level `StochasticVariables`, which hold the Low Grade data, and the value of `Xr` in `DeterministicVariables`, 1.0. The tables below are transcribed from the `Results` worksheet in `Pipe_Corrosion-a94bc.xlsx`.
+The `analyze` run uses the top-level `StochasticVariables`, which hold the Low Grade data, and the value of `Xr` in `DeterministicVariables`, 1.0. The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Burst-a94bc.xlsx`.
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Pipe Corrosion` |
+| Problem | `Corroded Pipe Burst` |
 | Request ID | `998481a2283f4488ac59c231dd8a94bc` |
 | Run time | `00 min 02.08 sec` |
 
@@ -260,7 +260,7 @@ The `analyze` run uses the top-level `StochasticVariables`, which hold the Low G
 5. Monte Carlo: 2.88% and 0.07% of samples violated the following constraints: 'ratios' (output 1) and 'ratios' (output 2) out of 9.00e+04 total samples. In total, 2.95% of the samples violated the constraints and were excluded from the Monte Carlo statistics.
 6. Monte Carlo: If a large fraction of samples were not finite, out of bounds or violated constraints, consider adjusting the statistical distributions of the variables, truncating them to finite lower (lb) and upper (ub) bounds, and reviewing any constraints on the variables to make sure they are valid.
 
-The PDF result file for this run is saved as `results/2026-11-17/18-30-35/Pipe_Corrosion-a94bc.pdf`.
+The PDF result file of this run is `Corroded_Pipe_Burst-a94bc.pdf`.
 
 ## Interpretation Snapshot
 

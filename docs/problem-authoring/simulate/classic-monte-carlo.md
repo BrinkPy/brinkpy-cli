@@ -1,9 +1,9 @@
 ---
-title: "Simulate Example: Chan2 (Classic Monte Carlo)"
-description: "A worked classic Monte Carlo example with the Chan2 problem: the brinkpy simulate run, the failure probability estimate, its coefficient of variation, and the plots."
+title: "Simulate Example: FootingBearingCapacity (Classic Monte Carlo)"
+description: "A worked classic Monte Carlo example with the FootingBearingCapacity problem: the brinkpy simulate run, the failure probability estimate, its coefficient of variation, and the plots."
 ---
 
-# Simulate Example: Chan2 (Classic Monte Carlo)
+# Simulate Example: FootingBearingCapacity (Classic Monte Carlo)
 
 This page documents a simulate run in plain Monte Carlo mode (without importance sampling).
 
@@ -16,14 +16,7 @@ Problem module:
 
 - `problems/FootingBearingCapacity.py`
 
-Recorded result set:
-
-- `results/2026-11-17/20-36-47/Chan2-04cd2.xlsx`
-- `results/2026-11-17/20-36-47/Chan2-04cd2.json`
-- `results/2026-11-17/20-36-47/Chan2-04cd2.py`
-- `results/2026-11-17/20-36-47/Chan2-04cd2.pickle`
-- `results/2026-11-17/20-36-47/Chan2-04cd2.pdf`
-- `results/2026-11-17/20-36-47/profile-04cd2.yaml`
+Recorded result set: `Footing_Bearing_Capacity-04cd2` (.xlsx, .json, .py, .pickle, .pdf) and `profile-04cd2.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -84,13 +77,13 @@ Because `LSFreturnsLandR: True`, Brinkpy generates a **Load and Resistance Histo
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Chan2-04cd2.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
+The tables below are transcribed from the `Results` worksheet in `Footing_Bearing_Capacity-04cd2.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Chan2` |
+| Problem | `Footing Bearing Capacity` |
 | Request ID | `134a2ed44d87475f8a545d2258a04cd2` |
 | Run time | `00 min 00.49 sec` |
 
@@ -148,34 +141,34 @@ The sampled statistics confirm the input distributions and correlation structure
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-17/20-36-47/Chan2-04cd2.pdf`.
+The PDF result file of this run is `Footing_Bearing_Capacity-04cd2.pdf`.
 
 ### Figure 1: Monte Carlo Histogram — `cp`
 
-![Chan2 Monte Carlo histogram for cp](../images/chan2-04cd2-01-cp-histogram.png)
+![FootingBearingCapacity Monte Carlo histogram for cp](../images/chan2-04cd2-01-cp-histogram.png)
 
 ### Figure 2: Monte Carlo Histogram — `fp`
 
-![Chan2 Monte Carlo histogram for fp](../images/chan2-04cd2-02-fp-histogram.png)
+![FootingBearingCapacity Monte Carlo histogram for fp](../images/chan2-04cd2-02-fp-histogram.png)
 
 ### Figure 3: Monte Carlo Histogram — `g`
 
-![Chan2 Monte Carlo histogram for g](../images/chan2-04cd2-03-g-histogram.png)
+![FootingBearingCapacity Monte Carlo histogram for g](../images/chan2-04cd2-03-g-histogram.png)
 
 ### Figure 4: Monte Carlo Histogram — `Ph`
 
-![Chan2 Monte Carlo histogram for Ph](../images/chan2-04cd2-04-Ph-histogram.png)
+![FootingBearingCapacity Monte Carlo histogram for Ph](../images/chan2-04cd2-04-Ph-histogram.png)
 
 ### Figure 5: Monte Carlo Histogram — `Pv`
 
-![Chan2 Monte Carlo histogram for Pv](../images/chan2-04cd2-05-Pv-histogram.png)
+![FootingBearingCapacity Monte Carlo histogram for Pv](../images/chan2-04cd2-05-Pv-histogram.png)
 
 ### Figure 6: Histogram of Limit State Function Values
 
-![Chan2 limit state function histogram](../images/chan2-04cd2-06-lsf-histogram.png)
+![FootingBearingCapacity limit state function histogram](../images/chan2-04cd2-06-lsf-histogram.png)
 
 ### Figure 7: Load and Resistance Histogram
 
 Generated because `LSFreturnsLandR: True` in the problem file.
 
-![Chan2 load and resistance histogram](../images/chan2-04cd2-07-load-resistance.png)
+![FootingBearingCapacity load and resistance histogram](../images/chan2-04cd2-07-load-resistance.png)

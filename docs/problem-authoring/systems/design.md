@@ -23,10 +23,10 @@ Problem module:
 
 - `problems/CantileverBeam.py`
 
-Recorded result sets:
+Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design: `results/2026-12-14/12-44-13/Cantilever_Beam-dde84.xlsx`, `.json`, `.py`, and `profile-dde84.yaml`
-- Monte Carlo at the optimal design: `results/2026-12-14/12-44-29/Cantilever_Beam-293be.xlsx`, `.json`, `.py`, `.pickle`, `.pdf`, and `profile-293be.yaml`
+- Design: `Cantilever_Beam-dde84` (.xlsx, .json, .py) and `profile-dde84.yaml`
+- Monte Carlo at the optimal design: `Cantilever_Beam-293be` (.xlsx, .json, .py, .pickle, .pdf) and `profile-293be.yaml`
 
 Profile and run modes from the saved profiles:
 
