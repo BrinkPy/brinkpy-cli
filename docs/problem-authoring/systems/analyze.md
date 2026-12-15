@@ -73,6 +73,11 @@ def mode3(X, D):
 
 Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doesn't use `T3` and `T7`, and `mode3` doesn't use `T1`, `T5`, and `T6`. The `SystemProblem` key of the file is shown in [A Separate Function for Each Component](index.md#a-separate-function-for-each-component).
 
+!!! note "Comparison with the paper"
+    Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), and give its exact probability of failure as 2.0 × 10⁻². Brinkpy's SORM gives 0.0203, and Monte Carlo 0.0190 with `cv = 0.044`, both in agreement with it. FORM alone gives 0.0176, 12% low, mainly because the limit state surface of `mode1` curves toward the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
+
+    **Source of the frame:** Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W., "On efficient computational schemes to calculate structural failure probabilities," *Probabilistic Engineering Mechanics*, vol. 4, no. 1, 1989, pp. 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
+
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_Frame-52628.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).

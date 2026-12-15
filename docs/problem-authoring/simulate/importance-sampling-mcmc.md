@@ -86,6 +86,10 @@ The problem also defines the `ISplot` key, which turns on the importance samplin
 },
 ```
 
+!!! note "Comparison with the exact solution"
+    The parts of the failure region overlap only with probabilities below 10⁻¹¹, so the exact probability of failure is the sum of the four components' probabilities. `g3` and `g4` are linear, each with a probability of failure of Φ(−3.5) = 2.326 × 10⁻⁴. For `g1` and `g2`, numerical integration over the rotated variables (X1 + X2)/√2 and (X1 − X2)/√2 gives 8.788 × 10⁻⁴ each. The total is 2.2228 × 10⁻³.
+    The MCMC importance sampling estimate below, 2.245 × 10⁻³, is 1% higher, about 0.4 times its standard error.
+
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Dai_1-24dbb.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
@@ -142,7 +146,7 @@ For what each column means and how to use it, see [MCMC Diagnostics](../results-
 
 ## Interpretation Snapshot
 
-- The probability of failure is `pf ≈ 2.25 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0228` is well below `max_cv = 0.05`. The exact value, from numerical integration, is `2.22 × 10⁻³`, 1% lower, about 0.4 times the standard error (`cv` × `pf`).
+- The probability of failure is `pf ≈ 2.25 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0228` is well below `max_cv = 0.05`. The estimate is within 0.4 standard errors (`cv` × `pf`) of the exact value, 2.2228 × 10⁻³ (see the comparison under [Problem File Used](#problem-file-used)).
 - **Figure 5** shows where each chain went. Every part of the failure region has at least one chain: chain 5 in the upper-right curved part, chains 0 and 6 in the lower-left curved part, chains 2 and 4 in the upper-left band, and chains 1, 3, and 7 in the lower-right band.
 - `r_hat = 1.532` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 14. Both come from the two distances: the chains in the curved parts stay near 3, and those in the bands near 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 0, 5, and 6 hold all the low ranks and the other chains all the high ranks.
 - Each chain mixes well within its part: its trace moves around a stable level without trends, and its autocorrelation decays quickly (**Figure 4**). Longer chains would not lower `r_hat`, because the chains would still sample different parts.
