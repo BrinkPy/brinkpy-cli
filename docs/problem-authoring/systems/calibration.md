@@ -38,12 +38,7 @@ Problem module:
 
 - `problems/CantileverBeamCalibration.py`
 
-Recorded result set:
-
-- `results/2026-12-14/15-04-20/Cantilever_Beam_Calibration-f3d6b.xlsx`
-- `results/2026-12-14/15-04-20/Cantilever_Beam_Calibration-f3d6b.json`
-- `results/2026-12-14/15-04-20/Cantilever_Beam_Calibration-f3d6b.py`
-- `results/2026-12-14/15-04-20/profile-f3d6b.yaml`
+Recorded result set: `Cantilever_Beam_Calibration-f3d6b` (.xlsx, .json, .py) and `profile-f3d6b.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -216,7 +211,7 @@ def g1(X, D):
 },
 ```
 
-Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact β_c solves 1 − Φ₂(β_c, β_c; 0.3922) = 0.001, where Φ₂ is the bivariate standard normal distribution. The run (`results/2026-12-14/15-04-32/Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
+Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact β_c solves 1 − Φ₂(β_c, β_c; 0.3922) = 0.001, where Φ₂ is the bivariate standard normal distribution. The run (`Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
 
 | Value | Brinkpy | Exact |
 |---|---:|---:|

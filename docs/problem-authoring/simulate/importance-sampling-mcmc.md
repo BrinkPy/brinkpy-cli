@@ -5,7 +5,7 @@ description: "Importance sampling with a proposal built by Markov chain Monte Ca
 
 # Simulate Example: Dai 1 (MCMC Importance Sampling)
 
-This page documents a simulate run with importance sampling (`-i`) where the proposal distribution is built with Markov chain Monte Carlo (MCMC). The failure region of this problem has four separate parts, which shows how to read the MCMC diagnostics when the chains sample different parts. A short section at the end runs the `AU2` problem from the [Importance Sampling](importance-sampling.md) example, whose failure region has parts at the same distance from the origin.
+This page documents a simulate run with importance sampling (`-i`) where the proposal distribution is built with Markov chain Monte Carlo (MCMC). The failure region of this problem has four separate parts, which shows how to read the MCMC diagnostics when the chains sample different parts. A short section at the end runs the `AuBeck2` problem from the [Importance Sampling](importance-sampling.md) example, whose failure region has parts at the same distance from the origin.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
@@ -16,14 +16,7 @@ Problem module:
 
 - `problems/Dai1.py`
 
-Recorded result set:
-
-- `results/2026-12-14/15-26-35/Dai_1-24dbb.xlsx`
-- `results/2026-12-14/15-26-35/Dai_1-24dbb.json`
-- `results/2026-12-14/15-26-35/Dai_1-24dbb.py`
-- `results/2026-12-14/15-26-35/Dai_1-24dbb.pickle`
-- `results/2026-12-14/15-26-35/Dai_1-24dbb.pdf`
-- `results/2026-12-14/15-26-35/profile-24dbb.yaml`
+Recorded result set: `Dai_1-24dbb` (.xlsx, .json, .py, .pickle, .pdf) and `profile-24dbb.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -158,7 +151,7 @@ For what each column means and how to use it, see [MCMC Diagnostics](../results-
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/15-26-35/Dai_1-24dbb.pdf`.
+The PDF result file of this run is `Dai_1-24dbb.pdf`.
 
 ### Figures 1 to 3: Trace of Sample Norms in u-space
 
@@ -212,9 +205,9 @@ The same as Figure 7, in the original variable space.
 
 ![Dai 1 MCMC limit state function histogram with IS](../images/dai1-24dbb-11-lsf-histogram.png)
 
-## Second Problem: AU2 (Parts at the Same Distance)
+## Second Problem: AuBeck2 (Parts at the Same Distance)
 
-This section runs a different problem, `AU2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. AU2 shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`results/2026-12-14/15-26-56/AU2-4fdb0.xlsx`) gave:
+This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. `AuBeck2` shows the opposite case: its failure region has three parts, all about 5 from the origin (**Figure 12**). A run with the same `mcmc` profile (`Au_and_Beck_2-4fdb0.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
@@ -227,10 +220,10 @@ This section runs a different problem, `AU2` (`problems/AuBeck2.py`), the series
 !!! note "Comparison with the paper"
     Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **Figure 12**.
 
-    Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.681e−7`, is 3.3% lower, about 2.4 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same profile (`results/2026-12-14/15-27-14/AU2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, within 0.8% of the integrated value and the published one.
+    Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.681e−7`, is 3.3% lower, about 2.4 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same profile (`Au_and_Beck_2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, within 0.8% of the integrated value and the published one.
 
     **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
-### Figure 12: AU2 MCMC Samples by Chain (u-space)
+### Figure 12: AuBeck2 MCMC Samples by Chain (u-space)
 
-![AU2 MCMC samples by chain u-space](../images/au2-4fdb0-01-mcmc-chains-u-space.png)
+![AuBeck2 MCMC samples by chain u-space](../images/au2-4fdb0-01-mcmc-chains-u-space.png)

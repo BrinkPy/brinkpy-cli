@@ -1,9 +1,9 @@
 ---
-title: "Plot Example: AT68 (Reliability-Based Failure Assessment Diagram)"
+title: "Plot Example: BeamPlasticMoment (Reliability-Based Failure Assessment Diagram)"
 description: "How to plot a reliability-based failure assessment diagram (RFAD), which shows how the reliability changes with the parameters of two stochastic variables."
 ---
 
-# Plot Example: AT68 (Reliability-Based Failure Assessment Diagram)
+# Plot Example: BeamPlasticMoment (Reliability-Based Failure Assessment Diagram)
 
 This page shows how to plot a reliability-based failure assessment diagram (RFAD) and how to read it. An RFAD shows how the reliability changes when the parameters of two stochastic variables change, for example the mean load and the mean resistance. Brinkpy has no separate plotting command, so the plots come from an `analyze` run with the `--plot-rfad` (`-r`) flag. This page covers only the plots. For the reliability results of an `analyze` run, see [FORM Only](../analyze/form-only.md). For a system problem with several components, see [Systems Plot Examples](../systems/plots.md).
 
@@ -23,19 +23,14 @@ Problem module:
 
 - `problems/BeamPlasticMoment.py`
 
-Recorded result set:
-
-- `results/2026-11-03/19-00-27/AT68-ecb10.xlsx`
-- `results/2026-11-03/19-00-27/AT68-ecb10.json`
-- `results/2026-11-03/19-00-27/AT68-ecb10.py`
-- `results/2026-11-03/19-00-27/AT68-ecb10.pickle`
-- `results/2026-11-03/19-00-27/AT68-ecb10.pdf`
-- `results/2026-11-03/19-00-27/profile-ecb10.yaml`
+Recorded result set: `Beam_Plastic_Moment-32837` (.xlsx, .json, .py, .pickle, .pdf) and `profile-32837.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
 - Profile used: `default`
 - `run_type: analyze`
+- `plot_pdfs: true`
+- `plot_lsf: true`
 - `plot_rfad: true`
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
@@ -43,8 +38,10 @@ For results-folder and filename conventions, see [CLI Result Files](../../cli/re
 Equivalent command:
 
 ```bash
-brinkpy analyze -r
+brinkpy analyze -p -l -r
 ```
+
+This run made the plots of all three plot pages at once: the probability density functions (`-p`), the limit state function (`-l`), and the failure assessment diagram (`-r`). Each flag alone makes only its own plots.
 
 ## Problem File Used
 
@@ -76,7 +73,7 @@ Brinkpy varies the mean of `Y` from 10 to 70 and the mean of `M` from 500 to 150
 
     Changing one parameter at a time shows its effect on the reliability by itself. To study another parameter, set `x_param` or `y_param` to `"std"` (the standard deviation), `"param1"`, or `"param2"` (the distribution parameters listed in [Supported Statistical Distributions](../index.md#supported-statistical-distributions)).
 
-With the default profile, the grid has 30 × 29 = 870 points, so this run made 870 FORM analyses. The run took about 5.4 seconds.
+With the default profile, the grid has 30 × 29 = 870 points, so this run made 870 FORM analyses. The whole run, which also made the probability density function and limit state function plots, took 29.6 seconds.
 
 ## How to Read the Plots
 
@@ -86,29 +83,29 @@ With the default profile, the grid has 30 × 29 = 870 points, so this run made 8
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-03/19-00-27/AT68-ecb10.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The RFAD plots follow as Figures 2 to 6.
+The PDF result file of this run is `Beam_Plastic_Moment-32837.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density function plots follow as Figures 2 to 4 and the limit state function plots as Figures 5 and 6 (see [Probability Density Functions](probability-density-functions.md) and [Limit State Function](limit-state-function.md)), then the RFAD plots as Figures 7 to 11.
 
-### Figure 2: Probability of Failure
+### Figure 7: Probability of Failure
 
-![AT68 RFAD probability of failure](../images/at68-ecb10-02-rfad-pf.png)
+![BeamPlasticMoment RFAD probability of failure](../images/beam-plastic-moment-32837-07-rfad-pf.png)
 
 The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf = 0.0031`. Because most of the surface is nearly flat at zero, the reliability index in Figure 3 is easier to read.
 
-### Figure 3: Reliability Index
+### Figure 8: Reliability Index
 
-![AT68 RFAD reliability index](../images/at68-ecb10-03-rfad-beta.png)
+![BeamPlasticMoment RFAD reliability index](../images/beam-plastic-moment-32837-08-rfad-beta.png)
 
 The FORM reliability index over the grid, from −2.4 to 5.6. Brinkpy titles this figure "Safety Index". At the base point, `β = 2.742`. A negative `β` means that the mean point is already in the failure region, so the probability of failure is larger than 0.5.
 
 The contour lines are lines of constant `β`, drawn at whole numbers. They answer design questions directly. For example, along `μ(M) = 1000` the `β = 3` contour crosses at a mean resistance of about 2130, that is, `μ(Y) ≈ 42.7`. To reach `β = 3` with a mean load of 1000, the mean of `Y` must be about 42.7 instead of 40.
 
-### Figures 4 to 6: Alpha Values
+### Figures 9 to 11: Alpha Values
 
-![AT68 RFAD alpha of Y](../images/at68-ecb10-04-rfad-alpha-Y.png)
+![BeamPlasticMoment RFAD alpha of Y](../images/beam-plastic-moment-32837-09-rfad-alpha-Y.png)
 
-![AT68 RFAD alpha of Z](../images/at68-ecb10-05-rfad-alpha-Z.png)
+![BeamPlasticMoment RFAD alpha of Z](../images/beam-plastic-moment-32837-10-rfad-alpha-Z.png)
 
-![AT68 RFAD alpha of M](../images/at68-ecb10-06-rfad-alpha-M.png)
+![BeamPlasticMoment RFAD alpha of M](../images/beam-plastic-moment-32837-11-rfad-alpha-M.png)
 
 One figure per stochastic variable shows its alpha value, the component of the unit vector from the origin to the failure point in standard normal space. With the default `alpha_direction: outward`, the resistance variables `Y` and `Z` have negative alpha values and the load `M` has positive values. At the base point, `α(Y) = −0.43`, `α(Z) = −0.17`, and `α(M) = 0.89`, the same values as in the importance factors plot. At every grid point, the squares of the alpha values add up to 1.
 
@@ -139,8 +136,8 @@ rfad_plot_options:
 | Option | What to change it for |
 |---|---|
 | `n_x_points`, `n_y_points` | A finer or coarser grid. Brinkpy runs one FORM analysis per grid point (`n_x_points × n_y_points`), so the run time grows with the number of points. |
-| `plot_beta` | Skip the reliability index plot (Figure 3) with `false`. |
-| `plot_alphas` | Skip the alpha plots (Figures 4 to 6) with `false`. |
+| `plot_beta` | Skip the reliability index plot (Figure 8) with `false`. |
+| `plot_alphas` | Skip the alpha plots (Figures 9 to 11) with `false`. |
 | `plot_base_point` | Hide the base point with `false`. |
 | `with_labels` | Hide the `BP` label with `false`. |
 | `ignore_axis_funcs` | Plot the swept parameters directly with `true`, ignoring `x_func` and `y_func`. In this example the x axis would show `μ(Y)` instead of `μ(Y) * μ(Z)`. |

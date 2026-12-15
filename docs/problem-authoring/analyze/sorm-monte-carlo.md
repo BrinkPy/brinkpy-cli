@@ -1,9 +1,9 @@
 ---
-title: "Analyze Example: Chan3 (SORM and Monte Carlo)"
-description: "A worked example with the Chan3 problem that compares the FORM, SORM, and Monte Carlo estimates of the failure probability from one brinkpy analyze run."
+title: "Analyze Example: PileAxialCapacity (SORM and Monte Carlo)"
+description: "A worked example with the PileAxialCapacity problem that compares the FORM, SORM, and Monte Carlo estimates of the failure probability from one brinkpy analyze run."
 ---
 
-# Analyze Example: Chan3 (SORM + Monte Carlo)
+# Analyze Example: PileAxialCapacity (SORM + Monte Carlo)
 
 This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s -m`).
 
@@ -16,14 +16,7 @@ Problem module:
 
 - `problems/PileAxialCapacity.py`
 
-Recorded result set:
-
-- `results/2026-12-14/15-30-06/Chan3-cbd0a.xlsx`
-- `results/2026-12-14/15-30-06/Chan3-cbd0a.json`
-- `results/2026-12-14/15-30-06/Chan3-cbd0a.py`
-- `results/2026-12-14/15-30-06/Chan3-cbd0a.pickle`
-- `results/2026-12-14/15-30-06/Chan3-cbd0a.pdf`
-- `results/2026-12-14/15-30-06/profile-cbd0a.yaml`
+Recorded result set: `Pile_Axial_Capacity-cbd0a` (.xlsx, .json, .py, .pickle, .pdf) and `profile-cbd0a.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -66,13 +59,13 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Chan3-cbd0a.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Capacity-cbd0a.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Chan3` |
+| Problem | `Pile Axial Capacity` |
 | Request ID | `4abce10688cd40c98ac09e87dafcbd0a` |
 | Run time | `00 min 01.05 sec` |
 
@@ -125,32 +118,32 @@ The tables below are transcribed from the `Results` worksheet in `Chan3-cbd0a.xl
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/15-30-06/Chan3-cbd0a.pdf`.
+The PDF result file of this run is `Pile_Axial_Capacity-cbd0a.pdf`.
 
 ### Figure 1: SORM SOSPA Cumulant Generating Function and Derivatives
 
-![Chan3 SORM SOSPA cumulant generating function and derivatives](../images/chan3-cbd0a-01.png)
+![PileAxialCapacity SORM SOSPA cumulant generating function and derivatives](../images/chan3-cbd0a-01.png)
 
 ### Figure 2: Importance Factors
 
-![Chan3 importance factors](../images/chan3-cbd0a-02.png)
+![PileAxialCapacity importance factors](../images/chan3-cbd0a-02.png)
 
 ### Figure 3: Monte Carlo Histogram - Qv (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for Qv](../images/chan3-cbd0a-03.png)
+![PileAxialCapacity Monte Carlo histogram for Qv](../images/chan3-cbd0a-03.png)
 
 ### Figure 4: Monte Carlo Histogram - cp (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for cp](../images/chan3-cbd0a-04.png)
+![PileAxialCapacity Monte Carlo histogram for cp](../images/chan3-cbd0a-04.png)
 
 ### Figure 5: Monte Carlo Histogram - cs (Beta Distribution)
 
-![Chan3 Monte Carlo histogram for cs](../images/chan3-cbd0a-05.png)
+![PileAxialCapacity Monte Carlo histogram for cs](../images/chan3-cbd0a-05.png)
 
 ### Figure 6: Histogram of Limit State Function Values
 
-![Chan3 limit state function histogram](../images/chan3-cbd0a-06.png)
+![PileAxialCapacity limit state function histogram](../images/chan3-cbd0a-06.png)
 
 ### Figure 7: Load and Resistance Histogram
 
-![Chan3 load and resistance histogram](../images/chan3-cbd0a-07.png)
+![PileAxialCapacity load and resistance histogram](../images/chan3-cbd0a-07.png)

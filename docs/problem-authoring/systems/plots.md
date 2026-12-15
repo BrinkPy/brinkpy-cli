@@ -34,14 +34,9 @@ Problem module:
 
 - `problems/Dai1.py`
 
-Recorded result set:
+Recorded result set: `Dai_1-fb291` (.xlsx, .json, .py, .pickle, .pdf) and `profile-fb291.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-- `results/2026-12-14/15-13-16/Dai_1-fb291.xlsx`
-- `results/2026-12-14/15-13-16/Dai_1-fb291.json`
-- `results/2026-12-14/15-13-16/Dai_1-fb291.py`
-- `results/2026-12-14/15-13-16/Dai_1-fb291.pickle`
-- `results/2026-12-14/15-13-16/Dai_1-fb291.pdf`
-- `results/2026-12-14/15-13-16/profile-fb291.yaml`
+For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
 Profile and run mode from saved profile:
 
@@ -74,7 +69,7 @@ The problem has only these two variables, so the plot shows the whole system lim
 
 ### Figure 5: System Limit State Function in x-space
 
-The PDF result file for this run is saved as `results/2026-12-14/15-13-16/Dai_1-fb291.pdf`. It starts with the importance factors of the four components as Figures 1 to 4, followed by the two limit state function plots shown here.
+The PDF result file of this run is `Dai_1-fb291.pdf`. It starts with the importance factors of the four components as Figures 1 to 4, followed by the two limit state function plots shown here.
 
 ![Dai 1 system limit state function in x-space](../images/dai1-fb291-01-lsf-x-space.png)
 
@@ -98,14 +93,7 @@ Problem module:
 
 - `problems/CantileverBeamCalibration.py`
 
-Recorded result set:
-
-- `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.xlsx`
-- `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.json`
-- `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.py`
-- `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.pickle`
-- `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.pdf`
-- `results/2026-12-14/15-17-07/profile-77c03.yaml`
+Recorded result set: `Cantilever_Beam_Calibration-77c03` (.xlsx, .json, .py, .pickle, .pdf) and `profile-77c03.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -146,7 +134,7 @@ The notes include `RFADplot: Alpha plots are not available for system problems, 
 
 ### Figure 3: Probability of Failure of the System
 
-The PDF result file for this run is saved as `results/2026-12-14/15-17-07/Cantilever_Beam_Calibration-77c03.pdf`. It starts with the importance factors of the two components as Figures 1 and 2, followed by the two RFAD plots shown here.
+The PDF result file of this run is `Cantilever_Beam_Calibration-77c03.pdf`. It starts with the importance factors of the two components as Figures 1 and 2, followed by the two RFAD plots shown here.
 
 ![Cantilever beam RFAD probability of failure of the system](../images/cantilever-calibration-77c03-01-rfad-pf.png)
 

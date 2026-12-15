@@ -27,10 +27,10 @@ Problem module:
 
 - `problems/ShortColumn.py`
 
-Recorded result sets:
+Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design as defined by Kuschel and Rackwitz (1997): `results/2026-12-14/12-14-43/Short_Column-ee927.xlsx`, `.json`, `.py`, and `profile-ee927.yaml`
-- Design with the aspect ratio constraint: `results/2026-12-14/12-15-08/Short_Column-1a992.xlsx`, `.json`, `.py`, and `profile-1a992.yaml`
+- Design as defined by Kuschel and Rackwitz (1997): `Short_Column-ee927` (.xlsx, .json, .py) and `profile-ee927.yaml`
+- Design with the aspect ratio constraint: `Short_Column-1a992` (.xlsx, .json, .py) and `profile-1a992.yaml`
 
 Profile and run mode from the saved profiles:
 

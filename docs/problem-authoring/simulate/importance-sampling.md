@@ -1,9 +1,9 @@
 ---
-title: "Simulate Example: AU2 (Importance Sampling)"
-description: "A worked importance sampling example with the AU2 problem: a brinkpy simulate run that estimates a small failure probability around the design point."
+title: "Simulate Example: AuBeck2 (Importance Sampling)"
+description: "A worked importance sampling example with the AuBeck2 problem: a brinkpy simulate run that estimates a small failure probability around the design point."
 ---
 
-# Simulate Example: AU2 (Importance Sampling)
+# Simulate Example: AuBeck2 (Importance Sampling)
 
 This page documents a simulate run with importance sampling enabled (`-i`).
 
@@ -16,14 +16,7 @@ Problem module:
 
 - `problems/AuBeck2.py`
 
-Recorded result set:
-
-- `results/2026-12-14/15-22-23/AU2-5dbd7.xlsx`
-- `results/2026-12-14/15-22-23/AU2-5dbd7.json`
-- `results/2026-12-14/15-22-23/AU2-5dbd7.py`
-- `results/2026-12-14/15-22-23/AU2-5dbd7.pickle`
-- `results/2026-12-14/15-22-23/AU2-5dbd7.pdf`
-- `results/2026-12-14/15-22-23/profile-5dbd7.yaml`
+Recorded result set: `Au_and_Beck_2-5dbd7` (.xlsx, .json, .py, .pickle, .pdf) and `profile-5dbd7.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -43,7 +36,7 @@ brinkpy simulate -i
 The `-i` flag enables **importance sampling (IS)**, which drastically reduces the number of samples needed to estimate very small failure probabilities by concentrating samples near the failure region.
 
 !!! tip "Other proposal methods"
-    This example uses the default proposal method, kernel density estimation (KDE). For a Markov chain Monte Carlo (MCMC) proposal distribution, see [MCMC Importance Sampling](importance-sampling-mcmc.md), which also runs this problem in a [short section](importance-sampling-mcmc.md#second-problem-au2-parts-at-the-same-distance).
+    This example uses the default proposal method, kernel density estimation (KDE). For a Markov chain Monte Carlo (MCMC) proposal distribution, see [MCMC Importance Sampling](importance-sampling-mcmc.md), which also runs this problem in a [short section](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance).
 
 ## Profile Customization
 
@@ -83,17 +76,17 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 ```
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) build the importance sampling proposal with Markov chain Monte Carlo (MCMC). Brinkpy's estimate differs from the published one for a known reason. See [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-au2-parts-at-the-same-distance) for the comparison.
+    Au and Beck (1999) build the importance sampling proposal with Markov chain Monte Carlo (MCMC). Brinkpy's estimate differs from the published one for a known reason. See [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) for the comparison.
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `AU2-5dbd7.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
+The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-5dbd7.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `AU2` |
+| Problem | `Au and Beck 2` |
 | Request ID | `19d1bef4c6dc4a48863bd7d5e0c5dbd7` |
 | Run time | `00 min 02.42 sec` |
 
@@ -138,36 +131,36 @@ The tables below are transcribed from the `Results` worksheet in `AU2-5dbd7.xlsx
 ## Interpretation Snapshot
 
 - The probability of failure is very small (`pf ≈ 8.92 × 10⁻⁷`, `beta ≈ 4.78`), so plain Monte Carlo is impractical: it would need on the order of 10⁸ samples for a coefficient of variation of 0.05. Importance sampling reaches `cv = 0.0326`, below `max_cv = 0.05`, with 6,000 weighted samples.
-- Integrating the probability of failure numerically gives `8.98 × 10⁻⁷` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-au2-parts-at-the-same-distance)). The estimate is 0.7% lower, about 0.2 times its standard error (`cv` × `pf`).
+- Integrating the probability of failure numerically gives `8.98 × 10⁻⁷` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The estimate is 0.7% lower, about 0.2 times its standard error (`cv` × `pf`).
 - Building the proposal distribution took 110,000 calls to the limit state function, to find failed samples and fit the KDE to them before the weighted sampling began.
-- The failure region has three parts (**Figure 1**): the arc of `g1` along the top, the upper-right part of `g2`, and the lower-left part of `g2`, where both variables are negative. The KDE proposal covers all three. The `mpp_normal` method, centered on one design point per component, misses the lower-left part (see the [Systems Simulate Example](../systems/simulate.md#second-problem-au2-a-component-with-two-design-points)).
+- The failure region has three parts (**Figure 1**): the arc of `g1` along the top, the upper-right part of `g2`, and the lower-left part of `g2`, where both variables are negative. The KDE proposal covers all three. The `mpp_normal` method, centered on one design point per component, misses the lower-left part (see the [Systems Simulate Example](../systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points)).
 - The variable statistics (`T1` mean ≈ −0.36, `T2` mean ≈ 2.30) describe the proposal samples, which are shifted toward the failure region. This is expected.
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-12-14/15-22-23/AU2-5dbd7.pdf`.
+The PDF result file of this run is `Au_and_Beck_2-5dbd7.pdf`.
 
 ### Figure 1: IS Proposal Diagnostics (u-space)
 
 The samples in the failure region that the KDE proposal distribution was fitted to, in standard normal space, colored by the proposal density. The red curve is the limit state surface, and the dash-dot curves are contours of the standard normal probability density.
 
-![AU2 IS proposal diagnostics u-space](../images/au2-5dbd7-01-is-proposal-u-space.png)
+![AuBeck2 IS proposal diagnostics u-space](../images/au2-5dbd7-01-is-proposal-u-space.png)
 
 ### Figure 2: IS Proposal Diagnostics (x-space)
 
 The same samples in the original variable space (`T1`, `T2`).
 
-![AU2 IS proposal diagnostics x-space](../images/au2-5dbd7-02-is-proposal-x-space.png)
+![AuBeck2 IS proposal diagnostics x-space](../images/au2-5dbd7-02-is-proposal-x-space.png)
 
 ### Figure 3: IS Histogram — `T1`
 
-![AU2 IS histogram for T1](../images/au2-5dbd7-03-T1-histogram.png)
+![AuBeck2 IS histogram for T1](../images/au2-5dbd7-03-T1-histogram.png)
 
 ### Figure 4: IS Histogram — `T2`
 
-![AU2 IS histogram for T2](../images/au2-5dbd7-04-T2-histogram.png)
+![AuBeck2 IS histogram for T2](../images/au2-5dbd7-04-T2-histogram.png)
 
 ### Figure 5: Limit State Function Histogram (Importance Sampling)
 
-![AU2 limit state function histogram with IS](../images/au2-5dbd7-05-lsf-histogram.png)
+![AuBeck2 limit state function histogram with IS](../images/au2-5dbd7-05-lsf-histogram.png)
 

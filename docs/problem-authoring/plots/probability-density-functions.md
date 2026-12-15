@@ -1,9 +1,9 @@
 ---
-title: "Plot Example: AT68 (Probability Density Functions)"
+title: "Plot Example: BeamPlasticMoment (Probability Density Functions)"
 description: "How to plot the probability density function of each stochastic variable with the --plot-pdfs flag of brinkpy analyze or simulate, and how to read the plots."
 ---
 
-# Plot Example: AT68 (Probability Density Functions)
+# Plot Example: BeamPlasticMoment (Probability Density Functions)
 
 This page shows how to plot the probability density function of each stochastic variable and how to read the plots. Brinkpy has no separate plotting command, so the plots come from an `analyze` or `simulate` run with the `--plot-pdfs` (`-p`) flag. This page covers only the plots. For the reliability results of an `analyze` run, see [FORM Only](../analyze/form-only.md).
 
@@ -29,28 +29,25 @@ Problem module:
 
 - `problems/BeamPlasticMoment.py`
 
-Recorded result set:
-
-- `results/2026-11-03/18-10-59/AT68-0c097.xlsx`
-- `results/2026-11-03/18-10-59/AT68-0c097.json`
-- `results/2026-11-03/18-10-59/AT68-0c097.py`
-- `results/2026-11-03/18-10-59/AT68-0c097.pickle`
-- `results/2026-11-03/18-10-59/AT68-0c097.pdf`
-- `results/2026-11-03/18-10-59/profile-0c097.yaml`
+Recorded result set: `Beam_Plastic_Moment-32837` (.xlsx, .json, .py, .pickle, .pdf) and `profile-32837.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
 - Profile used: `default`
 - `run_type: analyze`
 - `plot_pdfs: true`
+- `plot_lsf: true`
+- `plot_rfad: true`
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
 Equivalent command:
 
 ```bash
-brinkpy analyze -p
+brinkpy analyze -p -l -r
 ```
+
+This run made the plots of all three plot pages at once: the probability density functions (`-p`), the limit state function (`-l`), and the failure assessment diagram (`-r`). Each flag alone makes only its own plots.
 
 ## Profile Customization
 
@@ -87,23 +84,23 @@ The plots show each variable on its own. When variables are correlated, the plot
 
 ## Generated Figures
 
-The PDF result file for this run is saved as `results/2026-11-03/18-10-59/AT68-0c097.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density functions follow as Figures 2 to 4.
+The PDF result file of this run is `Beam_Plastic_Moment-32837.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density functions follow as Figures 2 to 4, then the limit state function and failure assessment diagram plots as Figures 5 to 11 (see [Limit State Function](limit-state-function.md) and [Failure Assessment Diagram](rfad.md)).
 
 ### Figure 2: `Y` (Lognormal)
 
-![AT68 probability density function of Y](../images/at68-0c097-02-Y-pdf.png)
+![BeamPlasticMoment probability density function of Y](../images/beam-plastic-moment-32837-02-Y-pdf.png)
 
 The subtitle values follow from the mean and coefficient of variation of `Y`: `σ = √ln(1 + 0.125²) = 0.1245` and `μ = ln(40) − σ²/2 = 3.681`. `Y` is part of the resistance, so failure lies toward small values and the lower tail is shaded. The failure point is `Y = 34.30`, and the shaded area is about 0.12.
 
 ### Figure 3: `Z` (Lognormal)
 
-![AT68 probability density function of Z](../images/at68-0c097-03-Z-pdf.png)
+![BeamPlasticMoment probability density function of Z](../images/beam-plastic-moment-32837-03-Z-pdf.png)
 
 `Z` is also part of the resistance, so the lower tail is shaded. The failure point `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the failure point value of the variable is not unusual.
 
 ### Figure 4: `M` (Gumbel Maximum)
 
-![AT68 probability density function of M](../images/at68-0c097-04-M-pdf.png)
+![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-32837-04-M-pdf.png)
 
 `M` is the load, so failure lies toward large values and the upper tail is shaded. The failure point `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
 
@@ -120,9 +117,9 @@ When a run also includes Monte Carlo simulation, Brinkpy draws a histogram of th
 brinkpy analyze -m -p
 ```
 
-The result set for this run is in `results/2026-11-17/22-17-53/`, with files named `AT68-efa18`. The probability density function plots are again Figures 2 to 4, now with the histograms:
+The files of this run are named `Beam_Plastic_Moment-efa18`. The probability density function plots are again Figures 2 to 4, now with the histograms:
 
-![AT68 probability density function of Y with the Monte Carlo histogram](../images/at68-efa18-02-Y-pdf-mc.png)
+![BeamPlasticMoment probability density function of Y with the Monte Carlo histogram](../images/at68-efa18-02-Y-pdf-mc.png)
 
 The histogram (blue) shows the 180,000 samples of `Y` from three Monte Carlo cycles of 60,000 samples, the number the FORM probability of failure calls for (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). It follows the black curve closely, which confirms that the samples come from the distribution defined in the problem file. With fewer samples the histogram is rougher, but it should still follow the curve. The figures for `Z` and `M` look the same.
 
