@@ -1,5 +1,5 @@
 ---
-description: "Recommended textbooks and references on structural reliability, the first-order and second-order reliability methods, and probabilistic analysis."
+description: "Recommended textbooks and references on reliability analysis, the first-order and second-order reliability methods, and probabilistic analysis."
 ---
 
 # Recommended Texts and References

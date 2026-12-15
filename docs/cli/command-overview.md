@@ -31,7 +31,7 @@ Run design workflows for both inverse reliability calibration and reliability-ba
 
 Supports two modes:
 
-- Code calibration via Inverse FORM or Inverse SORM when no objective function is present
+- Partial factor calibration via Inverse FORM or Inverse SORM when no objective function is present
 - Reliability-based design optimization when an objective function is defined to minimize cost, weight, or another performance metric while meeting reliability constraints
 
 The problem file must include a `DesignProblem` section. See [Packaged Examples](../examples.md#available-examples) for examples that support `design`.
