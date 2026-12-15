@@ -1,6 +1,6 @@
 ---
 title: "Problem Definition"
-description: "How to write a Brinkpy problem module in Python: the limit state function, stochastic and deterministic variables, distributions, bounds, constraints, and plot settings."
+description: "How to write a Brinkpy problem module in Python: the limit state function, stochastic and deterministic variables, distributions, constraints, and plot settings."
 ---
 
 # Problem Definition

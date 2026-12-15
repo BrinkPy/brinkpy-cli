@@ -1,6 +1,6 @@
 ---
 title: "Simulate: Monte Carlo Simulation"
-description: "Run brinkpy simulate to estimate the failure probability, including rare events, with Monte Carlo simulation, optional importance sampling, and FORM and SORM for comparison."
+description: "Run brinkpy simulate to estimate the failure probability, including of rare events, with Monte Carlo simulation, importance sampling, and FORM or SORM to compare."
 ---
 
 # Simulate: Monte Carlo Simulation

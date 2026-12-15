@@ -1,6 +1,6 @@
 ---
 title: "Design Problem Definition"
-description: "How to define a Brinkpy design problem, for partial factor calibration with inverse FORM or inverse SORM, or for reliability-based design optimization with an objective."
+description: "How to define a Brinkpy design problem, for partial factor calibration with inverse FORM or SORM, or for reliability-based design optimization with an objective."
 ---
 
 # Design Problem Definition

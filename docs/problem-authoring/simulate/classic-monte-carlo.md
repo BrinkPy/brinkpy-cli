@@ -1,6 +1,6 @@
 ---
 title: "Simulate Example: FootingBearingCapacity (Classic Monte Carlo)"
-description: "A worked classic Monte Carlo example with the FootingBearingCapacity problem: the brinkpy simulate run, the failure probability estimate, its coefficient of variation, and the plots."
+description: "A worked classic Monte Carlo example: the brinkpy simulate run, the failure probability estimate, its coefficient of variation, and the histogram plots."
 ---
 
 # Simulate Example: FootingBearingCapacity (Classic Monte Carlo)

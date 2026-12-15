@@ -1,6 +1,6 @@
 ---
 title: "DesignProblem Keys Reference"
-description: "A reference of the DesignProblem keys of a Brinkpy design problem: the target reliability, the design variables, the design objective function, and design constraints."
+description: "A reference of the DesignProblem keys of a Brinkpy design problem: the target reliability, design variables, design objective function, and design constraints."
 ---
 
 # `DesignProblem` Keys Reference

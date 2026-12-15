@@ -1,6 +1,6 @@
 ---
 title: "Analyze: Forward Reliability Assessment"
-description: "Run a forward reliability analysis with brinkpy analyze: the failure probability, reliability index, and most probable point from FORM, with optional SORM and Monte Carlo."
+description: "Run a reliability analysis with brinkpy analyze: the failure probability, reliability index, and most probable point from FORM, with optional SORM and Monte Carlo."
 ---
 
 # Analyze: Forward Reliability Assessment

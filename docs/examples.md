@@ -1,5 +1,5 @@
 ---
-description: "The example problems packaged with Brinkpy CLI for reliability analysis, design, and Monte Carlo simulation, and how to copy them into your project folder to use as templates."
+description: "The example problems packaged with Brinkpy CLI for reliability analysis, design, and simulation, and how to copy them into your project folder as templates."
 ---
 
 # Packaged Example Problems

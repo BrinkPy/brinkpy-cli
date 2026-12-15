@@ -1,6 +1,6 @@
 ---
 title: "Design Constraints Example: ShortColumn.py"
-description: "A design optimization of a short column for the smallest cross section, first as Kuschel and Rackwitz (1997) define it and then with a constraint on the aspect ratio of the section."
+description: "Design optimization of a short column for the smallest cross section, as Kuschel and Rackwitz (1997) define it, then with a constraint on its aspect ratio."
 ---
 
 # Design Constraints Example: `ShortColumn.py`

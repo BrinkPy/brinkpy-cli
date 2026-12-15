@@ -1,6 +1,6 @@
 ---
 title: "Analyze Example: BeamPlasticMomentCorrelated (FORM Only)"
-description: "A worked first-order reliability method (FORM) example: the BeamPlasticMomentCorrelated problem file, the brinkpy analyze run, and the reliability index and failure probability it reports."
+description: "A worked first-order reliability method (FORM) example: the problem file, the brinkpy analyze run, and the reliability index and failure probability it reports."
 ---
 
 # Analyze Example: BeamPlasticMomentCorrelated (FORM Only)
