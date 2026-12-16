@@ -41,7 +41,7 @@ Problem module:
 
 - `problems/BeamPlasticMoment.py`
 
-Recorded result set: `Beam_Plastic_Moment-1b6bd` (.xlsx, .json, .py, .pickle, .pdf) and `profile-1b6bd.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Beam_Plastic_Moment-3123e` (.xlsx, .json, .py, .pickle, .pdf) and `profile-3123e.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -91,7 +91,7 @@ Brinkpy varies the mean of `Y` from 10 to 70 and the mean of `M` from 500 to 150
 
     Changing one parameter at a time shows its effect on the reliability by itself. To study another parameter, set `x_param` or `y_param` to `"std"` (the standard deviation), `"param1"`, or `"param2"` (the distribution parameters listed in [Supported Statistical Distributions](../index.md#supported-statistical-distributions)).
 
-With the default profile, the grid has 30 × 29 = 870 points, so this run made 870 FORM analyses. The whole run, which also made the probability density function and limit state function plots, took 29.1 seconds.
+With the default profile, the grid has 30 × 29 = 870 points, so this run made 870 FORM analyses. The whole run, which also made the probability density function and limit state function plots, took 6.3 seconds.
 
 ## How to Read the Plots
 
@@ -101,17 +101,17 @@ With the default profile, the grid has 30 × 29 = 870 points, so this run made 8
 
 ## Generated Figures
 
-The PDF result file of this run is `Beam_Plastic_Moment-1b6bd.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density function plots follow as Figures 2 to 4 and the limit state function plots as Figures 5 and 6 (see [Probability Density Functions](probability-density-functions.md) and [Limit State Function](limit-state-function.md)), then the RFAD plots as Figures 7 to 11.
+The PDF result file of this run is `Beam_Plastic_Moment-3123e.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density function plots follow as Figures 2 to 4 and the limit state function plots as Figures 5 and 6 (see [Probability Density Functions](probability-density-functions.md) and [Limit State Function](limit-state-function.md)), then the RFAD plots as Figures 7 to 11.
 
 ### Figure 7: Probability of Failure
 
-![BeamPlasticMoment RFAD probability of failure](../images/beam-plastic-moment-1b6bd-07-rfad-pf.png)
+![BeamPlasticMoment RFAD probability of failure](../images/beam-plastic-moment-3123e-07-rfad-pf.png)
 
 The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf = 0.0031`. Because most of the surface is nearly flat at zero, the reliability index in Figure 8 is easier to read.
 
 ### Figure 8: Reliability Index
 
-![BeamPlasticMoment RFAD reliability index](../images/beam-plastic-moment-1b6bd-08-rfad-beta.png)
+![BeamPlasticMoment RFAD reliability index](../images/beam-plastic-moment-3123e-08-rfad-beta.png)
 
 The FORM reliability index over the grid, from −2.4 to 5.6. Brinkpy titles this figure "Safety Index". At the base point, `β = 2.742`. A negative `β` means that the mean point is already in the failure region, so the probability of failure is larger than 0.5.
 
@@ -119,11 +119,11 @@ The contour lines are lines of constant `β`, drawn at whole numbers. They answe
 
 ### Figures 9 to 11: Alpha Values
 
-![BeamPlasticMoment RFAD alpha of Y](../images/beam-plastic-moment-1b6bd-09-rfad-alpha-Y.png)
+![BeamPlasticMoment RFAD alpha of Y](../images/beam-plastic-moment-3123e-09-rfad-alpha-Y.png)
 
-![BeamPlasticMoment RFAD alpha of Z](../images/beam-plastic-moment-1b6bd-10-rfad-alpha-Z.png)
+![BeamPlasticMoment RFAD alpha of Z](../images/beam-plastic-moment-3123e-10-rfad-alpha-Z.png)
 
-![BeamPlasticMoment RFAD alpha of M](../images/beam-plastic-moment-1b6bd-11-rfad-alpha-M.png)
+![BeamPlasticMoment RFAD alpha of M](../images/beam-plastic-moment-3123e-11-rfad-alpha-M.png)
 
 One figure per stochastic variable shows its alpha value, the component of the unit vector from the origin to the failure point in standard normal space. With the default `alpha_direction: outward`, the resistance variables `Y` and `Z` have negative alpha values and the load `M` has positive values. At the base point, `α(Y) = −0.43`, `α(Z) = −0.17`, and `α(M) = 0.89`, the same values as in the importance factors plot. At every grid point, the squares of the alpha values add up to 1.
 
