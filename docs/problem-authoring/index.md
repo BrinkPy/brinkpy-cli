@@ -676,7 +676,7 @@ A problem above a limit is rejected before the run starts, with a message that n
 - [SORM and Monte Carlo](analyze/sorm-monte-carlo.md): analyze example using `-s -m` (`PileAxialCapacity`).
 - [Design Overview](design/index.md): design authoring overview and workflow split (Inverse FORM vs objective optimization).
 - [Design Keys Reference](design/design-keys.md): `DesignProblem` key reference and validation checklist.
-- [Inverse FORM Example](design/inverse-form.md): a worked inverse FORM example with multiple design cases (`AT624`).
+- [Inverse FORM Example](design/inverse-form.md): a worked inverse FORM example with multiple design cases (`FoundationSettlementDesign`).
 - [Objective Optimization](design/optimization.md): objective optimization example and checklist.
 - [Classic Monte Carlo](simulate/classic-monte-carlo.md): simulation example using plain Monte Carlo (`FootingBearingCapacity`).
 - [Importance Sampling](simulate/importance-sampling.md): simulation example using importance sampling (`AuBeck2`).
