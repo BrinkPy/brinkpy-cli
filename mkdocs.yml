@@ -5,7 +5,7 @@ repo_url: https://github.com/BrinkPy/brinkpy-cli
 repo_name: !ENV [BRINKPY_DOCS_REPO_NAME, GitHub]
 hooks:
   - docs/hooks.py
-copyright: Copyright &copy; 2026 Brinkpy. All rights reserved. Copyright registration pending. <a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a> &middot; <a href="/legal/refunds/">Refunds</a>
+copyright: Copyright &copy; 2025&ndash;2026 Cesar Carrasco. All rights reserved. <a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a> &middot; <a href="/legal/refunds/">Refunds</a>
 theme:
   name: material
   custom_dir: overrides
