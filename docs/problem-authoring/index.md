@@ -379,13 +379,13 @@ When `truncated[i]` is `True`, `keep_feasible[i]` has no effect, because the tru
 
 ### Constraints on Stochastic Variables
 
-Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In `CorrodedPipeBurst.py`, the ratio of the defect depth to the wall thickness, `d / t`, must stay between 0.1 and 0.8, and the ratio of the defect length to the outer diameter, `l / Do`, must stay below 1.5, the range where the limit state function is valid. One function, `ratios`, returns both ratios (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
+Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In `CorrodedPipeRemainingLife.py`, the ratio of the defect depth to the wall thickness, `d / t`, must stay below 0.8, the range where the failure pressure model of the limit state function applies. The function `depth_ratio` returns the ratio (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
 
 ```python
 "StochasticVariables": {
     ...
     "constraints": [
-        {"fun": ratios, "lb": [0.1, 0.0], "ub": [0.8, 1.5], "jac": ratios_jacobian, "hess": ratios_hessian},
+        {"fun": depth_ratio, "lb": [0.0], "ub": [0.8], "jac": depth_ratio_jacobian, "hess": depth_ratio_hessian},
     ],
 },
 ```
@@ -402,7 +402,7 @@ A nonlinear constraint uses these keys:
 | `hess` | No | Function `hess(X, v, D)` that returns the Hessian with respect to `X` of `np.dot(fun(X, D), v)`, the sum of the outputs weighted by `v`, as an `n x n` matrix, with `n` the number of stochastic variables. `v` is an array with one weight per output, chosen by SciPy during the search, also when there is a single output. With a single output, return `v[0]` times the Hessian of that output, or `v` times it, as in the [short column example](design/design-constraints.md). Without `hess`, SciPy approximates the Hessian with a quasi-Newton (BFGS) update. This follows SciPy's [`NonlinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.NonlinearConstraint.html). |
 | `keep_feasible` | No | Whether the optimizer must keep every iterate inside the limits, either one `bool` for all outputs or a list with one `bool` per output. Values for outputs that are equalities are ignored. The default is `False`. See the warning below. |
 
-A linear constraint limits weighted sums of the stochastic variables, such as `Y - 2 Po >= 0`. It uses these keys:
+A linear constraint limits weighted sums of the stochastic variables, such as `x1 - 2 x2 >= 0`. It uses these keys:
 
 | Key | Required | Meaning |
 |---|---|---|
@@ -412,7 +412,7 @@ A linear constraint limits weighted sums of the stochastic variables, such as `Y
 
 Both kinds of constraint are written in terms of the stochastic variables in real space. FORM and Inverse FORM search in standard normal space, so Brinkpy transforms each point of the search to real space before it evaluates the constraints. That transformation is nonlinear for non-normal variables, so a linear constraint is in general not linear in standard normal space. Brinkpy therefore passes it to SciPy as a nonlinear constraint, with `fun` returning `A @ X` and `jac` returning `A`. To limit a single variable, use the variable's `lb` and `ub` instead (see [Bounds and Truncation](#bounds-and-truncation)).
 
-A constraint can have several outputs, with one entry per output in `lb` and `ub`: a nonlinear constraint function returns one value per output, and a linear constraint has one row of `A` per output. The results number the outputs from 1, so the two outputs of `ratios` above are output 1 and output 2. A linear constraint is named `linear_k` in the results, where k is its position in the `constraints` list, starting at 1.
+A constraint can have several outputs, with one entry per output in `lb` and `ub`: a nonlinear constraint function returns one value per output, and a linear constraint has one row of `A` per output. The results number the outputs from 1, in the order of `lb` and `ub`. A linear constraint is named `linear_k` in the results, where k is its position in the `constraints` list, starting at 1.
 
 When `jac` or `hess` is provided, Brinkpy checks it against finite differences before the analysis and reports the number of function calls in a note (see [Derivative Checking](../profiles/profile-reference.md#derivative-checking)).
 

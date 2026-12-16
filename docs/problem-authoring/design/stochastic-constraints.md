@@ -1,11 +1,11 @@
 ---
-title: "Stochastic Variable Constraints Example: CorrodedPipeBurst.py"
-description: "How to keep the design point search inside the valid range of a limit state function with constraints on the stochastic variables, shown on corroded pipelines."
+title: "Stochastic Variable Constraints Example: CorrodedPipeRemainingLife.py"
+description: "How to keep the design point inside the valid range of a limit state function with constraints on the stochastic variables, for a corroded pipeline."
 ---
 
-# Stochastic Variable Constraints Example: `CorrodedPipeBurst.py`
+# Stochastic Variable Constraints Example: `CorrodedPipeRemainingLife.py`
 
-This page shows how to keep the search for the design point inside the range where a limit state function is valid, with constraints on the stochastic variables. The example finds the model strength factor of corroded pipelines of two steel grades for a target reliability index, and then checks the reliability with Monte Carlo simulation.
+This page shows how to keep the search for the design point inside the range where a limit state function applies, with a constraint on the stochastic variables. The example finds the remaining life of a pipeline with an active corrosion defect for a target reliability index, and then checks the reliability with Monte Carlo simulation, where the same constraint has a different effect.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
@@ -13,266 +13,335 @@ This page shows how to keep the search for the design point inside the range whe
 
 ## The Modeling Problem
 
-The limit state function uses the burst pressure model of Netto et al. (2005) for a pipeline with a corrosion defect. Netto et al. fitted the model to a numerical parametric study that covered ratios of defect depth to wall thickness, `d / t`, from 0.1 to 0.8, and ratios of defect length to outer diameter, `l / Do`, up to 1.5 (p. 1200). Outside this range the model is an extrapolation.
+A pipeline carries a fluid at the pressure `pa`. A corrosion defect of depth `d` and length `L` in its wall lowers the pressure at which it fails, and the defect keeps growing. Ahammed (1998) estimates the failure pressure from the hoop stress at failure, with the flow strength `sy + 68.95` MPa and the Folias factor `M`, which accounts for the bulging of the wall at the defect. The pipe fails when the fluid pressure exceeds the failure pressure:
 
-Netto et al. give the burst pressure as a ratio to the burst pressure of the intact pipe, P_b/P_bi (their equation 6), but define no equation for P_bi. The example uses the intact burst pressure of the B31G code, (2t/Do)(1.1Y), which Netto et al. compare with their model (their equation 7). Their model also assumes a defect at least 0.0785 Do wide, beyond which the width has little effect on the burst pressure, so the example has no variable for the width.
+```text
+g = 2 (sy + 68.95) (t / Dp) (1 - d / t) / (1 - d / (t M)) - pa
+```
 
-Bhardwaj et al. (2023), who provide the data for this example, do not limit the variables to this range. In Brinkpy, constraints on the stochastic variables keep the search for the design point inside it. The results then show where the design point lies within the range, and a note reports any limit that stops the search. An active limit would mean that the most probable failure lies at the edge of the range where the model is valid. See [Constraints on Stochastic Variables](../index.md#constraints-on-stochastic-variables) for the keys and their effect on each method.
+The defect was last measured at `T0` = 10 years and grows linearly with the corrosion rates `Rd` and `RL`, so at the exposure period `T` its depth is `d = d0 + Rd (T - T0)` and its length `L = L0 + RL (T - T0)`. The design finds the longest exposure period `T` for which the reliability index is at least 3, which gives the remaining life of the pipeline.
+
+Ahammed adds that defects deeper than 0.8 times the wall thickness are not considered safe, because such deep defects might leak even when the failure pressure model predicts no rupture. A constraint on the stochastic variables, `d / t <= 0.8`, keeps the search for the design point inside the range where the failure pressure model applies. The results then show where the design point lies within that range, and a note reports any limit that stops the search. An active limit would mean that the most probable failure lies at the edge of the range. See [Constraints on Stochastic Variables](../index.md#constraints-on-stochastic-variables) for the keys and their effect on each method.
 
 ## Run Context
 
 Problem module:
 
-- `problems/CorrodedPipeBurst.py`
+- `problems/CorrodedPipeRemainingLife.py`
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design: `Corroded_Pipe_Burst-45372` (.xlsx, .json, .py) and `profile-45372.yaml`
-- Monte Carlo: `Corroded_Pipe_Burst-a94bc` (.xlsx, .json, .py, .pickle, .pdf) and `profile-a94bc.yaml`
-
-Profile and run modes from the saved profiles:
-
-- Profile used: `default`
-- Design: `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
-- Monte Carlo: `run_type: analyze`, `include_sorm: false`, `include_mc: true`
+- Design: `Corroded_Pipe_Remaining_Life-eb4b2` (.xlsx, .json, .py) and `profile-eb4b2.yaml`
+- Monte Carlo at the design exposure period, removing the samples that violate the constraint: `Corroded_Pipe_Remaining_Life-44ec2` (.xlsx, .json, .py, .pickle, .pdf) and `profile-44ec2.yaml`
+- Monte Carlo at the design exposure period, keeping those samples: `Corroded_Pipe_Remaining_Life-2ff3c` (.xlsx, .json, .py, .pickle, .pdf) and `profile-2ff3c.yaml`
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
+
+Profiles and run modes from the saved profiles:
+
+- Design: profile `default`, `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
+- Monte Carlo: profiles `mc-remove-oob` and `mc-keep-oob`, `run_type: analyze`, `include_sorm: false`, `include_mc: true`
 
 Equivalent commands:
 
 ```bash
 brinkpy design
-brinkpy analyze -m
+brinkpy analyze mc-remove-oob -m
+brinkpy analyze mc-keep-oob -m
 ```
 
 `-m` enables Monte Carlo simulation.
 
 ## Profile Customization
 
-This example uses the `default` profile, where `design_xtol` and `design_gtol` are 0.001 and `mc_remove_oob` is `true`, so Monte Carlo removes the samples that violate a constraint. See [Design Optimization Settings](../../profiles/profile-reference.md#design-optimization-settings) and [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings).
+The design uses the `default` profile, where `design_xtol` and `design_gtol` are 0.001. See [Design Optimization Settings](../../profiles/profile-reference.md#design-optimization-settings).
+
+The two Monte Carlo runs show the effect of the profile option `mc_remove_oob` on the constraint. Each profile was created with `brinkpy profile new` and changes three Monte Carlo options (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)):
+
+```yaml
+# profiles/mc-remove-oob.yaml
+reliability_options:
+  mc_n: 2500000
+  mc_seed: 1
+  mc_remove_oob: true
+```
+
+```yaml
+# profiles/mc-keep-oob.yaml
+reliability_options:
+  mc_n: 2500000
+  mc_seed: 1
+  mc_remove_oob: false
+```
+
+With `mc_remove_oob: true`, the default, Monte Carlo removes the samples that violate a constraint from the statistics. With `false`, it keeps them. The same seed and the same number of samples make both runs draw the same 2,500,000 samples, so the only difference between their results is the treatment of the samples beyond the limit.
 
 ## Problem File Used
 
-**Sources:**
+**Source:** Ahammed, M., "Probabilistic estimation of remaining life of a pipeline in the presence of active corrosion defects," *International Journal of Pressure Vessels and Piping*, vol. 75, no. 4, 1998, pp. 321–329. [→](https://doi.org/10.1016/S0308-0161(98)00006-4)
 
-- Limit state function and the range of the model: Netto, T. A., Ferraz, U. S. and Estefen, S. F., "The effect of corrosion defects on the burst pressure of pipelines," *Journal of Constructional Steel Research*, vol. 61, no. 8, 2005, pp. 1185–1204. [→](https://doi.org/10.1016/j.jcsr.2005.02.010)
-- Variables, steel grades, and target reliability index: Bhardwaj, U., Teixeira, A. P. and Guedes Soares, C., "Uncertainty in the estimation of partial safety factors for different steel-grade corroded pipelines," *Journal of Marine Science and Engineering*, vol. 11, no. 1, 2023, art. 177. [→](https://doi.org/10.3390/jmse11010177)
+The stochastic variables are uncorrelated, all normal except the lognormal yield strength:
 
-The stochastic variables are the model uncertainty factor `Xm`, the yield strength `Y` (MPa), the wall thickness `t` (mm), the outer diameter `Do` (mm), the defect depth `d` (mm), the defect length `l` (mm), and the operating pressure `Po` (MPa). They are uncorrelated. The model strength factor `Xr` is deterministic. The limit state function is:
+| Variable | Description | Mean | Coefficient of variation |
+|---|---|---:|---:|
+| `d0` | Defect depth at `T0` | 3 mm | 0.10 |
+| `Dp` | Pipe diameter | 600 mm | 0.03 |
+| `L0` | Defect length at `T0` | 200 mm | 0.05 |
+| `pa` | Fluid pressure | 5 MPa | 0.10 |
+| `Rd` | Radial corrosion rate | 0.10 mm/yr | 0.20 |
+| `RL` | Longitudinal corrosion rate | 0.10 mm/yr | 0.20 |
+| `sy` | Yield strength | 423 MPa | 0.067 |
+| `t` | Wall thickness | 10 mm | 0.05 |
 
-```text
-g = Xr Xm (2.2 Y t / Do) (1 - 0.9435 (d / t)^1.6 (l / Do)^0.4) - Po
+The paper calls the pipe diameter `D`. The example names it `Dp`, because `D` is the argument that holds the deterministic variables in a Brinkpy function. The deterministic variables are the exposure period `T`, the design variable, and `T0` = 10 years. The limit state function returns the failure pressure as the resistance and the fluid pressure as the load:
+
+```python
+def LSF(X, D):
+    d0, Dp, L0, pa, Rd, RL, sy, t = X
+    T, T0 = D
+
+    # Defect depth and length at the exposure period T
+    d = d0 + Rd * (T - T0)
+    L = L0 + RL * (T - T0)
+
+    # Folias factor (Kiefner and Vieth)
+    r = L**2 / (Dp * t)
+    M = np.where(r <= 50, np.sqrt(np.abs(1 + 0.6275 * r - 0.003375 * r**2)), 0.032 * r + 3.3)
+
+    # Failure pressure (resistance) and fluid pressure (load)
+    Resistance = 2 * (sy + 68.95) * t / Dp * (1 - d / t) / (1 - d / (t * M))
+    Load = pa
+
+    g = Resistance - Load
+    ...
 ```
 
-The resistance is the burst pressure, and the load is the operating pressure.
+### Keys That Implement the Constraint
 
-### Keys That Implement the Constraints
-
-One constraint function, `ratios`, returns both ratios. `lb` and `ub` give one limit for each of its two outputs, in the same order:
+The constraint function `depth_ratio` returns `d / t`, with an upper limit of 0.8:
 
 ```python
 "StochasticVariables": {
-    "name": ["Xm", "Y", "t", "Do", "d", "l", "Po"],
+    "name": ["d0", "Dp", "L0", "pa", "Rd", "RL", "sy", "t"],
     ...
     "constraints": [
-        {"fun": ratios, "lb": [0.1, 0.0], "ub": [0.8, 1.5], "jac": ratios_jacobian, "hess": ratios_hessian},
+        {"fun": depth_ratio, "lb": [0.0], "ub": [0.8], "jac": depth_ratio_jacobian, "hess": depth_ratio_hessian},
     ],
 },
 ```
 
-Each constraint function receives the stochastic variables `X` and the deterministic variables `D`, as the limit state function does. `ratios_jacobian` returns the gradient of each output with respect to `X`, one row per output, so a 2 × 7 matrix. `ratios_hessian` also receives `v`, which holds one Lagrange multiplier per output, and returns the 7 × 7 Hessian of `v[0] (d / t) + v[1] (l / Do)`:
+Each constraint function receives the stochastic variables `X` and the deterministic variables `D`, as the limit state function does, so `depth_ratio` uses the current exposure period `T` of the design. `depth_ratio_jacobian` returns the gradient of the output with respect to `X`, one row per output, so a 1 × 8 matrix. `depth_ratio_hessian` also receives `v`, which holds one Lagrange multiplier per output, and returns the 8 × 8 Hessian of `v[0] (d / t)`:
 
 ```python
-def ratios(X, D):
-    # X is a nxs matrix where n is the number of stochastic variables and s is the number of samples
-    # D is a (m,) array where m is the number of deterministic variables
-    _, _, t, Do, d, l, _ = X
+def depth_ratio(X, D):
+    # Ratio of the defect depth at the exposure period T to the wall thickness
+    d0, Dp, L0, pa, Rd, RL, sy, t = X
+    T, T0 = D
 
-    g = np.array([d / t, l / Do])
-
-    return g  # (2,) or (2,s)
+    return np.array([(d0 + Rd * (T - T0)) / t])  # (1,) or (1, m)
 
 
-def ratios_jacobian(X, D):
-    # Jacobian of the ratios constraint with respect to the stochastic variables
-    # X is a (n,) array of stochastic variables
-    # D is a (m,) deterministic variable array where m is the number of deterministic variables
-    _, _, t, Do, d, l, _ = X
+def depth_ratio_jacobian(X, D):
+    # Jacobian of depth_ratio with respect to the stochastic variables
+    d0, Dp, L0, pa, Rd, RL, sy, t = X
+    T, T0 = D
+    d = d0 + Rd * (T - T0)
 
-    gg = np.array([[0.0, 0.0, -d / (t**2), 0.0, 1.0 / t, 0.0, 0.0], [0.0, 0.0, 0.0, -l / (Do**2), 0.0, 1.0 / Do, 0.0]])
-
-    return gg  # (2,7)
+    return np.array([[1.0 / t, 0.0, 0.0, 0.0, (T - T0) / t, 0.0, 0.0, -d / t**2]])  # (1, 8)
 
 
-def ratios_hessian(X, v, D):
-    # Hessian of np.dot(ratios, v)
-    # X is a (n,) array of stochastic variables
-    # v is a (p,) Lagrange multiplier array where p is the number of outputs of the constraint (here 2)
-    # D is a (m,) deterministic variable array where m is the number of deterministic variables
-    _, _, t, Do, d, l, _ = X
+def depth_ratio_hessian(X, v, D):
+    # Hessian of np.dot(depth_ratio, v) with respect to the stochastic variables
+    d0, Dp, L0, pa, Rd, RL, sy, t = X
+    T, T0 = D
+    d = d0 + Rd * (T - T0)
 
-    H = np.zeros((7, 7))
-    H[2, 2] = v[0] * 2 * d / (t**3)
-    H[2, 4] = -v[0] / (t**2)
-    H[4, 2] = -v[0] / (t**2)
-    H[3, 3] = v[1] * 2 * l / (Do**3)
-    H[3, 5] = -v[1] / (Do**2)
-    H[5, 3] = -v[1] / (Do**2)
+    H = np.zeros((8, 8))
+    H[0, 7] = H[7, 0] = -v[0] / t**2
+    H[4, 7] = H[7, 4] = -v[0] * (T - T0) / t**2
+    H[7, 7] = v[0] * 2 * d / t**3
 
-    return H  # (7,7)
+    return H  # (8, 8)
 ```
 
-Without `jac`, SciPy would approximate the Jacobian with finite differences, which takes extra constraint calls for each of the 7 variables. Without `hess`, it would approximate the Hessian with a quasi-Newton (BFGS) update. The results and notes identify each output of `ratios` by its number: output 1 is `d / t` and output 2 is `l / Do`.
+Without `jac`, SciPy would approximate the Jacobian with finite differences, which takes extra constraint calls for each of the 8 variables. Without `hess`, it would approximate the Hessian with a quasi-Newton (BFGS) update.
 
 ### Design Keys
 
-Bhardwaj et al. ran several FORM analyses to find the value of `Xr` that gives the target reliability index of 2.47. Brinkpy finds it in one run instead: `Xr` is the design variable and the objective function is `DOF(d, D) = Xr`, so the optimizer looks for the smallest `Xr` that meets the target. The two steel grades are design cases:
+The design maximizes the exposure period `T`, so the design objective function returns `-T`, and the reliability index must be at least 3:
 
 ```python
 "DesignProblem": {
-    "DesignVariables": ["Xr"],
-    "InitialGuess": [0.5],
-    "lb": [0.0],
-    "ub": [10.0],
-    "TargetBeta": 2.47,
-    "fractiles": [0.05, 0.05, 0.5, 0.5, 0.5, 0.5, 0.95],
-    "cases": {
-        "Low Grade": {
-            "mean": [1.0, 328.8, 6.450, 324, 1.00, 100, 9.10],
-            "std": [0.17, 26.30, 0.064, 3.24, 0.17, 57, 0.64],
-        },
-        "Medium Grade": {
-            "mean": [1.0, 429.6, 6.350, 508, 1.00, 100, 7.44],
-            "std": [0.22, 34.40, 0.063, 5.08, 0.17, 57, 0.52],
-        },
-    },
+    "DesignObjectiveFunction": DOF,
+    ...
+    "DesignVariables": ["T"],
+    "InitialGuess": [20.0],
+    "lb": [10.0],
+    "ub": [60.0],
+    "TargetBeta": 3.0,
 },
 ```
 
-`fractiles` defines a characteristic value for every stochastic variable: the 5% fractile for `Xm` and `Y`, the median for the dimensions, and the 95% fractile for `Po`. Bhardwaj et al. define characteristic values only for the resistance (5%) and the load (95%), so the partial factors on this page are not comparable with theirs.
+```python
+def DOF(d, D):
+    # The design maximizes the exposure period T, so it minimizes -T
+    T = d[0] if np.ndim(d) == 1 else d
+    f = -T
+    g = []
+    h = []
+    if np.ndim(d) == 1:
+        g = np.array([-1.0])
+        h = np.array([[0.0]])
+
+    return f, g, h
+```
+
+The lower bound of `T` is the time of the last inspection, `T0`. The design defines no `fractiles`, so the results include no partial factors.
 
 !!! note "Comparison with the paper"
-    Bhardwaj et al. (2023) report, for the Netto model and the low steel grade, β = 2.19 at `Xr` = 1, and strength factors `Xr` of 1.07 and 1.27 for the low and medium grades. Their results can't be reproduced exactly, for two reasons. They don't state the intact burst pressure they combine with Netto's equation. And they run FORM with three random variables, `Xm`, a normal distribution fitted to the simulated burst pressure, and `Po`, without listing the statistics of that distribution. Brinkpy's FORM uses the seven variables directly and gives β = 2.555 at `Xr` = 1, and strength factors of 0.987 and 1.033, with the B31G intact burst pressure. A smaller intact burst pressure, 2Y·t/Do, gives 1.940, 1.085, and 1.136, which brackets their low-grade results.
+    Brinkpy reproduces Ahammed's results. Setting `T` in `DeterministicVariables` to each exposure period of the paper and running `brinkpy analyze` gives:
 
-    The characteristic values follow the paper, a 5% fractile for the resistance and a 95% fractile for the load. The paper applies them to `Xm`, to the fitted burst pressure, and to `Po`. The example applies them to the individual variables: the 5% fractile to `Xm` and `Y`, the 95% fractile to `Po`, and the median to the dimensions.
+    | `T` (years) | β, paper | β, Brinkpy | pf, paper | pf, Brinkpy |
+    |---:|---:|---:|---:|---:|
+    | 20 | 5.442 | 5.442 | 2.642e-8 | 2.636e-8 |
+    | 30 | 3.777 | 3.777 | 7.95e-5 | 7.933e-5 |
+    | 40 | 2.226 | 2.226 | 0.0130 | 0.01302 |
+    | 50 | 0.973 | 0.973 | 0.1653 | 0.1653 |
+
+    The paper's probabilities of failure come from its reliability indices rounded to three decimals, which explains the small differences at 20 and 30 years. The contributions of the variables in the paper's Table 2, the squares of the alpha values in percent, also match Brinkpy's, except that of `d0` at 20 years, which reads 14.8: Brinkpy gives 14.08, and with that value the paper's column adds up to 100%.
+
+    With a minimum reliability index of 3, the paper reads a remaining life of about 25 years from its Figure 2, an exposure period of about 35 years. The design below finds it exactly: 34.81 years, a remaining life of 24.81 years.
 
 ## Design Results
 
-The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Burst-45372.xlsx`, with the two cases combined. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Remaining_Life-eb4b2.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Corroded Pipe Burst` |
-| Request ID | `b0b9efde143a4aca93ebfd1411f45372` |
-| Run time | `00 min 01.89 sec` |
+| Problem | `Corroded Pipe Remaining Life` |
+| Request ID | `12c5bcd0b69549499bd94ad58feeb4b2` |
+| Run time | `00 min 01.55 sec` |
 
 ### Design Data
 
-| case | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
-|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| Low Grade | 0.9867 | 2.47 | 2.470 | 0.006756 | 0.006760 | False | 2 | 6 | 5 | 2 | tr_interior_point |
-| Medium Grade | 1.033 | 2.47 | 2.470 | 0.006756 | 0.006756 | False | 2 | 6 | 3 | 1 | tr_interior_point |
+| obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
+|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
+| -34.81 | 3 | 3.000 | 0.001350 | 0.001351 | False | 6 | 14 | 9 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
-| case | var_name | opt_value | lb | ub |
-|---|---|---:|---:|---:|
-| Low Grade | Xr | 0.9867 | 0 | 10 |
-| Medium Grade | Xr | 1.033 | 0 | 10 |
+| var_name | opt_value | lb | ub |
+|---|---:|---:|---:|
+| T | 34.81 | 10 | 60 |
 
 ### Design Point Stochastic Variables Result
 
-| var_name | fractile | Low Grade x | Low Grade char_value | Low Grade partial_factor | Medium Grade x | Medium Grade char_value | Medium Grade partial_factor |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Xm | 0.05 | 0.8266 | 0.8087 | 1.022 | 0.7690 | 0.7633 | 1.007 |
-| Y | 0.05 | 296.5 | 287.4 | 1.032 | 389.1 | 375.5 | 1.036 |
-| t | 0.5 | 6.440 | 6.45 | 0.9984 | 6.340 | 6.35 | 0.9985 |
-| Do | 0.5 | 324.5 | 324 | 1.002 | 508.8 | 508 | 1.001 |
-| d | 0.5 | 1.036 | 1.014 | 1.021 | 1.032 | 1.014 | 1.017 |
-| l | 0.5 | 91.86 | 86.88 | 1.057 | 90.87 | 86.88 | 1.046 |
-| Po | 0.95 | 10.24 | 10.29 | 0.9943 | 8.254 | 8.410 | 0.9814 |
-
-### Load and Resistance Partial Factors
-
-| case | Load | Resistance |
-|---|---:|---:|
-| Low Grade | 0.9943 | 1.049 |
-| Medium Grade | 0.9814 | 1.039 |
+| var_name | x |
+|---|---:|
+| d0 | 3.313 |
+| Dp | 604.4 |
+| L0 | 201.7 |
+| pa | 5.454 |
+| Rd | 0.1345 |
+| RL | 0.1002 |
+| sy | 406.3 |
+| t | 9.038 |
 
 ### FORM Results (At Optimum)
 
-| case | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Low Grade | 2.470 | 0.006760 | 146 | 146 | 140 | 140 | 0 | tr_interior_point |
-| Medium Grade | 2.470 | 0.006756 | 192 | 192 | 186 | 186 | 0 | tr_interior_point |
+| beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 3.000 | 0.001351 | 11 | 11 | 727 | 0 | 0 | tr_interior_point |
 
 ### Stochastic Variables Constraints
 
-See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables-constraints) for the columns. Each output of `ratios` has its own row. `constr_count` counts calls to the function, so it appears only on the first row.
-
-| case | constr_name | constr_row | lb | ub | value | constr_count |
-|---|---|---:|---:|---:|---:|---:|
-| Low Grade | ratios | 1 | 0.1 | 0.8 | 0.1608 | 140 |
-| Low Grade | ratios | 2 | 0 | 1.5 | 0.2831 | |
-| Medium Grade | ratios | 1 | 0.1 | 0.8 | 0.1627 | 186 |
-| Medium Grade | ratios | 2 | 0 | 1.5 | 0.1786 | |
-
-### Notes Reported by Brinkpy
-
-1. Validation: Limit state function 'corrosion_func' output shape validation required 2 function calls.
-2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of limit state function 'corrosion_func' analytic gradient required 4 function calls.
-4. Validation: Validation of stochastic variables constraint function 'ratios' analytic gradient and Hessian required 624 function calls.
-5. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
-
-## Monte Carlo Results
-
-The `analyze` run uses the top-level `StochasticVariables`, which hold the Low Grade data, and the value of `Xr` in `DeterministicVariables`, 1.0. The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Burst-a94bc.xlsx`.
-
-### Header Information
-
-| Field | Value |
-|---|---|
-| Problem | `Corroded Pipe Burst` |
-| Request ID | `998481a2283f4488ac59c231dd8a94bc` |
-| Run time | `00 min 02.08 sec` |
-
-### FORM Results
-
-| beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 2.555 | 0.005316 | 26 | 26 | 25 | 25 | 0 | 31 | 2 | tr_interior_point |
-
-### Stochastic Variables Constraints
+See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables-constraints) for the columns.
 
 | constr_name | constr_row | lb | ub | value | constr_count |
 |---|---:|---:|---:|---:|---:|
-| ratios | 1 | 0.1 | 0.8 | 0.1609 | 25 |
-| ratios | 2 | 0 | 1.5 | 0.2836 | |
-
-### Monte Carlo Results
-
-| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
-|---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.540 | 0.005541 | 0.04533 | 0.05 | 90000 | 2.947 | 3 | True | False |
+| depth_ratio | 1 | 0 | 0.8 | 0.7356 | 260 |
 
 ### Notes Reported by Brinkpy
 
-1. Validation: Limit state function 'corrosion_func' output shape validation required 2 function calls.
-2. Validation: Validation of limit state function 'corrosion_func' analytic gradient required 4 function calls.
-3. Validation: Validation of stochastic variables constraint function 'ratios' analytic gradient and Hessian required 624 function calls.
-4. Monte Carlo: Completed 3 cycles with 3.00e+04 samples per cycle.
-5. Monte Carlo: 2.88% and 0.07% of samples violated the following constraints: 'ratios' (output 1) and 'ratios' (output 2) out of 9.00e+04 total samples. In total, 2.95% of the samples violated the constraints and were excluded from the Monte Carlo statistics.
-6. Monte Carlo: If a large fraction of samples were not finite, out of bounds or violated constraints, consider adjusting the statistical distributions of the variables, truncating them to finite lower (lb) and upper (ub) bounds, and reviewing any constraints on the variables to make sure they are valid.
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
+2. Validation: Design problem validation required 2 calls to the design objective function.
+3. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 773 function calls.
+4. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
 
-The PDF result file of this run is `Corroded_Pipe_Burst-a94bc.pdf`.
+## Monte Carlo Results
+
+To check the probability of failure at the design, set `T` in `DeterministicVariables` to the optimal value and run `analyze` with Monte Carlo, once with each profile:
+
+```python
+"DeterministicVariables": {
+    "name": ["T", "T0"],
+    "value": [34.8052, 10.0],
+},
+```
+
+The tables below are transcribed from the `Results` worksheets in `Corroded_Pipe_Remaining_Life-44ec2.xlsx` (`mc-remove-oob`) and `Corroded_Pipe_Remaining_Life-2ff3c.xlsx` (`mc-keep-oob`).
+
+### Header Information
+
+| Field | `mc-remove-oob` | `mc-keep-oob` |
+|---|---|---|
+| Problem | `Corroded Pipe Remaining Life` | `Corroded Pipe Remaining Life` |
+| Request ID | `fcc6ea5cc1194f6d84401155ff144ec2` | `dbc2d91280b949bd93ed39bacbd2ff3c` |
+| Run time | `00 min 08.35 sec` | `00 min 08.75 sec` |
+
+### FORM Results
+
+Both runs give the same FORM results:
+
+| beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 3.000 | 0.001351 | 11 | 11 | 98 | 0 | 0 | 16 | 2 | tr_interior_point |
+
+### Stochastic Variables Constraints
+
+Both runs give the same constraint value at the design point:
+
+| constr_name | constr_row | lb | ub | value | constr_count |
+|---|---:|---:|---:|---:|---:|
+| depth_ratio | 1 | 0 | 0.8 | 0.7356 | 10 |
+
+### Monte Carlo Results
+
+| Profile | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2500000 | 0.01796 | 4 | False | False |
+| `mc-keep-oob` | 2.985 | 0.001419 | 0.01678 | 0.05 | 2500000 | 0 | 4 | False | False |
+
+`max_cv` doesn't apply, because `mc_n` sets the number of samples (`auto_size` is `False`).
+
+### Notes Reported by Brinkpy
+
+`mc-remove-oob`:
+
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
+2. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 773 function calls.
+3. Monte Carlo: Completed 4 cycles with 6.25e+05 samples per cycle.
+4. Monte Carlo: 0.02% of samples violated the following constraints: 'depth_ratio' out of 2.50e+06 total samples and were excluded from the Monte Carlo statistics.
+5. Monte Carlo: If a large fraction of samples were not finite, out of bounds or violated constraints, consider adjusting the statistical distributions of the variables, truncating them to finite lower (lb) and upper (ub) bounds, and reviewing any constraints on the variables to make sure they are valid.
+
+`mc-keep-oob`:
+
+1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
+2. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 783 function calls.
+3. Monte Carlo: Completed 4 cycles with 6.25e+05 samples per cycle.
+4. Monte Carlo: 0.02% of samples violated the following constraints: 'depth_ratio' out of 2.50e+06 total samples but were included in the Monte Carlo statistics.
+5. Monte Carlo: If a large fraction of samples were not finite, out of bounds or violated constraints, consider adjusting the statistical distributions of the variables, truncating them to finite lower (lb) and upper (ub) bounds, and reviewing any constraints on the variables to make sure they are valid.
+
+The PDF result files of these runs are `Corroded_Pipe_Remaining_Life-44ec2.pdf` and `Corroded_Pipe_Remaining_Life-2ff3c.pdf`.
 
 ## Interpretation Snapshot
 
-- Both steel grades reach the target reliability index of 2.47 within the 0.001 tolerance, with `Xr = 0.9867` for the Low Grade and `Xr = 1.033` for the Medium Grade.
-- At both design points, `d / t` and `l / Do` lie well inside the range of the model, so the reliability index comes from a region where the limit state function is valid. No limit is active, so Brinkpy reports no note about the constraints.
-- `ratios` provides its Jacobian and Hessian, so the design search needed one call to `ratios` per call to the limit state function (140 for the Low Grade). Checking both against finite differences before the run took 624 calls (note 4).
-- Monte Carlo agrees with FORM (`beta = 2.540` against `2.555`) with `cv = 0.04533`, below the target of 0.05.
-- Monte Carlo removed 2.95% of the samples, almost all for output 1 of `ratios`, `d / t` (2.88%). With a mean wall thickness of 6.45 mm, a `d / t` below 0.1 means a defect shallower than about 0.65 mm, outside the range of the model. The statistics describe only the samples inside the range.
+- The pipeline reaches the target reliability index of 3 up to an exposure period of 34.81 years, 24.81 years after the last inspection, within the 0.001 tolerance of the design.
+- At the design point, `d / t` is 0.7356, below the limit of 0.8, so the reliability index comes from the range where the failure pressure model applies. No limit is active, so Brinkpy reports no note about the constraint. The constraint would become active only near an exposure period of 60 years.
+- At the design point, the wall thickness `t`, the corrosion rate `Rd`, the defect depth `d0`, and the fluid pressure `pa` contribute most to the reliability index, with 41%, 33%, 12%, and 9% of the squared alpha values.
+- Of the 2,500,000 samples, 449 (0.01796%) have `d / t > 0.8`. With `mc-keep-oob`, 3,548 samples fail. With `mc-remove-oob`, 3,142 of the remaining samples fail, so 406 of the 449 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 0.001419 to 0.001257, which makes it smaller than FORM's.
+- With every sample kept, FORM's 0.001351 is 5% below Monte Carlo's 0.001419, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
+- Removing samples that violate a constraint is right when the limit marks values the model can't describe, so that their outcome is unknown. Here the limit marks defects that Ahammed considers unsafe, so these samples are failures and should stay in the statistics, as with `mc_remove_oob: false`. A limit like this can also be modeled as a second failure mode, `0.8 - d / t`, of a series system with the burst (see [Systems: Overview and Keys](../systems/index.md)). The constraint still serves FORM and the design, because it is inactive at the design point.
+- `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3). The limit state function has no analytic gradient, so the design needed 727 calls to it for the gradients by finite differences.
