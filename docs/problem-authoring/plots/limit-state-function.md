@@ -47,7 +47,7 @@ Problem module:
 
 - `problems/BeamPlasticMoment.py`
 
-Recorded result set: `Beam_Plastic_Moment-32837` (.xlsx, .json, .py, .pickle, .pdf) and `profile-32837.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Beam_Plastic_Moment-1b6bd` (.xlsx, .json, .py, .pickle, .pdf) and `profile-1b6bd.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -99,11 +99,11 @@ Brinkpy varies `x_var` (`Y`) over `x_lim` and `y_var` (`M`) over `y_lim`, and ho
 
 ## Generated Figures
 
-The PDF result file of this run is `Beam_Plastic_Moment-32837.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density function plots follow as Figures 2 to 4 (see [Probability Density Functions](probability-density-functions.md)), then the limit state function plots as Figures 5 and 6, and the failure assessment diagram as Figures 7 to 11 (see [Failure Assessment Diagram](rfad.md)).
+The PDF result file of this run is `Beam_Plastic_Moment-1b6bd.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density function plots follow as Figures 2 to 4 (see [Probability Density Functions](probability-density-functions.md)), then the limit state function plots as Figures 5 and 6, and the failure assessment diagram as Figures 7 to 11 (see [Failure Assessment Diagram](rfad.md)).
 
 ### Figure 5: Limit State Function in x-space
 
-![BeamPlasticMoment limit state function in x-space](../images/beam-plastic-moment-32837-05-lsf-x-space.png)
+![BeamPlasticMoment limit state function in x-space](../images/beam-plastic-moment-1b6bd-05-lsf-x-space.png)
 
 The x axis shows the resistance `Y * Z` from 1500 to 2500, that is, `Y` from 30 to 50 times `Z = 50`. The y axis shows the load `M`. Because `g = Y * Z - M`, the surface is a plane that rises with resistance and falls with load.
 
@@ -115,7 +115,7 @@ The MPP is drawn at `g = 0` but sits slightly below the surface. The surface hol
 
 ### Figure 6: Limit State Function in u-space
 
-![BeamPlasticMoment limit state function in u-space](../images/beam-plastic-moment-32837-06-lsf-u-space.png)
+![BeamPlasticMoment limit state function in u-space](../images/beam-plastic-moment-1b6bd-06-lsf-u-space.png)
 
 The same limit state function, plotted over the standard normal variables `u(Y)` and `u(M)`. The u-space plot always uses `x_var` and `y_var` directly, so `x_func` and `y_func` do not apply. The window `Y` from 30 to 50 becomes `u(Y)` from −2.25 to 1.85.
 
