@@ -14,7 +14,7 @@ This section covers problem definition for the `design` command. Design problems
 | Use it for | Partial factors for design codes and standards, load and resistance factors, or back-calculating characteristic values | Minimizing cost, weight, or another performance measure, with reliability as a constraint |
 | Target reliability | `TargetBeta` or `TargetPf` | `TargetBeta` or `TargetPf`, as a constraint |
 | With `--use-sorm` | Inverse SORM instead of Inverse FORM | SORM instead of FORM for the reliability constraint |
-| Packaged examples | `CantileverBeamCalibration`, `FoundationSettlementDesign`, `LinearSeriesCalibration` | `CantileverBeam`, `CorrodedPipeBurst`, `Ji1`, `Ji2`, `MemberDesignDeadLive`, `ShortColumn`, `TravelTimeDesign` |
+| Packaged examples | `CantileverBeamCalibration`, `FoundationSettlementDesign`, `LinearSeriesCalibration` | `CantileverBeam`, `CorrodedPipeRemainingLife`, `Ji1`, `Ji2`, `MemberDesignDeadLive`, `ShortColumn`, `TravelTimeDesign` |
 | Worked example | [Inverse FORM Example](inverse-form.md), [Systems Calibration Example](../systems/calibration.md) | [Objective Optimization Example](optimization.md) |
 
 See [Packaged Examples](../../examples.md) for how to copy the examples into your project folder.
@@ -25,7 +25,7 @@ See [Packaged Examples](../../examples.md) for how to copy the examples into you
 - [Inverse FORM Example](inverse-form.md): a worked Inverse FORM example with multiple design cases (`FoundationSettlementDesign`).
 - [Objective Optimization Example](optimization.md): worked objective optimization example (`MemberDesignDeadLive`) including additional optimization keys.
 - [Random Design Parameters Example](random-design-parameters.md): how to model a design parameter that is also a random variable (`Ji1`), with limitations and exceptions.
-- [Stochastic Variable Constraints Example](stochastic-constraints.md): how to keep the search for the design point inside the range where the limit state function is valid, with constraints on the stochastic variables (`CorrodedPipeBurst`), including a Monte Carlo run.
+- [Stochastic Variable Constraints Example](stochastic-constraints.md): how to keep the search for the design point inside the range where the limit state function is valid, with constraints on the stochastic variables (`CorrodedPipeRemainingLife`), including a Monte Carlo run.
 - [Design Constraints Example](design-constraints.md): a design whose optimum lies on a bound, and the same design with a constraint on the design variables, which becomes the active limit (`ShortColumn`).
 
 ## Notes On Cases
@@ -34,4 +34,4 @@ See [Packaged Examples](../../examples.md) for how to copy the examples into you
 - This applies to both workflows: Inverse FORM and objective optimization.
 - If `DesignProblem.cases` is omitted, Brinkpy creates a `default` case from the top-level `StochasticVariables` definition.
 - Multi-case definitions are useful when target reliability remains fixed but statistical definitions or design context vary per scenario.
-- Packaged examples with multiple cases: `FoundationSettlementDesign` (Inverse FORM) and `CorrodedPipeBurst` (objective optimization).
+- Packaged example with multiple cases: `FoundationSettlementDesign` (Inverse FORM).
