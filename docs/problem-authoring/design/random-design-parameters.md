@@ -13,9 +13,22 @@ This page shows how to model a design problem where the design parameter is also
 
 ## The Modeling Problem
 
-In Brinkpy, design variables are deterministic. They are taken from `DeterministicVariables` and are not part of the stochastic variables vector (see the RBDO modeling assumption in [Design Keys Reference](design-keys.md#additional-keys-for-objective-optimization)). A random variable whose mean is a design variable therefore can't be defined directly.
+This example is a mathematical benchmark, not a physical model. Ji et al. (2023) use it to test design methods in which a design variable is the mean of a random variable:
+
+```text
+g = exp(-t (x1 + 2 x2 + 3 x3)) - x4 + 1.5
+```
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `x1` to `x4` | Random variables | none | Standard normal | 0 | 1 | |
+| `t` | Random design parameter | none | Lognormal | `Lambda` | 0.8 `Lambda` | 0.80 |
+
+The variables are uncorrelated. `t` scales the effect of `x1` to `x3`, so a larger `t` makes the limit state function more nonlinear and the failure more likely. The design finds the mean `Lambda` of `t` for a reliability index of 2. In a physical problem, `t` could be a dimension whose mean a designer chooses but whose value varies, for example from manufacturing.
 
 ## The Technique
+
+In Brinkpy, design variables are deterministic. They are taken from `DeterministicVariables` and are not part of the stochastic variables vector (see the RBDO modeling assumption in [Design Keys Reference](design-keys.md#additional-keys-for-objective-optimization)). A random variable whose mean is a design variable therefore can't be defined directly.
 
 Split the random design parameter `t` into a deterministic design variable and a normalized random variable:
 
@@ -67,7 +80,7 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 ## Problem File Used
 
-**Source:** Ji et al. (2023), *Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm*, Problem 1. [→](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524)
+**Source:** Ji et al. (2023), *Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm*, Example 1. [→](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524)
 
 The random variables `x1` to `x4` are uncorrelated standard normal. `t` is lognormal with a coefficient of variation of 0.8, and its mean is the design parameter. The target reliability index is 2.0 and the starting value of the mean is 0.15. The limit state function is:
 
@@ -170,6 +183,7 @@ Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 
 - Starting from 0.15, the optimizer converged in `6` iterations and found `Lambda = 0.3993060389087408`, which is the mean of `t`.
 - The reliability index is `2.000753109665796`, within the 0.001 tolerance of the target of 2.0.
+- FORM is conservative here. An `analyze -m` run of the same file with `Lambda` set to 0.399306 (`Ji_1-fde7a.xlsx`) gives FORM's `pf = 0.02271`, but Monte Carlo gives `pf = 0.01491` (β = 2.173) with `cv = 0.045` from 32,000 samples. FORM overestimates the probability of failure by 52%, so the design is safer than its target.
 
 !!! note "Comparison with the paper"
     The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3993 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³.

@@ -1,5 +1,5 @@
 # Author: Cesar Carrasco
-# Description: A design problem, Problem 2 of Ji et al. (2023): find the smallest Lambda that gives a reliability
+# Description: A design problem, Example 2 of Ji et al. (2023): find the smallest Lambda that gives a reliability
 # index of 2.3 for g = (x1 * Lambda)**3 + (x1 * Lambda)**2 * x2 + x2**3 - C, with x1 and x2 normal.
 # Ji, Wang, Zhang and Liao (2023), Robust reliability-based design approach by inverse FORM with adaptive conjugate
 # search algorithm, International Journal for Numerical and Analytical Methods in Geomechanics 47(8), 1481-1495:

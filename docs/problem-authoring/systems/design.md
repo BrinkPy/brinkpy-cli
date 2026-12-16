@@ -13,7 +13,16 @@ This page documents a `design` run of a series system: a cantilever beam that fa
 
 ## The Modeling Problem
 
-A cantilever beam of length `L` carries a horizontal load `Px` and a vertical load `Py` at its free end. It fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The design variables are the mean width `mb` and the mean height `mh` of the cross section, and the objective is the volume `mb mh L`.
+A cantilever beam of length `L` carries a horizontal load `Px` and a vertical load `Py` at its free end. It fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The design variables are the mean width `mb` and the mean height `mh` of the cross section, and the objective is the volume `mb mh L`. The beam is `L` = 100 in long, and the allowed deflection is `Do` = 2.25 in. The variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `b` | Width of the cross section | in | Normal | `mb` | 0.01 | |
+| `h` | Height of the cross section | in | Normal | `mh` | 0.01 | |
+| `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
+| `Py` | Vertical load at the free end | lb | Normal | 1000 | 100 | 0.10 |
+| `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
+| `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
 Hu and Du (2019) use this beam as an example of reliability-based design optimization, with a reliability index of 3 for each failure mode. A failure in either mode is a failure of the beam, so the beam is a series system, and this page asks instead for a reliability index of 3 for the beam as a whole: a probability of failure of 1.35e-3. The two targets give different designs, as the [Comparison With a Target for Each Mode](#comparison-with-a-target-for-each-mode) shows.
 

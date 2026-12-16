@@ -23,6 +23,24 @@ Brinkpy draws two plots of the same limit state function: one in the original va
 
 `analyze` always runs FORM, so the plots also mark the failure point, also called the most probable point (MPP). With `simulate`, Brinkpy turns on FORM automatically when `plot_failure_point` is `true` in the profile (the default).
 
+## The Modeling Problem
+
+A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
+
+```text
+g = Y Z - M
+```
+
+The beam fails when `g < 0`. The three variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
+| `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+
+The limit state function is the difference between the resistance `Y Z` and the load `M`, so its plots show how the margin of safety changes with the yield strength and the moment, and where it reaches zero: the limit state surface that separates the safe values from the failures. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
+
 ## Run Context
 
 Problem module:
@@ -51,9 +69,9 @@ This run made the plots of all three plot pages at once: the probability density
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Problem 6.8.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Example 6.8.
 
-`BeamPlasticMoment.py` defines three uncorrelated stochastic variables, `Y` and `Z` (lognormal) and `M` (Gumbel maximum). The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`. See [Probability Density Functions](probability-density-functions.md#problem-file-used) for the full definition.
+`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 
 The `LSFplot` block puts the resistance on the x axis and the load on the y axis:
 
@@ -91,7 +109,7 @@ The x axis shows the resistance `Y * Z` from 1500 to 2500, that is, `Y` from 30 
 
 The base point is at `Y * Z = 2000` and `M = 1000`, where `g = 1000`. Over this window, `g` runs from 1700 down to −300, so the surface crosses into the failure region `g ≤ 0` in the corner with low resistance and high load. The contour lines are drawn every 300, so the darkest line, which passes near the MPP, is `g = 0`, the limit state surface.
 
-The MPP is at `Y * Z = 1673` and `M = 1673`, where resistance equals load. `y_lim` extends to 1800 so that the plot window includes the MPP and the failure region around it. When you choose `x_lim` and `y_lim` for your own problem, include the MPP, or the surface may not reach `g = 0` at all.
+The MPP is at `Y * Z = 1673` and `M = 1673`, where resistance equals load. It is the most likely way the beam fails: a moment 67% above its mean on a beam whose capacity is 16% below its mean. `y_lim` extends to 1800 so that the plot window includes the MPP and the failure region around it. When you choose `x_lim` and `y_lim` for your own problem, include the MPP, or the surface may not reach `g = 0` at all.
 
 The MPP is drawn at `g = 0` but sits slightly below the surface. The surface holds `Z` at its mean of 50, while at the MPP `Z = 48.78`. With `Z = 50`, the surface at that point has `g = 42`.
 

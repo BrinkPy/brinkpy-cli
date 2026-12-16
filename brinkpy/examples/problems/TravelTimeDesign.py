@@ -3,7 +3,7 @@
 # (correlation 0.5 between each pair). The design finds the smallest time To allowed for the whole trip such that the
 # total travel time x1 + x2 + x3 stays within To with a reliability index of 1.96: g = To - (x1 + x2 + x3).
 # Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
-# p. 423, Problem 6.22
+# p. 423, Example 6.22
 import numpy as np
 
 

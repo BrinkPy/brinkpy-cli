@@ -4,7 +4,7 @@
 # soil, must not exceed the limit dHlim: g = dHlim - settlement. q, v and E are normal.
 # Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
 # Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
-# Problem 1, p. 1392
+# Example 1, p. 1392
 import numpy as np
 
 

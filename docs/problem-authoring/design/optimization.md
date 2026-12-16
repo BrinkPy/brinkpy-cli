@@ -13,6 +13,24 @@ This page documents a full `design` run where the objective function is minimize
 
 **SORM-based reliability constraint:** Pass `--use-sorm` (or `-s`) to the `design` command to use SORM-based reliability instead of FORM-based reliability when matching the optimization result to the target reliability. The problem file structure is identical for both methods.
 
+## The Modeling Problem
+
+A structural member has a cross section of area `z` in m², the design variable, and a material strength `R`. It carries a permanent load `G`, such as the weight of the structure, and a variable load `Q`, such as a load from use, snow or wind. The member fails when the load exceeds its resistance, the strength times the area:
+
+```text
+g = z R - G - Q
+```
+
+The design finds the smallest area `z` that reaches a reliability index of 3.8. The variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `R` | Material strength | kN/m² | Lognormal | 1 | 0.15 | 0.15 |
+| `G` | Permanent load | kN | Normal | 2 | 0.2 | 0.10 |
+| `Q` | Variable load | kN | Gumbel (largest values) | 3 | 1.2 | 0.40 |
+
+The permanent load hardly varies. The variable load varies most, and the Gumbel distribution of largest values describes its largest value over a period of time. Design codes don't ask engineers for a reliability analysis. They check designs with partial factors applied to characteristic values: here the 5% fractile of the strength, the median of the permanent load, and the 98% fractile of the variable load. The example finds the optimal area and, from its design point, the partial factors that a code check would need to give the same design, as in Sørensen's notes on these Level 1 methods.
+
 ## Run Context
 
 Problem module:
@@ -138,4 +156,6 @@ The tables below are transcribed from the `Results` worksheet in `Member_Design_
 
 - The optimizer converged in `11` iterations and found `z = 15.58124010560201`.
 - Reliability target matching is tight: `actual_beta = 3.799975490962742` versus `target_beta = 3.8`.
+- The design area of 15.58 m² gives a mean resistance of 15.58 kN, about three times the mean total load of 5 kN.
+- At the design point, the variable load is 9.82 kN, more than three times its mean of 3 kN, while the strength, 0.761 kN/m², is 24% below its mean and the permanent load, 2.04 kN, is barely above its mean. The member fails mainly through a large variable load, the variable with the largest coefficient of variation and the long upper tail of the Gumbel distribution. That is why its partial factor, 1.607, is much larger than those of the strength and the permanent load, 0.9837 and 1.02.
 - The objective and design variable are the same in this problem (`obj_value = z`), so objective minimization directly maps to minimizing `z` under reliability constraints.

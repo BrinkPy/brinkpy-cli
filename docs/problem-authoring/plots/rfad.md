@@ -17,6 +17,24 @@ brinkpy analyze -r
 
 The RFAD is available only with `analyze`. Brinkpy builds a grid over the two parameters and runs a FORM analysis at every grid point. It then plots the probability of failure, the reliability index, and the alpha value of each stochastic variable over the grid.
 
+## The Modeling Problem
+
+A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
+
+```text
+g = Y Z - M
+```
+
+The beam fails when `g < 0`. The three variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
+| `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+
+A reliability-based failure assessment diagram answers a design question: how the reliability of the beam changes when its mean resistance or the mean load changes. Each point of the diagram is a FORM analysis of the beam with a different mean yield strength and mean moment, so the diagram shows which combinations of the two reach a target reliability. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
+
 ## Run Context
 
 Problem module:
@@ -45,9 +63,9 @@ This run made the plots of all three plot pages at once: the probability density
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Problem 6.8.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Example 6.8.
 
-`BeamPlasticMoment.py` defines three uncorrelated stochastic variables, `Y` and `Z` (lognormal) and `M` (Gumbel maximum). The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`. See [Probability Density Functions](probability-density-functions.md#problem-file-used) for the full definition.
+`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 
 The `RFADplot` block sweeps the mean of `Y` on the x axis and the mean of `M` on the y axis:
 
@@ -89,7 +107,7 @@ The PDF result file of this run is `Beam_Plastic_Moment-32837.pdf`. Because `ana
 
 ![BeamPlasticMoment RFAD probability of failure](../images/beam-plastic-moment-32837-07-rfad-pf.png)
 
-The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf = 0.0031`. Because most of the surface is nearly flat at zero, the reliability index in Figure 3 is easier to read.
+The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf = 0.0031`. Because most of the surface is nearly flat at zero, the reliability index in Figure 8 is easier to read.
 
 ### Figure 8: Reliability Index
 
@@ -97,7 +115,7 @@ The FORM probability of failure over the grid. It is close to zero for most of t
 
 The FORM reliability index over the grid, from −2.4 to 5.6. Brinkpy titles this figure "Safety Index". At the base point, `β = 2.742`. A negative `β` means that the mean point is already in the failure region, so the probability of failure is larger than 0.5.
 
-The contour lines are lines of constant `β`, drawn at whole numbers. They answer design questions directly. For example, along `μ(M) = 1000` the `β = 3` contour crosses at a mean resistance of about 2130, that is, `μ(Y) ≈ 42.7`. To reach `β = 3` with a mean load of 1000, the mean of `Y` must be about 42.7 instead of 40.
+The contour lines are lines of constant `β`, drawn at whole numbers. They answer design questions directly. For example, along `μ(M) = 1000` the `β = 3` contour crosses at a mean resistance of about 2130, that is, `μ(Y) ≈ 42.7`. To reach `β = 3` with a mean moment of 1000 kip-in, the mean yield strength must be about 42.7 ksi instead of 40, a steel about 7% stronger.
 
 ### Figures 9 to 11: Alpha Values
 

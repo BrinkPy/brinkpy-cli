@@ -4,7 +4,7 @@
 # three variables have beta distributions bounded below and above.
 # Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
 # Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
-# Problem 3, p. 1399
+# Example 3, p. 1399
 import math
 
 import numpy as np

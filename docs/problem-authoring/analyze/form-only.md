@@ -11,6 +11,26 @@ This page documents a basic `analyze` run without SORM or Monte Carlo.
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
     - Advanced solver diagnostics (for example `lsf_mult` and bound multipliers) are included in the Excel/JSON outputs.
 
+## The Modeling Problem
+
+A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
+
+```text
+g = Y Z - M
+```
+
+The beam fails when `g < 0`. The variables are:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
+| `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+
+The yield strength and the section modulus are correlated, with a correlation coefficient of 0.4. The moment is independent of both. The Gumbel distribution of largest values is the usual model for the largest value of a load over a period of time, and its long upper tail makes large moments more likely than a normal distribution with the same mean and standard deviation would.
+
+The example combines the three features that FORM is built to handle: distributions that are not normal, a correlation between two of them, and a limit state function that is not linear. FORM transforms the variables into independent standard normal variables, which turns the correlation of 0.4 between `Y` and `Z` into 0.4013 between their normal equivalents. It then searches for the failure point nearest to the origin, the most probable failure point. `BeamPlasticMoment.py`, used on the plot pages, is the same beam without the correlation (Ang and Tang, Example 6.8).
+
 ## Run Context
 
 Problem module:
@@ -41,17 +61,9 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 368, Problem 6.10.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 368, Example 6.10.
 
-`BeamPlasticMomentCorrelated.py` defines:
-
-- Stochastic variables: `Y`, `Z`, `M`
-- Distributions: `lognormal`, `lognormal`, `gumbelmax`
-- Correlation: `corr(Y, Z) = 0.4`
-- Limit state:
-  - `R = Y * Z`
-  - `L = M`
-  - `g = R - L`
+`BeamPlasticMomentCorrelated.py` defines the three variables of the table above by their mean and standard deviation, with the types `lognormal`, `lognormal` and `gumbelmax`, and the correlation in `cor_list` as `["Y", "Z", 0.4]`. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`, together with the analytic gradient and Hessian of `g`.
 
 !!! note "Comparison with the book"
     Brinkpy's results agree with the book's. The book stops after four iterations with β = 2.658, slightly below the converged value of 2.6644. The alpha values of `Y` and `Z` look different because the book gives them for uncorrelated variables obtained from the eigenvectors of the correlation matrix, while Brinkpy uses the Cholesky decomposition. Expressed in the book's variables, Brinkpy's alpha values match the book's to three decimals: 0.491 and 0.137 against 0.492 and 0.138.
@@ -99,7 +111,7 @@ Brinkpy reports no note about active bounds because the problem does not define 
 
 - This run isolates FORM behavior (no SORM, no Monte Carlo), which is useful for quick reliability screening.
 - The reliability index is `beta = 2.6644` with `pf = 3.8566e-03`.
-- The failure point importance ranking is dominated by `M`, then `Y`, then `Z`.
+- The applied moment `M` dominates the importance factors (0.8858), because of its large coefficient of variation and the long upper tail of its Gumbel distribution. The yield strength `Y` follows (-0.4307), and the section modulus `Z`, with the smallest coefficient of variation, contributes least (-0.1728). The signs show that a larger moment, and a smaller yield strength or section modulus, move the beam toward failure.
 
 ## Generated Figures
 
