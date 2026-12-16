@@ -13,7 +13,7 @@ This page documents a `simulate` run of a series system with importance sampling
 
 ## The Modeling Problem
 
-This example is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, `X1` and `X2`, described in the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#the-modeling-problem) example. Each component fails in its own part of the variable space. `g1` and `g2` fail on opposite sides of the origin along the diagonal `X1 = X2`, at a distance of 3, and their limit state surfaces curve away from the origin. `g3` and `g4` fail on opposite sides along the other diagonal, at a distance of 3.5, and their surfaces are flat. The exact probability of failure is 2.2228 × 10⁻³.
+This example is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, `X1` and `X2`, described in the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#the-modeling-problem) example. Each component fails in its own part of the variable space. `g1` and `g2` fail on opposite sides of the origin along the diagonal `X1 = X2`, at a distance of 3, and their limit state surfaces curve away from the origin. `g3` and `g4` fail on opposite sides along the other diagonal, at a distance of 3.5, and their surfaces are flat. Dai et al. (2015) report a probability of failure of 2.21 × 10⁻³.
 
 The four parts are separate, so a method that searches the failure region can miss some of them. Here each component has its own design point, and the `mpp_normal` proposal method centers part of its proposal distribution on each one, so it reaches all four parts without a search.
 
@@ -94,9 +94,8 @@ def LSF(X, D):
 
 The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-mcmc-samples-by-chain-u-space) example shows the four parts in a figure.
 
-!!! note "Comparison with the exact solution"
-    The parts of the failure region overlap only with probabilities below 10⁻¹¹, so the exact probability of failure is the sum of the four components' probabilities. `g3` and `g4` are linear, each with a probability of failure of Φ(−3.5) = 2.326 × 10⁻⁴. For `g1` and `g2`, numerical integration over the rotated variables (X1 + X2)/√2 and (X1 − X2)/√2 gives 8.788 × 10⁻⁴ each. The total is 2.2228 × 10⁻³.
-    The `mpp_normal` importance sampling estimate below, 0.002111, is 5% lower, 1.4 standard errors. FORM gives 0.003164, 42% too high, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
+!!! note "Comparison with the paper"
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The `mpp_normal` importance sampling estimate below, 0.002111 with `cv = 0.039`, is 4.5% lower, 1.05 standard errors of the difference between the two estimates. FORM gives 0.003164, 43% higher, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
 
 ## How the Proposal Is Built
 
@@ -192,9 +191,9 @@ The worksheet also gives the design point and `alpha` of each component. The des
 
 ## Interpretation Snapshot
 
-- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 1.4 standard errors below the exact value, 0.002223 (see the comparison under [Problem File Used](#problem-file-used)). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
+- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison under [Problem File Used](#problem-file-used)). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
 - The four components count 44 calls (`lsf_count`), more than the 31 actual calls, because they share one function, and a call at a point gives the values of all four (see [System Results](../results-tables.md#system-results)).
-- The FORM system probability of failure, `0.003164`, is 42% too high. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact. The surfaces of `g1` and `g2` curve away from the origin, so the plane FORM puts in their place also includes points that don't fail: FORM gives `0.001350` for `g1`, while its exact value is `8.788e-4`. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
+- The FORM system probability of failure, `0.003164`, is 43% higher than Dai et al.'s 2.21 × 10⁻³. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact: Φ(−3.5) = 2.326 × 10⁻⁴ each. The excess, about 0.00095, comes from `g1` and `g2`, with `0.001350` each. Their surfaces curve away from the origin, so the plane FORM puts in their place also includes points that don't fail. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
 - The weights come from the FORM probabilities of failure, so they share this error: `g1` and `g2` get 0.43 each, while they hold about 0.40 each of the system probability of failure. The importance sampling weights of the samples correct for that, so the estimate is unbiased. The mixture only needs to put enough samples in every part.
 - The pairs `g1`, `g2` and `g3`, `g4` have correlations of `-1`, because each pair fails in opposite directions from the origin, and the pairs are uncorrelated with each other. A sample can't fail two components of a pair at the same time, so the system probability of failure is close to the sum of the four components'.
 - The variable statistics describe the proposal samples, which spread over the four parts of the failure region, so their standard deviations are about 2.4.
@@ -225,7 +224,7 @@ The mixture has two centers, one for each component, each with a weight of 0.5:
 | T2 | 5.0000 | 3.5355 |
 
 - The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (-3.54, -3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
-- Integrating the probability of failure numerically gives `8.98e-7` for the whole failure region, and `6.968e-7` without the part where both variables are negative. The estimate, `7.205e-7`, is 1.3 standard errors from the second value and 9.5 standard errors below the first: it leaves out the part the mixture misses. These values come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose AuBeck2 Figure 5 shows the three parts of this failure region.
+- The estimate, `7.205e-7`, matches the probability of failure without the part where both variables are negative: 0.8 standard errors of the difference from Brinkpy's estimate with `T2` bounded below by 0, `7.025e-7`, and 3.4% above Au and Beck's published `6.97e-7` for that region. It is about 19% below Brinkpy's estimates over the whole failure region, `8.681e-7` with MCMC and `8.919e-7` with KDE, 6.5 and 5.0 standard errors of the difference: it leaves out the part the mixture misses. These estimates come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose AuBeck2 Figure 5 shows the three parts of this failure region.
 - The small `cv` doesn't reveal the missing part. It measures the precision of the estimate over the parts the proposal reaches. Few samples ever land in a part the proposal leaves out, so the estimate is too low with a small `cv`.
 
 !!! tip "When to use `mpp_normal` for a system"

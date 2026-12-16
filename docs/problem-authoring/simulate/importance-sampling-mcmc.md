@@ -19,7 +19,7 @@ This example is a mathematical benchmark, not a physical model. Dai et al. (2015
 | `X1` | First variable | none | Standard normal | 0 | 1 | |
 | `X2` | Second variable | none | Standard normal | 0 | 1 | |
 
-Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin, on opposite sides along the diagonal `X1 = X2`. Components 3 and 4 fail in two straight bands, each 3.5 from the origin, on opposite sides along the other diagonal. The exact probability of failure is 2.2228 × 10⁻³.
+Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin, on opposite sides along the diagonal `X1 = X2`. Components 3 and 4 fail in two straight bands, each 3.5 from the origin, on opposite sides along the other diagonal. Dai et al. (2015) report a probability of failure of 2.21 × 10⁻³.
 
 FORM finds one design point, the most probable failure point, and misses the other three parts. Markov chain Monte Carlo (MCMC) builds the importance sampling proposal from chains that move through the failure region. Starting in different places, the chains can find the separate parts, and the example shows how the MCMC diagnostics behave when they do: the parts lie at different distances from the origin, so chains in different parts don't agree.
 
@@ -99,9 +99,8 @@ The problem also defines the `ISplot` key, which turns on the importance samplin
 },
 ```
 
-!!! note "Comparison with the exact solution"
-    The parts of the failure region overlap only with probabilities below 10⁻¹¹, so the exact probability of failure is the sum of the four components' probabilities. `g3` and `g4` are linear, each with a probability of failure of Φ(−3.5) = 2.326 × 10⁻⁴. For `g1` and `g2`, numerical integration over the rotated variables (X1 + X2)/√2 and (X1 − X2)/√2 gives 8.788 × 10⁻⁴ each. The total is 2.2228 × 10⁻³.
-    The MCMC importance sampling estimate below, 2.245 × 10⁻³, is 1% higher, about 0.4 times its standard error.
+!!! note "Comparison with the paper"
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The MCMC importance sampling estimate below, 2.245 × 10⁻³ with `cv = 0.023`, is 1.6% higher, 0.5 standard errors of the difference between the two estimates.
 
 ## Extracted Results Worksheet Tables
 
@@ -159,7 +158,7 @@ For what each column means and how to use it, see [MCMC Diagnostics](../results-
 
 ## Interpretation Snapshot
 
-- The probability of failure is `pf ≈ 2.25 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0228` is well below `max_cv = 0.05`. The estimate is within 0.4 standard errors (`cv` × `pf`) of the exact value, 2.2228 × 10⁻³ (see the comparison under [Problem File Used](#problem-file-used)).
+- The probability of failure is `pf ≈ 2.25 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0228` is well below `max_cv = 0.05`. The estimate is within 0.5 standard errors of Dai et al.'s Monte Carlo value, 2.21 × 10⁻³ (see the comparison under [Problem File Used](#problem-file-used)).
 - **Figure 5** shows where each chain went. Every part of the failure region has at least one chain: chain 5 in the upper-right curved part, chains 0 and 6 in the lower-left curved part, chains 2 and 4 in the upper-left band, and chains 1, 3, and 7 in the lower-right band.
 - `r_hat = 1.532` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 14. Both come from the two distances: the chains in the curved parts stay near 3, and those in the bands near 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 0, 5, and 6 hold all the low ranks and the other chains all the high ranks.
 - Each chain mixes well within its part: its trace moves around a stable level without trends, and its autocorrelation decays quickly (**Figure 4**). Longer chains would not lower `r_hat`, because the chains would still sample different parts.
@@ -237,7 +236,7 @@ This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the se
 !!! note "Comparison with the paper"
     Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **AuBeck2 Figure 5**.
 
-    Integrating the probability of failure numerically gives `6.968e−7` for `T2 ≥ 0`, which matches the paper, and `8.98e−7` for all values of the variables. Brinkpy's KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, is within 1% of this value. The MCMC estimate above, `8.681e−7`, is 3.3% lower, about 2.4 times its standard error (`cv` × `pf`). With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the same profile (`Au_and_Beck_2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, within 0.8% of the integrated value and the published one.
+    With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the region the paper's figures show, the same profile (`Au_and_Beck_2_T2_bounded-94561.xlsx`) gives `pf = 7.025e−7` with `cv = 0.0156`, 0.8% above the published value. Over all values of the variables, the MCMC estimate above, `8.681e−7`, and the KDE estimate on the [Importance Sampling](importance-sampling.md) page, `8.919e−7`, agree within 0.75 standard errors of their difference. Both are about 25% above the bounded estimate: the lower-left part adds about a fifth of the probability of failure.
 
     **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 

@@ -3,8 +3,8 @@
 #   g1 = c - 1 - T2 + exp(-T1**2 / 10) + (T1 / 5)**4,  g2 = c**2 / 2 - T1 * T2
 # with T1 and T2 standard normal. The paper names two design points at the same distance c from the origin, (0, c)
 # and (c / sqrt(2), c / sqrt(2)), and reports pf = 6.97e-7 for c = 5. g2 also fails where both variables are
-# negative, at a third design point (-c / sqrt(2), -c / sqrt(2)), which the paper's figures leave out: including it,
-# pf = 8.98e-7.
+# negative, at a third design point (-c / sqrt(2), -c / sqrt(2)), which the paper's figures leave out. Including it,
+# Brinkpy's MCMC and KDE importance sampling estimates give pf = 8.7e-7 to 8.9e-7.
 # Au and Beck (1999), A new adaptive importance sampling scheme for reliability calculations, Structural Safety
 # 21(2), 135-158: https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
 import numpy as np

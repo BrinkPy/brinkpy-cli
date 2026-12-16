@@ -96,7 +96,7 @@ Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doe
 !!! note "Comparison with the paper"
     Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 2.0 × 10⁻². Brinkpy's Monte Carlo gives 0.0209 with `cv = 0.042`, 1.1 standard errors from it, and SORM gives 0.0214, 7% higher.
 
-    Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 T2 + T4 + T5 - 5 T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
+    Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 T2 + T4 + T5 - 5 T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
 
     **Source of the frame:** Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W., "On efficient computational schemes to calculate structural failure probabilities," *Probabilistic Engineering Mechanics*, vol. 4, no. 1, 1989, pp. 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
 
