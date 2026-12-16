@@ -3,7 +3,8 @@
 # Po. The other variables are the yield strength Y, the wall thickness t, the outer diameter Do, and the depth d and
 # length l of the defect. The design finds the smallest Xr that gives a reliability index of 2.47. Netto et al.
 # fitted their model for 0.1 <= d / t <= 0.8 and l / Do <= 1.5, so constraints on the stochastic variables keep the
-# design point in that range.
+# design point in that range. Netto et al. give the burst pressure only as a ratio to that of the intact pipe and
+# define no intact burst pressure, so the example uses the one of the B31G code, (2 t / Do)(1.1 Y), their equation 7.
 # Netto, Ferraz and Estefen (2005), The effect of corrosion defects on the burst pressure of pipelines, Journal of
 # Constructional Steel Research 61(8), 1185-1204: https://doi.org/10.1016/j.jcsr.2005.02.010
 # Variables and target from Bhardwaj, Teixeira and Guedes Soares (2023), Uncertainty in the estimation of partial

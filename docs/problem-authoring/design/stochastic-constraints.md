@@ -15,6 +15,8 @@ This page shows how to keep the search for the design point inside the range whe
 
 The limit state function uses the burst pressure model of Netto et al. (2005) for a pipeline with a corrosion defect. Netto et al. fitted the model to a numerical parametric study that covered ratios of defect depth to wall thickness, `d / t`, from 0.1 to 0.8, and ratios of defect length to outer diameter, `l / Do`, up to 1.5 (p. 1200). Outside this range the model is an extrapolation.
 
+Netto et al. give the burst pressure as a ratio to the burst pressure of the intact pipe, P_b/P_bi (their equation 6), but define no equation for P_bi. The example uses the intact burst pressure of the B31G code, (2t/Do)(1.1Y), which Netto et al. compare with their model (their equation 7). Their model also assumes a defect at least 0.0785 Do wide, beyond which the width has little effect on the burst pressure, so the example has no variable for the width.
+
 Bhardwaj et al. (2023), who provide the data for this example, do not limit the variables to this range. In Brinkpy, constraints on the stochastic variables keep the search for the design point inside it. The results then show where the design point lies within the range, and a note reports any limit that stops the search. An active limit would mean that the most probable failure lies at the edge of the range where the model is valid. See [Constraints on Stochastic Variables](../index.md#constraints-on-stochastic-variables) for the keys and their effect on each method.
 
 ## Run Context
@@ -148,6 +150,11 @@ Bhardwaj et al. ran several FORM analyses to find the value of `Xr` that gives t
 ```
 
 `fractiles` defines a characteristic value for every stochastic variable: the 5% fractile for `Xm` and `Y`, the median for the dimensions, and the 95% fractile for `Po`. Bhardwaj et al. define characteristic values only for the resistance (5%) and the load (95%), so the partial factors on this page are not comparable with theirs.
+
+!!! note "Comparison with the paper"
+    Bhardwaj et al. (2023) report, for the Netto model and the low steel grade, β = 2.19 at `Xr` = 1, and strength factors `Xr` of 1.07 and 1.27 for the low and medium grades. Their results can't be reproduced exactly, for two reasons. They don't state the intact burst pressure they combine with Netto's equation. And they run FORM with three random variables, `Xm`, a normal distribution fitted to the simulated burst pressure, and `Po`, without listing the statistics of that distribution. Brinkpy's FORM uses the seven variables directly and gives β = 2.555 at `Xr` = 1, and strength factors of 0.987 and 1.033, with the B31G intact burst pressure. A smaller intact burst pressure, 2Y·t/Do, gives 1.940, 1.085, and 1.136, which brackets their low-grade results.
+
+    The characteristic values follow the paper, a 5% fractile for the resistance and a 95% fractile for the load. The paper applies them to `Xm`, to the fitted burst pressure, and to `Po`. The example applies them to the individual variables: the 5% fractile to `Xm` and `Y`, the 95% fractile to `Po`, and the median to the dimensions.
 
 ## Design Results
 
