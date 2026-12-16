@@ -47,7 +47,7 @@ Problem module:
 
 - `problems/BeamPlasticMoment.py`
 
-Recorded result set: `Beam_Plastic_Moment-32837` (.xlsx, .json, .py, .pickle, .pdf) and `profile-32837.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Beam_Plastic_Moment-1b6bd` (.xlsx, .json, .py, .pickle, .pdf) and `profile-1b6bd.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -105,23 +105,23 @@ The plots show each variable on its own. When variables are correlated, the plot
 
 ## Generated Figures
 
-The PDF result file of this run is `Beam_Plastic_Moment-32837.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density functions follow as Figures 2 to 4, then the limit state function and failure assessment diagram plots as Figures 5 to 11 (see [Limit State Function](limit-state-function.md) and [Failure Assessment Diagram](rfad.md)).
+The PDF result file of this run is `Beam_Plastic_Moment-1b6bd.pdf`. Because `analyze` always runs FORM, the file starts with the importance factors plot as Figure 1 (see [FORM Only](../analyze/form-only.md#figure-1-importance-factors)). The probability density functions follow as Figures 2 to 4, then the limit state function and failure assessment diagram plots as Figures 5 to 11 (see [Limit State Function](limit-state-function.md) and [Failure Assessment Diagram](rfad.md)).
 
 ### Figure 2: `Y` (Lognormal)
 
-![BeamPlasticMoment probability density function of Y](../images/beam-plastic-moment-32837-02-Y-pdf.png)
+![BeamPlasticMoment probability density function of Y](../images/beam-plastic-moment-1b6bd-02-Y-pdf.png)
 
 The subtitle values follow from the mean and coefficient of variation of `Y`: `σ = √ln(1 + 0.125²) = 0.1245` and `μ = ln(40) − σ²/2 = 3.681`. `Y` is part of the resistance, so failure lies toward small values and the lower tail is shaded. The failure point is `Y = 34.30`, and the shaded area is about 0.12.
 
 ### Figure 3: `Z` (Lognormal)
 
-![BeamPlasticMoment probability density function of Z](../images/beam-plastic-moment-32837-03-Z-pdf.png)
+![BeamPlasticMoment probability density function of Z](../images/beam-plastic-moment-1b6bd-03-Z-pdf.png)
 
 `Z` is also part of the resistance, so the lower tail is shaded. The failure point `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the failure point value of the variable is not unusual.
 
 ### Figure 4: `M` (Gumbel Maximum)
 
-![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-32837-04-M-pdf.png)
+![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-1b6bd-04-M-pdf.png)
 
 `M` is the load, so failure lies toward large values and the upper tail is shaded. The failure point `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
 
