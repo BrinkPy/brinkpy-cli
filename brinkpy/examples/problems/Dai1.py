@@ -1,7 +1,7 @@
 # Description: A series system of four components, Example 1 of Dai et al. (2015), defined by one limit state function
 # that returns the value of each component. X1 and X2 are standard normal. g1 and g2 fail in two curved parts at a
-# distance of 3 from the origin, and g3 and g4 in two straight bands at a distance of 3.5. The exact probability of
-# failure is about 2.22e-3.
+# distance of 3 from the origin, and g3 and g4 in two straight bands at a distance of 3.5. Dai et al. report a
+# probability of failure of 2.21e-3 from 10^6 direct Monte Carlo samples.
 # Dai, Zhang, Rasmussen and Wang (2015), Wavelet density-based adaptive importance sampling method, Structural Safety
 # 52, 161-169: https://doi.org/10.1016/j.strusafe.2014.02.003
 import numpy as np

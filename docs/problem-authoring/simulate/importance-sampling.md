@@ -147,7 +147,7 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 ## Interpretation Snapshot
 
 - The probability of failure is very small (`pf ≈ 8.92 × 10⁻⁷`, `beta ≈ 4.78`), so plain Monte Carlo is impractical: it would need on the order of 10⁸ samples for a coefficient of variation of 0.05. Importance sampling reaches `cv = 0.0326`, below `max_cv = 0.05`, with 6,000 weighted samples.
-- Integrating the probability of failure numerically gives `8.98 × 10⁻⁷` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The estimate is 0.7% lower, about 0.2 times its standard error (`cv` × `pf`).
+- The same problem with an MCMC proposal gives `8.681 × 10⁻⁷` with `cv = 0.015` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The two estimates differ by 2.7%, 0.75 standard errors of their difference.
 - Building the proposal distribution took 110,000 calls to the limit state function, to find failed samples and fit the KDE to them before the weighted sampling began.
 - The failure region has three parts (**Figure 1**): the arc of `g1` along the top, the upper-right part of `g2`, and the lower-left part of `g2`, where both variables are negative. The KDE proposal covers all three. The `mpp_normal` method, centered on one design point per component, misses the lower-left part (see the [Systems Simulate Example](../systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points)).
 - The variable statistics (`T1` mean ≈ −0.36, `T2` mean ≈ 2.30) describe the proposal samples, which are shifted toward the failure region. This is expected.
