@@ -28,6 +28,10 @@ The system limit state function combines the values of the components by the sys
 
 ## Limit State Function: Dai 1
 
+### The Modeling Problem
+
+`Dai1` is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, described in the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#the-modeling-problem) example. Its failure region has four separate parts, two curved and two straight. A plot of the system limit state function, the smallest of the four components, shows all four parts and the boundary between the safe region and the failures in one picture.
+
 ### Run Context
 
 Problem module:
@@ -86,6 +90,10 @@ The PDF result file of this run is `Dai_1-fb291.pdf`. It starts with the importa
 `X1` and `X2` are standard normal, so u-space is x-space, and the two figures are the same.
 
 ## Failure Assessment Diagram: Cantilever Beam
+
+### The Modeling Problem
+
+A cantilever beam with a rectangular cross section fails if the bending stress at its fixed end exceeds the yield strength, or if the deflection at its free end exceeds the allowed deflection: a series system of two components. The [Systems Calibration Example](calibration.md#the-modeling-problem) describes the beam and its variables. A failure assessment diagram shows how the reliability of the beam changes with the mean width and the mean height of its cross section, so it shows which cross sections reach a target reliability for both failure modes together.
 
 ### Run Context
 

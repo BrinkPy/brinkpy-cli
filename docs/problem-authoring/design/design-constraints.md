@@ -17,7 +17,15 @@ A short column with a rectangular cross section of width `b` and height `h` carr
 
 g = 1 − 4M / (b h² Y) − P² / (b² h² Y²)
 
-The design variables are `b` and `h`, and the objective is the area of the section, `b h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
+The variables are:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Y` | Yield stress | MPa | Lognormal | 5 | 0.5 | 0.10 |
+| `M` | Bending moment | MN·m | Normal | 2000 | 400 | 0.20 |
+| `P` | Axial load | MN | Normal | 500 | 100 | 0.20 |
+
+The bending moment and the axial load are correlated, with a correlation coefficient of 0.5. The design variables are `b` and `h`, in m, and the objective is the area of the section, `b h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
 
 This problem is a common benchmark for reliability-based design optimization. Kuschel and Rackwitz (1997) define it with bounds on `b` and `h` only. Royset et al. (2001) solve a version of the column with two bending moments that also limits the aspect ratio of the section, 1/2 ≤ b/h ≤ 2. The second part of this page adds that limit to the problem of Kuschel and Rackwitz.
 

@@ -10,6 +10,28 @@ This page documents a simulate run in plain Monte Carlo mode (without importance
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
 
+## The Modeling Problem
+
+A rectangular footing, `B` = 5 m wide and `L` = 25 m long, rests at a depth `D` = 1.8 m below the ground surface. It carries a vertical load `Pv` and a horizontal load `Ph` applied at a height `h` = 2.5 m above its base. The horizontal load moves the resultant away from the center of the footing by the eccentricity `e = Ph h / Pv`, so only the effective width `B' = B - 2e` carries the load. The footing fails when the bearing pressure on the effective width exceeds the bearing capacity of the soil:
+
+```text
+g = qu - Pv / B'
+```
+
+The bearing capacity `qu` adds three terms, from the cohesion of the soil, from the weight of the soil above the base, and from the weight of the soil below it. Each term has a bearing capacity factor, which grows quickly with the friction angle, and shape and inclination factors, which account for the length of the footing and the inclination of the load. The five random variables are normal:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `cp` | Effective cohesion of the soil | kPa | Normal | 15 | 4.5 | 0.30 |
+| `fp` | Effective friction angle of the soil | degrees | Normal | 25 | 5 | 0.20 |
+| `g` | Unit weight of the soil | kN/m³ | Normal | 20 | 2 | 0.10 |
+| `Ph` | Horizontal load | kN/m | Normal | 400 | 40 | 0.10 |
+| `Pv` | Vertical load | kN/m | Normal | 800 | 80 | 0.10 |
+
+Three pairs are correlated. The cohesion and the friction angle have a correlation coefficient of −0.5, the friction angle and the unit weight 0.5, and the two loads 0.5.
+
+The limit state function is strongly nonlinear, mostly through the bearing capacity factors, and its variables are correlated, so the limit state surface is curved and an approximation such as FORM's misses part of the failure region. Monte Carlo makes no approximation of the surface: it evaluates the limit state function at random samples and counts the failures. With a probability of failure of about 0.06, a few tens of thousands of samples are enough.
+
 ## Run Context
 
 Problem module:
@@ -41,15 +63,9 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 
 ## Problem File Used
 
-**Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Problem 2, p. 1397. [→](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057)
+**Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Example 2, p. 1397. [→](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057)
 
-`FootingBearingCapacity.py` defines:
-
-- Stochastic variables: `cp`, `fp`, `g`, `Ph`, `Pv` — all Normal
-- Correlation: full 5 × 5 matrix defined using the `cor` key (see note below)
-- Deterministic variables: `B = 5.0`, `L = 25.0`, `D = 1.8`, `h = 2.5`
-- `LSFreturnsGradient: False`, `LSFreturnsHessian: False`, `LSFreturnsLandR: True`
-- Limit state returns load (`Pv / Bp`, where `Bp = B - 2 * eb` is the effective width) and resistance (bearing-capacity formula)
+`FootingBearingCapacity.py` defines `B`, `L`, `D` and `h` as deterministic variables and the five variables of the table above, with their correlations as a full 5 × 5 matrix under the `cor` key (see the note below). Its limit state function returns the bearing capacity as the resistance, the bearing pressure `Pv / B'` as the load, and their difference `g`, without a gradient (`LSFreturnsGradient: False`).
 
 !!! note "Using `cor` vs `cor_list`"
     `FootingBearingCapacity.py` specifies the correlation matrix as a full **n × n list of lists** under the `cor` key.
@@ -136,7 +152,8 @@ The sampled statistics confirm the input distributions and correlation structure
 
 ## Interpretation Snapshot
 
-- `beta = 1.543`, `pf = 6.15%`: a relatively low reliability index for a bearing-capacity problem with correlated soil parameters.
+- `beta = 1.543`, `pf = 6.15%`: about one footing in 16 with these soil properties and loads would fail in bearing.
+- FORM (`brinkpy analyze`) shows what drives the failure. At its failure point, the friction angle drops from 25° to 18.5°, 1.3 standard deviations below its mean, and the unit weight, correlated with it, drops to 17.9 kN/m³. The cohesion, 14.9 kPa, stays near its mean, and the loads rise only slightly, to 423 and 808 kN/m. The bearing capacity factors grow quickly with the friction angle, so a low friction angle is the main cause of failure.
 - The coefficient of variation (`cv = 0.0226`) is below `max_cv = 0.05`. A `simulate` run has no FORM estimate of pf, so Brinkpy starts with 10,000 samples and sizes the next cycles from the pf estimated so far (note 2). A pf of about 6% needs only about 9,000 samples for the target, so the second and third cycles also use 10,000 samples, the least needed to reach the minimum of three cycles.
 - The sampled correlations match the targets within the sampling error of 30,000 samples: `cor(cp, fp) ≈ −0.502`, `cor(fp, g) ≈ 0.501`, `cor(Ph, Pv) ≈ 0.494`.
 - The limit state function returns NaN by design when `1 - Ph / (Pv + B'L'cp / tan(fp))` is not positive, in the inclination factors. This happens in about 1 of 100,000 samples, so this run had none. When it happens, Brinkpy reports the number of NaN values in a note and leaves those samples out of the statistics.

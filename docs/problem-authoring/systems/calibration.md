@@ -13,7 +13,16 @@ This page documents a `design` run that calibrates the partial factors of a seri
 
 ## The Modeling Problem
 
-The beam is the one of the [Systems Design Example](design.md), with its cross section fixed instead of designed: a width `b` with a mean of 2.3 in and a height `h` with a mean of 3.9 in, close to the optimal design found there. The beam fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`.
+The beam is the one of the [Systems Design Example](design.md), with its cross section fixed instead of designed: a width `b` with a mean of 2.3 in and a height `h` with a mean of 3.9 in, close to the optimal design found there. The beam fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The beam is `L` = 100 in long, and `Do` is 2.25 in. The variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `b` | Width of the cross section | in | Normal | 2.3 | 0.01 | 0.0043 |
+| `h` | Height of the cross section | in | Normal | 3.9 | 0.01 | 0.0026 |
+| `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
+| `Py` | Vertical load at the free end | lb | Normal | 1000 | 100 | 0.10 |
+| `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
+| `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
 A calibration asks a different question than a design. It doesn't change the beam. It finds the partial factors that a designer would apply to the characteristic values, the loads at their 95% fractiles and the strengths at their 5% fractiles, so that a design check with those factors gives the target reliability. Here the target is a probability of failure of 1.35e-3 (a reliability index of 3) for the beam as a whole.
 

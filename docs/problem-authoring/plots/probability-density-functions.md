@@ -23,6 +23,24 @@ Unlike the limit state function plot and the reliability-based failure assessmen
 
 `analyze` always runs FORM, so the plots also mark the failure point of each variable. With `simulate`, FORM runs only when you add `--include-form` (`-f`). Without FORM, there is no failure point to mark.
 
+## The Modeling Problem
+
+A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
+
+```text
+g = Y Z - M
+```
+
+The beam fails when `g < 0`. The three variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
+| `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+
+The yield strength and the section modulus vary little and are lognormal, which keeps them positive. The moment varies most, and the Gumbel distribution of largest values, the usual model for the largest value of a load over a period of time, gives it a long upper tail. The density plots on this page show these shapes, and they explain the result: the large moments in the upper tail of `M` cause most failures. [FORM](../analyze/form-only.md) analyzes the same beam with `Y` and `Z` correlated.
+
 ## Run Context
 
 Problem module:
@@ -55,9 +73,9 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Problem 6.8.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Example 6.8.
 
-`BeamPlasticMoment.py` defines three uncorrelated stochastic variables:
+`BeamPlasticMoment.py` defines the three variables by their means and coefficients of variation:
 
 ```python
 "StochasticVariables": {
@@ -68,7 +86,7 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 },
 ```
 
-The limit state function is `g = Y * Z - M`, with resistance `R = Y * Z` and load `L = M`.
+Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 
 !!! note "Comparison with the book"
     Brinkpy's results agree with the book's. Ang and Tang (1990) solve this example by hand, with equivalent normal distributions at each assumed failure point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the failure point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the failure point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).

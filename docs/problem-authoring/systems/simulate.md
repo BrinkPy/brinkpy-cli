@@ -11,6 +11,12 @@ This page documents a `simulate` run of a series system with importance sampling
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
     - The worksheet has one section per component. The tables below put the components side by side, one row or column per component.
 
+## The Modeling Problem
+
+This example is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, `X1` and `X2`, described in the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#the-modeling-problem) example. Each component fails in its own part of the variable space. `g1` and `g2` fail on opposite sides of the origin along the diagonal `X1 = X2`, at a distance of 3, and their limit state surfaces curve away from the origin. `g3` and `g4` fail on opposite sides along the other diagonal, at a distance of 3.5, and their surfaces are flat. The exact probability of failure is 2.2228 × 10⁻³.
+
+The four parts are separate, so a method that searches the failure region can miss some of them. Here each component has its own design point, and the `mpp_normal` proposal method centers part of its proposal distribution on each one, so it reaches all four parts without a search.
+
 ## Run Context
 
 Problem module:
@@ -86,7 +92,7 @@ def LSF(X, D):
     return g, [], [], [], []
 ```
 
-Each component fails in its own part of the variable space. `g1` and `g2` fail on opposite sides of the origin along the diagonal `X1 = X2`, at a distance of 3, and their limit state surfaces curve away from the origin. `g3` and `g4` fail on opposite sides along the other diagonal, at a distance of 3.5, and their surfaces are flat. The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-mcmc-samples-by-chain-u-space) example shows the four parts in a figure.
+The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-mcmc-samples-by-chain-u-space) example shows the four parts in a figure.
 
 !!! note "Comparison with the exact solution"
     The parts of the failure region overlap only with probabilities below 10⁻¹¹, so the exact probability of failure is the sum of the four components' probabilities. `g3` and `g4` are linear, each with a probability of failure of Φ(−3.5) = 2.326 × 10⁻⁴. For `g1` and `g2`, numerical integration over the rotated variables (X1 + X2)/√2 and (X1 − X2)/√2 gives 8.788 × 10⁻⁴ each. The total is 2.2228 × 10⁻³.
@@ -205,7 +211,7 @@ For a series system, the value at each sample is the smallest of the four compon
 
 ## Second Problem: AuBeck2 (A Component with Two Design Points)
 
-This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components), with the same profile. The run (`Au_and_Beck_2-2fd77.xlsx`) gave:
+This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components) and described in the [Importance Sampling](../simulate/importance-sampling.md#the-modeling-problem) example, with the same profile. The run (`Au_and_Beck_2-2fd77.xlsx`) gave:
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|

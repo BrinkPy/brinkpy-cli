@@ -1,5 +1,5 @@
 # Author: Cesar Carrasco
-# Description: A design with a random design parameter, Problem 1 of Ji et al. (2023): find the smallest mean Lambda
+# Description: A design with a random design parameter, Example 1 of Ji et al. (2023): find the smallest mean Lambda
 # of the lognormal parameter t that gives a reliability index of 2 for
 #   g = exp(-t * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 # with x1 to x4 standard normal. t is written as Lambda * t0, with t0 lognormal with mean 1, so that Lambda can be a

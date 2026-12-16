@@ -5,7 +5,7 @@
 # The five variables are normal and correlated (cp with fp, fp with g, and Ph with Pv).
 # Chan and Low (2012), Practical second-order reliability analysis applied to foundation engineering, International
 # Journal for Numerical and Analytical Methods in Geomechanics 36(11), 1387-1409: https://doi.org/10.1002/nag.1057
-# Problem 2, p. 1397
+# Example 2, p. 1397
 import math
 
 import numpy as np

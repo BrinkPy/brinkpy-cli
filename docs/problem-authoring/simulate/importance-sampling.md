@@ -10,6 +10,24 @@ This page documents a simulate run with importance sampling enabled (`-i`).
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
 
+## The Modeling Problem
+
+This example is a mathematical benchmark, not a physical model. Au and Beck (1999) designed it to test importance sampling methods on a failure region with several parts at the same distance from the origin. It is a series system of two components with two standard normal variables, `T1` and `T2`, and the constant `c` = 5:
+
+```text
+g1 = c - 1 - T2 + exp(-T1² / 10) + (T1 / 5)⁴
+g2 = c² / 2 - T1 T2
+```
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `T1` | First variable | none | Standard normal | 0 | 1 | |
+| `T2` | Second variable | none | Standard normal | 0 | 1 | |
+
+The system fails when either component fails. `g1` fails above a curve near `T2 = 5`, with its most probable failure point, its design point, at (0, 5). `g2` fails beyond the two branches of a hyperbola, with two design points, at (3.54, 3.54) and (−3.54, −3.54). All three design points are 5 from the origin, and the probability of failure of the system is about 9 × 10⁻⁷.
+
+FORM finds one design point and approximates the failure region near it, so it misses the other two parts. Plain Monte Carlo would need about 10⁸ samples to estimate a probability this small with a coefficient of variation of 0.1. Importance sampling draws its samples from a proposal distribution concentrated on the failure region, so it needs far fewer, but only if the proposal covers all three parts.
+
 ## Run Context
 
 Problem module:
@@ -53,9 +71,7 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 
 - Stochastic variables: `T1`, `T2`, both standard normal (μ = 0, σ = 1)
 - Deterministic variables: `c = 5`
-- A series system of two components, defined with the `SystemProblem` key by one function that returns the value of each component:
-  - `g1 = c - 1 - T2 + numpy.exp(-T1**2/10) + (T1/5)**4`
-  - `g2 = c**2/2 - T1*T2`
+- A series system of the two components above, defined with the `SystemProblem` key by one function that returns the value of each component.
 
   The system fails when either component fails. Importance sampling evaluates both components at each sample and takes the smaller value as the value of the system. For the keys of a system and the function that returns both components, see [Systems: Overview and Keys](../systems/index.md#one-function-for-all-components).
 

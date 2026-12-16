@@ -10,6 +10,19 @@ This page documents a simulate run with importance sampling (`-i`) where the pro
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
 
+## The Modeling Problem
+
+This example is a mathematical benchmark, not a physical model. Dai et al. (2015) designed it to test importance sampling methods on a failure region with four separate parts. It is a series system of four components with two standard normal variables, `X1` and `X2`:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `X1` | First variable | none | Standard normal | 0 | 1 | |
+| `X2` | Second variable | none | Standard normal | 0 | 1 | |
+
+Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin, on opposite sides along the diagonal `X1 = X2`. Components 3 and 4 fail in two straight bands, each 3.5 from the origin, on opposite sides along the other diagonal. The exact probability of failure is 2.2228 × 10⁻³.
+
+FORM finds one design point, the most probable failure point, and misses the other three parts. Markov chain Monte Carlo (MCMC) builds the importance sampling proposal from chains that move through the failure region. Starting in different places, the chains can find the separate parts, and the example shows how the MCMC diagnostics behave when they do: the parts lie at different distances from the origin, so chains in different parts don't agree.
+
 ## Run Context
 
 Problem module:
@@ -73,7 +86,7 @@ g4 = X2 - X1 + 7 / np.sqrt(2)
 g = [g1, g2, g3, g4]
 ```
 
-Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin. Components 3 and 4 fail in two straight bands, each 3.5 from the origin. Importance sampling evaluates the four components at each sample and takes the smallest value as the value of the system. For the keys of a system, see [Systems: Overview and Keys](../systems/index.md), and for this problem with the `mpp_normal` method, see the [Systems Simulate Example](../systems/simulate.md).
+Importance sampling evaluates the four components at each sample and takes the smallest value as the value of the system. For the keys of a system, see [Systems: Overview and Keys](../systems/index.md), and for this problem with the `mpp_normal` method, see the [Systems Simulate Example](../systems/simulate.md).
 
 The problem also defines the `ISplot` key, which turns on the importance sampling proposal diagnostic figures (see [`ISplot`](../index.md#isplot)):
 
@@ -211,7 +224,7 @@ The same as Figure 7, in the original variable space.
 
 ## Second Problem: AuBeck2 (Parts at the Same Distance)
 
-This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example. The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. `AuBeck2` shows the opposite case: its failure region has three parts, all about 5 from the origin (**AuBeck2 Figure 5**, Figure 5 of this run's PDF result file, `Au_and_Beck_2-4fdb0.pdf`). A run with the same `mcmc` profile (`Au_and_Beck_2-4fdb0.xlsx`) gave:
+This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the series system of Au and Beck (1999) used in the [Importance Sampling](importance-sampling.md) example (see its [Modeling Problem](importance-sampling.md#the-modeling-problem)). The Dai 1 parts above lie at two different distances from the origin, which raised `r_hat`. `AuBeck2` shows the opposite case: its failure region has three parts, all about 5 from the origin (**AuBeck2 Figure 5**, Figure 5 of this run's PDF result file, `Au_and_Beck_2-4fdb0.pdf`). A run with the same `mcmc` profile (`Au_and_Beck_2-4fdb0.xlsx`) gave:
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|

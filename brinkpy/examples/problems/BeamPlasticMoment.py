@@ -3,7 +3,7 @@
 # plastic moment capacity Y * Z, the yield strength Y times the plastic section modulus Z: g = Y * Z - M. Y and Z are
 # lognormal and M is a Gumbel (largest) variable, all uncorrelated.
 # Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
-# p. 363, Problem 6.8
+# p. 363, Example 6.8
 import numpy as np
 
 

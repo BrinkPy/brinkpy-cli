@@ -10,6 +10,26 @@ This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
 
+## The Modeling Problem
+
+A pile in clay carries a vertical load `Qv`. It resists the load by end bearing at its base and by adhesion along its shaft, and it fails when the load exceeds the sum of the two:
+
+```text
+g = 9 cp Ap + a cs As - Qv
+```
+
+`Ap = π d² / 4` is the area of the base and `As = π d L` the area of the shaft, for a pile of diameter `d` = 0.5 m and length `L` = 10 m. `cp` is the undrained shear strength of the clay at the base and `cs` along the shaft. 9 is the bearing capacity factor of the base, and the adhesion factor `a` = 1 takes the full shear strength along the shaft. The three random variables have beta distributions, bounded below and above:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `Qv` | Vertical load | kN | Beta, from 90 to 441 | 360 | 54 | 0.15 |
+| `cp` | Undrained shear strength at the base | kPa | Beta, from 27.13 to 61.25 | 35 | 5.25 | 0.15 |
+| `cs` | Undrained shear strength along the shaft | kPa | Beta, from 19.38 to 43.75 | 25 | 3.75 | 0.15 |
+
+The two shear strengths describe the same clay, so they are correlated, with a correlation coefficient of 0.5. The bounds keep every value physically possible. The load is skewed toward its upper bound and the strengths toward their lower bounds, so the values that cause failure, a high load and low strengths, are the most likely ones within each range.
+
+The limit state function is linear in the variables, but the transformation of beta variables to standard normal variables is not, so the limit state surface is curved in standard normal space, where FORM approximates it with a plane. With a probability of failure above 0.1, the curvature changes the result a lot: SORM accounts for it, and Monte Carlo, which needs few samples for a probability this large, checks both.
+
 ## Run Context
 
 Problem module:
@@ -48,14 +68,9 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 ## Problem File Used
 
-**Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Problem 3, p. 1399. [→](https://doi.org/10.1002/nag.1057)
+**Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Example 3, p. 1399. [→](https://doi.org/10.1002/nag.1057)
 
-`PileAxialCapacity.py` defines:
-
-- Deterministic variables: `d`, `L`, `a`
-- Stochastic variables: `Qv`, `cp`, `cs` (all Beta)
-- Correlation: `corr(cp, cs) = 0.5`
-- Limit state: `g = Resistance - Load`
+`PileAxialCapacity.py` defines `d`, `L` and `a` as deterministic variables, and the beta variables of the table above by their shape parameters (`param1` and `param2`) and bounds (`lb` and `ub`), with the correlation in `cor_list` as `["cp", "cs", 0.5]`. Its limit state function returns the resistance `9 cp Ap + a cs As`, the load `Qv`, their difference `g`, and the analytic gradient of `g`.
 
 !!! note "Comparison with the paper"
     Chan and Low (2012) give β = 0.9554 and pf = 0.1697 from FORM, with the design point (400.83, 31.80, 21.94), pf = 0.1248 from SORM, and pf = 0.1229 from Monte Carlo. Brinkpy's FORM gives β = 0.9543 and the design point (400.78, 31.77, 21.94). The small difference comes from the correlation of 0.5 between `cp` and `cs`. The paper applies it to the equivalent normal variables. Brinkpy applies it to the variables themselves, and the Nataf transformation turns it into 0.5145 in standard normal space. With a correlation that gives exactly 0.5 in standard normal space, Brinkpy reproduces the paper's FORM results to every printed digit.
@@ -119,6 +134,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 - FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.157` and `1.131`) and therefore a smaller probability of failure (`pf ≈ 0.12`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
 - Monte Carlo (`pf = 0.1290` with `cv = 0.0474`, so a standard error of about 0.006) agrees with SORM (`pf = 0.1237`) within its sampling error, 0.9 standard errors away, while FORM (`pf = 0.1700`) lies 6.7 standard errors away. The SORM estimate is more accurate than FORM for this problem.
+- At the FORM failure point, the most likely way the pile fails, the load is 401 kN, 11% above its mean, and the shear strengths are 31.8 kPa at the base and 21.9 kPa along the shaft, 9% and 12% below their means. At the mean values, the shaft carries 393 kN of the capacity and the base only 62 kN, so the shear strength along the shaft matters far more than the one at the base (importance factors −0.71 against −0.13) and about as much as the load (0.69).
 - With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 3,000 samples in three cycles and reached `cv = 0.0474`, below the target of 0.05, so it stopped. See [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot) for a more precise run.
 
 ## Generated Figures

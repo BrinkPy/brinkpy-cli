@@ -11,6 +11,26 @@ This page documents an `analyze` run of a series system with SORM and Monte Carl
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
     - The worksheet has one section per component. The tables below put the components side by side, one row or column per component.
 
+## The Modeling Problem
+
+A single-bay portal frame, 10 m wide and 5 m high and fixed at both column bases, carries a horizontal load `T6` at the top of the left column and a vertical load `T7` at midspan of the beam. The frame is rigid-plastic: it stays rigid until plastic hinges form at enough of its five critical sections to turn it into a mechanism, which then collapses. `T1` to `T5` are the plastic moment capacities of these sections: `T1` and `T5` at the column bases, `T2` and `T4` at the corners, and `T3` at midspan. The frame can collapse in three ways, and each mechanism has its own limit state function, the work done by the plastic moments minus the work done by the loads:
+
+```text
+mode1 = T1 + 2 T3 + 2 T4 + T5 - 5 T6 - 5 T7   (combined mechanism)
+mode2 = T1 + 2 T2 + T4 + T5 - 5 T6            (sway mechanism)
+mode3 = T2 + 2 T3 + T4 - 5 T7                 (beam mechanism)
+```
+
+The factor 5 is the height of the frame and half its span, the distances that turn a rotation of the mechanism into the displacement of each load. The source gives only these dimensions, so any consistent units of force work: the table uses kN. The variables are uncorrelated:
+
+| Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
+|---|---|---|---|---:|---:|---:|
+| `T1` to `T5` | Plastic moment capacities of the five critical sections | kN·m | Lognormal | 60 | 6 | 0.10 |
+| `T6` | Horizontal load | kN | Gumbel (largest values) | 20 | 6 | 0.30 |
+| `T7` | Vertical load | kN | Gumbel (largest values) | 25 | 7.5 | 0.30 |
+
+The frame fails when any mechanism forms, so it is a series system of the three modes. The modes share variables, so their failures are correlated, and the probability of failure of the frame is less than the sum of theirs. The example shows how Brinkpy combines the FORM and SORM results of the components into the reliability of the system, and Monte Carlo checks the combination.
+
 ## Run Context
 
 Problem module:
@@ -50,7 +70,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 `RigidPlasticFrame.py` defines:
 
-- Stochastic variables: `T1` to `T5` (lognormal, mean 60, standard deviation 6) and `T6`, `T7` (Gumbel, means 20 and 25, standard deviations 6 and 7.5)
+- Stochastic variables: `T1` to `T7`, as in the table above
 - No deterministic variables
 - A series system of three components, each with its own function that returns its gradient and Hessian:
 
@@ -160,7 +180,7 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 ## Interpretation Snapshot
 
 - The system reliability index from SORM, `beta = 2.048` (`pf = 0.0203`), agrees with Monte Carlo, `beta = 2.076` (`pf = 0.0190` with `cv = 0.044`, a standard error of about 0.0008). The two probabilities differ by 1.6 standard errors, within the sampling error of the default Monte Carlo precision.
-- The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 30%. The sum of the three components' probabilities, 0.0265, would overestimate it by about 30%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the load `T7`, so they tend to fail together. `mode2`, which depends mostly on `T6`, adds little, because its probability of failure is about 100 times smaller.
+- The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 30%. The sum of the three components' probabilities, 0.0265, would overestimate it by about 30%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the vertical load `T7`, so a large load at midspan tends to form both mechanisms. `mode2`, the sway mechanism, depends mostly on the horizontal load `T6` and adds little, because its probability of failure is about 100 times smaller.
 - A variable that a component doesn't use has `alpha = 0` in that component, for example `T2` in `mode1`. SORM then perturbs the zero components of `alpha` slightly, which notes 8, 10, and 12 report. The correlations between components come from these `alpha` vectors, so components that share no variable are uncorrelated.
 - For `mode1`, SORM gives a larger probability of failure than FORM (`0.0141` against `0.0101`), because its limit state surface curves toward the origin in one direction (radius `-4.6`). For `mode2` and `mode3`, SORM and FORM agree closely.
 - `lsf_calls = 429` is the cost of the run. Most of it, 399 calls, went to checking the analytic gradients and Hessians that each component returns (notes 4 to 6, see [Derivative Checking](../../profiles/profile-reference.md#derivative-checking)). FORM needed 7 to 10 calls per component, and SORM none, because it used the returned Hessians.
