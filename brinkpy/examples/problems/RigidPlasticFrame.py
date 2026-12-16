@@ -4,6 +4,9 @@
 # horizontal load at a height of 5 m and T7 a vertical load at midspan (Gumbel). The frame has three collapse
 # mechanisms, each defined here by its own limit state function, and fails when any of them forms (a series
 # system). The paper gives the exact probability of failure as 2.0e-2.
+# Schueller et al. give the mechanisms only in a figure. Au and Beck's equation (30) prints the sway mechanism, mode 2,
+# as T1 + 2 T2 + T4 + T5 - 5 T6. In a sway mechanism all four hinges rotate by the same angle, so virtual work gives
+# T1 + T2 + T4 + T5 - 5 T6, which mode2 below uses.
 # Au and Beck (1999), A new adaptive importance sampling scheme for reliability calculations, Structural Safety
 # 21(2), 135-158: https://people.duke.edu/~hpgavin/risk/Au-1999.pdf
 import numpy as np
@@ -99,7 +102,7 @@ def mode2(X, D):
     T1, T2, T3, T4, T5, T6, T7 = X
 
     # Limit state
-    g = T1 + 2 * T2 + T4 + T5 - 5 * T6
+    g = T1 + T2 + T4 + T5 - 5 * T6
 
     # Load and resistance
     L = []
@@ -109,7 +112,7 @@ def mode2(X, D):
     gg = []
     gh = []
     if X.ndim == 1:
-        gg = np.array([1.0, 2.0, 0.0, 1.0, 1.0, -5.0, 0.0])
+        gg = np.array([1.0, 1.0, 0.0, 1.0, 1.0, -5.0, 0.0])
         gh = np.zeros((7, 7))
 
     return g, gg, gh, L, R
