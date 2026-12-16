@@ -1,10 +1,10 @@
 ---
-description: "A worked inverse FORM example, AT624, that computes design point values and partial factors for a target reliability index in four design cases with brinkpy design."
+description: "A worked inverse FORM example: the design point values and partial factors of a foundation settlement design for a target reliability index, in four cases."
 ---
 
-# Inverse FORM Example
+# Inverse FORM Example: `FoundationSettlementDesign.py`
 
-This page documents an inverse reliability design example based on a saved `design` run.
+This page documents a `design` run that uses Inverse FORM to find the design point values and partial factors of a settlement design for a target reliability index of 2, in four design cases.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
@@ -23,7 +23,7 @@ If you need plots, use the resulting design parameters in a follow-up `analyze` 
 
 This example uses the `default` profile. Inverse FORM behavior can be adjusted in a custom profile through `reliability_options.form_xtol`, `form_gtol`, `form_maxiter`, and `form_random_start`. See [FORM and Inverse FORM Settings](../../profiles/profile-reference.md#form-and-inverse-form-settings). When using Inverse SORM (`--use-sorm`), the [SORM Settings](../../profiles/profile-reference.md#sorm-settings) also apply.
 
-## Example: `FoundationSettlementDesign.py` (Multiple Cases)
+## Example With Multiple Cases
 
 ### The Modeling Problem
 
@@ -126,7 +126,7 @@ Design point stochastic variables result (all cases):
 
 Load and resistance partial factors:
 
-- The workbook has no load and resistance partial factors table, because `AT624` sets `LSFreturnsLandR = False`. When the limit state function returns the load and resistance, the design results also include their partial factors (see [Load and Resistance Partial Factors](../results-tables.md#load-and-resistance-partial-factors)).
+- The workbook has no load and resistance partial factors table, because `FoundationSettlementDesign.py` sets `LSFreturnsLandR = False`. When the limit state function returns the load and resistance, the design results also include their partial factors (see [Load and Resistance Partial Factors](../results-tables.md#load-and-resistance-partial-factors)).
 
 Notes:
 
