@@ -6,6 +6,7 @@ Copyright (c) 2025 Cesar Carrasco. All rights reserved.
 
 import importlib
 import importlib.util
+import io
 import json
 import os
 import pathlib
@@ -21,6 +22,7 @@ from collections import OrderedDict
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+import zipfile
 
 import filedialpy
 import numpy as np
@@ -31,7 +33,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 from brinkpy.utils.auth_cli import get_token
-from brinkpy.utils.icons import ICON_ASK, ICON_DOWN, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
+from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
 from brinkpy.utils.path_helpers import copy_examples_to_working_dir, get_problems_dir, get_results_dir
 from brinkpy.utils.profile_management import save_result_yaml_profile
 from brinkpy.utils.utilities import safe_write_json
@@ -405,138 +407,29 @@ def _extract_error_detail(response: requests.Response) -> tuple[str, str | None]
     return str(detail), None
 
 
-def download_single_file(
-    url: str,
-    file_type: str,
-    request_id: str,
-    max_retries: int = 3,
-    timeout: int = 30,
-    headers: Dict[str, str] | None = None,
-) -> requests.Response:
-    """
-    Download a single file with retry and backoff.
-
-    Returns a successful requests.Response or raises last exception.
-    """
-    file_url = f"{url.rstrip('/')}/{file_type}"
-    params = {"request_id": request_id}
-
-    for attempt in range(max_retries + 1):
-        try:
-            resp = requests.get(file_url, params=params, timeout=timeout, headers=headers)
-            resp.raise_for_status()
-            return resp
-
-        except requests.exceptions.RequestException as e:
-            is_last = attempt == max_retries
-
-            resp_obj = getattr(e, "response", None)
-            if resp_obj is not None:
-                status = resp_obj.status_code
-                # Handle 429 (rate limit) - should retry
-                if status == 429:
-                    console.print(
-                        f"{ICON_INFO} Rate limited downloading {file_type} (attempt {attempt + 1}/{max_retries + 1})",
-                        style="blue",
-                    )
-                    handle_rate_limit_error(resp_obj)
-                    if not is_last:
-                        wait_time = (2**attempt) + (0.1 * attempt)
-                        time.sleep(wait_time)
-                        continue
-                    else:
-                        raise
-                # Handle other 4xx client errors - don't retry
-                elif 400 <= status < 500:
-                    console.print(f"{ICON_ERR} Client error downloading {file_type} (status {status})", style="red")
-                    handle_other_http_errors(resp_obj, f"Error downloading {file_type} file")
-                    raise
-                # 5xx server errors - retry
-                elif status >= 500:
-                    if not is_last:
-                        wait_time = (2**attempt) + (0.1 * attempt)
-                        console.print(
-                            f"{ICON_WARN} Server error ({status}) downloading {file_type}, retrying in {wait_time:.1f}s..."
-                        )
-                        time.sleep(wait_time)
-                        continue
-                    else:
-                        handle_other_http_errors(resp_obj, f"Failed to download {file_type} after retries")
-                        raise
-            else:
-                # Network-level errors (no response) - retry
-                if not is_last:
-                    wait_time = (2**attempt) + (0.1 * attempt)
-                    console.print(
-                        f"{ICON_WARN} Network error downloading {file_type}: {e}. Retrying in {wait_time:.1f}s..."
-                    )
-                    time.sleep(wait_time)
-                    continue
-                else:
-                    console.print(f"{ICON_ERR} Failed downloading {file_type} after retries: {e}")
-                    raise
-
-
-def download_results(
-    url: str, problem_json: json, results_dir: Path, reporting_options: Dict, max_retries: int = 3
+def save_bundle_files(
+    bundle: zipfile.ZipFile, problem_json: dict, results_dir: Path, reporting_options: Dict
 ) -> Tuple[List[Path], List[bool]]:
-    """
-    Download excel/pdf/pickle files for a completed problem.
-    Files are saved directly to the provided results_dir (should be timestamped).
-
-    Args:
-        url: API base URL
-        problem_json: Problem dictionary with Request_ID
-        results_dir: Directory to save results (typically timestamped)
-        reporting_options: Options for what files to download
-        max_retries: Number of retry attempts for failed downloads
-
-    Returns (file_paths, downloaded_flags)
-    """
+    """Write the result files received in the run's response. Returns (file_paths, saved_flags)."""
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
-
     file_types = ["xlsx", "pdf", "pickle"]
-
-    should_download = [
+    wanted = [
         reporting_options["save_excel_summary"],
-        reporting_options["save_plots_to_pdf"] and ("FigureHandles" in problem_json),
-        reporting_options["save_plots_to_pickle"] and ("FigureHandles" in problem_json),
+        reporting_options["save_plots_to_pdf"],
+        reporting_options["save_plots_to_pickle"],
     ]
-
-    request_id = problem_json.get("Request_ID", "unknown")
     stem = result_file_stem(problem_json)
-    file_paths: List[Path] = [Path(results_dir, f"{stem}.{ft}") for ft in file_types]
-
-    downloaded = [False] * len(file_types)
-
-    for idx, (ftype, want, path) in enumerate(zip(file_types, should_download, file_paths)):
-        if not want:
-            continue
-
-        try:
-            console.print(f"{ICON_DOWN} Downloading {ftype} ...")
-            # include auth header if available (some deployments may require it)
-            headers = None
-            # Attempt to get a token if present in reporting_options or environment (non-invasive)
-            # (We'll not automatically fetch tokens here to avoid unexpected logins.)
-            resp = download_single_file(url, ftype, request_id, max_retries=max_retries, headers=headers)
-            with open(path, "wb") as f:
-                f.write(resp.content)
-            downloaded[idx] = True
+    file_paths = [Path(results_dir, f"{stem}.{ft}") for ft in file_types]
+    saved = [False] * len(file_types)
+    names = set(bundle.namelist())
+    for idx, (ftype, want, path) in enumerate(zip(file_types, wanted, file_paths)):
+        if want and f"results.{ftype}" in names:
+            path.write_bytes(bundle.read(f"results.{ftype}"))
+            saved[idx] = True
             console.print(f"{ICON_OK} Saved {path.name}")
-        except requests.exceptions.RequestException:
-            console.print(f"{ICON_WARN} Skipping {ftype} (download failed)")
-            downloaded[idx] = False
-
-    # console.print()
-    # if any(downloaded):
-    #     console.print(f"{ICON_OK} Files saved to: {results_dir}")
-    # else:
-    #     console.print(f"{ICON_WARN} No files were downloaded to: {results_dir}")
     console.print()
-
-    return file_paths, downloaded
+    return file_paths, saved
 
 
 def open_file_cross_platform(path: Path) -> None:
@@ -725,9 +618,7 @@ def validate_problem_module(problem_file_path: Path, run_configuration: Dict) ->
         return False
 
     if run_configuration["run_type"].lower() == "design" and "DesignProblem" not in problem:
-        console.print(
-            f"{ICON_ERR} Design problem missing 'DesignProblem' key. Did you mean to run command 'analyze'?"
-        )
+        console.print(f"{ICON_ERR} Design problem missing 'DesignProblem' key. Did you mean to run command 'analyze'?")
         return False
 
     return True
@@ -804,7 +695,7 @@ def run_app(
     options = {"options": json.dumps(serialize_obj(options_payload))}
 
     # 4) POST to /run_app
-    headers = {"Authorization": f"Bearer {access_token}"}
+    headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/zip"}
     post_resp = None
     try:
         with console.status(f"[bold green]Processing {problem_file_path.name}..."):
@@ -812,6 +703,12 @@ def run_app(
                 files = {"file": file_obj}
                 post_resp = requests.post(f"{url.rstrip('/')}/run_app", files=files, data=options, headers=headers)
                 post_resp.raise_for_status()
+
+                if not post_resp.headers.get("content-type", "").startswith("application/zip"):
+                    console.print(f"{ICON_ERR} The Brinkpy API returned an unexpected response. Update Brinkpy CLI "
+                                "with: pip install --upgrade brinkpy, or try again later.", style="red")
+                    sys.exit(1)
+
     except requests.exceptions.RequestException as e:
         # Distinguish between HTTP responses vs. network-level failures
         if post_resp is not None:
@@ -873,25 +770,14 @@ def run_app(
         sys.exit(1)
 
     # 5) Parse response
-    problem_json = post_resp.json()
+    bundle = zipfile.ZipFile(io.BytesIO(post_resp.content))
+    problem_json = json.loads(bundle.read("problem.json"))
     request_id = problem_json.get("Request_ID", "unknown")
     console.print(
         f"{ICON_OK} {str(run_configuration['run_type']).capitalize()} run completed for problem: {problem_json.get('name')} with Request ID: {request_id}\n"
     )
 
-    # 6) Print Info messages (if any) # Currently disabled to reduce console clutter
-    # info_list = problem_json.get("Info", [])
-    # if info_list:
-    #     prefix = "\u2022 "
-    #     wrapper = textwrap.TextWrapper(initial_indent=prefix, width=130, subsequent_indent=" " * len(prefix))
-    #     console.print(f"{ICON_INFO} Messages:")
-    #     for m in info_list:
-    #         console.print(wrapper.fill(str(m)))
-    # else:
-    #     console.print(f"{ICON_INFO} Messages: None\n")
-    # console.print()
-
-    # 7) Create timestamped directory for this run
+    # 6) Create timestamped directory for this run
     timestamped_dir = get_timestamped_results_dir(results_path)
     rel_path = timestamped_dir.relative_to(results_path.parent)
     file_uri = timestamped_dir.as_uri()
@@ -899,7 +785,7 @@ def run_app(
         f"{ICON_OK} Result files, a copy of the problem file, and the profile will be saved to: [link={file_uri}]{rel_path}[/link]\n"
     )
 
-    # 8) Save server returned problem to timestamped directory as JSON
+    # 7) Save server returned problem to timestamped directory as JSON
     stem = result_file_stem(problem_json)
     out_json_path = Path(timestamped_dir, f"{stem}.json")
     try:
@@ -908,14 +794,14 @@ def run_app(
     except Exception as e:
         console.print(f"{ICON_WARN} Failed saving problem JSON to {out_json_path}: {e}")
 
-    # 10) Download files to the timestamped directory
-    file_paths, file_downloaded = download_results(url, problem_json, timestamped_dir, reporting_options, max_retries=3)
+    # 8) Save result files to the timestamped directory
+    file_paths, file_downloaded = save_bundle_files(bundle, problem_json, timestamped_dir, reporting_options)
 
-    # 11) Optional: Clean up old results (keeping last 30 days by default)
+    # 9) Optional: Clean up old results (keeping last 30 days by default)
     # Uncomment the line below to enable automatic cleanup
     # cleanup_old_results(results_path, days=30)
 
-    # 12) Save a copy of the problem .py file to the results directory for reference
+    # 10) Save a copy of the problem .py file to the results directory for reference
     try:
         problem_py_copy_path = Path(timestamped_dir, f"{stem}.py")
         shutil.copy2(problem_file_path, problem_py_copy_path)
@@ -923,7 +809,7 @@ def run_app(
     except Exception as e:
         console.print(f"{ICON_WARN} Failed copying problem .py file to results directory: {e}")
 
-    # 13) Save profile to results directory
+    # 11) Save profile to results directory
     profile_data = OrderedDict(
         {
             "name": profile_name,
@@ -939,7 +825,7 @@ def run_app(
     save_result_yaml_profile(profile_path, profile_data)
     console.print(f"{ICON_OK} Saved configuration profile: {profile_path.name}")
 
-    # 14) Open files and show pickles
+    # 12) Open files and show pickles
     if open_results:
         open_result_files(file_paths, file_downloaded)
         show_pickle_plots(problem_json, file_paths, reporting_options, file_downloaded)

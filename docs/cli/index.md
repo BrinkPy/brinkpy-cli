@@ -68,7 +68,7 @@ brinkpy analyze default --include-sorm --plot-rfad
 
 The `analyze`, `design`, and `simulate` commands print the same kind of output while they run. This is a first analysis with the `default` profile and the packaged `BeamPlasticMoment.py`:
 
-![Terminal output of a brinkpy analyze run: the profile notice, the command and profile, the options table, the file picker prompt, validation, the request ID, the results folder, the saved and downloaded files, and the closing line](images/run-terminal-eb002.svg)
+![Terminal output of a brinkpy analyze run: the profile notice, the command and profile, the options table, the file picker prompt, validation, the request ID, the results folder, the saved files, and the closing line](images/run-terminal-6e2be.svg)
 
 From top to bottom:
 
@@ -81,7 +81,7 @@ From top to bottom:
 7. **Processing.** While the problem runs, a spinner shows `Processing BeamPlasticMoment.py...`. It disappears when the run finishes, so it isn't in the picture above.
 8. **Run completed.** The problem name and the request ID of the run. The last five characters of the request ID end the names of the result files. Include the request ID when you contact support about a run.
 9. **Results folder.** The timestamped folder in `results/` where the files are saved.
-10. **Saved and downloaded files.** The problem JSON file, then the files downloaded from Brinkpy: the Excel workbook, and the PDF and pickle files when the run produced figures. A run without figures, such as a design without plots, has no PDF or pickle file. See [Result Files](results-files.md).
+10. **Saved files.** The problem JSON file, then the Excel workbook, and the PDF and pickle files when the run produced figures. Brinkpy returns all of them with the results of the run. A run without figures, such as a design without plots, has no PDF or pickle file. See [Result Files](results-files.md).
 11. **Copied problem file and profile.** The copies of your problem module and of the profile, kept with the results.
 12. **Results are ready.** Shown when you didn't use `--open-results` (`-o`). With `-o`, Brinkpy opens the Excel and PDF files instead, and shows the plots until you press Enter.
 
