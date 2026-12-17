@@ -5,7 +5,7 @@ description: "The terms that apply to using Brinkpy CLI and the Brinkpy API, inc
 
 # Terms of Service
 
-Last updated: November 23, 2026
+Last updated: December 17, 2026
 
 These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms. If you do not agree, do not use Brinkpy.
 
@@ -40,7 +40,7 @@ Academic prices include any sales tax or value-added tax. Professional prices ar
 
 ## Your Problems and Results
 
-Your problem files, profiles, and results remain yours. We use an uploaded problem file only to run the request you sent it with. The API deletes it when the run finishes, and deletes the result files when the CLI downloads them, or shortly after the run if they are not downloaded. See the [Privacy Policy](privacy.md).
+Your problem files, profiles, and results remain yours. We use an uploaded problem file only to run the request you sent it with. The API deletes it when the run finishes, and deletes the result files as soon as it sends them back to the CLI. See the [Privacy Policy](privacy.md).
 
 ## Acceptable Use
 

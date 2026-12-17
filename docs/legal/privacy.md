@@ -5,7 +5,7 @@ description: "What information Brinkpy CLI, the Brinkpy API, and the brinkpy.app
 
 # Privacy Policy
 
-Last updated: November 22, 2026
+Last updated: December 17, 2026
 
 This policy explains what information Brinkpy collects, why, who it is shared with, and how long it is kept. Brinkpy means Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app. Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). We do not sell your information, and we do not use it for advertising.
 
@@ -20,7 +20,7 @@ Sign-in is handled by Auth0, an identity service. When you create an account, Au
 When you run `analyze`, `design`, or `simulate`, the CLI uploads your problem file and the run options to the API. The API uses them only to run your request.
 
 - The uploaded problem file is deleted when the run finishes.
-- Result files (Excel, PDF, and pickle) are deleted when the CLI downloads them. If they are not downloaded, they are deleted 2 minutes after the run, and any file left over for an unexpected reason is deleted within an hour.
+- Result files (Excel, PDF, and pickle) are deleted from the server as soon as they are sent back to the CLI with the results of the run, or when the run fails. Any file left over for an unexpected reason is deleted within an hour.
 - The results the CLI saves in your project folder stay on your computer. We do not keep a copy.
 
 To operate and protect the service, the API records each request in its logs: your account's user ID, your IP address, the time, the name of the problem file, a request ID, the run options, and how long the run took and how much memory it used. If a run fails, the log includes the error message, which may quote a line of your problem file. Your IP address is also used to limit how many requests can be sent in a period of time. Our hosting provider keeps these logs for a limited period that depends on our hosting plan, and then deletes them.
@@ -57,7 +57,7 @@ These services are in the United States or process information there. By using B
 | Information | Kept |
 |---|---|
 | Uploaded problem files | Until the run finishes |
-| Result files on the server | Until downloaded, or 2 minutes after the run |
+| Result files on the server | Until they are sent back with the results of the run |
 | Request logs | For the period our hosting provider keeps logs, then deleted |
 | Account information | Until you ask us to close your account |
 | Subscription records | While your account is open, and afterward as long as tax and accounting law requires |
