@@ -16,6 +16,7 @@ abstract: >-
 doi: 10.5281/zenodo.23752820
 url: https://doi.org/10.5281/zenodo.23752820
 repository-code: https://github.com/BrinkPy/brinkpy-cli
+license: Apache-2.0
 keywords:
   - reliability analysis
   - design optimization
