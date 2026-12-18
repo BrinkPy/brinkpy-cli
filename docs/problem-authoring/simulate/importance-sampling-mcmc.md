@@ -33,7 +33,7 @@ Recorded result set: `Dai_1-24dbb` (.xlsx, .json, .py, .pickle, .pdf) and `profi
 
 Profile and run mode from saved profile:
 
-- Profile used: `mcmc`
+- Profile used: `mcmc`, a custom profile shown under [Profile Customization](#profile-customization) below
 - `run_type: simulate`
 - `include_mc: true`
 - `mc_with_is: true`
