@@ -136,6 +136,8 @@ For complete option keys and defaults, see [Profile Options Reference](profiles/
 
 Brinkpy CLI authenticates automatically the first time you run any command. If no valid token is found, you will be prompted to log in before the command proceeds.
 
+Before your first run, Brinkpy also asks you to accept the Terms of Service by typing `yes`, and again only when the terms change.
+
 For manual authentication and status checks, use `brinkpy user auth` and `brinkpy user id`.
 See [Auth](auth.md) for full flow details and troubleshooting.
 

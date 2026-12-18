@@ -50,6 +50,18 @@ brinkpy user id
 
 This prints `User is authenticated as:` followed by your user ID, or `User is not authenticated.` if no sign-in information is stored. The command only reads the stored sign-in information. It does not check whether the token has expired. Brinkpy handles expired tokens automatically the next time you run `analyze`, `design`, or `simulate`.
 
+## Terms of Service
+
+Before your first run, Brinkpy asks you to accept the [Terms of Service](legal/terms.md). It shows the link and a short summary, and you type `yes` to accept. The command then continues by itself. Brinkpy asks again only when the terms change. If you type anything else, nothing runs, and Brinkpy asks again on your next run.
+
+To accept the terms without a run, for example before using Brinkpy from a script that can't answer the question, run:
+
+```bash
+brinkpy user terms
+```
+
+Add `--yes` to accept without being asked. Brinkpy records which version of the terms you accepted and when, linked to your account (see the [Privacy Policy](legal/privacy.md)).
+
 ## Authentication Notes
 
 - Brinkpy refreshes expired access tokens automatically. You are asked to sign in again only if the refresh fails.

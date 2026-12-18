@@ -15,6 +15,8 @@ This policy explains what information Brinkpy collects, why, who it is shared wi
 
 Sign-in is handled by Auth0, an identity service. When you create an account, Auth0 stores your email address, whether it has been verified, a name and nickname, and a profile picture if your sign-in method provides one. Auth0 also records sign-ins, including the time and the IP address. We use your email address to identify your account, to decide whether you qualify for the Academic plan, and to contact you about your account and about changes to Brinkpy, such as the start of paid plans.
 
+When you accept the [Terms of Service](terms.md), we record which version you accepted and when, linked to your account's user ID.
+
 ### Your Runs
 
 When you run `analyze`, `design`, or `simulate`, the CLI uploads your problem file and the run options to the API. The API uses them only to run your request.
@@ -60,6 +62,7 @@ These services are in the United States or process information there. By using B
 | Result files on the server | Until they are sent back with the results of the run |
 | Request logs | For the period our hosting provider keeps logs, then deleted |
 | Account information | Until you ask us to close your account |
+| Records of the Terms of Service you accepted | While your account is open, and afterward as long as we may need to show what you agreed to |
 | Subscription records | While your account is open, and afterward as long as tax and accounting law requires |
 
 ## Your Choices and Rights
