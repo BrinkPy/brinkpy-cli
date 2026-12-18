@@ -1,6 +1,6 @@
 """
 Minimal helpers that keep user data in the current working directory.
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Goals:
 - Users work in whatever directory they choose in the terminal.

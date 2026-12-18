@@ -1,6 +1,6 @@
 """
 Utility icons for Rich console output.
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """
 
 # Icons for Rich console (no ANSI codes - Rich handles all styling)

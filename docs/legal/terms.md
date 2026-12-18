@@ -5,9 +5,16 @@ description: "The terms that apply to using Brinkpy CLI and the Brinkpy API, inc
 
 # Terms of Service
 
+Legal terms can be long, so here is what matters most. With Brinkpy:
+
+- **Your problems and results are yours.**
+- **We don't keep copies of them.** The API deletes your problem file when the run finishes, and the result files as soon as it sends them back to you. The results you save stay on your computer.
+- **We don't train AI on your problems or results.**
+- **We never sell your problems or results.** Our request logs keep only the details listed in the [Privacy Policy](privacy.md).
+
 Last updated: December 17, 2026
 
-These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms. If you do not agree, do not use Brinkpy.
+These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms, including the arbitration of disputes described in [Disputes](#disputes). Brinkpy CLI asks you to confirm your agreement before your first run, and again when these terms change. If you do not agree, do not use Brinkpy.
 
 ## Accounts
 
@@ -50,6 +57,8 @@ Do not:
 - Try to access another user's data, or probe, test, or attack the security of Brinkpy, except as allowed in writing by us.
 - Send requests designed to overload the service, or use automated means to send requests at a rate no person running the CLI would.
 - Resell, rent, or share access to Brinkpy, or use it to offer a competing service.
+- Send requests to the Brinkpy API other than through Brinkpy CLI, a version of it that you changed for your own use, or other software we provide.
+- Distribute or offer changed versions of Brinkpy CLI, or other software or services, that send requests to the Brinkpy API for other people. Sharing unchanged copies of Brinkpy CLI is fine.
 - Use Brinkpy for anything unlawful.
 
 We may suspend or close an account that breaks these rules, with notice where reasonable.
@@ -62,7 +71,9 @@ You are responsible for checking that the problem you define represents your sys
 
 ## Brinkpy CLI and Documentation
 
-Brinkpy CLI, the API, the documentation, and the packaged examples are owned by us and protected by copyright. You may install and use the CLI to work with Brinkpy, and you may copy and change the packaged examples to build your own problems. You may not copy, change, or distribute the CLI or the documentation except as these terms allow or the law permits.
+Brinkpy CLI and the packaged examples are open source under the [Apache License 2.0](https://github.com/BrinkPy/brinkpy-cli/blob/main/LICENSE). You may use, copy, change, and distribute them under that license. The license covers the code, not the Brinkpy service: using the service is governed by these terms, including the Acceptable Use rules above.
+
+The Brinkpy API and the documentation are owned by us and protected by copyright. You may not copy, change, or distribute the documentation except as the law permits. The Brinkpy name and logo are ours, and changed versions of the CLI must not be presented as Brinkpy.
 
 ## Availability and Changes
 
@@ -89,6 +100,16 @@ We may update these terms. We will post the new version on this page with a new 
 ## Law
 
 These terms are governed by the laws of the State of Texas, USA, without regard to its conflict of laws rules. This does not take away any protection you have under the mandatory consumer laws of the country where you live.
+
+## Disputes
+
+If you have a dispute with us about Brinkpy or these terms, email us first at brinkpy.app@gmail.com and describe it. We will try to resolve it with you informally within 30 days.
+
+If we cannot resolve it that way, the dispute will be decided by binding arbitration administered by the American Arbitration Association (AAA) under its rules that apply to the dispute, before a single arbitrator. The arbitration will take place in El Paso, Texas, or by videoconference. The arbitrator's award is final and binding, and judgment on it may be entered in any court that has jurisdiction. The Federal Arbitration Act governs this agreement to arbitrate.
+
+You and we may bring claims against each other only individually, not as a plaintiff or class member in a class, collective, or representative proceeding. The arbitrator may not combine the claims of more than one person or preside over any class, collective, or representative proceeding.
+
+**You and we each give up the right to a trial by jury** for any dispute about Brinkpy or these terms, to the extent the law allows.
 
 ## Contact
 

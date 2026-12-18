@@ -1,7 +1,7 @@
 """
 auth_cli.py
 This module handles authentication for the Brinkpy CLI using Auth0's Device Authorization Flow.
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """
 
 import json

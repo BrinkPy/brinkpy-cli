@@ -1,7 +1,7 @@
 """
 api_utils.py
 Utility functions for interacting with the Brinkpy API endpoint.
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """
 
 import importlib

@@ -7,7 +7,7 @@ FORM and SORM find the point where you are most likely to cross it, design keeps
 set distance back, and simulation samples both sides to count how often you go over.
 The "py" is for Python.
 
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """
 
 __version__ = "0.3.0"
