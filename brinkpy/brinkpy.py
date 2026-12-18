@@ -835,6 +835,27 @@ def billing(
 
 
 @user.command(
+    name="terms",
+    help="[bold green]Accept[/bold green] the Terms of Service (Brinkpy also asks on your first run)",
+)
+def terms(
+    yes: Annotated[
+        bool,
+        typer.Option(
+            "--yes",
+            help="Accept the terms without being asked, for example before running Brinkpy from a script",
+            rich_help_panel="General",
+        ),
+    ] = False,
+):
+    """Shows the Terms of Service and records that you accept them."""
+    from brinkpy.utils.terms_cli import accept_terms_command
+
+    if not accept_terms_command(yes=yes):
+        raise typer.Exit(1)
+
+
+@user.command(
     name="status",
     help="[bold green]Show[/bold green] your subscription and free trial status",
 )

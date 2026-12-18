@@ -696,18 +696,35 @@ def run_app(
 
     # 4) POST to /run_app
     headers = {"Authorization": f"Bearer {access_token}", "Accept": "application/zip"}
-    post_resp = None
-    try:
+
+    def post_run() -> requests.Response:
         with console.status(f"[bold green]Processing {problem_file_path.name}..."):
             with open(problem_file_path, "rb") as file_obj:
                 files = {"file": file_obj}
-                post_resp = requests.post(f"{url.rstrip('/')}/run_app", files=files, data=options, headers=headers)
-                post_resp.raise_for_status()
+                return requests.post(f"{url.rstrip('/')}/run_app", files=files, data=options, headers=headers)
 
-                if not post_resp.headers.get("content-type", "").startswith("application/zip"):
-                    console.print(f"{ICON_ERR} The Brinkpy API returned an unexpected response. Update Brinkpy CLI "
-                                "with: pip install --upgrade brinkpy, or try again later.", style="red")
-                    sys.exit(1)
+    post_resp = None
+    try:
+        post_resp = post_run()
+
+        # The first run, and the first after the Terms of Service change: accept them, then run the command
+        from brinkpy.utils.terms_cli import accept_terms_for_run, terms_refusal  # imported here: terms_cli imports this module
+
+        refusal = terms_refusal(post_resp)
+        if refusal is not None:
+            if not accept_terms_for_run(refusal, url, access_token):
+                sys.exit(1)
+            post_resp = post_run()
+
+        post_resp.raise_for_status()
+
+        if not post_resp.headers.get("content-type", "").startswith("application/zip"):
+            console.print(
+                f"{ICON_ERR} The Brinkpy API returned an unexpected response. Update Brinkpy CLI "
+                "with: pip install --upgrade brinkpy, or try again later.",
+                style="red",
+            )
+            sys.exit(1)
 
     except requests.exceptions.RequestException as e:
         # Distinguish between HTTP responses vs. network-level failures
