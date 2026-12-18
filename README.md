@@ -80,6 +80,12 @@ BRINKPY_RUN_API_TESTS=1 python -m unittest tests.test_cli_api_integration -v
 
 See the [testing guide](https://github.com/BrinkPy/brinkpy-cli/blob/main/TESTING.md) for details on test structure and rate limit behavior.
 
+## License and Contributing
+
+Brinkpy CLI and the packaged example problems are open source under the [Apache License 2.0](https://github.com/BrinkPy/brinkpy-cli/blob/main/LICENSE). The documentation in the `docs` folder, published at [brinkpy.app](https://brinkpy.app), is not covered by the license and remains copyrighted (see [NOTICE](https://github.com/BrinkPy/brinkpy-cli/blob/main/NOTICE)). Using the Brinkpy service requires an account and is governed by the [Terms of Service](https://brinkpy.app/legal/terms/).
+
+Bug reports and suggestions are welcome, but pull requests are not accepted. See [Contributing](https://github.com/BrinkPy/brinkpy-cli/blob/main/CONTRIBUTING.md).
+
 ## Notes
 
 - Auth0 device flow uses public values (domain, client ID, audience). No client secret is used in the CLI.

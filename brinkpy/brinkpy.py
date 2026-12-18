@@ -4,7 +4,7 @@ Brinkpy CLI - Reliability Analysis and Design Entry Point
 A command-line interface for running reliability analysis
 and design routines using the Brinkpy API.
 
-Copyright (c) 2025 Cesar Carrasco. All rights reserved.
+Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Usage:
     python -m brinkpy [OPTIONS] COMMAND [ARGS]...

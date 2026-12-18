@@ -1,0 +1,14 @@
+Brinkpy CLI
+Copyright 2025-2026 Cesar Carrasco
+
+Brinkpy CLI and the packaged example problems are licensed under the Apache
+License, Version 2.0 (see LICENSE).
+
+The license does not cover:
+
+- The documentation in the docs folder of this repository, published at
+  https://brinkpy.app, which remains copyrighted with all rights reserved.
+- The Brinkpy name and logo. Changed versions of Brinkpy CLI must not be
+  presented as Brinkpy.
+- The Brinkpy service that Brinkpy CLI sends problems to. Its use is governed
+  by the Brinkpy Terms of Service at https://brinkpy.app/legal/terms/.

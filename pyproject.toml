@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.18.0"]
+requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,6 +8,8 @@ version = "0.3.0"
 description = "Brinkpy CLI for reliability analysis, design optimization, and simulation."
 readme = { file = "README.md", content-type = "text/markdown" }
 authors = [{name = "Cesar Carrasco"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -39,7 +41,7 @@ dependencies = [
 # The docs packages match requirements-docs.txt, which Cloudflare Pages uses.
 dev = [
   "build>=1.0.0",
-  "twine>=5.0.0",
+  "twine>=6.1.0",  # 6.1 is the first to accept the License-Expression metadata
   "mkdocs>=1.6.1",
   "mkdocs-material>=9.7.5",
   "pymdown-extensions>=10.20.1",
