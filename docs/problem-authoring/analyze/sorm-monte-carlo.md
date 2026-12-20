@@ -36,7 +36,7 @@ Problem module:
 
 - `problems/PileAxialCapacity.py`
 
-Recorded result set: `Pile_Axial_Capacity-cbd0a` (.xlsx, .json, .py, .pickle, .pdf) and `profile-cbd0a.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Pile_Axial_Capacity-4d5df` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4d5df.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -75,19 +75,19 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 !!! note "Comparison with the paper"
     Chan and Low (2012) give β = 0.9554 and pf = 0.1697 from FORM, with the design point (400.83, 31.80, 21.94), pf = 0.1248 from SORM, and pf = 0.1229 from Monte Carlo. Brinkpy's FORM gives β = 0.9543 and the design point (400.78, 31.77, 21.94). The small difference comes from the correlation of 0.5 between `cp` and `cs`. The paper applies it to the equivalent normal variables. Brinkpy applies it to the variables themselves, and the Nataf transformation turns it into 0.5145 in standard normal space. With a correlation that gives exactly 0.5 in standard normal space, Brinkpy reproduces the paper's FORM results to every printed digit.
 
-    A Monte Carlo simulation of this problem file with 4 million samples gives pf = 0.1237, with a standard error of 0.0002. Brinkpy's SORM result, 0.1237, matches it, and the 3,000-sample estimate below, 0.1290, is within one of its standard errors. The paper's SORM result, 0.1248, is 0.9% higher. Its curvatures, 0.387 and 0.121, come from the paper's own fitting procedure, while Brinkpy's, 0.451 and 0.052, come from the Hessian at the design point.
+    A Monte Carlo simulation of this problem file with 4 million samples gives pf = 0.1237, with a standard error of 0.0002. Brinkpy's SORM result, 0.1237, matches it. The 4,000-sample estimate below, 0.1353, is 2.1 of its standard errors above it. The paper's SORM result, 0.1248, is 0.9% higher. Its curvatures, 0.387 and 0.121, come from the paper's own fitting procedure, while Brinkpy's, 0.451 and 0.052, come from the Hessian at the design point.
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Capacity-cbd0a.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Capacity-4d5df.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Pile Axial Capacity` |
-| Request ID | `4abce10688cd40c98ac09e87dafcbd0a` |
-| Run time | `00 min 01.05 sec` |
+| Request ID | `b04abebaf024499baf882d7dc954d5df` |
+| Run time | `00 min 00.58 sec` |
 
 ### Deterministic Variables
 
@@ -101,7 +101,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| 0.9543 | 0.1700 | 11 | 11 | 6 | 7 | 0 | 12 | 2 | tr_interior_point | 0.03079 |
+| 0.9543 | 0.1700 | 8 | 8 | 6 | 7 | 0 | 12 | 2 | tr_interior_point | 0.03079 |
 
 ### SORM Results
 
@@ -113,7 +113,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1.1311 | 0.1290 | 0.04744 | 0.05 | 3000 | 0 | 3 | True | False |
+| 1.1019 | 0.1353 | 0.03998 | 0.05 | 4000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Failure Point Outputs
 
@@ -128,43 +128,43 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: Validation of limit state function 'LSF' analytic gradient required 4 function calls.
 3. Validation: SORM used sor_fit_method = 'FiniteDiff' because the limit state function does not return both its gradient and Hessian.
-4. Monte Carlo: Completed 3 cycles with `1.00e+03` samples per cycle.
+4. Monte Carlo: Completed 1 cycle with `4.00e+03` samples.
 
 ## Interpretation Snapshot
 
-- FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.157` and `1.131`) and therefore a smaller probability of failure (`pf ≈ 0.12`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
-- Monte Carlo (`pf = 0.1290` with `cv = 0.0474`, so a standard error of about 0.006) agrees with SORM (`pf = 0.1237`) within its sampling error, 0.9 standard errors away, while FORM (`pf = 0.1700`) lies 6.7 standard errors away. The SORM estimate is more accurate than FORM for this problem.
+- FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.157` and `1.102`) and therefore a smaller probability of failure (`pf ≈ 0.12` and `0.14`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
+- Monte Carlo (`pf = 0.1353` with `cv = 0.0400`, so a standard error of about 0.0054) lies 2.1 standard errors above SORM (`pf = 0.1237`), while FORM (`pf = 0.1700`) lies 6.4 standard errors away. A difference of 2 standard errors happens in about one run in 20, and the 4-million-sample simulation in the note above confirms SORM's value. The SORM estimate is more accurate than FORM for this problem.
 - At the FORM failure point, the most likely way the pile fails, the load is 401 kN, 11% above its mean, and the shear strengths are 31.8 kPa at the base and 21.9 kPa along the shaft, 9% and 12% below their means. At the mean values, the shaft carries 393 kN of the capacity and the base only 62 kN, so the shear strength along the shaft matters far more than the one at the base (importance factors −0.71 against −0.13) and about as much as the load (0.69).
-- With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 3,000 samples in three cycles and reached `cv = 0.0474`, below the target of 0.05, so it stopped. See [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot) for a more precise run.
+- With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 4,000 samples in one cycle and reached `cv = 0.0400`, below the target of 0.05, so it stopped. For a more precise estimate, set a smaller `mc_max_cv` (see [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot)).
 
 ## Generated Figures
 
-The PDF result file of this run is `Pile_Axial_Capacity-cbd0a.pdf`.
+The PDF result file of this run is `Pile_Axial_Capacity-4d5df.pdf`.
 
 ### Figure 1: SORM SOSPA Cumulant Generating Function and Derivatives
 
-![PileAxialCapacity SORM SOSPA cumulant generating function and derivatives](../images/chan3-cbd0a-01.png)
+![PileAxialCapacity SORM SOSPA cumulant generating function and derivatives](../images/chan3-4d5df-01.png)
 
 ### Figure 2: Importance Factors
 
-![PileAxialCapacity importance factors](../images/chan3-cbd0a-02.png)
+![PileAxialCapacity importance factors](../images/chan3-4d5df-02.png)
 
 ### Figure 3: Monte Carlo Histogram - Qv (Beta Distribution)
 
-![PileAxialCapacity Monte Carlo histogram for Qv](../images/chan3-cbd0a-03.png)
+![PileAxialCapacity Monte Carlo histogram for Qv](../images/chan3-4d5df-03.png)
 
 ### Figure 4: Monte Carlo Histogram - cp (Beta Distribution)
 
-![PileAxialCapacity Monte Carlo histogram for cp](../images/chan3-cbd0a-04.png)
+![PileAxialCapacity Monte Carlo histogram for cp](../images/chan3-4d5df-04.png)
 
 ### Figure 5: Monte Carlo Histogram - cs (Beta Distribution)
 
-![PileAxialCapacity Monte Carlo histogram for cs](../images/chan3-cbd0a-05.png)
+![PileAxialCapacity Monte Carlo histogram for cs](../images/chan3-4d5df-05.png)
 
 ### Figure 6: Histogram of Limit State Function Values
 
-![PileAxialCapacity limit state function histogram](../images/chan3-cbd0a-06.png)
+![PileAxialCapacity limit state function histogram](../images/chan3-4d5df-06.png)
 
 ### Figure 7: Load and Resistance Histogram
 
-![PileAxialCapacity load and resistance histogram](../images/chan3-cbd0a-07.png)
+![PileAxialCapacity load and resistance histogram](../images/chan3-4d5df-07.png)

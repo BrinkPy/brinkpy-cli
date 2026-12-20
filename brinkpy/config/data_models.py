@@ -291,7 +291,7 @@ class ReliabilityOptions(BaseEnumModel):
     - qn_epsilon: float
         Tolerance used by quasi-Newton routines. Range: [1e-8, 1e-2]. Default: 1e-8.
     - mc_n: float | None
-        Total Monte Carlo samples, spread over at least mc_min_cycles cycles. None sizes the run automatically from
+        Total Monte Carlo samples. None sizes the run automatically from
         mc_max_cv (from the FORM or SORM pf when available, otherwise adaptively from a first cycle of 10,000
         samples). Must be in [1e3, 1e8] if specified. Default: None.
     - mc_n_max: float (excluded from public serialization)
@@ -306,8 +306,6 @@ class ReliabilityOptions(BaseEnumModel):
         Random seed for Monte Carlo simulations. Default: None.
     - mc_remove_oob: bool
         Remove out-of-bounds samples during MC simulation (bounds or constraint violations). Default: True.
-    - mc_min_cycles: int (excluded from public serialization)
-        Minimum MC cycles when using cycle-based MC stopping. Range: [1, 10]. Default: 3.
     - mc_max_cycles: int (excluded from public serialization)
         Maximum MC cycles when using cycle-based MC stopping. Range: [1, 1000]. Default: 500.
     - mc_max_mb_per_cycle: int (excluded from public serialization)
@@ -439,7 +437,6 @@ class ReliabilityOptions(BaseEnumModel):
     mc_max_cv: float = Field(default=0.05, ge=0.01, le=1)
     mc_seed: int | None = Field(default=None)
     mc_remove_oob: bool = Field(default=True)
-    mc_min_cycles: int = Field(default=3, ge=1, le=10, exclude=True)
     mc_max_cycles: int = Field(default=500, ge=1, le=1000, exclude=True)
     mc_max_mb_per_cycle: int = Field(default=400, ge=1, le=1000, exclude=True)    
     is_method: IsMethodEnum = Field(default=IsMethodEnum.kde)

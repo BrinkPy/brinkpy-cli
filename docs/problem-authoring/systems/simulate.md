@@ -210,11 +210,11 @@ For a series system, the value at each sample is the smallest of the four compon
 
 ## Second Problem: AuBeck2 (A Component with Two Design Points)
 
-This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components) and described in the [Importance Sampling](../simulate/importance-sampling.md#the-modeling-problem) example, with the same profile. The run (`Au_and_Beck_2-2fd77.xlsx`) gave:
+This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components) and described in the [Importance Sampling](../simulate/importance-sampling.md#the-modeling-problem) example, with the same profile. The run (`Au_and_Beck_2-4ddbc.xlsx`) gave:
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|
-| 4.8192 | 7.205e-7 | 0.02591 | 12000 | mpp_normal |
+| 4.8389 | 6.529e-7 | 0.04481 | 4000 | mpp_normal |
 
 The mixture has two centers, one for each component, each with a weight of 0.5:
 
@@ -224,7 +224,7 @@ The mixture has two centers, one for each component, each with a weight of 0.5:
 | T2 | 5.0000 | 3.5355 |
 
 - The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (-3.54, -3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
-- The estimate, `7.205e-7`, matches the probability of failure without the part where both variables are negative: 0.8 standard errors of the difference from Brinkpy's estimate with `T2` bounded below by 0, `7.025e-7`, and 3.4% above Au and Beck's published `6.97e-7` for that region. It is about 19% below Brinkpy's estimates over the whole failure region, `8.681e-7` with MCMC and `8.919e-7` with KDE, 6.5 and 5.0 standard errors of the difference: it leaves out the part the mixture misses. These estimates come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose AuBeck2 Figure 5 shows the three parts of this failure region.
+- The estimate, `6.529e-7`, matches the probability of failure without the part where both variables are negative: 1.1 standard errors of the difference from Brinkpy's estimate with `T2` bounded below by 0, `6.900e-7`, and 6.3% below Au and Beck's published `6.97e-7` for that region. It is 26% and 28% below Brinkpy's estimates over the whole failure region, `8.787e-7` with MCMC and `9.077e-7` with KDE, 6.0 and 5.7 standard errors of the difference: it leaves out the part the mixture misses. These estimates come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose AuBeck2 Figure 5 shows the three parts of this failure region.
 - The small `cv` doesn't reveal the missing part. It measures the precision of the estimate over the parts the proposal reaches. Few samples ever land in a part the proposal leaves out, so the estimate is too low with a small `cv`.
 
 !!! tip "When to use `mpp_normal` for a system"

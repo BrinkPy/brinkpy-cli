@@ -37,7 +37,7 @@ Problem module:
 
 - `problems/RigidPlasticFrame.py`
 
-Recorded result set: `Rigid_Plastic_Frame-ade3d` (.xlsx, .json, .py, .pickle, .pdf) and `profile-ade3d.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Rigid_Plastic_Frame-ebfda` (.xlsx, .json, .py, .pickle, .pdf) and `profile-ebfda.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -94,7 +94,7 @@ def mode3(X, D):
 Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doesn't use `T3` and `T7`, and `mode3` doesn't use `T1`, `T5`, and `T6`. The `SystemProblem` key of the file is shown in [A Separate Function for Each Component](index.md#a-separate-function-for-each-component).
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 2.0 × 10⁻². Brinkpy's Monte Carlo gives 0.0209 with `cv = 0.042`, 1.1 standard errors from it, and SORM gives 0.0214, 7% higher.
+    Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 2.0 × 10⁻². Brinkpy's Monte Carlo gives 0.0213 with `cv = 0.048`, 1.2 standard errors from it, and SORM gives 0.0214, 7% higher.
 
     Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 T2 + T4 + T5 - 5 T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
 
@@ -102,15 +102,15 @@ Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doe
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_Frame-ade3d.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
+The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_Frame-ebfda.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Rigid Plastic Frame` |
-| Request ID | `a7080aa4b2b94c40b9a75c2d1cbade3d` |
-| Run time | `00 min 02.44 sec` |
+| Request ID | `b3e238195fcb4b98843d532e62febfda` |
+| Run time | `00 min 02.20 sec` |
 
 ### System Results
 
@@ -146,7 +146,7 @@ The very large radii come from curvatures that are 0 to rounding, in the directi
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.0350 | 0.02093 | 0.04163 | 0.05 | 27000 | 0 | 3 | True | False |
+| 2.0286 | 0.02125 | 0.04799 | 0.05 | 20000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Failure Point Outputs
 
@@ -176,12 +176,12 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 10. SORM (component 'mode2'): Some alpha components are zero (variables with no influence at the design point), so a tiny perturbation (about 1e-8) was added to alpha to compute the rotation matrix. Its effect on the results is negligible.
 11. Validation (component 'mode3'): SORM used sor_fit_method = 'AnalyticAll' because the limit state function returns both its gradient and Hessian.
 12. SORM (component 'mode3'): Some alpha components are zero (variables with no influence at the design point), so a tiny perturbation (about 1e-8) was added to alpha to compute the rotation matrix. Its effect on the results is negligible.
-13. Monte Carlo: Completed 3 cycles with `9.00e+03` samples per cycle.
+13. Monte Carlo: Completed 1 cycle with `2.00e+04` samples.
 14. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 ## Interpretation Snapshot
 
-- The system reliability index from SORM, `beta = 2.026` (`pf = 0.0214`), agrees with Monte Carlo, `beta = 2.035` (`pf = 0.0209` with `cv = 0.042`, a standard error of about 0.0009). The two probabilities differ by 0.5 standard errors.
+- The system reliability index from SORM, `beta = 2.026` (`pf = 0.0214`), agrees with Monte Carlo, `beta = 2.029` (`pf = 0.0213` with `cv = 0.048`, a standard error of about 0.0010). The two probabilities differ by 0.1 standard errors.
 - The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 34%. The sum of the three components' probabilities, 0.0280, would overestimate it by about 31%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the vertical load `T7`, so a large load at midspan tends to form both mechanisms. `mode2`, the sway mechanism, depends mostly on the horizontal load `T6`. Its probability of failure, 0.0016, is about 13 times smaller than the system's, and it shares `T6` with `mode1` (correlation `0.520`), so it adds little.
 - A variable that a component doesn't use has `alpha = 0` in that component, for example `T2` in `mode1`. SORM then perturbs the zero components of `alpha` slightly, which notes 8, 10, and 12 report. The correlations between components come from these `alpha` vectors, so components that share no variable are uncorrelated.
 - For `mode1`, SORM gives a larger probability of failure than FORM (`0.0141` against `0.0101`), because its limit state surface curves toward the origin in one direction (radius `-4.6`). For `mode2` and `mode3`, SORM and FORM agree closely.
@@ -189,24 +189,24 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Generated Figures
 
-The PDF result file of this run is `Rigid_Plastic_Frame-ade3d.pdf`. It also has the SORM saddlepoint plot of each component as Figures 1 to 3 and the Monte Carlo histogram of each variable as Figures 7 to 13, not shown here.
+The PDF result file of this run is `Rigid_Plastic_Frame-ebfda.pdf`. It also has the SORM saddlepoint plot of each component as Figures 1 to 3 and the Monte Carlo histogram of each variable as Figures 7 to 13, not shown here.
 
 ### Figure 4: Importance Factors of `mode1`
 
-![RigidPlasticFrame importance factors of mode1](../images/rigid-plastic-frame-ade3d-04-importance-mode1.png)
+![RigidPlasticFrame importance factors of mode1](../images/rigid-plastic-frame-ebfda-04-importance-mode1.png)
 
 ### Figure 5: Importance Factors of `mode2`
 
-![RigidPlasticFrame importance factors of mode2](../images/rigid-plastic-frame-ade3d-05-importance-mode2.png)
+![RigidPlasticFrame importance factors of mode2](../images/rigid-plastic-frame-ebfda-05-importance-mode2.png)
 
 ### Figure 6: Importance Factors of `mode3`
 
-![RigidPlasticFrame importance factors of mode3](../images/rigid-plastic-frame-ade3d-06-importance-mode3.png)
+![RigidPlasticFrame importance factors of mode3](../images/rigid-plastic-frame-ebfda-06-importance-mode3.png)
 
 Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
 
 ### Figure 14: Histogram of the System Limit State Function Values
 
-![RigidPlasticFrame system limit state function histogram](../images/rigid-plastic-frame-ade3d-14-lsf-histogram.png)
+![RigidPlasticFrame system limit state function histogram](../images/rigid-plastic-frame-ebfda-14-lsf-histogram.png)
 
 For a series system, the value at each Monte Carlo sample is the smallest of the three components' values. The blue bars (`g < 0`) are the failed samples, whatever mode failed.

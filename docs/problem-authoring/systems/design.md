@@ -35,7 +35,7 @@ Problem module:
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
 - Design: `Cantilever_Beam-dde84` (.xlsx, .json, .py) and `profile-dde84.yaml`
-- Monte Carlo at the optimal design: `Cantilever_Beam-293be` (.xlsx, .json, .py, .pickle, .pdf) and `profile-293be.yaml`
+- Monte Carlo at the optimal design: `Cantilever_Beam-efc15` (.xlsx, .json, .py, .pickle, .pdf) and `profile-efc15.yaml`
 
 Profile and run modes from the saved profiles:
 
@@ -194,7 +194,7 @@ To check the probability of failure of the optimal design, set `mb` and `mh` in 
 },
 ```
 
-The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-293be.xlsx` (Request ID `ca6131c9ab7841b6a1be9376f85293be`). The run took `00 min 01.57 sec`.
+The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-efc15.xlsx` (Request ID `9ddd07f29c3f4456a1e4b0f5781efc15`). The run took `00 min 01.98 sec`.
 
 ### System Results
 
@@ -206,18 +206,18 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 3.009 | 0.001313 | 0.04361 | 0.05 | 400000 | 0 | 4 | True | False |
+| 3.010 | 0.001308 | 0.04370 | 0.05 | 400000 | 0 | 1 | True | False |
 
 ### Notes Reported by Brinkpy
 
 1. Validation (components 'stress', 'deflection'): Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
-2. Monte Carlo: Completed 4 cycles with `1.00e+05` samples per cycle.
+2. Monte Carlo: Completed 1 cycle with `4.00e+05` samples.
 3. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 ## Interpretation Snapshot
 
 - The design reaches the system target: `beta = 3.000` (`pf = 0.00135`) for the beam as a whole, with a volume of 892.8.
-- Monte Carlo gives `pf = 0.001313` with `cv = 0.0436`, a standard error of about 0.00006. The target, 0.00135, is within 0.7 standard errors of it, so the simulation confirms that the whole beam reaches the target.
+- Monte Carlo gives `pf = 0.001308` with `cv = 0.0437`, a standard error of about 0.00006. The target, 0.00135, is within 0.7 standard errors of it, so the simulation confirms that the whole beam reaches the target.
 - The two modes are strongly correlated (`0.878`): both fail when the loads are high. At their design points, the stress mode fails with both loads about 2 standard deviations above their means and `Sy` below its mean, and the deflection mode with `Px` about 3 standard deviations above its mean, while `Sy` plays no part in it.
 - Each design iteration analyzes both components, so the design needed 34,254 calls to the limit state function in 101 iterations (`lsf_calls`). The `lsf_count` of each component counts only its last analysis, at the optimum.
 - A target for each mode, as in Hu and Du (2019), leaves the beam 1.6 times as likely to fail as each mode. A target for the system, as here, holds the beam itself to the target, for 0.23% more volume.

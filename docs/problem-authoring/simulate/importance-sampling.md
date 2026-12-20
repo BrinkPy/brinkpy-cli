@@ -34,7 +34,7 @@ Problem module:
 
 - `problems/AuBeck2.py`
 
-Recorded result set: `Au_and_Beck_2-5dbd7` (.xlsx, .json, .py, .pickle, .pdf) and `profile-5dbd7.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Au_and_Beck_2-08f85` (.xlsx, .json, .py, .pickle, .pdf) and `profile-08f85.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile and run mode from saved profile:
 
@@ -96,15 +96,15 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-5dbd7.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
+The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-08f85.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Au and Beck 2` |
-| Request ID | `19d1bef4c6dc4a48863bd7d5e0c5dbd7` |
-| Run time | `00 min 02.42 sec` |
+| Request ID | `029f21720b7044ee93a64c3f3a908f85` |
+| Run time | `00 min 01.44 sec` |
 
 ### Deterministic Variables
 
@@ -123,7 +123,7 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method | bandwidth | fit_samples |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---:|
-| 4.7765 | 8.919e−7 | 0.03262 | 0.05 | 6,000 | 0 | 3 | True | True | kde | 0.2817 | 2,000 |
+| 4.7730 | 9.077e−7 | 0.03691 | 0.05 | 4,000 | 0 | 2 | True | True | kde | 0.2817 | 2,000 |
 
 ### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
 
@@ -134,49 +134,49 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 
 | var_name | mean | std | %_oob | cor_x | T1 | T2 |
 |---|---:|---:|---:|---|---:|---:|
-| T1 | −0.3632 | 3.6174 | 0 | T1 | 1.0000 | 0.5901 |
-| T2 | 2.2994 | 4.4207 | 0 | T2 | 0.5901 | 1.0000 |
+| T1 | −0.2374 | 3.6246 | 0 | T1 | 1.0000 | 0.5441 |
+| T2 | 2.4915 | 4.2771 | 0 | T2 | 0.5441 | 1.0000 |
 
 ### Notes Reported by Brinkpy
 
 1. Validation (components 'g1', 'g2'): Limit state function 'LSF' output shape validation required 2 function calls.
-2. Monte Carlo: Creation of importance sampling proposal distribution required 110000 calls to the limit state function.
-3. Monte Carlo: Completed 3 cycles with `2.00e+03` samples per cycle.
+2. Monte Carlo: Creation of importance sampling proposal distribution required 120000 calls to the limit state function.
+3. Monte Carlo: Completed 2 cycles with `2.00e+03` samples per cycle.
 4. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 ## Interpretation Snapshot
 
-- The probability of failure is very small (`pf ≈ 8.92 × 10⁻⁷`, `beta ≈ 4.78`), so plain Monte Carlo is impractical: it would need on the order of 10⁸ samples for a coefficient of variation of 0.05. Importance sampling reaches `cv = 0.0326`, below `max_cv = 0.05`, with 6,000 weighted samples.
-- The same problem with an MCMC proposal gives `8.681 × 10⁻⁷` with `cv = 0.015` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The two estimates differ by 2.7%, 0.75 standard errors of their difference.
-- Building the proposal distribution took 110,000 calls to the limit state function, to find failed samples and fit the KDE to them before the weighted sampling began.
+- The probability of failure is very small (`pf ≈ 9.08 × 10⁻⁷`, `beta ≈ 4.77`), so plain Monte Carlo is impractical: it would need on the order of 10⁸ samples for a coefficient of variation of 0.05. Importance sampling reaches `cv = 0.0369`, below `max_cv = 0.05`, with 4,000 weighted samples. After the first cycle of 2,000 samples the coefficient of variation was still above 0.05, so a second cycle ran (note 3).
+- The same problem with an MCMC proposal gives `8.787 × 10⁻⁷` with `cv = 0.027` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The two estimates differ by 3.3%, 0.71 standard errors of their difference.
+- Building the proposal distribution took 120,000 calls to the limit state function, to find failed samples and fit the KDE to them before the weighted sampling began.
 - The failure region has three parts (**Figure 1**): the arc of `g1` along the top, the upper-right part of `g2`, and the lower-left part of `g2`, where both variables are negative. The KDE proposal covers all three. The `mpp_normal` method, centered on one design point per component, misses the lower-left part (see the [Systems Simulate Example](../systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points)).
-- The variable statistics (`T1` mean ≈ −0.36, `T2` mean ≈ 2.30) describe the proposal samples, which are shifted toward the failure region. This is expected.
+- The variable statistics (`T1` mean ≈ −0.24, `T2` mean ≈ 2.49) describe the proposal samples, which are shifted toward the failure region. This is expected.
 
 ## Generated Figures
 
-The PDF result file of this run is `Au_and_Beck_2-5dbd7.pdf`.
+The PDF result file of this run is `Au_and_Beck_2-08f85.pdf`.
 
 ### Figure 1: IS Proposal Diagnostics (u-space)
 
 The samples in the failure region that the KDE proposal distribution was fitted to, in standard normal space, colored by the proposal density. The red curve is the limit state surface, and the dash-dot curves are contours of the standard normal probability density.
 
-![AuBeck2 IS proposal diagnostics u-space](../images/au2-5dbd7-01-is-proposal-u-space.png)
+![AuBeck2 IS proposal diagnostics u-space](../images/au2-08f85-01-is-proposal-u-space.png)
 
 ### Figure 2: IS Proposal Diagnostics (x-space)
 
 The same samples in the original variable space (`T1`, `T2`).
 
-![AuBeck2 IS proposal diagnostics x-space](../images/au2-5dbd7-02-is-proposal-x-space.png)
+![AuBeck2 IS proposal diagnostics x-space](../images/au2-08f85-02-is-proposal-x-space.png)
 
 ### Figure 3: IS Histogram — `T1`
 
-![AuBeck2 IS histogram for T1](../images/au2-5dbd7-03-T1-histogram.png)
+![AuBeck2 IS histogram for T1](../images/au2-08f85-03-T1-histogram.png)
 
 ### Figure 4: IS Histogram — `T2`
 
-![AuBeck2 IS histogram for T2](../images/au2-5dbd7-04-T2-histogram.png)
+![AuBeck2 IS histogram for T2](../images/au2-08f85-04-T2-histogram.png)
 
 ### Figure 5: Limit State Function Histogram (Importance Sampling)
 
-![AuBeck2 limit state function histogram with IS](../images/au2-5dbd7-05-lsf-histogram.png)
+![AuBeck2 limit state function histogram with IS](../images/au2-08f85-05-lsf-histogram.png)
 
