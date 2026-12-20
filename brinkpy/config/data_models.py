@@ -322,7 +322,7 @@ class ReliabilityOptions(BaseEnumModel):
     - is_fit_samples: int
         Number of samples to collect for fitting the proposal distribution (for KDE and mixture IS). Range: [100, 100000]. Default: 2000.
     - is_mcmc_chains: int
-        Number of parallel Metropolis chains to run during MCMC proposal fitting. Range: [1, 100]. Default: 5.
+        Number of parallel Metropolis chains to run during MCMC proposal fitting. Range: [1, 100]. Default: 8.
     - is_mcmc_chain_length: int
         Length of each MCMC chain during proposal fitting. Range: [100, 10000]. Default: 500.
     - is_mcmc_thinning: int
@@ -444,7 +444,7 @@ class ReliabilityOptions(BaseEnumModel):
     is_mixture_components: int = Field(default=6, ge=1, le=16)
     is_mixture_cov_type: MixtureCovTypeEnum = Field(default=MixtureCovTypeEnum.full)
     is_fit_samples: int = Field(default=2000, ge=100, le=100000)
-    is_mcmc_chains: int = Field(default=5, ge=1, le=100)
+    is_mcmc_chains: int = Field(default=8, ge=1, le=100)
     is_mcmc_chain_length: int = Field(default=500, ge=100, le=10000)
     is_mcmc_thinning: int = Field(default=3, ge=1, le=100)
     is_mcmc_burnin: int = Field(default=200, ge=100, le=1000)

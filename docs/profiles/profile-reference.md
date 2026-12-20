@@ -171,7 +171,7 @@ Used by: `analyze --include-mc` and `simulate`.
 | `mc_n` | float or null | `null` | [1e3, 1e8] or `null` (auto) | Total number of Monte Carlo samples. `null` chooses the number of samples automatically (see below) |
 | `mc_max_cv` | float | `0.05` | [0.01, 1.0] | If `mc_n` is `null`, Monte Carlo runs in cycles until the coefficient of variation (CV) of the estimated failure probability is <= `mc_max_cv`. Halving `mc_max_cv` takes about four times as many samples |
 | `mc_seed` | int or null | `null` | - | Random seed for Monte Carlo simulations. Set a value for repeatable results, or leave as `null` to allow small run-to-run differences |
-| `mc_remove_oob` | bool | `true` | - | Remove out-of-bounds samples during Monte Carlo simulation (bounds or constraint violations) |
+| `mc_remove_oob` | bool | `true` | - | Remove the samples outside the bounds or violating a constraint. The probability of failure is then the probability given the variables are within the bounds and constraints. With `false`, the samples are kept and the probability of failure is over all values of the variables (see [Bounds and Truncation](../problem-authoring/index.md#bounds-and-truncation)) |
 
 When `mc_n` is `null`, Brinkpy sizes the run to reach a CV of at most `mc_max_cv`:
 
@@ -198,7 +198,7 @@ Used by: importance sampling runs with `is_method: mcmc`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `is_mcmc_chains` | int | `5` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. A practical starting point is about 2 times the number of stochastic variables |
+| `is_mcmc_chains` | int | `8` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. Each chain usually stays in the part of the failure region where it starts, so more chains make it more likely that every part gets one. For problems with many stochastic variables, a practical value is about 2 times their number |
 | `is_mcmc_chain_length` | int | `500` | [100, 10000] | Number of samples kept from each MCMC chain after burn-in and thinning. Each chain runs `is_mcmc_burnin + is_mcmc_chain_length × is_mcmc_thinning` steps |
 | `is_mcmc_thinning` | int | `3` | [1, 100] | Thinning interval: after burn-in, every `is_mcmc_thinning`-th step of each chain is kept. `1` keeps every step |
 | `is_mcmc_burnin` | int | `200` | [100, 1000] | Number of initial steps discarded from each MCMC chain as burn-in |
@@ -307,7 +307,7 @@ reliability_options:
   is_mixture_components: 6
   is_mixture_cov_type: full
   is_fit_samples: 2000
-  is_mcmc_chains: 5
+  is_mcmc_chains: 8
   is_mcmc_chain_length: 500
   is_mcmc_thinning: 3
   is_mcmc_burnin: 200

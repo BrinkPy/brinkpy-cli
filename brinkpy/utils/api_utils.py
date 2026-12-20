@@ -341,8 +341,13 @@ def handle_rate_limit_error(response: requests.Response) -> None:
     reason = error_data.get("reason", "Rate limiting active")
     suggestion = error_data.get("suggestion", "Please wait 15 seconds before retrying")
 
+    title = "Rate limit exceeded"
     lines = [(f"{ICON_INFO} Endpoint: {endpoint}", "blue")]
-    if limit_type == "per_minute":
+    if limit_type == "runs_in_progress":
+        # Not a request rate: the user already has the maximum number of runs in progress
+        title = "Too many runs in progress"
+        lines += [(f"{ICON_WARN} Limit: {limit_exceeded}", "yellow")]
+    elif limit_type == "per_minute":
         lines += [
             (f"{ICON_WARN} Minute Limit Exceeded: {limit_exceeded}", "yellow"),
             (f"{ICON_INFO} All Limits: {all_limits}", "blue"),
@@ -363,7 +368,7 @@ def handle_rate_limit_error(response: requests.Response) -> None:
 
     for i, (line, style) in enumerate(lines):
         body.append(("\n" if i else "") + line, style=style)
-    _print_panel(body, "Rate limit exceeded", "yellow")
+    _print_panel(body, title, "yellow")
 
 
 def handle_other_http_errors(response: requests.Response, context_msg: str = "Error") -> None:

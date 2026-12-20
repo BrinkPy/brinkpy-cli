@@ -339,7 +339,7 @@ Setting `lb` and `ub` does not by itself change a variable's distribution. Wheth
 |---|---|---|
 | Distribution | Unchanged. Values outside `[lb[i], ub[i]]` keep their probability. | Replaced by the truncated distribution: values outside `[lb[i], ub[i]]` have zero probability, and the density inside is scaled up so the total probability is still 1. |
 | FORM, Inverse FORM, and `design` | The search for the most probable point (MPP) is restricted to `[lb[i], ub[i]]`. The bounds are passed as constraints to SciPy's `minimize`. | The bounds are still passed as constraints, and the search uses the truncated distribution. |
-| Monte Carlo | Samples are drawn from the full distribution. Samples outside the bounds are reported in `%_oob` and removed when the profile option `mc_remove_oob` is `true`. | Samples are drawn from the truncated distribution, so none fall outside the bounds. |
+| Monte Carlo | Samples are drawn from the full distribution. Samples outside the bounds are reported in `%_oob` and removed when the profile option `mc_remove_oob` is `true`. The probability of failure is then the probability given the variables are within the bounds. With importance sampling, whose samples lie near the failure region, Brinkpy divides by the probability of being within the bounds, estimated from samples of the full distribution, and a note reports it. | Samples are drawn from the truncated distribution, so none fall outside the bounds. |
 
 SORM uses the MPP found by FORM, so the bounds affect SORM results in the same way.
 
@@ -422,7 +422,7 @@ Constraints affect each method as follows:
 |---|---|
 | FORM, Inverse FORM, and `design` | The search for the MPP is restricted to the points that satisfy the constraints. The distributions are unchanged. |
 | SORM | Uses the MPP found by FORM, so the constraints affect SORM results in the same way. |
-| Monte Carlo | Samples are drawn from the full distributions. When the profile option `mc_remove_oob` is `true`, samples that violate a constraint are removed from the statistics and counted in `%_removed`, and a note reports the share removed by each constraint. |
+| Monte Carlo | Samples are drawn from the full distributions. When the profile option `mc_remove_oob` is `true`, samples that violate a constraint are removed from the statistics and counted in `%_removed`, and a note reports the share removed by each constraint. The probability of failure is then the probability given the constraints are satisfied, with importance sampling too (see [Bounds and Truncation](#bounds-and-truncation)). |
 
 The results include a table of the constraint values at the MPP (see [Stochastic Variables Constraints](results-tables.md#stochastic-variables-constraints)).
 

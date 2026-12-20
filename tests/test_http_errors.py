@@ -72,6 +72,22 @@ class HandleRateLimitErrorTests(unittest.TestCase):
         self.assertIn("Daily Limit Exceeded: 20 per 1 day", text)
         self.assertIn("You've used up your daily quota", text)
 
+    def test_runs_in_progress_has_its_own_title(self):
+        body = {
+            "endpoint": "/run_app",
+            "limit_type": "runs_in_progress",
+            "limit_exceeded": "2 runs in progress per user",
+            "all_limits": "2 runs in progress per user",
+            "reason": "Each user can have 2 runs in progress at a time",
+            "suggestion": "Wait for one of your runs to finish, then try again",
+        }
+        panel = self.run_handler(make_response(429, body))
+        self.assertEqual(panel.title, "Too many runs in progress")
+        text = panel.renderable.plain
+        self.assertIn("Limit: 2 runs in progress per user", text)
+        self.assertNotIn("All Limits", text)  # Same text as the limit, so it isn't repeated
+        self.assertIn("Wait for one of your runs to finish", text)
+
     def test_unparseable_response(self):
         panel = self.run_handler(make_response(429, "Too Many Requests"))
         self.assertEqual(panel.title, "Rate limit exceeded")

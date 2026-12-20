@@ -93,6 +93,31 @@ Brinkpy saves run outputs in timestamped folders inside `results/` in your proje
 
 See [Result Files](results-files.md) for path and filename patterns. To reopen the plots of an earlier run, use `brinkpy plots` (see [Opening Saved Plots](results-files.md#opening-saved-plots)).
 
+## Usage Limits
+
+The Brinkpy service runs problems for many users on shared servers. These limits keep it responsive for everyone. They count the runs of each signed-in user, so people who share a network, such as a class on a campus network, each have their own. Someone running problems one at a time, editing between runs, won't reach them.
+
+| Limit | Value |
+|---|---|
+| Runs in progress at the same time | 2 per user |
+| Runs started (`analyze`, `design`, `simulate`) | 4 per minute and 200 per day, per user |
+| Runs started from one network address, all users together | 60 per minute and 2,000 per day |
+| Other requests (`brinkpy user status`, accepting the terms) | 10 per minute and 500 per day, per network address |
+| `brinkpy user subscribe` and `brinkpy user billing` | 5 per minute and 20 per day, per network address |
+| Time for one run | 10 minutes |
+
+A count starts with the first run and lasts one minute or 24 hours, so the daily limit starts over 24 hours after its first run, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts and names the limit:
+
+```text
+╭─ Rate limit exceeded ─────────────────────────────────────────────────────╮
+│ ℹ️  Endpoint: /run_app                                                    │
+│ ⚠️  Minute Limit Exceeded: 4 requests per minute per user                 │
+```
+
+Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes more than 10 minutes, including any wait for a free server, ends with a timeout error and no results. To shorten it, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
+
+The values may be raised over time.
+
 ## Useful Help Commands
 
 ```bash

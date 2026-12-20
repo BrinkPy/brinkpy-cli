@@ -53,7 +53,7 @@ Your problem files, profiles, and results remain yours. We use an uploaded probl
 
 Do not:
 
-- Try to get around the limits of a plan, the rate limits, or the rules for problem files described in the documentation, or try to access files, programs, or the network from a problem file.
+- Try to get around the limits of a plan, the [usage limits](../cli/index.md#usage-limits), or the rules for problem files described in the documentation, or try to access files, programs, or the network from a problem file.
 - Try to access another user's data, or probe, test, or attack the security of Brinkpy, except as allowed in writing by us.
 - Send requests designed to overload the service, or use automated means to send requests at a rate no person running the CLI would.
 - Resell, rent, or share access to Brinkpy, or use it to offer a competing service.
