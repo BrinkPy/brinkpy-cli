@@ -12,20 +12,7 @@ This page documents a `design` run that uses Inverse FORM to find the design poi
 
 **Inverse SORM:** Pass `--use-sorm` (or `-s`) to the `design` command to switch the solution algorithm from Inverse FORM to Inverse SORM. The example on this page was run without this flag (Inverse FORM). The problem file structure is identical for both methods.
 
-## Plot Behavior For `design` Runs
-
-Brinkpy does not generate plots as part of `design` runs (including Inverse FORM).
-This keeps outputs manageable when multiple design cases are included in one run.
-
-If you need plots, use the resulting design parameters in a follow-up `analyze` or `simulate` run and enable plot/report options there.
-
-## Profile Customization
-
-This example uses the `default` profile. Inverse FORM behavior can be adjusted in a custom profile through `reliability_options.form_xtol`, `form_gtol`, `form_maxiter`, and `form_random_start`. See [FORM and Inverse FORM Settings](../../profiles/profile-reference.md#form-and-inverse-form-settings). When using Inverse SORM (`--use-sorm`), the [SORM Settings](../../profiles/profile-reference.md#sorm-settings) also apply.
-
-## Example With Multiple Cases
-
-### The Modeling Problem
+## The Modeling Problem
 
 A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1990) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation:
 
@@ -47,7 +34,7 @@ g = 1 - N Y log10(1 + M)
 
 The variables are uncorrelated, and the table gives case 2. The four cases change the means of `M` and `Y` together, from (0.01, 126) to (0.50, 3.22): a stiffer clay under a larger pressure ratio, or a more flexible one under a smaller ratio. In every case the settlement at the mean values is about 0.55 in. Inverse FORM finds, for each case, the design point that gives a reliability index of 2 and the partial factors that a design check would apply to the means. The cases show how much the partial factors change when the means change by a factor of 50.
 
-### Run Context
+## Run Context
 
 Problem module:
 
@@ -69,7 +56,18 @@ Equivalent command:
 brinkpy design
 ```
 
-### Problem File Used
+## Plot Behavior For `design` Runs
+
+Brinkpy does not generate plots as part of `design` runs (including Inverse FORM).
+This keeps outputs manageable when multiple design cases are included in one run.
+
+If you need plots, use the resulting design parameters in a follow-up `analyze` or `simulate` run and enable plot/report options there.
+
+## Profile Customization
+
+This example uses the `default` profile. Inverse FORM behavior can be adjusted in a custom profile through `reliability_options.form_xtol`, `form_gtol`, `form_maxiter`, and `form_random_start`. See [FORM and Inverse FORM Settings](../../profiles/profile-reference.md#form-and-inverse-form-settings). When using Inverse SORM (`--use-sorm`), the [SORM Settings](../../profiles/profile-reference.md#sorm-settings) also apply.
+
+## Problem File Used
 
 **Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 428, Example 6.24.
 
@@ -83,7 +81,7 @@ brinkpy design
     | 3 | 0.10 | 13.3 | 1.253 | 1.252 | 1.370 | 1.373 | 1.072 | 1.071 |
     | 4 | 0.50 | 3.22 | 1.228 | 1.229 | 1.391 | 1.390 | 1.075 | 1.075 |
 
-### Extracted Results Worksheet Tables
+## Extracted Results Worksheet Tables
 
 For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
