@@ -15,9 +15,9 @@ This page describes the problem file format: the top-level keys, the variables, 
 
 The rest of the section teaches by example. The pages under **Analyze**, **Design**, **Simulate**, **Systems**, and **Plots** each walk through one or two packaged example problems: the problem file, the command that runs it, the result tables and figures, and how to read them. Use them as templates for your own problems. To run the examples yourself, copy them into your project folder with `brinkpy examples copy` (see [Packaged Example Problems](../examples.md)).
 
-The [Results Tables Reference](results-tables.md) explains every column in the result files, and the example pages link to it. The **Design** group also has its own overview and a reference of the `DesignProblem` keys, and the **Systems** group an overview of the `SystemProblem` keys for problems with several failure modes.
+The [Results Tables Reference](results-tables.md) explains every column of the tables in the `Results` worksheet of the Excel result file, and the example pages link to it. The **Design** group also has its own overview and a reference of the `DesignProblem` keys, and the **Systems** group an overview of the `SystemProblem` keys for problems with several failure modes.
 
-Besides the tables, each result set has notes: short messages about the run, such as the checks Brinkpy made, the settings it chose, and the limits a result reached. They appear in the Notes section at the end of the `Results` worksheet of the Excel file and in the `Info` list of the JSON file. The example pages list them under **Notes Reported by Brinkpy**.
+Besides the tables, each result set has notes: short messages about the run, such as the checks Brinkpy made, the settings it chose, and the limits a result reached. They appear in the Notes section at the end of the same worksheet and in the `Info` list of the JSON file. The example pages list them under **Notes Reported by Brinkpy**.
 
 ## Minimal File Pattern
 
@@ -116,9 +116,9 @@ The function always returns five values, in this order: `return g, gg, gh, L, R`
 
 For example, a function with a gradient, but without a Hessian or load and resistance values, returns `g, gg, [], [], []` for a single point and `g, [], [], [], []` for many points.
 
-Brinkpy never uses `gg` or `gh` from a vectorized call, where `X` holds many points, because derivatives for many points can use a lot of memory. `L` and `R` are needed in both cases.
+Brinkpy never uses `gg` or `gh` from a vectorized call, where `X` holds many points, because derivatives for many points can use a lot of memory. `L` and `R` are different: when `LSFreturnsLandR` is `True`, return them for a single point and for many points, because Monte Carlo uses them for its load and resistance histogram.
 
-Before the run, Brinkpy checks the function at a single point and reports it in a note if it returns a value that its flag says it does not. The run continues and ignores that value, but the note usually means the flag should be `True`.
+Before the run, Brinkpy checks the function at a single point. If the function returns a value whose flag is `False`, a note reports it. The run continues without that value, but the note usually means the flag should be `True`.
 
 ### Gradient (`gg`) definition
 
@@ -160,7 +160,7 @@ Monte Carlo simulation and importance sampling evaluate the limit state function
 | `LSFisVectorized` | `LSFisParallelizable` | How Brinkpy evaluates the samples |
 |---|---|---|
 | `True` | Ignored | In one call, with `X` holding all the samples |
-| `False` | `True` | One sample per call, with the calls spread over several processes that run at the same time |
+| `False` | `True` | One sample per call. The samples are split into blocks, and several processes run at the same time, each calling the function once for every sample of its blocks |
 | `False` | `False` | One sample per call, one call after another |
 
 FORM, Inverse FORM, SORM, and design runs don't use `LSFisParallelizable`. Parallel here means running calls at the same time. It is unrelated to [parallel systems](#series-and-parallel-systems).
@@ -341,7 +341,7 @@ Setting `lb` and `ub` does not by itself change a variable's distribution. Wheth
 | FORM, Inverse FORM, and `design` | The search for the design point is restricted to `[lb[i], ub[i]]`. The bounds are passed as constraints to SciPy's `minimize`. | The bounds are still passed as constraints, and the search uses the truncated distribution. |
 | Monte Carlo | Samples are drawn from the full distribution. Samples outside the bounds are reported in `%_oob` and removed when the profile option `mc_remove_oob` is `true`. The probability of failure is then the probability given the variables are within the bounds. With importance sampling, whose samples lie near the failure region, Brinkpy divides by the probability of being within the bounds, estimated from samples of the full distribution, and a note reports it. | Samples are drawn from the truncated distribution, so none fall outside the bounds. |
 
-SORM uses the MPP found by FORM, so the bounds affect SORM results in the same way.
+SORM uses the design point found by FORM, so the bounds affect SORM results in the same way.
 
 With `truncated[i] = True`, the values that define the distribution (`mean` and `std`, or `param1` to `param4`) describe it before truncation. Brinkpy then truncates it to `[lb[i], ub[i]]`, so the variable has a different mean and standard deviation. The results keep the values entered, so they can be related to the problem file:
 
@@ -351,9 +351,9 @@ With `truncated[i] = True`, the values that define the distribution (`mean` and 
 
 Correlations (`cor` or `cor_list`) refer to the variables after truncation.
 
-Bounds without truncation are useful to keep the MPP inside values that make physical sense without changing the probability model. On the way to the design point, the search may still try points outside the bounds unless `keep_feasible` is `True` (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)).
+Bounds without truncation are useful to keep the design point inside values that make physical sense without changing the probability model. On the way to the design point, the search may still try points outside the bounds unless `keep_feasible` is `True` (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)).
 
-!!! warning "When the MPP lies on a bound"
+!!! warning "When the design point lies on a bound"
     With `truncated[i] = False`, the bounds restrict only where FORM and Inverse FORM search. If the design point ends up on a bound, the result describes the constrained search, not the full distribution, so the reliability index (from FORM or SORM) or the design point (from Inverse FORM) may not reflect the actual probability of failure. Brinkpy reports this in a note that lists each active bound, whether it is the lower or upper bound, and about how much it affects the result. The same values appear in the `bnds_mult` column of the results (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). When a bound is active, decide whether values of the variable outside the bounds are physically possible:
 
     - If they are not, set `truncated[i] = True` so the distribution itself excludes them.
@@ -369,7 +369,7 @@ By default, the optimizer may try points outside `[lb[i], ub[i]]` while it searc
 
 | | `truncated[i] = True` | `keep_feasible[i] = True` |
 |---|---|---|
-| What it changes | The probability model | Only the points the optimizer tries on the way to the MPP |
+| What it changes | The probability model | Only the points the optimizer tries on the way to the design point |
 | Distribution of the variable | Values outside the bounds have zero probability | Unchanged |
 | Monte Carlo and importance sampling | Sample from the truncated distribution | Not affected |
 | Results of FORM, SORM, and Inverse FORM | Can change, because the distribution changes | Unchanged |
@@ -390,7 +390,7 @@ Bounds limit each variable on its own. Constraints limit functions of several va
 },
 ```
 
-Brinkpy passes the constraints to SciPy's [`minimize`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html). Each dictionary uses the keys of SciPy's [`NonlinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.NonlinearConstraint.html) or [`LinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.LinearConstraint.html).
+Each constraint is a dictionary. Brinkpy builds SciPy's [`NonlinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.NonlinearConstraint.html) from a dictionary with `fun`, or [`LinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.LinearConstraint.html) from one with `A`, and its keys follow the arguments of those classes. The one difference is that the functions also receive the deterministic variables `D`. This is not the dictionary form that SciPy's `minimize` accepts for its COBYLA and SLSQP methods, with `type` and `fun` keys, which Brinkpy doesn't use.
 
 A nonlinear constraint uses these keys:
 
@@ -421,13 +421,13 @@ Constraints affect each method as follows:
 | Method | Effect |
 |---|---|
 | FORM, Inverse FORM, and `design` | The search for the design point is restricted to the points that satisfy the constraints. The distributions are unchanged. |
-| SORM | Uses the MPP found by FORM, so the constraints affect SORM results in the same way. |
+| SORM | Uses the design point found by FORM, so the constraints affect SORM results in the same way. |
 | Monte Carlo | Samples are drawn from the full distributions. When the profile option `mc_remove_oob` is `true`, samples that violate a constraint are removed from the statistics and counted in `%_removed`, and a note reports the share removed by each constraint. The probability of failure is then the probability given the constraints are satisfied, with importance sampling too (see [Bounds and Truncation](#bounds-and-truncation)). |
 
 The results include a table of the constraint values at the design point (see [Stochastic Variables Constraints](results-tables.md#stochastic-variables-constraints)).
 
-!!! warning "When the MPP lies on a constraint limit"
-    As with bounds, if the MPP ends up on a constraint limit, the result describes the constrained search, not the full distribution. Brinkpy reports this in a note that lists each active limit, whether it is the lower or upper limit, and about how much it affects the result, in the units of the constraint's output (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). Equalities are not listed. Decide whether values beyond the limit are physically possible, and if they are, widen the limit.
+!!! warning "When the design point lies on a constraint limit"
+    As with bounds, if the design point ends up on a constraint limit, the result describes the constrained search, not the full distribution. Brinkpy reports this in a note that lists each active limit, whether it is the lower or upper limit, and about how much it affects the result, in the units of the constraint's output (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). Equalities are not listed. Decide whether values beyond the limit are physically possible, and if they are, widen the limit.
 
 !!! warning "Setting `keep_feasible` to `True`"
     With `keep_feasible` set to `True`, the starting point of the search must already satisfy the constraint, or SciPy stops with an error and the run fails. Every step of the search must then stay inside the limits, which can slow the search or stop it short of a solution that lies on a limit. Set it to `True` only when the problem's functions cannot be evaluated outside the limits, for example when a value inside a square root or logarithm would become negative. `keep_feasible` has no effect on equalities, and no effect when the function is not smooth (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).

@@ -106,13 +106,9 @@ The Brinkpy service runs problems for many users on shared servers. These limits
 | `brinkpy user subscribe` and `brinkpy user billing` | 5 per minute and 20 per day, per network address |
 | Time for one run | 5 minutes |
 
-A count starts with the first run and lasts one minute or 24 hours, so the daily limit starts over 24 hours after its first run, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts and names the limit:
+A count starts with the first run and lasts one minute or 24 hours, so the daily limit starts over 24 hours after its first run, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts, names the limit, and suggests what to do. For example, a fifth run started within a minute:
 
-```text
-╭─ Rate limit exceeded ─────────────────────────────────────────────────────╮
-│ ℹ️  Endpoint: /run_app                                                    │
-│ ⚠️  Minute Limit Exceeded: 4 requests per minute per user                 │
-```
+![Terminal output of brinkpy analyze refused by the rate limit: the profile notice, the options table, the file picker prompt and validation, then a yellow Rate limit exceeded panel naming the endpoint, the minute limit of 4 requests per minute per user, all the limits, the reason, and the suggestion to wait a minute and try again](images/rate-limit-terminal.svg)
 
 Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes more than 5 minutes, including any wait for a free server, ends with a timeout error and no results. To shorten it, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
 

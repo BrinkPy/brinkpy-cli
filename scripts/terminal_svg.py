@@ -15,6 +15,11 @@ Usage, from the project root (the folder with problems/):
         image still shows the "Please select a problem file" line a user sees. The run's results are saved in
         results/ as usual. Set BRINKPY_API_URL to choose the API.
 
+    python scripts/terminal_svg.py --run-with problems/BeamPlasticMoment.py --rate-limited OUTPUT.svg analyze
+        The same, but the run is refused by the per-user minute limit, as the API refuses it: the API's answer to
+        /run_app is replaced by the 429 response it sends, so no run starts and none of the quota is used. Signing
+        in still uses Auth0. Update RATE_LIMIT_RESPONSE when the API changes its message.
+
 Regenerate the images in docs/cli/images/ when the CLI's output changes.
 """
 
@@ -30,16 +35,57 @@ from brinkpy.utils import api_utils, auth_cli, profile_management, utilities
 
 TERMINAL_WIDTH = 100
 
+# The 429 response the API sends when a user starts a fifth run within a minute (api/fastapi_app.py,
+# enhanced_rate_limit_handler, with the default limits)
+RATE_LIMIT_RESPONSE = {
+    "error": "Rate limit exceeded",
+    "endpoint": "/run_app",
+    "limit_exceeded": "4 requests per minute per user",
+    "limit_type": "per_minute",
+    "all_limits": (
+        "4 requests per minute per user, 200 requests per day per user, "
+        "60 requests per minute per network address, 2000 requests per day per network address"
+    ),
+    "reason": "This endpoint performs intensive computations",
+    "suggestion": "Wait a minute, then try again",
+    "retry_after_seconds": 60,
+}
+
+
+def rate_limited_post(original_post):
+    """requests.post, except that /run_app gets the API's 429 rate limit response."""
+    import json
+
+    import requests
+
+    def post(url, *args, **kwargs):
+        if not str(url).rstrip("/").endswith("/run_app"):
+            return original_post(url, *args, **kwargs)
+        response = requests.Response()
+        response.status_code = 429
+        response._content = json.dumps(RATE_LIMIT_RESPONSE).encode()
+        response.headers["Content-Type"] = "application/json"
+        response.headers["Retry-After"] = "60"
+        response.url = str(url)
+        return response
+
+    return post
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Save the terminal output of a brinkpy command as an SVG.")
     # --run-with goes before OUTPUT: everything after OUTPUT is the brinkpy command
     parser.add_argument("--run-with", type=Path, help="Run the command against the API with this problem file")
+    parser.add_argument(
+        "--rate-limited", action="store_true", help="With --run-with: show the run refused by the minute limit"
+    )
     parser.add_argument("output", type=Path, help="SVG file to write")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="The brinkpy command and its options")
     options = parser.parse_args()
     if not options.command:
         parser.error("Give the brinkpy command to record, for example: analyze default -s")
+    if options.rate_limited and options.run_with is None:
+        parser.error("--rate-limited needs --run-with")
 
     # One recording console in place of the console of each CLI module
     console = Console(record=True, width=TERMINAL_WIDTH, force_terminal=True, color_system="truecolor")
@@ -56,6 +102,8 @@ def main() -> None:
         if not problem_file.is_file():
             parser.error(f"Problem file not found: {problem_file}")
         api_utils.get_problem_file_name = lambda problems_path: problem_file  # In place of the file picker
+        if options.rate_limited:
+            api_utils.requests.post = rate_limited_post(api_utils.requests.post)
 
     command_line = "brinkpy " + " ".join(options.command)
     console.print(f"[bold green]$[/] {command_line}")

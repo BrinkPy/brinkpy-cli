@@ -81,7 +81,7 @@ The PDF result file of this run is `Dai_1-faa72.pdf`. It starts with the importa
 - Away from the origin, the surface falls along four arms, one for each component, toward the four parts of the failure region (`g_system < 0`): `g1` toward large `X1` and `X2`, `g2` toward small `X1` and `X2`, `g3` toward small `X1` and large `X2`, and `g4` toward large `X1` and small `X2`.
 - The arms of `g1` and `g2` curve, because their limit state functions are quadratic, while those of `g3` and `g4` are flat.
 - The creases where two arms meet are the points where the smallest component changes. g_system is continuous there but has a kink, and the grid of 30 × 29 points shows the kinks as uneven edges near the top of the surface.
-- The note `LSFplot: The design point (MPP) is not plotted for system problems, because each component has its own.` explains why the figure has no MPP marker. The four components' design points are in the worksheet, and the [Simulate Example](simulate.md#design-points-of-the-proposal) lists them.
+- The note `LSFplot: The design point (MPP) is not plotted for system problems, because each component has its own.` explains why the figure has no design point marker. The four components' design points are in the worksheet, and the [Simulate Example](simulate.md#design-points-of-the-proposal) lists them.
 
 ### Figure 6: System Limit State Function in u-space
 
