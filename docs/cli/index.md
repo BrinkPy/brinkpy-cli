@@ -104,7 +104,7 @@ The Brinkpy service runs problems for many users on shared servers. These limits
 | Runs started from one network address, all users together | 60 per minute and 2,000 per day |
 | Other requests (`brinkpy user status`, accepting the terms) | 10 per minute and 500 per day, per network address |
 | `brinkpy user subscribe` and `brinkpy user billing` | 5 per minute and 20 per day, per network address |
-| Time for one run | 10 minutes |
+| Time for one run | 5 minutes |
 
 A count starts with the first run and lasts one minute or 24 hours, so the daily limit starts over 24 hours after its first run, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts and names the limit:
 
@@ -114,7 +114,7 @@ A count starts with the first run and lasts one minute or 24 hours, so the daily
 │ ⚠️  Minute Limit Exceeded: 4 requests per minute per user                 │
 ```
 
-Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes more than 10 minutes, including any wait for a free server, ends with a timeout error and no results. To shorten it, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
+Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes more than 5 minutes, including any wait for a free server, ends with a timeout error and no results. To shorten it, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
 
 The values may be raised over time.
 

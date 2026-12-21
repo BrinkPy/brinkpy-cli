@@ -651,10 +651,10 @@ To keep runs responsive for everyone, the Brinkpy service accepts problems up to
 | Problem file size | 100 KB |
 | Stochastic variables | 20 |
 | Design variables | 10 |
-| Components of a system | 10 |
+| Components of a system | 8 |
 | Failure events of a system (components of a series system, or cut sets) | 8 |
 
-A problem above a limit is rejected before the run starts, with a message that names the limit. The two system limits apply to problems with several failure modes (see [Systems: Overview and Keys](systems/index.md)). The number of failure events has its own limit because the system probability of failure sums one term for each combination of failure events: 255 terms for 8 events, 1,023 for 10. A parallel system is one failure event.
+A problem above a limit is rejected before the run starts, with a message that names the limit. The two system limits apply to problems with several failure modes (see [Systems: Overview and Keys](systems/index.md)). Each component of a series system is a failure event, a parallel system is one failure event, and so is each cut set. The number of failure events is limited because the system probability of failure sums one term for each combination of failure events: 255 terms for 8 events, 1,023 for 10.
 
 ## Common Authoring Pitfalls
 

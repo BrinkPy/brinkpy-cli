@@ -120,7 +120,7 @@ The plot keys (`LSFplot`, `RFADplot`, `ISplot`) and `DesignProblem` stay at the 
 
 Series and parallel systems are special cases of cut sets: a series system has one cut set per component, and a parallel system has one cut set with all components. A component that is in no cut set does not affect the system.
 
-A system can have up to 10 components and 8 failure events, the components of a series system or the cut sets (see [Problem Size Limits](../index.md#problem-size-limits)).
+A system can have up to 8 components and 8 failure events, the components of a series system or the cut sets (see [Problem Size Limits](../index.md#problem-size-limits)).
 
 ## How Brinkpy Computes the System Reliability
 

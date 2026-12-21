@@ -4,9 +4,7 @@ description: "The Python packages used by the Brinkpy API, with their published 
 
 # API Library Credits
 
-This page lists the top-level Python packages used by the Brinkpy API. These are documented for software attribution and citation purposes only. They are not installation requirements for the CLI.
-
-Only direct, top-level dependencies are listed. Transitive packages installed automatically as dependencies of these libraries are not included.
+This page lists the Python packages that the Brinkpy API depends on directly, for software attribution and citation. They run on the Brinkpy server, so you don't install them to use Brinkpy CLI. Packages that these depend on in turn are not listed.
 
 ## Packages with a Published Citation
 
@@ -21,9 +19,9 @@ The authors of these packages publish a preferred way to cite them, either a pap
 - ArviZ: Kumar, R., Carroll, C., Hartikainen, A., and Martin, O. (2019). *ArviZ a unified library for exploratory analysis of Bayesian models in Python*. *Journal of Open Source Software*, 4(33), 1143. <https://doi.org/10.21105/joss.01143>
 - xarray: Hoyer, S., and Hamman, J. (2017). *xarray: N-D labeled arrays and datasets in Python*. *Journal of Open Research Software*, 5(1), 10. <https://doi.org/10.5334/jors.148>
 
-## Main API Libraries (Top-Level)
+## All Packages
 
-The Brinkpy API needs every package below to run, including those listed above. To cite a package without a published citation, give its name, the version, and its project page.
+This list includes the packages above. To cite a package without a published citation, give its name and its project page.
 
 - `arviz`: <https://www.arviz.org/en/latest/support.html#cite>
 - `arviz-base`: <https://pypi.org/project/arviz-base/>

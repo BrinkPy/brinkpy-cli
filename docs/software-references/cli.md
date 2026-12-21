@@ -4,11 +4,9 @@ description: "The Python packages that Brinkpy CLI depends on, with their citati
 
 # CLI Dependencies and Citations
 
-This page lists the top-level Python packages that Brinkpy CLI depends on. Use it if you need dependency-level software attribution in papers, reports, or technical notes.
+This page lists the Python packages that Brinkpy CLI depends on directly. Use it if you need dependency-level software attribution in papers, reports, or technical notes. Packages that these depend on in turn are not listed.
 
 If you are citing Brinkpy itself, cite the Zenodo software record: Carrasco, C. (2026). *Brinkpy CLI*. Zenodo. <https://doi.org/10.5281/zenodo.23752820>. If you need a fixed-version citation, use the version-specific Zenodo DOI for that release.
-
-Only direct, top-level dependencies are listed — transitive packages installed automatically as dependencies of these libraries are not included.
 
 ## Packages with a Published Citation
 
@@ -19,9 +17,9 @@ The authors of these packages publish a preferred way to cite them, either a pap
 - Typer: Ramírez, S. *Typer* (software). Citation metadata: <https://github.com/fastapi/typer/blob/master/CITATION.cff>
 - Pydantic: Colvin, S., et al. *Pydantic Validation* (software). Citation metadata: <https://github.com/pydantic/pydantic/blob/main/CITATION.cff>
 
-## Main CLI Libraries (Top-Level)
+## All Packages
 
-Brinkpy CLI needs every package below to run, including those listed above. To cite a package without a published citation, give its name, the version you used, and its project page, for example: *Requests* (version 2.34.2), <https://requests.readthedocs.io/>. Run `pip show <package>` to see the installed version.
+This list includes the packages above. To cite a package without a published citation, give its name, the version you used, and its project page, for example: *Requests* (version 2.34.2), <https://requests.readthedocs.io/>. Run `pip show <package>` to see the installed version.
 
 - `typer`: <https://typer.tiangolo.com/>
 - `rich`: <https://rich.readthedocs.io/>
