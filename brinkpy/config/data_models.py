@@ -231,7 +231,7 @@ class ReliabilityOptions(BaseEnumModel):
     - design_random_start: bool
         Use a random starting point for design optimization. Default: False.
     - design_seed: int | None
-        Random seed for design optimization random starts. Default: None.    
+        Random seed for the random starts of design optimization and Inverse SORM. Default: None.
     - design_reliability_method: DesignReliabilityMethodEnum (excluded from public serialization)
         How the target reliability enters a design with an objective function. "PMA" (performance measure
         approach) requires the lowest limit state value on the sphere ||u|| = TargetBeta, found with inverse
