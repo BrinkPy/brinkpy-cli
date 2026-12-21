@@ -125,7 +125,7 @@ The contour lines are lines of constant `β`, drawn at whole numbers. They answe
 
 ![BeamPlasticMoment RFAD alpha of M](../images/beam-plastic-moment-3123e-11-rfad-alpha-M.png)
 
-One figure per stochastic variable shows its alpha value, the component of the unit vector from the origin to the failure point in standard normal space. With the default `alpha_direction: outward`, the resistance variables `Y` and `Z` have negative alpha values and the load `M` has positive values. At the base point, `α(Y) = −0.43`, `α(Z) = −0.17`, and `α(M) = 0.89`, the same values as in the importance factors plot. At every grid point, the squares of the alpha values add up to 1.
+One figure per stochastic variable shows its alpha value, the component of the unit vector from the origin to the design point in standard normal space. With the default `alpha_direction: outward`, the resistance variables `Y` and `Z` have negative alpha values and the load `M` has positive values. At the base point, `α(Y) = −0.43`, `α(Z) = −0.17`, and `α(M) = 0.89`, the same values as in the importance factors plot. At every grid point, the squares of the alpha values add up to 1.
 
 The alpha values show which variable controls the reliability in each part of the grid:
 

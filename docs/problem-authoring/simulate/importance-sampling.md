@@ -24,7 +24,7 @@ g2 = c² / 2 - T1 T2
 | `T1` | First variable | none | Standard normal | 0 | 1 | |
 | `T2` | Second variable | none | Standard normal | 0 | 1 | |
 
-The system fails when either component fails. `g1` fails above a curve near `T2 = 5`, with its most probable failure point, its design point, at (0, 5). `g2` fails beyond the two branches of a hyperbola, with two design points, at (3.54, 3.54) and (−3.54, −3.54). All three design points are 5 from the origin, and the probability of failure of the system is about 9 × 10⁻⁷.
+The system fails when either component fails. `g1` fails above a curve near `T2 = 5`, with its design point at (0, 5). `g2` fails beyond the two branches of a hyperbola, with two design points, at (3.54, 3.54) and (−3.54, −3.54). All three design points are 5 from the origin, and the probability of failure of the system is about 9 × 10⁻⁷.
 
 FORM finds one design point and approximates the failure region near it, so it misses the other two parts. Plain Monte Carlo would need about 10⁸ samples to estimate a probability this small with a coefficient of variation of 0.1. Importance sampling draws its samples from a proposal distribution concentrated on the failure region, so it needs far fewer, but only if the proposal covers all three parts.
 

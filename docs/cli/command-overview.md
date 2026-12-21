@@ -19,7 +19,7 @@ If you are new to problem files, start with [Packaged Examples](../examples.md) 
 
 ## Analyze: Forward Reliability Assessment
 
-Run forward reliability analysis to estimate the failure probability, the reliability index (β), and the most probable point (MPP). FORM always runs. SORM and Monte Carlo simulation are optional.
+Run forward reliability analysis to estimate the failure probability, the reliability index (β), and the design point (also called the most probable point, MPP). FORM always runs. SORM and Monte Carlo simulation are optional.
 
 Usage: `brinkpy analyze <profile> [OPTIONS]`
 

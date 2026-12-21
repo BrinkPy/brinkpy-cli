@@ -205,7 +205,7 @@ The flag changes the following:
 | SORM with `sor_fit_method: "SR1"` | Allowed | Not allowed: the run stops with an error |
 
 !!! warning "SORM assumes a smooth limit state function"
-    SORM approximates the limit state surface at the most probable point (MPP) with its curvatures, which assumes the function is smooth there. With `LSFisSmooth = False`, SORM still runs and adds a note to the results, but if the MPP lies on a kink, the curvatures do not describe the surface and the SORM result can be wrong. Check it with Monte Carlo or importance sampling.
+    SORM approximates the limit state surface at the design point with its curvatures, which assumes the function is smooth there. With `LSFisSmooth = False`, SORM still runs and adds a note to the results, but if the design point lies on a kink, the curvatures do not describe the surface and the SORM result can be wrong. Check it with Monte Carlo or importance sampling.
 
     The `SR1` fit method can't be used then. It builds the Hessian from the gradients that `trust-constr` computes during FORM, so it needs no extra function calls. COBYQA computes no gradients.
 
@@ -213,7 +213,7 @@ The flag changes the following:
 
 A problem with several failure modes, such as a pipeline that can burst or leak, or a beam that fails in bending or in deflection, is a system. Define it with the `SystemProblem` key, which gives each failure mode its own limit state function and says how they combine: in series, in parallel, or by cut sets. FORM and SORM then analyze each mode and Brinkpy combines them into the probability of failure of the system. See [Systems: Overview and Keys](systems/index.md).
 
-Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one most probable point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
+Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one design point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
 
 ## Worked LSF Example (`BeamPlasticMomentCorrelated.py`)
 
@@ -338,7 +338,7 @@ Setting `lb` and `ub` does not by itself change a variable's distribution. Wheth
 | | `truncated[i] = False` (default) | `truncated[i] = True` |
 |---|---|---|
 | Distribution | Unchanged. Values outside `[lb[i], ub[i]]` keep their probability. | Replaced by the truncated distribution: values outside `[lb[i], ub[i]]` have zero probability, and the density inside is scaled up so the total probability is still 1. |
-| FORM, Inverse FORM, and `design` | The search for the most probable point (MPP) is restricted to `[lb[i], ub[i]]`. The bounds are passed as constraints to SciPy's `minimize`. | The bounds are still passed as constraints, and the search uses the truncated distribution. |
+| FORM, Inverse FORM, and `design` | The search for the design point is restricted to `[lb[i], ub[i]]`. The bounds are passed as constraints to SciPy's `minimize`. | The bounds are still passed as constraints, and the search uses the truncated distribution. |
 | Monte Carlo | Samples are drawn from the full distribution. Samples outside the bounds are reported in `%_oob` and removed when the profile option `mc_remove_oob` is `true`. The probability of failure is then the probability given the variables are within the bounds. With importance sampling, whose samples lie near the failure region, Brinkpy divides by the probability of being within the bounds, estimated from samples of the full distribution, and a note reports it. | Samples are drawn from the truncated distribution, so none fall outside the bounds. |
 
 SORM uses the MPP found by FORM, so the bounds affect SORM results in the same way.
@@ -351,10 +351,10 @@ With `truncated[i] = True`, the values that define the distribution (`mean` and 
 
 Correlations (`cor` or `cor_list`) refer to the variables after truncation.
 
-Bounds without truncation are useful to keep the MPP inside values that make physical sense without changing the probability model. On the way to the MPP, the search may still try points outside the bounds unless `keep_feasible` is `True` (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)).
+Bounds without truncation are useful to keep the MPP inside values that make physical sense without changing the probability model. On the way to the design point, the search may still try points outside the bounds unless `keep_feasible` is `True` (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)).
 
 !!! warning "When the MPP lies on a bound"
-    With `truncated[i] = False`, the bounds restrict only where FORM and Inverse FORM search. If the MPP ends up on a bound, the result describes the constrained search, not the full distribution, so the reliability index (from FORM or SORM) or the design point (from Inverse FORM) may not reflect the actual probability of failure. Brinkpy reports this in a note that lists each active bound, whether it is the lower or upper bound, and about how much it affects the result. The same values appear in the `bnds_mult` column of the results (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). When a bound is active, decide whether values of the variable outside the bounds are physically possible:
+    With `truncated[i] = False`, the bounds restrict only where FORM and Inverse FORM search. If the design point ends up on a bound, the result describes the constrained search, not the full distribution, so the reliability index (from FORM or SORM) or the design point (from Inverse FORM) may not reflect the actual probability of failure. Brinkpy reports this in a note that lists each active bound, whether it is the lower or upper bound, and about how much it affects the result. The same values appear in the `bnds_mult` column of the results (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). When a bound is active, decide whether values of the variable outside the bounds are physically possible:
 
     - If they are not, set `truncated[i] = True` so the distribution itself excludes them.
     - If they are, widen or remove the bounds.
@@ -363,7 +363,7 @@ For distributions that require `lb` and `ub` (beta, triangular, and uniform when
 
 #### Keeping the Search Inside the Bounds
 
-By default, the optimizer may try points outside `[lb[i], ub[i]]` while it searches for the MPP. Only the MPP it returns is guaranteed to be inside the bounds. Most limit state functions can be evaluated at those points, so this does no harm. When the limit state function cannot be evaluated outside the bounds, for example when a negative value would go inside a square root or logarithm, set `keep_feasible[i] = True` so that every point the optimizer tries stays inside the bounds.
+By default, the optimizer may try points outside `[lb[i], ub[i]]` while it searches for the design point. Only the design point it returns is guaranteed to be inside the bounds. Most limit state functions can be evaluated at those points, so this does no harm. When the limit state function cannot be evaluated outside the bounds, for example when a negative value would go inside a square root or logarithm, set `keep_feasible[i] = True` so that every point the optimizer tries stays inside the bounds.
 
 `keep_feasible` and `truncated` answer different questions, and one does not imply the other:
 
@@ -420,11 +420,11 @@ Constraints affect each method as follows:
 
 | Method | Effect |
 |---|---|
-| FORM, Inverse FORM, and `design` | The search for the MPP is restricted to the points that satisfy the constraints. The distributions are unchanged. |
+| FORM, Inverse FORM, and `design` | The search for the design point is restricted to the points that satisfy the constraints. The distributions are unchanged. |
 | SORM | Uses the MPP found by FORM, so the constraints affect SORM results in the same way. |
 | Monte Carlo | Samples are drawn from the full distributions. When the profile option `mc_remove_oob` is `true`, samples that violate a constraint are removed from the statistics and counted in `%_removed`, and a note reports the share removed by each constraint. The probability of failure is then the probability given the constraints are satisfied, with importance sampling too (see [Bounds and Truncation](#bounds-and-truncation)). |
 
-The results include a table of the constraint values at the MPP (see [Stochastic Variables Constraints](results-tables.md#stochastic-variables-constraints)).
+The results include a table of the constraint values at the design point (see [Stochastic Variables Constraints](results-tables.md#stochastic-variables-constraints)).
 
 !!! warning "When the MPP lies on a constraint limit"
     As with bounds, if the MPP ends up on a constraint limit, the result describes the constrained search, not the full distribution. Brinkpy reports this in a note that lists each active limit, whether it is the lower or upper limit, and about how much it affects the result, in the units of the constraint's output (see [Lagrange Multipliers for Bounds and Constraints](results-tables.md#lagrange-multipliers-for-bounds-and-constraints)). Equalities are not listed. Decide whether values beyond the limit are physically possible, and if they are, widen the limit.

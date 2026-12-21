@@ -29,7 +29,7 @@ The beam fails when `g < 0`. The variables are:
 
 The yield strength and the section modulus are correlated, with a correlation coefficient of 0.4. The moment is independent of both. The Gumbel distribution of largest values is the usual model for the largest value of a load over a period of time, and its long upper tail makes large moments more likely than a normal distribution with the same mean and standard deviation would.
 
-The example combines the three features that FORM is built to handle: distributions that are not normal, a correlation between two of them, and a limit state function that is not linear. FORM transforms the variables into independent standard normal variables, which turns the correlation of 0.4 between `Y` and `Z` into 0.4013 between their normal equivalents. It then searches for the failure point nearest to the origin, the most probable failure point. `BeamPlasticMoment.py`, used on the plot pages, is the same beam without the correlation (Ang and Tang, Example 6.8).
+The example combines the three features that FORM is built to handle: distributions that are not normal, a correlation between two of them, and a limit state function that is not linear. FORM transforms the variables into independent standard normal variables, which turns the correlation of 0.4 between `Y` and `Z` into 0.4013 between their normal equivalents. It then searches for the point of the limit state surface nearest to the origin in standard normal space, the design point, also called the most probable point (MPP). `BeamPlasticMoment.py`, used on the plot pages, is the same beam without the correlation (Ang and Tang, Example 6.8).
 
 ## Run Context
 
@@ -86,7 +86,7 @@ The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_M
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
 | 2.6644 | 0.0038566 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 0.01110 |
 
-### Stochastic Variable Inputs and FORM Failure Point Outputs
+### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|

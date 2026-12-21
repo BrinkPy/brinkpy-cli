@@ -115,7 +115,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 |---:|---:|---:|---:|---:|---:|---:|---|---|
 | 1.1019 | 0.1353 | 0.03998 | 0.05 | 4000 | 0 | 1 | True | False |
 
-### Stochastic Variable Inputs and FORM Failure Point Outputs
+### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -134,7 +134,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 - FORM gives `beta = 0.9543` (`pf ≈ 0.1700`). SORM and Monte Carlo give a larger reliability index (`beta = 1.157` and `1.102`) and therefore a smaller probability of failure (`pf ≈ 0.12` and `0.14`). A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
 - Monte Carlo (`pf = 0.1353` with `cv = 0.0400`, so a standard error of about 0.0054) lies 2.1 standard errors above SORM (`pf = 0.1237`), while FORM (`pf = 0.1700`) lies 6.4 standard errors away. A difference of 2 standard errors happens in about one run in 20, and the 4-million-sample simulation in the note above confirms SORM's value. The SORM estimate is more accurate than FORM for this problem.
-- At the FORM failure point, the most likely way the pile fails, the load is 401 kN, 11% above its mean, and the shear strengths are 31.8 kPa at the base and 21.9 kPa along the shaft, 9% and 12% below their means. At the mean values, the shaft carries 393 kN of the capacity and the base only 62 kN, so the shear strength along the shaft matters far more than the one at the base (importance factors −0.71 against −0.13) and about as much as the load (0.69).
+- At the FORM design point, the most likely way the pile fails, the load is 401 kN, 11% above its mean, and the shear strengths are 31.8 kPa at the base and 21.9 kPa along the shaft, 9% and 12% below their means. At the mean values, the shaft carries 393 kN of the capacity and the base only 62 kN, so the shear strength along the shaft matters far more than the one at the base (importance factors −0.71 against −0.13) and about as much as the load (0.69).
 - With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 4,000 samples in one cycle and reached `cv = 0.0400`, below the target of 0.05, so it stopped. For a more precise estimate, set a smaller `mc_max_cv` (see [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot)).
 
 ## Generated Figures

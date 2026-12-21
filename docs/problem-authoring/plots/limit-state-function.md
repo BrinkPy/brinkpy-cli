@@ -21,7 +21,7 @@ brinkpy simulate -l
 
 Brinkpy draws two plots of the same limit state function: one in the original variable space (x-space) and one in standard normal space (u-space).
 
-`analyze` always runs FORM, so the plots also mark the failure point, also called the most probable point (MPP). With `simulate`, Brinkpy turns on FORM automatically when `plot_failure_point` is `true` in the profile (the default).
+`analyze` always runs FORM, so the plots also mark the design point, also called the most probable point (MPP). With `simulate`, Brinkpy turns on FORM automatically when `plot_failure_point` is `true` in the profile (the default).
 
 ## The Modeling Problem
 
@@ -94,7 +94,7 @@ Brinkpy varies `x_var` (`Y`) over `x_lim` and `y_var` (`M`) over `y_lim`, and ho
 
 - **Surface:** the value of the limit state function over the plot window, colored by its value. The lines on the surface are contour lines of constant `g`.
 - **BP (base point):** the point where every stochastic variable is at its mean.
-- **MPP (most probable point):** the FORM failure point. It lies on the limit state surface, so Brinkpy draws it at `g = 0`.
+- **MPP (most probable point):** the FORM design point. It lies on the limit state surface, so Brinkpy draws it at `g = 0`.
 - **Axis limits:** Brinkpy widens the axes when needed so that the base point and the MPP are visible, even when they fall outside `x_lim` and `y_lim`.
 
 ## Generated Figures

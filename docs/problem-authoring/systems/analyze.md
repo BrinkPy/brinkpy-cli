@@ -148,7 +148,7 @@ The very large radii come from curvatures that are 0 to rounding, in the directi
 |---:|---:|---:|---:|---:|---:|---:|---|---|
 | 2.0286 | 0.02125 | 0.04799 | 0.05 | 20000 | 0 | 1 | True | False |
 
-### Stochastic Variable Inputs and FORM Failure Point Outputs
+### Stochastic Variable Inputs and FORM Design Point Outputs
 
 The worksheet gives this table for each component. The `alpha` columns of the three components are side by side here.
 
@@ -203,7 +203,7 @@ The PDF result file of this run is `Rigid_Plastic_Frame-ebfda.pdf`. It also has 
 
 ![RigidPlasticFrame importance factors of mode3](../images/rigid-plastic-frame-ebfda-06-importance-mode3.png)
 
-Each component has its own importance factors, from its own most probable point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
+Each component has its own importance factors, from its own design point. The loads dominate: `T7` and `T6` in `mode1`, `T6` in `mode2`, and `T7` in `mode3`.
 
 ### Figure 14: Histogram of the System Limit State Function Values
 

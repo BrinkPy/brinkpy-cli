@@ -1,11 +1,11 @@
 ---
 title: "Analyze: Forward Reliability Assessment"
-description: "Run a reliability analysis with brinkpy analyze: the failure probability, reliability index, and most probable point from FORM, with optional SORM and Monte Carlo."
+description: "Run a reliability analysis with brinkpy analyze: the failure probability, reliability index, and design point from FORM, with optional SORM and Monte Carlo."
 ---
 
 # Analyze: Forward Reliability Assessment
 
-Run forward reliability analysis to estimate the failure probability, the reliability index (β), and the most probable point (MPP). The First-Order Reliability Method (FORM) always runs. The Second-Order Reliability Method (SORM) and Monte Carlo simulation are optional.
+Run forward reliability analysis to estimate the failure probability, the reliability index (β), and the design point (also called the most probable point, MPP). The First-Order Reliability Method (FORM) always runs. The Second-Order Reliability Method (SORM) and Monte Carlo simulation are optional.
 
 !!! info "Before your first run"
 	To try this command with the packaged example problems, first copy them into your project folder:

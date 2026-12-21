@@ -11,9 +11,9 @@ A system problem uses the same variables, profiles, and commands as a problem wi
 
 ## Why Not Combine the Components in One Function
 
-The components can be combined into one limit state function, for example `g = numpy.minimum(g1, g2)` for a system that fails when either component fails. Monte Carlo simulation counts every failed sample, so it gives the right probability of failure with that function. FORM and SORM do not. They find one most probable point (MPP), so they describe only the mode around it and leave out the others. Inverse FORM and design optimization then reach the target for that one mode, not for the system.
+The components can be combined into one limit state function, for example `g = numpy.minimum(g1, g2)` for a system that fails when either component fails. Monte Carlo simulation counts every failed sample, so it gives the right probability of failure with that function. FORM and SORM do not. They find one design point, so they describe only the mode around it and leave out the others. Inverse FORM and design optimization then reach the target for that one mode, not for the system.
 
-With `SystemProblem`, Brinkpy keeps the components apart. FORM and SORM analyze each component at its own MPP, and Brinkpy combines the results into the probability of failure of the system, as described in [How Brinkpy Computes the System Reliability](#how-brinkpy-computes-the-system-reliability).
+With `SystemProblem`, Brinkpy keeps the components apart. FORM and SORM analyze each component at its own design point, and Brinkpy combines the results into the probability of failure of the system, as described in [How Brinkpy Computes the System Reliability](#how-brinkpy-computes-the-system-reliability).
 
 ## Two Ways to Define the Components
 
@@ -138,4 +138,4 @@ Each component's notes are tagged with its name, for example `SORM (component 'g
 | `simulate` | Monte Carlo simulation and importance sampling of the system. The `mpp_normal` proposal is a mixture of normal distributions centered on the design points of the components or of the cut sets (see the [Simulate Example](simulate.md)). |
 | `design` with a design objective function | The system reliability index is the reliability constraint. It always uses the reliability index approach (RIA), because the performance measure approach (PMA) has no system form. |
 | `design` without a design objective function (calibration) | Series systems only. Every component gets the same reliability index, chosen so that the system reaches the target, and the partial factors are given for each component (see the [Calibration Example](calibration.md)). |
-| Plots | The limit state function plot and the failure assessment diagram show the system. The probability density function plots leave out the MPP, since a system has none (see the [Plot Examples](plots.md)). |
+| Plots | The limit state function plot and the failure assessment diagram show the system. The probability density function plots leave out the design point, since a system has none (see the [Plot Examples](plots.md)). |

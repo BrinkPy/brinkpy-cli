@@ -35,12 +35,12 @@ Options for reliability calculations and related numerical settings. This sectio
 
 #### Alpha Direction
 
-The alpha vector is the unit vector normal to the limit state surface at the failure point in standard normal space (see [FORM Results](../problem-authoring/results-tables.md#form-results)). Authors define it with either sign. The choice is a convention and does not depend on how the limit state function is written.
+The alpha vector is the unit vector normal to the limit state surface at the design point in standard normal space (see [FORM Results](../problem-authoring/results-tables.md#form-results)). Authors define it with either sign. The choice is a convention and does not depend on how the limit state function is written.
 
-- `outward`: alpha is the negative gradient of the limit state function divided by its length. It points from the origin toward the failure point, so the failure point is β times alpha. Tvedt (1990, Equation 6) uses this definition.
-- `inward`: alpha is the gradient divided by its length. It points from the failure point back toward the origin, so the failure point is −β times alpha. Ang and Tang (1990, Equation 6.16b) use this definition.
+- `outward`: alpha is the negative gradient of the limit state function divided by its length. It points from the origin toward the design point, so the design point is β times alpha. Tvedt (1990, Equation 6) uses this definition.
+- `inward`: alpha is the gradient divided by its length. It points from the design point back toward the origin, so the design point is −β times alpha. Ang and Tang (1990, Equation 6.16b) use this definition.
 
-The setting changes the signs of the alpha values and the importance factors only. It does not change β, the probability of failure, or the failure point.
+The setting changes the signs of the alpha values and the importance factors only. It does not change β, the probability of failure, or the design point.
 
 References:
 
@@ -186,7 +186,7 @@ Used by: `analyze --mc-with-is` and `simulate --mc-with-is`.
 
 | Option | Type | Default | Values/Range | Description |
 |--------|------|---------|--------------|-------------|
-| `is_method` | str | `kde` | `kde`, `mixture`, `mcmc`, `mpp_normal` | Importance sampling proposal method: kernel density estimation (`kde`), Gaussian mixture (`mixture`), Markov chain Monte Carlo (`mcmc`), or a normal distribution centered at the most probable point (`mpp_normal`) |
+| `is_method` | str | `kde` | `kde`, `mixture`, `mcmc`, `mpp_normal` | Importance sampling proposal method: kernel density estimation (`kde`), Gaussian mixture (`mixture`), Markov chain Monte Carlo (`mcmc`), or a normal distribution centered at the design point, also called the most probable point (`mpp_normal`) |
 | `is_kde_bandwidth` | str or float | `scott` | `scott`, `silverman` or positive float | Bandwidth selection method for KDE or numeric value |
 | `is_mixture_components` | int | `6` | [1, 16] | Number of mixture components for mixture importance sampling methods |
 | `is_mixture_cov_type` | str | `full` | `full`, `tied`, `diag`, `spherical` | Covariance type for mixture importance sampling methods |
@@ -224,12 +224,12 @@ Use these references as starting points for method details and implementation ba
 
 **`is_method: mpp_normal`**
 
-- Centers the importance sampling proposal distribution on the Most Probable Point (MPP), also called the design point or failure point. The MPP is the point on the limit-state surface closest to the origin in standard normal space, found by FORM. A Gaussian proposal centered there concentrates samples near the dominant failure region. See the FORM method and the references listed on [Recommended Texts and References](../problem-authoring/recommended-texts.md).
+- Centers the importance sampling proposal distribution on the design point, also called the most probable point (MPP). The design point is the point on the limit state surface closest to the origin in standard normal space, found by FORM. A Gaussian proposal centered there concentrates samples near the dominant failure region. See the FORM method and the references listed on [Recommended Texts and References](../problem-authoring/recommended-texts.md).
 
 - For a system problem (`SystemProblem`), the proposal is a mixture of standard normal distributions, one centered at each design point of the system (each component's for a series system), weighted by their probabilities of failure. See the [Systems Simulate Example](../problem-authoring/systems/simulate.md).
 
-!!! warning "Limitation: one most probable point for each limit state function"
-    FORM finds one MPP for each limit state function, so `mpp_normal` covers only the failure region around it. When one function fails in several separate parts of the variable space, the proposal distribution misses the other parts, and the probability of failure is underestimated with a small coefficient of variation that doesn't show it. This happens with a series system combined into one function with `numpy.minimum()`, which should be defined with `SystemProblem` instead (see [Systems: Overview and Keys](../problem-authoring/systems/index.md)), and with a component that has more than one design point of its own, as the `AuBeck2` example on the [Systems Simulate Example](../problem-authoring/systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points) page shows. For such problems, use `kde`, `mixture`, or `mcmc`.
+!!! warning "Limitation: one design point for each limit state function"
+    FORM finds one design point for each limit state function, so `mpp_normal` covers only the failure region around it. When one function fails in several separate parts of the variable space, the proposal distribution misses the other parts, and the probability of failure is underestimated with a small coefficient of variation that doesn't show it. This happens with a series system combined into one function with `numpy.minimum()`, which should be defined with `SystemProblem` instead (see [Systems: Overview and Keys](../problem-authoring/systems/index.md)), and with a component that has more than one design point of its own, as the `AuBeck2` example on the [Systems Simulate Example](../problem-authoring/systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points) page shows. For such problems, use `kde`, `mixture`, or `mcmc`.
 
 ### Derivative Checking
 
@@ -339,8 +339,8 @@ Used by: `analyze --plot-lsf` and `simulate --plot-lsf`.
 | `n_x_points` | int | `30` | [5, 60] | Number of grid points along the first variable axis |
 | `n_y_points` | int | `29` | [5, 60] | Number of grid points along the second variable axis |
 | `plot_base_point` | bool | `true` | - | Whether to plot the base point (mean of input variables) on the LSF surface |
-| `plot_failure_point` | bool | `true` | - | Whether to plot the design point (Most Probable Point of Failure) on the LSF surface |
-| `with_labels` | bool | `true` | - | Whether to add text labels to the base and failure points |
+| `plot_failure_point` | bool | `true` | - | Whether to plot the design point (the most probable point, MPP) on the LSF surface |
+| `with_labels` | bool | `true` | - | Whether to add text labels to the base point and the design point |
 | `ignore_axis_funcs` | bool | `false` | - | Whether to ignore axis transformation functions and plot in original variable space |
 | `view` | str or tuple | `auto` | `auto`, `default`, `XY`, `XZ`, `YZ`, `-XY`, `-XZ`, `-YZ` (case-insensitive) or tuple of 3 floats (elevation, azimuth, roll) in degrees | View orientation for 3D perspective |
 | `cmap` | str or list | `plasma` | Valid matplotlib colormap name or list of shape (n, 4) with RGBA values in [0, 1] where 1 ≤ n ≤ 256 | Colormap specification |

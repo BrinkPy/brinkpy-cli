@@ -21,7 +21,7 @@ brinkpy simulate -p
 
 Unlike the limit state function plot and the reliability-based failure assessment diagram (RFAD), these plots need no extra key in the problem file. Brinkpy plots every stochastic variable from its `StochasticVariables` definition.
 
-`analyze` always runs FORM, so the plots also mark the failure point of each variable. With `simulate`, FORM runs only when you add `--include-form` (`-f`). Without FORM, there is no failure point to mark.
+`analyze` always runs FORM, so the plots also mark each variable's value at the design point. With `simulate`, FORM runs only when you add `--include-form` (`-f`). Without FORM, there is no design point to mark.
 
 ## The Modeling Problem
 
@@ -89,7 +89,7 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 
 !!! note "Comparison with the book"
-    Brinkpy's results agree with the book's. Ang and Tang (1990) solve this example by hand, with equivalent normal distributions at each assumed failure point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the failure point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the failure point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
+    Brinkpy's results agree with the book's. Ang and Tang (1990) solve this example by hand, with equivalent normal distributions at each assumed design point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the design point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the design point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
 
 ## How to Read the Plots
 
@@ -98,8 +98,8 @@ Each figure shows one stochastic variable:
 - **Title:** the variable name and its distribution.
 - **Subtitle:** the distribution parameters (`param1` and `param2`), not the mean and standard deviation. For a `lognormal` variable they are the mean `μ` and standard deviation `σ` of the natural logarithm of the variable. For a `gumbelmax` variable they are the location `μ` and the scale `β`. Here `β` is the Gumbel scale parameter, not the reliability index. See [Supported Statistical Distributions](../index.md#supported-statistical-distributions) for the parameters of every distribution. For a truncated variable, the subtitle gives the parameters as entered, before truncation, and ends with `[Un-Truncated Parameters]`, while the curve shows the truncated density (see [Bounds and Truncation](../index.md#bounds-and-truncation)).
 - **Black curve:** the probability density function.
-- **Red dot and label:** the value of the variable at the FORM failure point (the `x` column of the FORM results).
-- **Red shaded area:** the tail of the distribution beyond the failure point, on the side that leads toward failure. Its area is the probability that the variable alone falls beyond its failure point value.
+- **Red dot and label:** the value of the variable at the FORM design point (the `x` column of the FORM results).
+- **Red shaded area:** the tail of the distribution beyond the design point value, on the side that leads toward failure. Its area is the probability that the variable alone falls beyond its design point value.
 
 The plots show each variable on its own. When variables are correlated, the plots do not show the correlation.
 
@@ -111,23 +111,23 @@ The PDF result file of this run is `Beam_Plastic_Moment-3123e.pdf`. Because `ana
 
 ![BeamPlasticMoment probability density function of Y](../images/beam-plastic-moment-3123e-02-Y-pdf.png)
 
-The subtitle values follow from the mean and coefficient of variation of `Y`: `σ = √ln(1 + 0.125²) = 0.1245` and `μ = ln(40) − σ²/2 = 3.681`. `Y` is part of the resistance, so failure lies toward small values and the lower tail is shaded. The failure point is `Y = 34.30`, and the shaded area is about 0.12.
+The subtitle values follow from the mean and coefficient of variation of `Y`: `σ = √ln(1 + 0.125²) = 0.1245` and `μ = ln(40) − σ²/2 = 3.681`. `Y` is part of the resistance, so failure lies toward small values and the lower tail is shaded. The design point value is `Y = 34.30`, and the shaded area is about 0.12.
 
 ### Figure 3: `Z` (Lognormal)
 
 ![BeamPlasticMoment probability density function of Z](../images/beam-plastic-moment-3123e-03-Z-pdf.png)
 
-`Z` is also part of the resistance, so the lower tail is shaded. The failure point `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the failure point value of the variable is not unusual.
+`Z` is also part of the resistance, so the lower tail is shaded. The design point value `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the design point value of the variable is not unusual.
 
 ### Figure 4: `M` (Gumbel Maximum)
 
 ![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-3123e-04-M-pdf.png)
 
-`M` is the load, so failure lies toward large values and the upper tail is shaded. The failure point `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
+`M` is the load, so failure lies toward large values and the upper tail is shaded. The design point value `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
 
 ## Interpretation Snapshot
 
-- The shaded areas show where failure comes from. The failure point of `M` lies far in its upper tail, while the failure points of `Y` and `Z` lie close to their means. Failure is driven mainly by a large load, which matches the importance factors in Figure 1.
+- The shaded areas show where failure comes from. The design point value of `M` lies far in its upper tail, while those of `Y` and `Z` lie close to their means. Failure is driven mainly by a large load, which matches the importance factors in Figure 1.
 - A small shaded area means the variable must take an unusual value for failure to occur. Such variables are good candidates for a closer look at their distribution, because the result depends on the shape of their tail.
 
 ## With Monte Carlo Simulation

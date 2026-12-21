@@ -21,7 +21,7 @@ This example is a mathematical benchmark, not a physical model. Dai et al. (2015
 
 Each component fails in its own part of the failure region. Components 1 and 2 fail in two curved parts, each 3 from the origin, on opposite sides along the diagonal `X1 = X2`. Components 3 and 4 fail in two straight bands, each 3.5 from the origin, on opposite sides along the other diagonal. Dai et al. (2015) report a probability of failure of 2.21 × 10⁻³.
 
-FORM finds one design point, the most probable failure point, and misses the other three parts. Markov chain Monte Carlo (MCMC) builds the importance sampling proposal from chains that move through the failure region. Starting in different places, the chains can find the separate parts, and the example shows how the MCMC diagnostics behave when they do: the parts lie at different distances from the origin, so chains in different parts don't agree.
+FORM finds one design point, the most probable point, and misses the other three parts. Markov chain Monte Carlo (MCMC) builds the importance sampling proposal from chains that move through the failure region. Starting in different places, the chains can find the separate parts, and the example shows how the MCMC diagnostics behave when they do: the parts lie at different distances from the origin, so chains in different parts don't agree.
 
 ## Run Context
 

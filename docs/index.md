@@ -33,7 +33,7 @@ Brinkpy CLI provides five core reliability workflows:
 
 - **FORM**: Fast baseline reliability assessment.  
     → [Analyze Command](cli/analyze.md) | [FORM Example](problem-authoring/analyze/form-only.md)
-- **SORM**: Curvature-aware reliability refinement at the most probable point (MPP).  
+- **SORM**: Curvature-aware reliability refinement at the design point.  
     → [SORM + Monte Carlo Example](problem-authoring/analyze/sorm-monte-carlo.md)
 - **Inverse FORM / Inverse SORM**: Reliability-targeted factor calibration and design-point back-calculation.  
     → [Design Command](cli/design.md) | [Inverse FORM Example](problem-authoring/design/inverse-form.md)

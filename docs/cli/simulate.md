@@ -92,7 +92,7 @@ For the progress lines that follow, see [What the Terminal Shows](index.md#what-
 
 - If `--include-sorm` is specified without `--include-form`, FORM is automatically enabled
 - If the importance sampling method is set to `mpp_normal` in the profile, FORM is automatically enabled. See [Importance Sampling Settings](../profiles/profile-reference.md#importance-sampling-settings).
-- If `--plot-lsf` is specified and `plot_failure_point` is enabled in the profile (the default), FORM is automatically enabled to locate the failure point. See [LSF Plot Options](../profiles/profile-reference.md#lsf-plot-options).
+- If `--plot-lsf` is specified and `plot_failure_point` is enabled in the profile (the default), FORM is automatically enabled to locate the design point. See [LSF Plot Options](../profiles/profile-reference.md#lsf-plot-options).
 - Monte Carlo sample size is configured in the profile. See [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings).
 
 ## Aliases

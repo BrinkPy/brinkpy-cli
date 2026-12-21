@@ -99,7 +99,7 @@ The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-
 
 ## How the Proposal Is Built
 
-For a problem with one limit state function, `mpp_normal` samples a standard normal distribution centered at the most probable point (MPP) that FORM finds. For a system, the proposal is a mixture of standard normal distributions, one centered at each design point that leads to failure:
+For a problem with one limit state function, `mpp_normal` samples a standard normal distribution centered at the design point (the most probable point, MPP) that FORM finds. For a system, the proposal is a mixture of standard normal distributions, one centered at each design point that leads to failure:
 
 | `logic` | Centers of the mixture |
 |---|---|
@@ -183,7 +183,7 @@ The worksheet also gives the design point and `alpha` of each component. The des
 
 ### Notes Reported by Brinkpy
 
-1. Monte Carlo: Running FORM/SORM to obtain MPP for mpp_normal importance sampling method.
+1. Monte Carlo: Running FORM/SORM to find the design point that the mpp_normal importance sampling method is centered on.
 2. Validation (components 'g1', 'g2', 'g3', 'g4'): Limit state function 'LSF' output shape validation required 2 function calls.
 3. Monte Carlo: Creation of importance sampling proposal distribution required 0 calls to the limit state function.
 4. Monte Carlo: Completed 3 cycles with `1.00e+03` samples per cycle.

@@ -662,9 +662,9 @@ class LSFoptions(BaseModel):
     plot_base_point: bool
         Whether to plot the base point (mean of input variables) on the LSF surface. Default: True.
     plot_failure_point: bool
-        Whether to plot the design point (Most Probable Point of Failure) on the LSF surface. Default: True.
+        Whether to plot the design point (most probable point, MPP) on the LSF surface. Default: True.
     with_labels: bool
-        Whether to add text labels to the base and failure points. Default: True.
+        Whether to add text labels to the base point and the design point. Default: True.
     ignore_axis_funcs: bool
         Whether to ignore axis transformation functions and plot in original variable space. Default: False.
     view: str | tuple[float, float, float]

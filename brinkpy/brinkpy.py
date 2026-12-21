@@ -320,7 +320,7 @@ def simulate(
 
     if (plot_lsf and lsf_plot_options.plot_failure_point) and not include_form:
         console.print(
-            "Warning: 'plot_lsf' is set to True to plot failure point(s). Enabling 'include_form'."
+            "Warning: 'plot_lsf' is set to True to plot the design point. Enabling 'include_form'."
         )
         include_form = True
 

@@ -24,7 +24,7 @@ The same problem file runs with every method, under the same conventions for sig
 - FORM, and the second-order reliability method (SORM) with ten approximations, including the second-order saddlepoint approximation (SOSPA) and the inverse fast Fourier transform (IFFT) method.
 - Inverse FORM and Inverse SORM for reliability-targeted design values and partial factors.
 - Reliability-based design optimization with an objective function and constraints.
-- Monte Carlo simulation, with importance sampling proposals built by kernel density estimation, Gaussian mixtures, MCMC, or a normal distribution at the most probable point.
+- Monte Carlo simulation, with importance sampling proposals built by kernel density estimation, Gaussian mixtures, MCMC, or a normal distribution at the design point.
 - Plots of the probability density functions, the limit state function, and the reliability-based failure assessment diagram (RFAD).
 - Correlated and non-normal variables through the Nataf transformation.
 

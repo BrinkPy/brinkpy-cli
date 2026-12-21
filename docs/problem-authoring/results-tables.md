@@ -22,7 +22,7 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 | `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together) |
 | `Component ... results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm). In a calibration, the Inverse FORM tables (see [Calibration of a Series System](#calibration-of-a-series-system)). |
 | `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design |
-| `Stochastic variables data and most probable point (failure point) results from FORM:` | [Stochastic Variable Inputs and FORM Failure Point Outputs](#stochastic-variable-inputs-and-form-failure-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
+| `Stochastic variables data and design point results from FORM:` | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
 | `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints) |
 | `SORM results:` | [SORM Results](#sorm-results) |
 | `SORM limit state function fit parameters:` | Values that depend on the SORM method (see [SORM Results](#sorm-results)) |
@@ -32,7 +32,7 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 | `Design results:` | [Design Results](#design-results). The tables of each design case follow under `Design case '...':`. |
 | `Inverse FORM results:` | [Inverse FORM Results](#inverse-form-results) |
 | `Design point stochastic variables result:` | [Design Point Stochastic Variables](#design-point-stochastic-variables) |
-| `Stochastic variables data and most probable point (failure point) results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) |
+| `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) |
 | `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) |
 | `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors) |
 | `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data) |
@@ -70,7 +70,9 @@ In objective optimization, the table leaves out the design variables, because th
 | `min_method` | Optimizer used. For a non-smooth function it is SciPy's [`COBYQA`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyqa.html). For a smooth function, Brinkpy uses SciPy's [`trust-constr`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-trustconstr.html), and the column shows the algorithm `trust-constr` chose: `equality_constrained_sqp` when the problem has only equality constraints, such as the `g = 0` constraint of FORM, or `tr_interior_point` when it also has bounds or inequality constraints. See [Smooth and Non-Smooth Functions](index.md#smooth-and-non-smooth-functions). |
 | `lsf_mult` | Lagrange multiplier of the constraint `g = 0` at the design point. FORM minimizes β², so its absolute value is 2β / \|∇ᵤg\|, where \|∇ᵤg\| is the length of the gradient of the limit state function in standard normal space: about how much β² changes when the failure limit moves by one unit of the limit state function. It is empty when Brinkpy uses `COBYQA`, for a non-smooth function. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints) for the multipliers of bounds and constraints. |
 
-### Stochastic Variable Inputs and FORM Failure Point Outputs
+### Stochastic Variable Inputs and FORM Design Point Outputs
+
+The design point, also called the most probable point (MPP), is the point of the limit state surface closest to the origin in standard normal space: the most likely combination of values at which failure occurs. Its distance from the origin is the reliability index β. Inverse FORM reports the design point at the target reliability index (see [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables)).
 
 | Column | Meaning |
 |---|---|
@@ -80,10 +82,10 @@ In objective optimization, the table leaves out the design variables, because th
 | `param1`, `param2` | Natural parameters of the distribution. For a truncated variable, of the distribution before truncation. |
 | `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, the defaults are `-inf` and `inf`. |
 | `truncated` | Whether the distribution is truncated to `[lb, ub]`. If the problem does not define it, the default is `False`. |
-| `x` | Failure point in real space |
-| `z` | Failure point in correlated standard normal space, the intermediate step between `x` and `u` in the Nataf transformation |
-| `u` | Failure point in (uncorrelated) standard normal space |
-| `alpha` | Direction cosines of the failure point (the alpha vector) |
+| `x` | Design point in real space |
+| `z` | Design point in correlated standard normal space, the intermediate step between `x` and `u` in the Nataf transformation |
+| `u` | Design point in (uncorrelated) standard normal space |
+| `alpha` | Direction cosines of the design point (the alpha vector) |
 | `importance` | Importance factors: the alpha vector transformed to real space and normalized to unit length (the γ vector in Equation 10 of Kim and Song, 2018, [→](https://doi.org/10.1016/j.ress.2018.01.005)) |
 | `bnds_mult` | For an active bound, about how much the reliability index changes per unit change in the bound, in the variable's own units. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
@@ -111,14 +113,14 @@ When no variables are correlated, neither appears.
 
 ### Stochastic Variables Constraints
 
-This table appears when `StochasticVariables` defines `constraints` (see [Constraints on Stochastic Variables](index.md#constraints-on-stochastic-variables)). It has one row per output of each constraint function, evaluated at the failure point.
+This table appears when `StochasticVariables` defines `constraints` (see [Constraints on Stochastic Variables](index.md#constraints-on-stochastic-variables)). It has one row per output of each constraint function, evaluated at the design point.
 
 | Column | Meaning |
 |---|---|
 | `constr_name` | Name of the constraint function |
 | `constr_row` | Output number within the constraint function, starting at 1. A function that returns one value has only row 1. |
 | `lb`, `ub` | Lower and upper limits of that output, from the problem file. If the constraint leaves one out, the default is `-inf` or `inf`. |
-| `value` | Value of that output at the failure point |
+| `value` | Value of that output at the design point |
 | `constr_count` | Number of calls to the constraint function. It appears once per function, on its first row. |
 | `constr_mult` | For an active limit, about how much the reliability index changes per unit change in the limit, in the units of the constraint's output. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
@@ -137,7 +139,7 @@ This table appears when `StochasticVariables` defines `constraints` (see [Constr
 | `sor_method` | SORM method used (profile option `sor_method`) |
 | `sor_approximation` | SORM approximation used (profile option `sor_approximation`) |
 | `sor_fit_method` | Fit method used (profile option `sor_fit_method`) |
-| `fit_radius` | Distance from the most probable point to the sampled points, in every direction, when fitting the limit state surface by points. Used when `sor_fit_method` is `Kiureghian` or `ZhaoPF`. |
+| `fit_radius` | Distance from the design point to the sampled points, in every direction, when fitting the limit state surface by points. Used when `sor_fit_method` is `Kiureghian` or `ZhaoPF`. |
 | `ifft_n` | Number of points used in the inverse fast Fourier transform (IFFT). Used when `sor_method` is `IFFT`. It can be larger than the profile option `ifft_n`, because Brinkpy increases the number of points (up to 2^16) when the characteristic function has not decayed enough at its tail for an accurate probability of failure. |
 | `lsf_count` | Number of limit state function calls during SORM |
 
@@ -199,7 +201,7 @@ With importance sampling, more columns appear. Which ones depend on the proposal
 | `burn_in` | `mcmc` | Number of initial steps discarded from each chain (profile option `is_mcmc_burnin`) |
 | `thinning` | `mcmc` | Thinning interval: after burn-in, every `thinning`-th step of each chain is kept (profile option `is_mcmc_thinning`) |
 
-The `mpp_normal` method adds no columns to this table. Its proposal distribution is a normal distribution centered at the most probable point (MPP), so Brinkpy first runs FORM to find the MPP, and the worksheet also includes a [FORM Results](#form-results) table. For a system, the proposal is a mixture of normal distributions centered at the design points of the system (see [Design Points of a System](#design-points-of-a-system)).
+The `mpp_normal` method adds no columns to this table. Its proposal distribution is a normal distribution centered at the design point (the most probable point, MPP), so Brinkpy first runs FORM to find it, and the worksheet also includes a [FORM Results](#form-results) table. For a system, the proposal is a mixture of normal distributions centered at the design points of the system (see [Design Points of a System](#design-points-of-a-system)).
 
 ### Stochastic Variables Definition
 
@@ -298,7 +300,7 @@ The table also has the columns `lsf_count`, `glsf_count`, `hlsf_count`, `beta_co
 
 ### Inverse FORM Stochastic Variables
 
-The Excel file also includes a table of the stochastic variables and the Inverse FORM design point. It has the same columns as [Stochastic Variable Inputs and FORM Failure Point Outputs](#stochastic-variable-inputs-and-form-failure-point-outputs), plus the correlation matrix when the problem defines correlations (see [Correlations](#correlations)). Only the meaning of `bnds_mult` differs:
+The Excel file also includes a table of the stochastic variables and the Inverse FORM design point. It has the same columns as [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), plus the correlation matrix when the problem defines correlations (see [Correlations](#correlations)). Only the meaning of `bnds_mult` differs:
 
 | Column | Meaning |
 |---|---|
@@ -373,7 +375,7 @@ With importance sampling and the `mpp_normal` method, the Monte Carlo section of
 
 ### Component Correlations
 
-The `component_cor` table is the correlation between each pair of components, ρ = α₁ · α₂, from their sensitivity vectors at their most probable points. Components that depend on the same variables in the same way are strongly correlated, and fail together more often than independent components would.
+The `component_cor` table is the correlation between each pair of components, ρ = α₁ · α₂, from their sensitivity vectors at their design points. Components that depend on the same variables in the same way are strongly correlated, and fail together more often than independent components would.
 
 ### Cut Sets
 
@@ -401,7 +403,7 @@ A calibration of a series system (a `DesignProblem` with no `DesignObjectiveFunc
 | `Design point stochastic variables result:` | `var_name`, `fractile`, and `char_value` as in [Design Point Stochastic Variables](#design-point-stochastic-variables), then an `x` and a `partial_factor` column for each component, such as `x (stress)` and `partial_factor (stress)`. A partial factor is empty for a variable the component's limit state function doesn't use. |
 | `Load and resistance partial factors:` | The columns of [Load and Resistance Partial Factors](#load-and-resistance-partial-factors), with one row per component, named in a `component` column |
 | `System results:` | [System Results](#system-results) and [Component Correlations](#component-correlations), with the components at their common reliability index |
-| `Component ... results:` | Each component's `Inverse FORM results:` and `Stochastic variables data and most probable point (failure point) results from Inverse FORM:`, described in [Inverse FORM Results](#inverse-form-results) and [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). With `--use-sorm`, the titles say `Inverse FORM with SORM beta shift`, and a `SORM results:` table follows. |
+| `Component ... results:` | Each component's `Inverse FORM results:` and `Stochastic variables data and design point results from Inverse FORM:`, described in [Inverse FORM Results](#inverse-form-results) and [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). With `--use-sorm`, the titles say `Inverse FORM with SORM beta shift`, and a `SORM results:` table follows. |
 
 The `Design data:` table has these columns:
 
@@ -422,7 +424,7 @@ The `bnds_mult` and `constr_mult` columns show how strongly each bound or constr
 
 | Table | Column | Value | Change in, per unit change in the bound or limit |
 |---|---|---|---|
-| [Stochastic Variable Inputs and FORM Failure Point Outputs](#stochastic-variable-inputs-and-form-failure-point-outputs) | `bnds_mult` | Multiplier divided by 2\|β\|, since FORM minimizes β², and converted from standard normal space to the variable's units | Reliability index |
+| [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs) | `bnds_mult` | Multiplier divided by 2\|β\|, since FORM minimizes β², and converted from standard normal space to the variable's units | Reliability index |
 | [Stochastic Variables Constraints](#stochastic-variables-constraints) | `constr_mult` | Multiplier divided by 2\|β\| | Reliability index |
 | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) | `bnds_mult` | Multiplier converted from standard normal space to the variable's units | Limit state function at the design point |
 | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) | `constr_mult` | Multiplier as the optimizer reports it | Limit state function at the design point |
