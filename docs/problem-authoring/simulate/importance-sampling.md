@@ -123,7 +123,7 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method | bandwidth | fit_samples |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---:|
-| 4.7730 | 9.077e−7 | 0.03691 | 0.05 | 4,000 | 0 | 2 | True | True | kde | 0.2817 | 2,000 |
+| 4.773 | 9.077e−7 | 0.03691 | 0.05 | 4,000 | 0 | 2 | True | True | kde | 0.2817 | 2,000 |
 
 ### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
 
@@ -134,8 +134,8 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 
 | var_name | mean | std | %_oob | cor_x | T1 | T2 |
 |---|---:|---:|---:|---|---:|---:|
-| T1 | −0.2374 | 3.6246 | 0 | T1 | 1.0000 | 0.5441 |
-| T2 | 2.4915 | 4.2771 | 0 | T2 | 0.5441 | 1.0000 |
+| T1 | −0.2374 | 3.625 | 0 | T1 | 1 | 0.5441 |
+| T2 | 2.492 | 4.277 | 0 | T2 | 0.5441 | 1 |
 
 ### Notes Reported by Brinkpy
 

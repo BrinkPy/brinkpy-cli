@@ -218,6 +218,8 @@ Use these references as starting points for method details and implementation ba
 - Xiao, S., and Nowak, W. (2022). "Reliability sensitivity analysis based on a two-stage Markov chain Monte Carlo simulation." *Aerospace Science and Technology*, 130, 107938. [→](https://doi.org/10.1016/j.ast.2022.107938)
 - Cotter, S. L., Roberts, G. O., Stuart, A. M., and White, D. (2013). "MCMC methods for functions: modifying old algorithms to make them faster." *Statistical Science*, 28(3), 424–446. [→](https://doi.org/10.1214/13-STS421)
 - Roberts, G. O., and Rosenthal, J. S. (2007). "Coupling and ergodicity of adaptive Markov chain Monte Carlo algorithms." *Journal of Applied Probability*, 44(2), 458–475. [→](https://www.jstor.org/stable/27595854)
+- McKay, M. D., Beckman, R. J., and Conover, W. J. (1979). "A comparison of three methods for selecting values of input variables in the analysis of output from a computer code." *Technometrics*, 21(2), 239–245. [→](https://doi.org/10.1080/00401706.1979.10489755)
+- `LatinHypercube` from SciPy, the implementation Brinkpy uses for the chains' starting points: [scipy.stats.qmc.LatinHypercube](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html).
 
 **`is_method: mpp_normal`**
 

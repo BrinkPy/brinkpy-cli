@@ -116,7 +116,7 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 2.0260 | 0.02138 | True | series | 428 |
+| 2.026 | 0.02138 | True | series | 428 |
 
 | component_cor | mode1 | mode2 | mode3 |
 |---|---:|---:|---:|
@@ -128,17 +128,17 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| mode1 | 2.3235 | 0.01008 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05643 |
-| mode2 | 2.9353 | 0.001666 | 9 | 7 | 9 | 9 | 9 | 9 | 1 | equality_constrained_sqp | 0.07765 |
-| mode3 | 2.2376 | 0.01262 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
+| mode1 | 2.323 | 0.01008 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05643 |
+| mode2 | 2.935 | 0.001666 | 9 | 7 | 9 | 9 | 9 | 9 | 1 | equality_constrained_sqp | 0.07765 |
+| mode3 | 2.238 | 0.01262 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
 
 ### SORM Results of Each Component
 
 | component | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| mode1 | 2.1958 | 0.01405 | -734.3 | -31.85 | 2.207e15 | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode2 | 2.9470 | 0.001604 | -2.425e18 | 252.0 | 1308 | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode3 | 2.2468 | 0.01233 | -1.870e18 | 322.7 | 2.760e18 | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode1 | 2.196 | 0.01405 | -734.3 | -31.85 | 2.207e15 | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode2 | 2.947 | 0.001604 | -2.425e18 | 252.0 | 1308 | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode3 | 2.247 | 0.01233 | -1.870e18 | 322.7 | 2.760e18 | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
 The very large radii come from curvatures that are 0 to rounding, in the directions of the variables a component doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
 
@@ -146,7 +146,7 @@ The very large radii come from curvatures that are 0 to rounding, in the directi
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.0286 | 0.02125 | 0.04799 | 0.05 | 20000 | 0 | 1 | True | False |
+| 2.029 | 0.02125 | 0.04799 | 0.05 | 20000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 

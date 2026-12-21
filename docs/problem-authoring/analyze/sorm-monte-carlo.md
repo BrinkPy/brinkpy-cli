@@ -107,21 +107,21 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| 1.1566 | 0.1237 | 2.2173 | 3.9750 | 19.1744 | 2.2173 | 0.5032 | Convex ellipsoid | SOSPA_H | Paraboloid | FiniteDiff | 36 |
+| 1.157 | 0.1237 | 2.217 | 3.975 | 19.17 | 2.217 | 0.5032 | Convex ellipsoid | SOSPA_H | Paraboloid | FiniteDiff | 36 |
 
 ### Monte Carlo Results
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1.1019 | 0.1353 | 0.03998 | 0.05 | 4000 | 0 | 1 | True | False |
+| 1.102 | 0.1353 | 0.03998 | 0.05 | 4000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Qv | Beta | 360 | 54 | 400.7793 | 0.6283 | 0.6585 | 0.6895 |
-| cp | Beta | 35 | 5.25 | 31.7663 | -0.4540 | -0.4757 | -0.1318 |
-| cs | Beta | 25 | 3.75 | 21.9407 | -0.5565 | -0.5832 | -0.7122 |
+| Qv | Beta | 360 | 54 | 400.8 | 0.6283 | 0.6585 | 0.6895 |
+| cp | Beta | 35 | 5.25 | 31.77 | -0.4540 | -0.4757 | -0.1318 |
+| cs | Beta | 25 | 3.75 | 21.94 | -0.5565 | -0.5832 | -0.7122 |
 
 ### Notes Reported by Brinkpy
 

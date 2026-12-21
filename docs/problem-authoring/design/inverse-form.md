@@ -101,9 +101,9 @@ Case-by-case inverse FORM results:
 | case | beta | pf | lsf_value | lsf_count | glsf_count | hlsf_count | beta_count | hbeta_count | nit | min_tries | min_method |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | 1 | 2.000 | 0.02275 | −0.001177 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp |
-| 2 | 2.000 | 0.02275 | −0.0003227 | 5 | 6 | 6 | 5 | 5 | 6 | 1 | equality_constrained_sqp |
+| 2 | 2.000 | 0.02275 | −3.227e−4 | 5 | 6 | 6 | 5 | 5 | 6 | 1 | equality_constrained_sqp |
 | 3 | 2.000 | 0.02275 | −0.001776 | 6 | 6 | 6 | 5 | 5 | 6 | 1 | equality_constrained_sqp |
-| 4 | 2.000 | 0.02275 | −0.0008712 | 6 | 6 | 6 | 5 | 5 | 6 | 1 | equality_constrained_sqp |
+| 4 | 2.000 | 0.02275 | −8.712e−4 | 6 | 6 | 6 | 5 | 5 | 6 | 1 | equality_constrained_sqp |
 
 Design point stochastic variables result (all cases):
 

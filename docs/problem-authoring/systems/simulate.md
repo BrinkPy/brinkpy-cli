@@ -127,7 +127,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| 2.8611 | 0.002111 | 0.03881 | 0.05 | 3000 | 0 | 3 | True | True | mpp_normal |
+| 2.861 | 0.002111 | 0.03881 | 0.05 | 3000 | 0 | 3 | True | True | mpp_normal |
 
 ### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
 
@@ -136,8 +136,8 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 | var_name | mean | std | %_oob | cor_x | X1 | X2 |
 |---|---:|---:|---:|---|---:|---:|
-| X1 | -0.03619 | 2.3993 | 0 | X1 | 1 | 0.4897 |
-| X2 | -0.01034 | 2.3853 | 0 | X2 | 0.4897 | 1 |
+| X1 | -0.03619 | 2.399 | 0 | X1 | 1 | 0.4897 |
+| X2 | -0.01034 | 2.385 | 0 | X2 | 0.4897 | 1 |
 
 ### Design Points of the Proposal
 
@@ -152,14 +152,14 @@ These tables appear in the worksheet under **Importance sampling method-specific
 
 | var_name | g1 | g2 | g3 | g4 |
 |---|---:|---:|---:|---:|
-| X1 | 2.1213 | -2.1213 | -2.4749 | 2.4749 |
-| X2 | 2.1213 | -2.1213 | 2.4749 | -2.4749 |
+| X1 | 2.121 | -2.121 | -2.475 | 2.475 |
+| X2 | 2.121 | -2.121 | 2.475 | -2.475 |
 
 ### System Results
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 2.7303 | 0.003164 | False | series | 31 |
+| 2.730 | 0.003164 | False | series | 31 |
 
 | component_cor | g1 | g2 | g3 | g4 |
 |---|---:|---:|---:|---:|
@@ -174,10 +174,10 @@ The worksheet gives correlations of `2e-8` or less instead of `0`, from rounding
 
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| g1 | 3.0000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
-| g2 | 3.0000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
-| g3 | 3.5000 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
-| g4 | 3.5000 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
+| g1 | 3.000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
+| g2 | 3.000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
+| g3 | 3.500 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
+| g4 | 3.500 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
 
 The worksheet also gives the design point and `alpha` of each component. The design points are the centers in [Design Points of the Proposal](#design-points-of-the-proposal).
 
@@ -214,14 +214,14 @@ This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series syst
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|
-| 4.8389 | 6.529e-7 | 0.04481 | 4000 | mpp_normal |
+| 4.839 | 6.529e-7 | 0.04481 | 4000 | mpp_normal |
 
 The mixture has two centers, one for each component, each with a weight of 0.5:
 
 | var_name | g1 | g2 |
 |---|---:|---:|
-| T1 | 0 | 3.5355 |
-| T2 | 5.0000 | 3.5355 |
+| T1 | 0 | 3.536 |
+| T2 | 5.000 | 3.536 |
 
 - The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (-3.54, -3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
 - The estimate, `6.529e-7`, matches the probability of failure without the part where both variables are negative: 0.9 standard errors of the difference from Brinkpy's estimate of the probability of failing with `T2 ≥ 0`, `6.822e-7`, and 6.3% below Au and Beck's published `6.97e-7` for that region. It is 29% and 28% below Brinkpy's estimates over the whole failure region, `9.186e-7` with MCMC and `9.077e-7` with KDE, 6.9 and 5.7 standard errors of the difference: it leaves out the part the mixture misses. These estimates come from the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) example, whose AuBeck2 Figure 5 shows the three parts of this failure region.

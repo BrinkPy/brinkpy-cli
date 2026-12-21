@@ -66,7 +66,7 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 `BeamPlasticMomentCorrelated.py` defines the three variables of the table above by their mean and standard deviation, with the types `lognormal`, `lognormal` and `gumbelmax`, and the correlation in `cor_list` as `["Y", "Z", 0.4]`. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`, together with the analytic gradient and Hessian of `g`.
 
 !!! note "Comparison with the book"
-    Brinkpy's results agree with the book's. The book stops after four iterations with β = 2.658, slightly below the converged value of 2.6644. The alpha values of `Y` and `Z` look different because the book gives them for uncorrelated variables obtained from the eigenvectors of the correlation matrix, while Brinkpy uses the Cholesky decomposition. Expressed in the book's variables, Brinkpy's alpha values match the book's to three decimals: 0.491 and 0.137 against 0.492 and 0.138.
+    Brinkpy's results agree with the book's. The book stops after four iterations with β = 2.658, slightly below the converged value of 2.664. The alpha values of `Y` and `Z` look different because the book gives them for uncorrelated variables obtained from the eigenvectors of the correlation matrix, while Brinkpy uses the Cholesky decomposition. Expressed in the book's variables, Brinkpy's alpha values match the book's to three decimals: 0.491 and 0.137 against 0.492 and 0.138.
 
 ## Extracted Results Worksheet Tables
 
@@ -84,15 +84,15 @@ The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_M
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| 2.6644 | 0.0038566 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 0.01110 |
+| 2.664 | 0.003857 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 0.01110 |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Y | LogNormal | 40 | 5 | 33.7834 | -1.2943 | -0.4858 | -0.4307 |
-| Z | LogNormal | 50 | 2.5 | 47.7542 | -0.4098 | -0.1538 | -0.1728 |
-| M | GumbelMax | 1000 | 200 | 1613.2985 | 2.2926 | 0.8605 | 0.8858 |
+| Y | LogNormal | 40 | 5 | 33.78 | -1.294 | -0.4858 | -0.4307 |
+| Z | LogNormal | 50 | 2.5 | 47.75 | -0.4098 | -0.1538 | -0.1728 |
+| M | GumbelMax | 1000 | 200 | 1613 | 2.293 | 0.8605 | 0.8858 |
 
 ### Correlations
 
@@ -110,7 +110,7 @@ Brinkpy reports no note about active bounds because the problem does not define 
 ## Interpretation Snapshot
 
 - This run isolates FORM behavior (no SORM, no Monte Carlo), which is useful for quick reliability screening.
-- The reliability index is `beta = 2.6644` with `pf = 3.8566e-03`.
+- The reliability index is `beta = 2.664` with `pf = 3.857e-3`.
 - The applied moment `M` dominates the importance factors (0.8858), because of its large coefficient of variation and the long upper tail of its Gumbel distribution. The yield strength `Y` follows (-0.4307), and the section modulus `Z`, with the smallest coefficient of variation, contributes least (-0.1728). The signs show that a larger moment, and a smaller yield strength or section modulus, move the beam toward failure.
 
 ## Generated Figures

@@ -154,8 +154,8 @@ The tables below are transcribed from the `Results` worksheet in `Member_Design_
 
 ## Interpretation Snapshot
 
-- The optimizer converged in `11` iterations and found `z = 15.58124010560201`.
-- Reliability target matching is tight: `actual_beta = 3.799975490962742` versus `target_beta = 3.8`.
+- The optimizer converged in `11` iterations and found `z = 15.58`.
+- Reliability target matching is tight: `actual_beta` is 3.799975 against `target_beta = 3.8`, which rounds to the 3.8 shown in the table.
 - The design area of 15.58 m² gives a mean resistance of 15.58 kN, about three times the mean total load of 5 kN.
 - At the design point, the variable load is 9.82 kN, more than three times its mean of 3 kN, while the strength, 0.761 kN/m², is 24% below its mean and the permanent load, 2.04 kN, is barely above its mean. The member fails mainly through a large variable load, the variable with the largest coefficient of variation and the long upper tail of the Gumbel distribution. That is why its partial factor, 1.607, is much larger than those of the strength and the permanent load, 0.9837 and 1.02.
 - The objective and design variable are the same in this problem (`obj_value = z`), so objective minimization directly maps to minimizing `z` under reliability constraints.

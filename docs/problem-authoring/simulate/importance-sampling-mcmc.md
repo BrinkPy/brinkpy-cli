@@ -125,7 +125,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-aba20.xl
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method | bandwidth | chains | length | burn_in | thinning |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|---:|
-| 2.8425 | 2.238e−3 | 0.02932 | 0.05 | 2,000 | 0 | 1 | True | True | mcmc+kde | 0.2510 | 8 | 500 | 200 | 3 |
+| 2.842 | 2.238e−3 | 0.02932 | 0.05 | 2,000 | 0 | 1 | True | True | mcmc+kde | 0.2510 | 8 | 500 | 200 | 3 |
 
 The `method` value `mcmc+kde` combines the sampling method (`is_method`) and the fitting method (`is_mcmc_fit_method`). The columns `chains`, `length`, `burn_in`, and `thinning` appear only for MCMC runs.
 
@@ -136,8 +136,8 @@ The `method` value `mcmc+kde` combines the sampling method (`is_method`) and the
 
 | var_name | mean | std | %_oob | cor_x | X1 | X2 |
 |---|---:|---:|---:|---|---:|---:|
-| X1 | 0.6167 | 2.4673 | 0 | X1 | 1.0000 | −0.1275 |
-| X2 | 0.5755 | 2.5689 | 0 | X2 | −0.1275 | 1.0000 |
+| X1 | 0.6167 | 2.467 | 0 | X1 | 1 | −0.1275 |
+| X2 | 0.5755 | 2.569 | 0 | X2 | −0.1275 | 1 |
 
 ### MCMC Diagnostics
 
@@ -145,7 +145,7 @@ This table appears in the worksheet under **Importance sampling method-specific 
 
 | mean | sd | eti89_lb | eti89_ub | ess_bulk | ess_tail | r_hat | mcse_mean | mcse_sd |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3.6408 | 0.3778 | 3.1025 | 4.2774 | 21.56 | 97.38 | 1.287 | 0.08089 | 0.008435 |
+| 3.641 | 0.3778 | 3.102 | 4.277 | 21.56 | 97.38 | 1.287 | 0.08089 | 0.008435 |
 
 For what each column means and how to use it, see [MCMC Diagnostics](../results-tables.md#mcmc-diagnostics).
 
@@ -227,7 +227,7 @@ This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the se
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
-| 4.7705 | 9.186e−7 | 0.02762 | 1.023 | 599.5 | 1110 |
+| 4.771 | 9.186e−7 | 0.02762 | 1.023 | 599.5 | 1110 |
 
 - **AuBeck2 Figure 5** shows that the chains split over the three parts: chains 2, 3, 4, 6, and 7 on the arc along the top (component `g1`), chain 0 in the upper-right part (component `g2`), and chains 1 and 5 in the lower-left part (also `g2`). The arc and the upper-right part meet, so a chain can move from one to the other, as chains 2 and 7 do.
 - `r_hat = 1.023` is close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **AuBeck2 Figure 5** shows that.

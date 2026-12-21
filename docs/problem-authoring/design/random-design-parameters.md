@@ -181,8 +181,8 @@ Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 
 ## Interpretation Snapshot
 
-- Starting from 0.15, the optimizer converged in `6` iterations and found `Lambda = 0.3993060389087408`, which is the mean of `t`.
-- The reliability index is `2.000753109665796`, within the 0.001 tolerance of the target of 2.0.
+- Starting from 0.15, the optimizer converged in `6` iterations and found `Lambda = 0.3993`, which is the mean of `t`.
+- The reliability index is 2.00075, within the 0.001 tolerance of the target of 2.0.
 - FORM is conservative here. An `analyze -m` run of the same file with `Lambda` set to 0.399306 (`Ji_1-fde7a.xlsx`) gives FORM's `pf = 0.02271`, but Monte Carlo gives `pf = 0.01491` (β = 2.173) with `cv = 0.045` from 32,000 samples. FORM overestimates the probability of failure by 52%, so the design is safer than its target.
 
 !!! note "Comparison with the paper"
