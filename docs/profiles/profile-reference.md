@@ -40,13 +40,13 @@ Options for reliability calculations and related numerical settings. This sectio
 The alpha vector is the unit vector normal to the limit state surface at the design point in standard normal space (see [FORM Results](../problem-authoring/results-tables.md#form-results)). Authors define it with either sign. The choice is a convention and does not depend on how the limit state function is written.
 
 - `outward`: alpha is the negative gradient of the limit state function divided by its length. It points from the origin toward the design point, so the design point is β times alpha. Tvedt (1990, Equation 6) uses this definition.
-- `inward`: alpha is the gradient divided by its length. It points from the design point back toward the origin, so the design point is −β times alpha. Ang and Tang (1990, Equation 6.16b) use this definition.
+- `inward`: alpha is the gradient divided by its length. It points from the design point back toward the origin, so the design point is −β times alpha. Ang and Tang (1984, Equation 6.16b) use this definition.
 
 The setting changes the signs of the alpha values and the importance factors only. It does not change β, the probability of failure, or the design point.
 
 References:
 
-- Ang, A. H.-S., and Tang, W. H. (1990). *Probability Concepts in Engineering Planning and Design, Vol. II*. John Wiley and Sons.
+- Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons.
 - Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
 
 ### FORM and Inverse FORM Settings

@@ -1,7 +1,7 @@
 # Description: Design of a foundation for settlement, with inverse FORM: the design point values of N, M and Y and
 # their partial factors for a target probability of failure of 0.02275 (a reliability index of 2), in four design
 # cases with different means of M and Y: g = 1 - N * Y * log10(1 + M).
-# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# Ang and Tang (1984), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
 # p. 428, Example 6.24
 import numpy as np
 

@@ -69,7 +69,7 @@ This run made the plots of all three plot pages at once: the probability density
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 363, Example 6.8.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1984, p. 363, Example 6.8.
 
 `BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 

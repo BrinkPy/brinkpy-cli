@@ -14,7 +14,7 @@ This page documents a `design` run that uses Inverse FORM to find the design poi
 
 ## The Modeling Problem
 
-A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1990) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation:
+A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1984) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation:
 
 ```text
 S = Cc / (1 + e0) H log10((p0 + Δp) / p0)
@@ -69,7 +69,7 @@ This example uses the `default` profile. Inverse FORM behavior can be adjusted i
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1990, p. 428, Example 6.24.
+**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1984, p. 428, Example 6.24.
 
 !!! note "Comparison with the book"
     Brinkpy's partial factors agree with the book's to within 0.4% in all four cases. The cases differ in the means of `M` and `Y`, and every partial factor uses the mean as its characteristic value (`fractiles` of 0.5):

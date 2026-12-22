@@ -10,7 +10,7 @@ This page lists commonly used references for reliability methods and probabilist
 
 These textbooks and papers cover the methods Brinkpy uses: FORM, SORM, reliability-based design, and Monte Carlo simulation.
 
-- Ang, A. H.-S., and Tang, W. H. (2007). *Probability Concepts in Engineering: Emphasis on Applications to Civil and Environmental Engineering* (2nd ed.). John Wiley and Sons.
+- Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons.
 - Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press.
 - Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
 - Robert, C. P., and Casella, G. (2004). *Monte Carlo Statistical Methods* (2nd ed.). Springer.
@@ -25,7 +25,7 @@ These references are cited in worked examples, method notes, and profile options
 The packaged example problems come from these sources. [Packaged Example Problems](../examples.md) lists the source of each example.
 
 - Ahammed, M. (1998). Probabilistic estimation of remaining life of a pipeline in the presence of active corrosion defects. *International Journal of Pressure Vessels and Piping*, 75(4), 321–329. [→](https://doi.org/10.1016/S0308-0161(98)00006-4)
-- Ang, A. H.-S., and Tang, W. H. (1990). *Probability Concepts in Engineering Planning and Design, Vol. II*. John Wiley and Sons.
+- Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons.
 - Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 - Chan, C. L., and Low, B. K. (2012). Practical second-order reliability analysis applied to foundation engineering. *International Journal for Numerical and Analytical Methods in Geomechanics*, 36(11), 1387–1409. [→](https://doi.org/10.1002/nag.1057)
 - Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)

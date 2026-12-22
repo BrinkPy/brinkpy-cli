@@ -1,6 +1,6 @@
 # Description: Plastic moment capacity of a steel beam, as in BeamPlasticMoment.py, with the yield strength Y and the
 # plastic section modulus Z correlated (0.4): g = Y * Z - M.
-# Ang and Tang (1990), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
+# Ang and Tang (1984), Probability Concepts in Engineering Planning and Design, Vol. II, John Wiley and Sons,
 # p. 368, Example 6.10
 import numpy as np
 
