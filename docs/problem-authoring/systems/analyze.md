@@ -136,11 +136,11 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 
 | component | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| mode1 | 2.196 | 0.01405 | -734.3 | -31.85 | 2.207e15 | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode2 | 2.947 | 0.001604 | -2.425e18 | 252.0 | 1308 | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode3 | 2.247 | 0.01233 | -1.870e18 | 322.7 | 2.760e18 | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode1 | 2.196 | 0.01405 | -734.3 | -31.85 | inf | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode2 | 2.947 | 0.001604 | 130.2 | 252.0 | inf | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode3 | 2.247 | 0.01233 | -2977 | 322.7 | inf | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
-The very large radii come from curvatures that are 0 to rounding, in the directions of the variables a component doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
+`maxR` is infinite because each component is flat in the directions of the variables it doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
 
 ### Monte Carlo Results
 

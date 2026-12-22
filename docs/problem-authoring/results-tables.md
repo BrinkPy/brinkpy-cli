@@ -132,7 +132,7 @@ This table appears when `StochasticVariables` defines `constraints` (see [Constr
 |---|---|
 | `beta` | Reliability index (β) from SORM |
 | `pf` | Probability of failure from SORM |
-| `minR`, `Ravg`, `maxR` | Minimum, average, and maximum radius of curvature of the limit state surface at the design point. A curvature of 0, for example in the direction of a variable that a system component doesn't use, has an infinite radius, which can appear as a very large number. |
+| `minR`, `Ravg`, `maxR` | Minimum, average, and maximum radius of curvature of the limit state surface at the design point. A curvature below 10⁻⁶ in absolute value is 0 to rounding, for example in the direction of a variable that a system component doesn't use. Brinkpy treats it as flat: its radius is infinite (`inf`), and `lsf_class` ignores it. |
 | `minabsR` | Smallest absolute radius of curvature |
 | `Ks` | Sum of the curvatures |
 | `lsf_class` | Shape classification of the limit state surface (for example, `Convex ellipsoid`) |
