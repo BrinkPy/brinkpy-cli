@@ -59,8 +59,8 @@ These commands require nano or vim to be installed. They are usually available o
 
 Display a profile's contents:
 
-- `brinkpy profile show <name>`: Formatted view (alias: `brinkpy profile echo <name>`)
-- `brinkpy profile show <name> --raw`: Raw YAML view (short form: `-r`)
+- `brinkpy profile show <name>`: Formatted view of every option a run uses, including the defaults of options the profile leaves out, with the values that differ from the defaults highlighted (alias: `brinkpy profile echo <name>`)
+- `brinkpy profile show <name> --raw`: The options as written in the file (short form: `-r`)
 
 ## Listing All Profiles
 
@@ -78,7 +78,7 @@ brinkpy profile ls
 
 ## Validating Profiles
 
-Validation checks the profile against the full option schema: verifies that all fields are recognized, required values are present, and values match the expected types and constraints.
+Validation checks that every section and option name is recognized and that each value has the expected type and is within its limits.
 
 Validate a profile's configuration:
 

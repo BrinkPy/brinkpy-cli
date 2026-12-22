@@ -177,33 +177,68 @@ def load_yaml_profile(profile_name: str) -> dict:
     return profile_data
 
 
+# Top-level keys of a profile. run_configuration appears in the profiles saved with each result set.
+PROFILE_IDENTITY_KEYS = ("name", "description")
+PROFILE_SECTIONS = (
+    "run_configuration",
+    "reliability_options",
+    "lsf_plot_options",
+    "rfad_plot_options",
+    "reporting_options",
+)
+
+
+def check_profile_keys(profile_name: str, profile_data) -> None:
+    """
+    Stop with an error if the profile isn't a mapping or has a top-level key that isn't a known section.
+
+    A profile can leave out any section, which then takes its default values. So a misspelled section name, such as
+    reliablity_options, would otherwise be ignored without a word and its options replaced by the defaults.
+    """
+    if not isinstance(profile_data, dict):
+        console.print(
+            f"{ICON_ERR} Error: Profile '{profile_name}' must be a set of 'key: value' entries, such as "
+            "'reliability_options:' followed by its options."
+        )
+        raise typer.Exit(code=1)
+    unknown = [key for key in profile_data if key not in PROFILE_IDENTITY_KEYS + PROFILE_SECTIONS]
+    if unknown:
+        names = ", ".join(f"'{key}'" for key in unknown)
+        console.print(f"{ICON_ERR} Error: Profile '{profile_name}' has unknown top-level key(s): {names}.")
+        console.print(f"Valid keys: {', '.join(PROFILE_IDENTITY_KEYS + PROFILE_SECTIONS)}.")
+        raise typer.Exit(code=1)
+
+
 def construct_profile_models(profile_name: str, profile_data: dict) -> None:
     """Construct Pydantic models from profile data dictionary and validate them."""
-    profile_headers = profile_data.keys()
+    # An empty file, or one with every line commented out, loads as None: every section takes its defaults
+    profile_data = {} if profile_data is None else profile_data
+    check_profile_keys(profile_name, profile_data)
+    # A section that is missing, or present with no options (null), takes its default values
     try:
         run_configuration = (
             RunConfiguration.model_validate(profile_data["run_configuration"])
-            if "run_configuration" in profile_headers
+            if profile_data.get("run_configuration") is not None
             else RunConfiguration()
         )
         reporting_options = (
             ReportingOptions.model_validate(profile_data["reporting_options"])
-            if "reporting_options" in profile_headers
+            if profile_data.get("reporting_options") is not None
             else ReportingOptions()
         )
         rfad_plot_options = (
             RFADoptions.model_validate(profile_data["rfad_plot_options"])
-            if "rfad_plot_options" in profile_headers
+            if profile_data.get("rfad_plot_options") is not None
             else RFADoptions()
         )
         lsf_plot_options = (
             LSFoptions.model_validate(profile_data["lsf_plot_options"])
-            if "lsf_plot_options" in profile_headers
+            if profile_data.get("lsf_plot_options") is not None
             else LSFoptions()
         )
         reliability_options = (
             ReliabilityOptions.model_validate(profile_data["reliability_options"])
-            if "reliability_options" in profile_headers
+            if profile_data.get("reliability_options") is not None
             else ReliabilityOptions()
         )
 
@@ -280,8 +315,22 @@ def show_profile_rich(profile_name: str, highlight_changes: bool = True):
         profile_data = default_profile_dict()
         profile_data.pop("run_configuration", None)  # Remove run_configuration from default display
     else:
-        profile_data = load_yaml_profile(profile_name)
-        construct_profile_models(profile_name, profile_data)  # Validate data
+        raw_profile = load_yaml_profile(profile_name) or {}
+        # Validate, then show every option the runs will use: the profile's values, and the defaults of the options
+        # and sections it leaves out
+        _, reporting_options, rfad_plot_options, lsf_plot_options, reliability_options = construct_profile_models(
+            profile_name, raw_profile
+        )
+        profile_data = OrderedDict(
+            {
+                "name": raw_profile.get("name", profile_name),
+                "description": raw_profile.get("description", "No description"),
+                "reliability_options": reliability_options.model_dump(mode="json"),
+                "lsf_plot_options": lsf_plot_options.model_dump(mode="json"),
+                "rfad_plot_options": rfad_plot_options.model_dump(mode="json"),
+                "reporting_options": reporting_options.model_dump(mode="json"),
+            }
+        )
 
     # Root keys
     name = profile_data.get("name", profile_name)
@@ -331,9 +380,5 @@ def show_profile_rich(profile_name: str, highlight_changes: bool = True):
     console.print(summary_panel)
     console.print(Columns(tables, equal=True, expand=True))
 
-
-# profile_management.py
-
-# profile_management.py
 
 # profile_management.py

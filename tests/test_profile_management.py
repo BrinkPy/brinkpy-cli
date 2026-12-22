@@ -3,9 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import typer
 import yaml
 
-from brinkpy.utils.profile_management import save_yaml_profile
+from brinkpy.config.data_models import ReliabilityOptions
+from brinkpy.utils.profile_management import construct_profile_models, save_yaml_profile, show_profile_rich
 
 
 class TestProfileFormatting(unittest.TestCase):
@@ -35,6 +37,49 @@ class TestProfileFormatting(unittest.TestCase):
                 self.assertEqual(loaded_profile["description"], "User-defined profile")
             finally:
                 os.chdir(previous_cwd)
+
+
+class TestPartialProfiles(unittest.TestCase):
+    def test_missing_sections_and_options_take_defaults(self):
+        models = construct_profile_models("p", {"name": "p", "reliability_options": {"mc_max_cv": 0.1}})
+        reliability_options = models[4]
+        self.assertEqual(reliability_options.mc_max_cv, 0.1)
+        self.assertEqual(reliability_options.is_method, ReliabilityOptions().is_method)
+        self.assertEqual(models[3].model_dump(), construct_profile_models("q", {})[3].model_dump())
+
+    def test_empty_section_takes_defaults(self):
+        models = construct_profile_models("p", {"lsf_plot_options": None})
+        self.assertEqual(models[3].model_dump(), construct_profile_models("q", {})[3].model_dump())
+
+    def test_misspelled_section_is_an_error(self):
+        with self.assertRaises(typer.Exit):
+            construct_profile_models("p", {"reliablity_options": {"mc_max_cv": 0.1}})
+
+    def test_misspelled_option_is_an_error(self):
+        with self.assertRaises(typer.Exit):
+            construct_profile_models("p", {"reliability_options": {"mc_max_cvv": 0.1}})
+
+    def test_profile_that_is_not_a_mapping_is_an_error(self):
+        for data in (["reliability_options"], "reliability_options"):
+            with self.assertRaises(typer.Exit):
+                construct_profile_models("p", data)
+
+    def test_empty_profile_file_takes_defaults(self):
+        self.assertEqual(construct_profile_models("p", None)[4].model_dump(), ReliabilityOptions().model_dump())
+
+    def test_show_partial_profile(self):
+        previous_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            try:
+                os.chdir(temp_dir)
+                (Path(temp_dir) / "profiles").mkdir()
+                (Path(temp_dir) / "profiles" / "p.yaml").write_text("reliability_options:\n  mc_max_cv: 0.1\nlsf_plot_options:\n")
+                show_profile_rich("p")  # Doesn't raise
+            finally:
+                os.chdir(previous_cwd)
+
+    def test_saved_result_profile_is_accepted(self):
+        construct_profile_models("p", {"name": "p", "description": "d", "run_configuration": {}})
 
 
 if __name__ == "__main__":

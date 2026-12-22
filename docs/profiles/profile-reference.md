@@ -17,6 +17,8 @@ A profile YAML file starts with two identifying fields, followed by four option 
 - `rfad_plot_options`: Reliability-based failure assessment diagram (RFAD) settings
 - `reporting_options`: Report generation settings
 
+A profile doesn't need every section or option. Brinkpy uses the default value for anything the profile leaves out, so a profile can hold only the options you change. A misspelled section or option name stops the run with an error, and the profile saved with each result set lists every option used, so the run can be reproduced.
+
 Text values can be written with or without quotes, so `sor_approximation: Paraboloid` and `sor_approximation: "Paraboloid"` are the same. `brinkpy profile new` writes them without quotes. Write `null` without quotes, because `"null"` is text, not an empty value.
 
 ---
