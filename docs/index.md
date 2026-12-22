@@ -158,4 +158,6 @@ For third-party Python library citation guidance, see [Software and Library Refe
 
 ## Contact
 
-For questions, feedback, or support, reach out at [brinkpy.app@gmail.com](mailto:brinkpy.app@gmail.com).
+To report a bug, or to suggest a feature, a method, an example problem, or a change to the documentation, open an [issue on GitHub](https://github.com/BrinkPy/brinkpy-cli/issues). See [Contributing](https://github.com/BrinkPy/brinkpy-cli/blob/main/CONTRIBUTING.md) for what to include. Issues are public, so don't include passwords, tokens, or private data.
+
+For questions, your account or subscription, or anything private, write to [brinkpy.app@gmail.com](mailto:brinkpy.app@gmail.com).
