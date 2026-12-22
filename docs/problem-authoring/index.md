@@ -61,23 +61,23 @@ def LSF(X, D):
 
 The sections below describe each key in detail. The keys of type `bool` are called flags on these pages. A flag must be `True` or `False`. Any other value, such as the string `"False"`, stops the run with an error.
 
-| Key | Required | Type | Purpose | Example (`BeamPlasticMomentCorrelated`) |
-|---|---|---|---|---|
-| `Name` | Yes | `str` | Human-readable problem name used in outputs | `"Beam Plastic Moment Correlated"` |
-| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)) | `LSF` |
-| `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) | `True` |
-| `LSFisSmooth` | Yes | `bool` | Whether the limit state function is smooth. Selects the optimizer for FORM and Inverse FORM (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)). | `True` |
-| `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate a function that is not vectorized at several samples at the same time (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) | `True` |
-| `LSFreturnsGradient` | Yes | `bool` | Whether `LSF` returns the gradient `gg` for a single point. If `False`, Brinkpy ignores `gg` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). | `True` |
-| `LSFreturnsHessian` | Yes | `bool` | Whether `LSF` returns the Hessian `gh` for a single point. If `False`, Brinkpy ignores `gh` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). | `True` |
-| `LSFreturnsLandR` | Yes | `bool` | Whether `LSF` returns the load `L` and resistance `R`, used for the load and resistance histogram and partial factors. If `False`, Brinkpy ignores `L` and `R` (see [Required Return Values](#required-return-values)). | `True` |
-| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)) | empty in `BeamPlasticMomentCorrelated` |
-| `StochasticVariables` | Yes | `dict` | Random variable definition: names, distributions, moments, and correlations (see [`StochasticVariables` Keys](#stochasticvariables-keys)) | `Y,Z,M` |
-| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)) | present in `BeamPlasticMomentCorrelated` |
-| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) | present in `BeamPlasticMomentCorrelated` |
-| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) | present in `BeamPlasticMomentCorrelated` |
-| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) | not used in `BeamPlasticMomentCorrelated` |
-| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) | not used in `BeamPlasticMomentCorrelated` |
+| Key | Required | Type | Purpose |
+|---|---|---|---|
+| `Name` | Yes | `str` | Human-readable problem name used in outputs |
+| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)) |
+| `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) |
+| `LSFisSmooth` | Yes | `bool` | Whether the limit state function is smooth. Selects the optimizer for FORM and Inverse FORM (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)). |
+| `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate a function that is not vectorized at several samples at the same time (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) |
+| `LSFreturnsGradient` | Yes | `bool` | Whether `LSF` returns the gradient `gg` for a single point. If `False`, Brinkpy ignores `gg` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). |
+| `LSFreturnsHessian` | Yes | `bool` | Whether `LSF` returns the Hessian `gh` for a single point. If `False`, Brinkpy ignores `gh` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). |
+| `LSFreturnsLandR` | Yes | `bool` | Whether `LSF` returns the load `L` and resistance `R`, used for the load and resistance histogram and partial factors. If `False`, Brinkpy ignores `L` and `R` (see [Required Return Values](#required-return-values)). |
+| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)) |
+| `StochasticVariables` | Yes | `dict` | Random variable definition: names, distributions, moments, and correlations (see [`StochasticVariables` Keys](#stochasticvariables-keys)) |
+| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)) |
+| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) |
+| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) |
+| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) |
+| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) |
 
 ## Limit State Function Contract
 
@@ -190,7 +190,7 @@ When `LSFisVectorized` is `False` and `LSFisParallelizable` is missing, a simula
 
 `DOFisSmooth` makes the same choice for the design objective function in objective optimization (see [Design Keys](design/design-keys.md#additional-keys-for-objective-optimization)). In a design run, each flag applies to its own optimization: `DOFisSmooth` to the search for the optimal design, and `LSFisSmooth` to the FORM analysis inside it.
 
-Set the flag to `False` when the function has kinks or steps, for example from `numpy.minimum()` or `numpy.maximum()` in [series and parallel systems](#series-and-parallel-systems), `abs()`, `if` branches, or table lookups. Otherwise leave it `True`, because the optimizer that uses derivatives is usually faster and more accurate.
+Set the flag to `False` when the function has kinks or steps, for example from `numpy.minimum()` or `numpy.maximum()`, `abs()`, `if` branches, or table lookups. Otherwise leave it `True`, because the optimizer that uses derivatives is usually faster and more accurate.
 
 The flag changes the following:
 
@@ -213,7 +213,7 @@ The flag changes the following:
 
 A problem with several failure modes, such as a pipeline that can burst or leak, or a beam that fails in bending or in deflection, is a system. Define it with the `SystemProblem` key, which gives each failure mode its own limit state function and says how they combine: in series, in parallel, or by cut sets. FORM and SORM then analyze each mode and Brinkpy combines them into the probability of failure of the system. See [Systems: Overview and Keys](systems/index.md).
 
-Combining the modes in one function, for example `g = numpy.minimum(g1, g2)` for a series system, gives the right probability of failure only with Monte Carlo simulation, and with importance sampling using the `kde`, `mixture`, or `mcmc` proposals. FORM, SORM, Inverse FORM, and design optimization find one design point, so they describe only the mode around it. For such a function, use the element-wise `numpy.minimum()` and `numpy.maximum()`, not Python's `min()` and `max()`, and set `LSFisSmooth` to `False`, because the combination has kinks where the modes meet (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
+Use `SystemProblem` rather than combining the modes in one function, such as the minimum of their values. FORM, SORM, Inverse FORM, and design optimization find one design point, so with a combined function they describe only one mode and miss the others.
 
 ## Worked LSF Example (`BeamPlasticMomentCorrelated.py`)
 
