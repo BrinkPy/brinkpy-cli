@@ -19,7 +19,7 @@ Brinkpy checks the problem and the solution, not only the arithmetic:
 
 ## Details That Are Easy to Miss
 
-Some mistakes in reliability code produce no error message, only a wrong number. Brinkpy handles them in every run:
+Some mistakes in reliability code produce no error message, only a wrong number. Brinkpy handles them in every run. A few examples:
 
 - **Scaling of the limit state function.** Optimizers stop when the constraint g = 0 is met within an absolute tolerance, so the units of g matter. With g in very small units, a search can accept any point, even the origin, as lying on the limit state surface. Brinkpy divides g by its rate of change in standard normal space, which makes the tolerances distances in that space, whatever the units, without moving the surface.
 - **The sign of the reliability index.** β is a distance, so code that takes the length of the design point vector always reports a positive value. When the mean point already lies in the failure region, β is negative and the probability of failure is above 0.5. Brinkpy gives β its sign from the limit state function at the median.
