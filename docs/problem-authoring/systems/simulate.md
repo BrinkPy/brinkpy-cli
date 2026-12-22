@@ -141,7 +141,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 ### Design Points of the Proposal
 
-These tables appear in the worksheet under **Importance sampling method-specific results (mpp_normal)**. The first gives the weight of each design point in the mixture, and the second the design points in standard normal space (u-space), which are the centers of the standard normal distributions. See [Design Points of a System](../results-tables.md#design-points-of-a-system).
+These tables appear in the worksheet under **Importance sampling method-specific results (mpp_normal)**. The first gives the weight of each design point in the mixture, which is its share of the FORM probabilities of failure. The second gives the design points in standard normal space (u-space), which are the centers of the standard normal distributions. See [Design Points of a System](../results-tables.md#design-points-of-a-system).
 
 | design_point | weight |
 |---|---:|
@@ -156,6 +156,8 @@ These tables appear in the worksheet under **Importance sampling method-specific
 | X2 | 2.121 | -2.121 | 2.475 | -2.475 |
 
 ### System Results
+
+These are the results of the FORM analysis that the proposal is built on, not of the simulation. Its system probability of failure, 0.003164, is larger than the importance sampling estimate, because FORM puts a plane in place of the curved surfaces of `g1` and `g2` (see the [Interpretation Snapshot](#interpretation-snapshot)).
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
@@ -194,6 +196,7 @@ The worksheet also gives the design point and `alpha` of each component. The des
 - Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison under [Problem File Used](#problem-file-used)). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
 - The four components count 44 calls (`lsf_count`), more than the 31 actual calls, because they share one function, and a call at a point gives the values of all four (see [System Results](../results-tables.md#system-results)).
 - The FORM system probability of failure, `0.003164`, is 43% higher than Dai et al.'s 2.21 × 10⁻³. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact: Φ(−3.5) = 2.326 × 10⁻⁴ each. The excess, about 0.00095, comes from `g1` and `g2`, with `0.001350` each. Their surfaces curve away from the origin, so the plane FORM puts in their place also includes points that don't fail. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
+- SORM accounts for that curvature. An `analyze -s` run of the same file (`Dai_1-bc33a.xlsx`) gives SORM's system `pf = 0.002222` (`beta = 2.845`), 0.5% from Dai et al.'s value and 5.3% above the importance sampling estimate, 1.4 of its standard errors. SORM lowers `g1` and `g2` to `8.787e-4` each and leaves `g3` and `g4` unchanged. It needed 127 calls to the limit state function, because the function returns no derivatives and SORM computes them by finite differences.
 - The weights come from the FORM probabilities of failure, so they share this error: `g1` and `g2` get 0.43 each, while they hold about 0.40 each of the system probability of failure. The importance sampling weights of the samples correct for that, so the estimate is unbiased. The mixture only needs to put enough samples in every part.
 - The pairs `g1`, `g2` and `g3`, `g4` have correlations of `-1`, because each pair fails in opposite directions from the origin, and the pairs are uncorrelated with each other. A sample can't fail two components of a pair at the same time, so the system probability of failure is close to the sum of the four components'.
 - The variable statistics describe the proposal samples, which spread over the four parts of the failure region, so their standard deviations are about 2.4.
