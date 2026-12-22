@@ -29,7 +29,6 @@ theme:
   features:
     - navigation.tabs
     # - navigation.sections
-    - navigation.expand
     - navigation.top
     - search.suggest
     - search.highlight
@@ -90,6 +89,8 @@ nav:
     - Privacy Policy: legal/privacy.md
     - Refund Policy: legal/refunds.md
 markdown_extensions:
+  - toc:
+      title: On this page
   - admonition
   - tables
   - attr_list

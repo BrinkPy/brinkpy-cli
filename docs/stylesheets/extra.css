@@ -87,3 +87,14 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Vertical guide line beside the pages of an expanded navigation group
+   (desktop sidebar only: on small screens the navigation slides one level at a time).
+   Level 1 is left out: with navigation.tabs, a tab's pages are the top level of the sidebar. */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__item--nested > .md-nav:not([data-md-level="1"]) {
+    border-left: 1px solid var(--md-default-fg-color--lightest);
+    margin-left: 0.6rem;
+    padding-left: 0.2rem;
+  }
+}
