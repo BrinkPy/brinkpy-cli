@@ -127,7 +127,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| 2.861 | 0.002111 | 0.03881 | 0.05 | 3000 | 0 | 3 | True | True | mpp_normal |
+| 2.861 | 0.002111 | 0.03881 | 0.05 | 3,000 | 0 | 3 | True | True | mpp_normal |
 
 ### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
 
@@ -217,7 +217,7 @@ This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series syst
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|
-| 4.839 | 6.529e-7 | 0.04481 | 4000 | mpp_normal |
+| 4.839 | 6.529e-7 | 0.04481 | 4,000 | mpp_normal |
 
 The mixture has two centers, one for each component, each with a weight of 0.5:
 

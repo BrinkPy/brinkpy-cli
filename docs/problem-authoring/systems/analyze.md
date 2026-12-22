@@ -138,7 +138,7 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
 | mode1 | 2.196 | 0.01405 | -734.3 | -31.85 | inf | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 | mode2 | 2.947 | 0.001604 | 130.2 | 252.0 | inf | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode3 | 2.247 | 0.01233 | -2977 | 322.7 | inf | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode3 | 2.247 | 0.01233 | -2,977 | 322.7 | inf | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
 `maxR` is infinite because each component is flat in the directions of the variables it doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
 
@@ -146,7 +146,7 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.029 | 0.02125 | 0.04799 | 0.05 | 20000 | 0 | 1 | True | False |
+| 2.029 | 0.02125 | 0.04799 | 0.05 | 20,000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 

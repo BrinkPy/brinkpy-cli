@@ -113,7 +113,7 @@ The tables below are transcribed from the `Results` worksheet in `Pile_Axial_Cap
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 1.102 | 0.1353 | 0.03998 | 0.05 | 4000 | 0 | 1 | True | False |
+| 1.102 | 0.1353 | 0.03998 | 0.05 | 4,000 | 0 | 1 | True | False |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 

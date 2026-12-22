@@ -31,7 +31,7 @@ The beam fails when `g < 0`. The three variables are uncorrelated:
 |---|---|---|---|---:|---:|---:|
 | `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
 | `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
-| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1,000 | 200 | 0.20 |
 
 A reliability-based failure assessment diagram answers a design question: how the reliability of the beam changes when its mean resistance or the mean load changes. Each point of the diagram is a FORM analysis of the beam with a different mean yield strength and mean moment, so the diagram shows which combinations of the two reach a target reliability. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
 

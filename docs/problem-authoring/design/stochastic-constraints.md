@@ -311,8 +311,8 @@ Both runs give the same constraint value at the design point:
 
 | Profile | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2500000 | 0.01796 | 4 | False | False |
-| `mc-keep-oob` | 2.985 | 0.001419 | 0.01678 | 0.05 | 2500000 | 0 | 4 | False | False |
+| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2,500,000 | 0.01796 | 4 | False | False |
+| `mc-keep-oob` | 2.985 | 0.001419 | 0.01678 | 0.05 | 2,500,000 | 0 | 4 | False | False |
 
 `max_cv` doesn't apply, because `mc_n` sets the number of samples (`auto_size` is `False`).
 

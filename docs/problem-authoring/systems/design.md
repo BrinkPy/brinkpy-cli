@@ -20,7 +20,7 @@ A cantilever beam of length `L` carries a horizontal load `Px` and a vertical lo
 | `b` | Width of the cross section | in | Normal | `mb` | 0.01 | |
 | `h` | Height of the cross section | in | Normal | `mh` | 0.01 | |
 | `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
-| `Py` | Vertical load at the free end | lb | Normal | 1000 | 100 | 0.10 |
+| `Py` | Vertical load at the free end | lb | Normal | 1,000 | 100 | 0.10 |
 | `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
 | `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
@@ -148,15 +148,15 @@ A system has no single design point. The table gives the design point of each co
 | b | -0.003104 | -0.006057 |
 | h | -0.002006 | -0.002340 |
 | Px | 593.4 | 657.0 |
-| Py | 1225 | 1142 |
+| Py | 1,225 | 1,142 |
 | E | 2.900e+07 | 2.898e+07 |
-| Sy | 38680 | 39000 |
+| Sy | 38,680 | 39,000 |
 
 ### System Results
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 3.000 | 0.001350 | False | series | 34254 |
+| 3.000 | 0.001350 | False | series | 34,254 |
 
 | component_cor | stress | deflection |
 |---|---:|---:|
@@ -206,7 +206,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 3.010 | 0.001308 | 0.04370 | 0.05 | 400000 | 0 | 1 | True | False |
+| 3.010 | 0.001308 | 0.04370 | 0.05 | 400,000 | 0 | 1 | True | False |
 
 ### Notes Reported by Brinkpy
 

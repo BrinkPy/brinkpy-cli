@@ -25,7 +25,7 @@ The beam fails when `g < 0`. The variables are:
 |---|---|---|---|---:|---:|---:|
 | `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
 | `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
-| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1,000 | 200 | 0.20 |
 
 The yield strength and the section modulus are correlated, with a correlation coefficient of 0.4. The moment is independent of both. The Gumbel distribution of largest values is the usual model for the largest value of a load over a period of time, and its long upper tail makes large moments more likely than a normal distribution with the same mean and standard deviation would.
 
@@ -92,7 +92,7 @@ The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_M
 |---|---|---:|---:|---:|---:|---:|---:|
 | Y | LogNormal | 40 | 5 | 33.78 | -1.294 | -0.4858 | -0.4307 |
 | Z | LogNormal | 50 | 2.5 | 47.75 | -0.4098 | -0.1538 | -0.1728 |
-| M | GumbelMax | 1000 | 200 | 1613 | 2.293 | 0.8605 | 0.8858 |
+| M | GumbelMax | 1,000 | 200 | 1,613 | 2.293 | 0.8605 | 0.8858 |
 
 ### Correlations
 

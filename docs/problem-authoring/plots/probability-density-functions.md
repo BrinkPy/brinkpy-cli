@@ -37,7 +37,7 @@ The beam fails when `g < 0`. The three variables are uncorrelated:
 |---|---|---|---|---:|---:|---:|
 | `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
 | `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
-| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1,000 | 200 | 0.20 |
 
 The yield strength and the section modulus vary little and are lognormal, which keeps them positive. The moment varies most, and the Gumbel distribution of largest values, the usual model for the largest value of a load over a period of time, gives it a long upper tail. The density plots on this page show these shapes, and they explain the result: the large moments in the upper tail of `M` cause most failures. [FORM](../analyze/form-only.md) analyzes the same beam with `Y` and `Z` correlated.
 

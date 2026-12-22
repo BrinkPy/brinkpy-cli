@@ -22,7 +22,7 @@ The variables are:
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
 | `Y` | Yield stress | MPa | Lognormal | 5 | 0.5 | 0.10 |
-| `M` | Bending moment | MN·m | Normal | 2000 | 400 | 0.20 |
+| `M` | Bending moment | MN·m | Normal | 2,000 | 400 | 0.20 |
 | `P` | Axial load | MN | Normal | 500 | 100 | 0.20 |
 
 The bending moment and the axial load are correlated, with a correlation coefficient of 0.5. The design variables are `b` and `h`, in m, and the objective is the area of the section, `b h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
@@ -124,7 +124,7 @@ The tables below are transcribed from the `Results` worksheet in `Short_Column-e
 | var_name | x |
 |---|---:|
 | Y | 4.278 |
-| M | 2583 |
+| M | 2,583 |
 | P | 690.3 |
 
 ### FORM Results (At Optimum)
@@ -198,12 +198,12 @@ See [Design Constraints Result](../results-tables.md#objective-optimization-desi
 | var_name | x |
 |---|---:|
 | Y | 4.276 |
-| M | 2608 |
+| M | 2,608 |
 | P | 686.5 |
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.499 | 0.006226 | 7 | 7 | 3425 | 0 | 0 | equality_constrained_sqp |
+| 2.499 | 0.006226 | 7 | 7 | 3,425 | 0 | 0 | equality_constrained_sqp |
 
 The notes repeat notes 1 and 2 of the first run, and continue:
 

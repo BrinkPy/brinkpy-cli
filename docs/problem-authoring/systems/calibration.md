@@ -9,6 +9,7 @@ This page documents a `design` run that calibrates the partial factors of a seri
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
+    - The exception is the comparison with the exact solution in [Check With an Exact Solution](#check-with-an-exact-solution-linear-series), which keeps 7 significant figures to show the agreement.
     - Advanced solver diagnostics (for example `bsr_mult` and `bnds_mult` Lagrange multipliers) are included in the Excel/JSON result files and are not shown in the tables below.
 
 ## The Modeling Problem
@@ -20,7 +21,7 @@ The beam is the one of the [Systems Design Example](design.md), with its cross s
 | `b` | Width of the cross section | in | Normal | 2.3 | 0.01 | 0.0043 |
 | `h` | Height of the cross section | in | Normal | 3.9 | 0.01 | 0.0026 |
 | `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
-| `Py` | Vertical load at the free end | lb | Normal | 1000 | 100 | 0.10 |
+| `Py` | Vertical load at the free end | lb | Normal | 1,000 | 100 | 0.10 |
 | `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
 | `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
@@ -152,9 +153,9 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 | b | 0.5 | 2.3 | 2.297 | 0.9986 | 2.295 | 0.9977 |
 | h | 0.5 | 3.9 | 3.898 | 0.9995 | 3.898 | 0.9995 |
 | Px | 0.95 | 582.2 | 598.6 | 1.028 | 642.5 | 1.103 |
-| Py | 0.95 | 1164 | 1232 | 1.058 | 1119 | 0.9612 |
+| Py | 0.95 | 1,164 | 1,232 | 1.058 | 1,119 | 0.9612 |
 | E | 0.05 | 2.884e+07 | 2.900e+07 | | 2.898e+07 | 1.005 |
-| Sy | 0.05 | 38180 | 38660 | 1.013 | 39000 | |
+| Sy | 0.05 | 38,180 | 38,660 | 1.013 | 39,000 | |
 
 The empty partial factors are those of variables a component doesn't use: the stress doesn't depend on `E`, and the deflection doesn't depend on `Sy`. Such a variable stays at its mean in the component's design point.
 

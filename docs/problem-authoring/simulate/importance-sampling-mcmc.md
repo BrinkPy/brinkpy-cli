@@ -227,7 +227,7 @@ This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the se
 
 | beta | pf | cv | r_hat | ess_bulk | ess_tail |
 |---:|---:|---:|---:|---:|---:|
-| 4.771 | 9.186e−7 | 0.02762 | 1.023 | 599.5 | 1110 |
+| 4.771 | 9.186e−7 | 0.02762 | 1.023 | 599.5 | 1,110 |
 
 - **AuBeck2 Figure 5** shows that the chains split over the three parts: chains 2, 3, 4, 6, and 7 on the arc along the top (component `g1`), chain 0 in the upper-right part (component `g2`), and chains 1 and 5 in the lower-left part (also `g2`). The arc and the upper-right part meet, so a chain can move from one to the other, as chains 2 and 7 do.
 - `r_hat = 1.023` is close to 1. Chains in different parts have similar norms, so the parts don't raise it, and `r_hat` alone can't show whether the chains found every part. **AuBeck2 Figure 5** shows that.

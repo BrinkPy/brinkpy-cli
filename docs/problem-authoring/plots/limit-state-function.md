@@ -37,7 +37,7 @@ The beam fails when `g < 0`. The three variables are uncorrelated:
 |---|---|---|---|---:|---:|---:|
 | `Y` | Yield strength of the steel | ksi | Lognormal | 40 | 5 | 0.125 |
 | `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
-| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1000 | 200 | 0.20 |
+| `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1,000 | 200 | 0.20 |
 
 The limit state function is the difference between the resistance `Y Z` and the load `M`, so its plots show how the margin of safety changes with the yield strength and the moment, and where it reaches zero: the limit state surface that separates the safe values from the failures. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
 
