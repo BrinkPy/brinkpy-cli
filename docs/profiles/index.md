@@ -6,7 +6,7 @@ description: "How to create, edit, view, validate, copy, rename, and delete Brin
 
 Profiles are YAML configuration files that control run options for analysis, design, and simulation. The `default` profile is built-in and cannot be modified.
 
-Each profile you create is saved as `profiles/<name>.yaml` in your project folder. You can manage profiles with the commands on this page, or open and edit the YAML files directly in your IDE (for example, VS Code).
+Each profile you create is saved as `profiles/<name>.yaml` in your project folder. You can manage profiles with the commands on this page, or open and edit the YAML files directly in your IDE.
 
 For detailed documentation of all available profile options, see the [Profile Options Reference](profile-reference.md).
 
