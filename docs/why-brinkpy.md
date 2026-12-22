@@ -17,6 +17,15 @@ Brinkpy checks the problem and the solution, not only the arithmetic:
 - **Bounds and constraints handled by the solver.** Variable bounds, truncated distributions, and constraints on functions of the variables are passed to the solver as constraints. Brinkpy reports which limits are active at the solution and how strongly they affect the result. A constraint can, for example, keep the search inside the range where a fitted limit state function is valid, as in the [pipeline corrosion example](problem-authoring/design/stochastic-constraints.md). See [Bounds and Truncation](problem-authoring/index.md#bounds-and-truncation) and [Constraints on Stochastic Variables](problem-authoring/index.md#constraints-on-stochastic-variables).
 - **Diagnostic notes.** Each run reports notes about anything that deserves attention, such as non-finite limit state function values, the cost of building an importance sampling proposal, or Markov chain Monte Carlo (MCMC) convergence statistics.
 
+## Details That Are Easy to Miss
+
+Some mistakes in reliability code produce no error message, only a wrong number. Brinkpy handles them in every run:
+
+- **Scaling of the limit state function.** Optimizers stop when the constraint g = 0 is met within an absolute tolerance, so the units of g matter. With g in very small units, a search can accept any point, even the origin, as lying on the limit state surface. Brinkpy divides g by its rate of change in standard normal space, which makes the tolerances distances in that space, whatever the units, without moving the surface.
+- **The sign of the reliability index.** β is a distance, so code that takes the length of the design point vector always reports a positive value. When the mean point already lies in the failure region, β is negative and the probability of failure is above 0.5. Brinkpy gives β its sign from the limit state function at the median.
+- **Importance sampling with bounds.** Removing the samples outside the bounds makes plain Monte Carlo estimate the probability of failure given the variables are within them. Importance sampling draws its samples near the failure region, where few are removed, so the same step makes it estimate a different quantity. Brinkpy corrects for this, so both methods report the same probability.
+- **Variables with no influence.** When a variable has no effect at the design point, for example one that a system component doesn't use, the rotation that SORM needs can fail or produce invalid values. Brinkpy perturbs the direction slightly (about 10⁻⁸) and reports it in a note.
+
 ## Many Methods, One Problem File
 
 The same problem file runs with every method, under the same conventions for signs, transformations, and results:
