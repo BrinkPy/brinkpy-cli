@@ -77,13 +77,17 @@ def _print_version(value: bool):
 
 
 @app.callback(help=None)
-def _init_runtime_dirs(
+def _main_callback(
     version: Annotated[
         bool,
         typer.Option("--version", "-V", help="Show the installed version and exit.", callback=_print_version, is_eager=True),
     ] = False,
 ):
-    """Initialize working-directory folders on any command invocation."""
+    """
+    Runs before every command: handles the top-level options and creates the project folders (problems/, profiles/,
+    results/) in the working directory. Typer allows one callback per app, so every top-level option, such as
+    --version, is a parameter here. Eager options like --version exit in their own callback before this body runs.
+    """
     ensure_runtime_dirs()
 
 
