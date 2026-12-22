@@ -30,16 +30,16 @@ This is a made-up example: no published calibration of this beam as a system is 
 
 ## How Brinkpy Calibrates a Series System
 
-For one limit state function, Inverse FORM finds the design point at the target reliability index, and the partial factors follow from it. A series system fails when any component fails, so each component must be more reliable than the target. Brinkpy gives every component the same reliability index, β_c, and chooses it so that the system reaches the target:
+For one limit state function, Inverse FORM finds the design point at the target reliability index, and the partial factors follow from it. A series system fails when any component fails, so each component must be more reliable than the target. Brinkpy gives every component the same reliability index, the component reliability index, and chooses it so that the system reaches the target:
 
-1. Start with β_c equal to the target reliability index, which no component can be below.
-2. Run Inverse FORM for each component at β_c. Each component's design point gives its sensitivity vector α, and the correlation between two components is ρ = α₁ · α₂.
-3. Find the β_c for which the series system of components at β_c, with those correlations, has the target probability of failure. This step needs no calls to the limit state function.
-4. Repeat steps 2 and 3 until β_c stops changing, then run Inverse FORM once more at the final β_c. If the repetition doesn't converge, Brinkpy searches for β_c with a root finder instead.
+1. Start with the component reliability index equal to the target reliability index, which no component can be below.
+2. Run Inverse FORM for each component at this index. Each component's design point gives its sensitivity vector α, and the correlation between two components is ρ = α₁ · α₂.
+3. Find the component reliability index for which the series system, with those correlations, has the target probability of failure. This step needs no calls to the limit state function.
+4. Repeat steps 2 and 3 until the index stops changing, then run Inverse FORM once more at the final index. If the repetition doesn't converge, Brinkpy searches for it with a root finder instead.
 
-β_c lies between the target reliability index, for components that always fail together, and the index each of `m` independent components would need, about −Φ⁻¹(`target_pf`/`m`). Each component's design point at β_c then gives its partial factors and, if the limit state function returns them, its load and resistance factors.
+The component reliability index lies between the target reliability index, for components that always fail together, and the index each of `m` independent components would need, about −Φ⁻¹(`target_pf`/`m`). Each component's design point at this index then gives its partial factors and, if the limit state function returns them, its load and resistance factors.
 
-With `--use-sorm`, Brinkpy runs Inverse SORM for each component instead, so that every component's SORM reliability index equals β_c. Calibration is available only for series systems. A parallel or cut set system stops with a message that says so.
+With `--use-sorm`, Brinkpy runs Inverse SORM for each component instead, so that every component's SORM reliability index equals the component reliability index. Calibration is available only for series systems. A parallel or cut set system stops with a message that says so.
 
 ## Run Context
 
@@ -143,7 +143,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 |---:|---:|---:|---:|---|---:|---|
 | 3.000 | 3.000 | 0.00135 | 0.001350 | False | 2 | fixed_point |
 
-`actual_beta` is the reliability index of the system with both components at β_c. `nit` is the number of repetitions of steps 2 and 3, and `root_method` says that the repetition converged.
+`actual_beta` is the reliability index of the system with both components at the component reliability index. `nit` is the number of repetitions of steps 2 and 3, and `root_method` says that the repetition converged.
 
 ### Design Point Stochastic Variables Result
 
@@ -191,11 +191,11 @@ The empty partial factors are those of variables a component doesn't use: the st
 
 ## Interpretation Snapshot
 
-- Both components are at β_c = 3.146 (`pf = 8.27e-4` each), and the beam as a whole at 3.000, the target. β_c lies between the target, 3.000, and the 3.205 that two independent components would need. The two modes are strongly correlated (`0.870`), because both fail when the loads are high, so β_c is close to the target: the system probability of failure, 0.00135, is well below the 0.00165 sum of the two components'.
+- Both components are at a reliability index of 3.146 (`pf = 8.27e-4` each), and the beam as a whole at 3.000, the target. The component reliability index lies between the target, 3.000, and the 3.205 that two independent components would need. The two modes are strongly correlated (`0.870`), because both fail when the loads are high, so the component reliability index is close to the target: the system probability of failure, 0.00135, is well below the 0.00165 sum of the two components'.
 - The partial factors differ between the modes. The stress check needs `Px` 2.8% and `Py` 5.8% above their characteristic values. The deflection check needs `Px` 10.3% above, and `Py` 3.9% below its characteristic value, because at the deflection design point `Py` is only 1.2 standard deviations above its mean, below its 95% fractile. A design code uses one factor for each load in every check. Choosing such factors is an optimization across the failure modes, which Brinkpy doesn't do: it gives each mode its own factors.
 - The load and resistance factors give one design check for each mode: the load at the characteristic values times the load factor must not exceed the resistance at the characteristic values times the resistance factor. For the stress, the stress at the characteristic values times 1.047 must not exceed 1.013 × 38,180 psi. The resistance factor of the deflection is 1, because the allowed deflection `Do` is not random.
 - Each factor is the design point value divided by the characteristic value, so the check with the factors is the check at the design point: the beam passes when its limit state function is not negative there. `lsf_value` is 3.955 psi for the stress (of a yield strength of 38,660 psi) and 0.05078 in for the deflection (of 2.25 in), so this beam passes both checks with a small margin.
-- The calibration needed 118 calls to the limit state function (`lsf_calls`) in 2 repetitions and the final pass. The counts of each component, such as `lsf_count`, describe only its last Inverse FORM search, at the final β_c.
+- The calibration needed 118 calls to the limit state function (`lsf_calls`) in 2 repetitions and the final pass. The counts of each component, such as `lsf_count`, describe only its last Inverse FORM search, at the final component reliability index.
 
 ## Check With an Exact Solution: Linear Series
 
@@ -220,11 +220,11 @@ def g1(X, D):
 },
 ```
 
-Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact β_c solves 1 − Φ₂(β_c, β_c; 0.3922) = 0.001, where Φ₂ is the bivariate standard normal distribution. The run (`Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
+Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact component reliability index β solves 1 − Φ₂(β, β; 0.3922) = 0.001, where Φ₂ is the bivariate standard normal distribution. The run (`Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
 
 | Value | Brinkpy | Exact |
 |---|---:|---:|
-| β_c | 3.287651 | 3.287651 |
+| Component `beta` | 3.287651 | 3.287651 |
 | System `beta` | 3.090232 | 3.090232 |
 | `component_cor` | 0.3922323 | 0.3922323 |
 | Partial factor of `R1` (g1) | 0.9186290 | 0.9186290 |
