@@ -67,8 +67,22 @@ app.add_typer(profiles, name="profile")
 user = typer.Typer(help="[green bold]Manage[/green bold] sign-in and subscription", rich_help_panel="User Account")
 app.add_typer(user, name="user")
 
+def _print_version(value: bool):
+    """Print the installed version and exit, before any command runs or any folder is created."""
+    if value:
+        from brinkpy import __version__  # imported here: brinkpy/__init__.py imports this module
+
+        console.print(f"brinkpy {__version__}")
+        raise typer.Exit()
+
+
 @app.callback(help=None)
-def _init_runtime_dirs():
+def _init_runtime_dirs(
+    version: Annotated[
+        bool,
+        typer.Option("--version", "-V", help="Show the installed version and exit.", callback=_print_version, is_eager=True),
+    ] = False,
+):
     """Initialize working-directory folders on any command invocation."""
     ensure_runtime_dirs()
 
