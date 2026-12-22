@@ -12,7 +12,7 @@ Legal terms can be long, so here is what matters most. With Brinkpy:
 - **We don't train AI on your problems or results.**
 - **We never sell your problems or results.** Our request logs keep only the details listed in the [Privacy Policy](privacy.md).
 
-Last updated: December 17, 2026
+Last updated: December 22, 2026
 
 These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms, including the arbitration of disputes described in [Disputes](#disputes). Brinkpy CLI asks you to confirm your agreement before your first run, and again when these terms change. If you do not agree, do not use Brinkpy.
 
@@ -74,6 +74,10 @@ You are responsible for checking that the problem you define represents your sys
 Brinkpy CLI and the packaged examples are open source under the [Apache License 2.0](https://github.com/BrinkPy/brinkpy-cli/blob/main/LICENSE). You may use, copy, change, and distribute them under that license. The license covers the code, not the Brinkpy service: using the service is governed by these terms, including the Acceptable Use rules above.
 
 The Brinkpy API and the documentation are owned by us and protected by copyright. You may not copy, change, or distribute the documentation except as the law permits. The Brinkpy name and logo are ours, and changed versions of the CLI must not be presented as Brinkpy.
+
+## Feedback
+
+If you send us suggestions, ideas, or other feedback about Brinkpy, for example in a GitHub issue or by email, we may use them to improve Brinkpy or for any other purpose, without any obligation or payment to you. Feedback does not include your problem files, profiles, or results, which remain yours as described in [Your Problems and Results](#your-problems-and-results). Please send only feedback you have the right to share.
 
 ## Availability and Changes
 
