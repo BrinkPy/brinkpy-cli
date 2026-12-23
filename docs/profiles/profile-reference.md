@@ -31,7 +31,7 @@ Options for reliability calculations and related numerical settings. This sectio
 
 | Option | Type | Default | Values | Description |
 |--------|------|---------|--------|-------------|
-| `alpha_direction` | str | `outward` | `outward`, `inward` | Sign convention for the alpha vector (see [Alpha Direction](#alpha-direction)) |
+| `alpha_direction` | str | `outward` | `outward`, `inward` | Sign convention for the alpha vector (see [Alpha Direction](#alpha-direction)). |
 | `use_nearest_correlation` | bool | `false` | - | Controls fallback behavior when Cholesky decomposition of the correlation matrix fails. If `false`, the run stops with an error. If `true`, Brinkpy replaces the matrix with a nearby positive definite correlation matrix, using the spectral method of [Rebonato and Jäckel (2000)](https://doi.org/10.21314/JOR.2000.023). See also [Correlation Matrix Conditioning](../problem-authoring/recommended-texts.md#correlation-matrix-conditioning). |
 | `max_minimize_attempts` | int | `8` | [1, 12] | Maximum number of attempts for each FORM, Inverse FORM, and design optimization. An attempt that fails is followed by a new one from a random starting point, and a result that is not yet accurate enough is refined by a restart. Both count as attempts. |
 
@@ -60,11 +60,11 @@ Used by: `analyze`, `design`, and `simulate` when FORM runs.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `form_xtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (variable changes) |
-| `form_gtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (Lagrangian gradient norm changes) |
-| `form_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for FORM |
+| `form_xtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (variable changes). |
+| `form_gtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (Lagrangian gradient norm changes). |
+| `form_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for FORM. |
 | `form_random_start` | bool | `false` | - | Starting point of the first FORM and Inverse FORM attempt. If `false`, the search starts at the median of every variable (u = 0 in standard normal space). If `true`, it starts at a random point drawn from the standard normal distribution. Either way, a start outside the variable bounds is moved just inside them. Later attempts always start from random points (see `max_minimize_attempts`). |
-| `form_seed` | int or null | `null` | - | Random seed for FORM/Inverse FORM random starts |
+| `form_seed` | int or null | `null` | - | Random seed for FORM/Inverse FORM random starts. |
 
 ### Design Optimization Settings
 
@@ -72,11 +72,11 @@ Used by: `design` when the problem defines an objective function. `design_random
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `design_xtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (variable changes) |
-| `design_gtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (Lagrangian gradient norm changes) |
-| `design_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for design optimization |
+| `design_xtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (variable changes). |
+| `design_gtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (Lagrangian gradient norm changes). |
+| `design_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for design optimization. |
 | `design_random_start` | bool | `false` | - | Starting point of the first design optimization attempt. If `false`, the optimization starts at the problem's [`InitialGuess`](../problem-authoring/design/design-keys.md). If `true`, Brinkpy adds a small random step to each value of `InitialGuess`, with a standard deviation of 10% of the range between the variable's bounds, or 10% of the value (at least 0.1) when the variable is not bounded on both sides. Either way, the start is moved inside the bounds and, if needed, to a point that satisfies the design constraints. Later attempts start farther from `InitialGuess`: anywhere between the bounds, or with steps five times larger when a variable isn't bounded on both sides (see `max_minimize_attempts`). With `--use-sorm`, `true` also makes the starting values of the Inverse SORM search random. |
-| `design_seed` | int or null | `null` | - | Random seed for the random starts of design optimization and Inverse SORM |
+| `design_seed` | int or null | `null` | - | Random seed for the random starts of design optimization and Inverse SORM. |
 
 ### SORM Settings
 
@@ -84,14 +84,14 @@ Used by: `analyze --include-sorm`, `simulate --include-sorm`, and `design --use-
 
 | Option | Type | Default | Values | Description |
 |--------|------|---------|--------|-------------|
-| `sor_method` | str | `SOSPA_H` | `Breitung`, `Tvedt3T`, `TvedtSI`, `TvedtDI`, `Hohenbichler`, `Koyluoglu`, `ZhaoEmpirical`, `SOSPA_L`, `SOSPA_H`, `IFFT` | SORM method to use |
-| `sor_approximation` | str | `Paraboloid` | `Paraboloid`, `Taylor2` | SORM approximation type |
-| `sor_fit_method` | str or null | `null` | `FiniteDiff`, `ZhaoPF`, `Kiureghian`, `SR1`, `AnalyticAll`, `null` (auto) | Method for SORM limit state function fitting |
-| `sor_fit_delta_factor` | float | `1.0` | [0.1, 10.0] | Factor used to scale the method-recommended delta when numerically estimating SORM fit parameters for ZhaoPF and Kiureghian methods |
-| `sor_fdm` | str | `forward` | `central`, `forward`, `backward` | Finite-difference method for gradient and Hessian (used when `sor_fit_method` is `FiniteDiff` and `LSFisVectorized` is `False`) |
+| `sor_method` | str | `SOSPA_H` | `Breitung`, `Tvedt3T`, `TvedtSI`, `TvedtDI`, `Hohenbichler`, `Koyluoglu`, `ZhaoEmpirical`, `SOSPA_L`, `SOSPA_H`, `IFFT` | SORM method to use. |
+| `sor_approximation` | str | `Paraboloid` | `Paraboloid`, `Taylor2` | SORM approximation type. |
+| `sor_fit_method` | str or null | `null` | `FiniteDiff`, `ZhaoPF`, `Kiureghian`, `SR1`, `AnalyticAll`, `null` (auto) | Method for SORM limit state function fitting. |
+| `sor_fit_delta_factor` | float | `1.0` | [0.1, 10.0] | Factor used to scale the method-recommended delta when numerically estimating SORM fit parameters for ZhaoPF and Kiureghian methods. |
+| `sor_fdm` | str | `forward` | `central`, `forward`, `backward` | Finite-difference method for gradient and Hessian (used when `sor_fit_method` is `FiniteDiff` and `LSFisVectorized` is `False`). |
 | `sor_fdm_hess_form` | str | `full` | `full`, `diagonal` | Hessian form for finite-difference approximation (used when `sor_fit_method` is `FiniteDiff`). `diagonal` computes only the second derivatives along each variable, so its cost grows in proportion to the number of variables instead of its square. It leaves out the cross derivatives, which matter when the variables are correlated or the limit state function has terms that combine them. |
 | `force_curvatures` | bool | `false` | - | Force curvature computations even if not strictly required by selected SORM options, for example with `ZhaoEmpirical`. Set it to `true` to have the curvatures and the minimum and maximum radii of curvature reported in the Excel file. |
-| `qn_epsilon` | float | `1e-8` | [1e-8, 1e-2] | Tolerance used by the quasi-Newton SR1 (Symmetric Rank 1) update when `sor_fit_method` is set to `SR1` |
+| `qn_epsilon` | float | `1e-8` | [1e-8, 1e-2] | Tolerance used by the quasi-Newton SR1 (Symmetric Rank 1) update when `sor_fit_method` is set to `SR1`. |
 
 #### SORM References
 

@@ -18,26 +18,26 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 
 | Heading in the worksheet | Section on this page |
 |---|---|
-| `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables) |
-| `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together) |
+| `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables). |
+| `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together). |
 | `Component ... results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm). In a calibration, the Inverse FORM tables (see [Calibration of a Series System](#calibration-of-a-series-system)). |
-| `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design |
-| `Stochastic variables data and design point results from FORM:` | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
-| `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints) |
-| `SORM results:` | [SORM Results](#sorm-results) |
-| `SORM limit state function fit parameters:` | Values that depend on the SORM method (see [SORM Results](#sorm-results)) |
-| `Monte Carlo results:` or `Monte Carlo results (with importance sampling):` | [Monte Carlo Results](#monte-carlo-results), followed by [Monte Carlo Variable Statistics and Correlations](#monte-carlo-variable-statistics-and-correlations) |
-| `Stochastic variables data:` | [Stochastic Variables Definition](#stochastic-variables-definition) |
-| `Importance sampling method-specific results (...):` | [Importance Sampling Method-Specific Results](#importance-sampling-method-specific-results) |
+| `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design. |
+| `Stochastic variables data and design point results from FORM:` | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), followed by [Correlations](#correlations) when the problem defines them. |
+| `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints). |
+| `SORM results:` | [SORM Results](#sorm-results). |
+| `SORM limit state function fit parameters:` | Values that depend on the SORM method (see [SORM Results](#sorm-results)). |
+| `Monte Carlo results:` or `Monte Carlo results (with importance sampling):` | [Monte Carlo Results](#monte-carlo-results), followed by [Monte Carlo Variable Statistics and Correlations](#monte-carlo-variable-statistics-and-correlations). |
+| `Stochastic variables data:` | [Stochastic Variables Definition](#stochastic-variables-definition). |
+| `Importance sampling method-specific results (...):` | [Importance Sampling Method-Specific Results](#importance-sampling-method-specific-results). |
 | `Design results:` | [Design Results](#design-results). The tables of each design case follow under `Design case '...':`. |
-| `Inverse FORM results:` | [Inverse FORM Results](#inverse-form-results) |
-| `Design point stochastic variables result:` | [Design Point Stochastic Variables](#design-point-stochastic-variables) |
-| `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) |
-| `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) |
-| `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors) |
-| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data) |
-| `Design variables result:` | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result) |
-| `Design constraints result:` | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result) |
+| `Inverse FORM results:` | [Inverse FORM Results](#inverse-form-results). |
+| `Design point stochastic variables result:` | [Design Point Stochastic Variables](#design-point-stochastic-variables). |
+| `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). |
+| `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints). |
+| `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors). |
+| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data). |
+| `Design variables result:` | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result). |
+| `Design constraints result:` | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result). |
 
 </div>
 
@@ -58,14 +58,14 @@ In objective optimization, the table leaves out the design variables, because th
 
 | Column | Meaning |
 |---|---|
-| `beta` | Reliability index (β) |
-| `pf` | Probability of failure |
-| `beta_count` | Number of calls to the function that calculates β |
-| `hbeta_count` | Number of calculations of the Hessian of β |
-| `lsf_count` | Number of limit state function calls |
-| `glsf_count` | Number of limit state function gradient calculations |
-| `hlsf_count` | Number of limit state function Hessian calculations |
-| `nit` | Number of iterations used by SciPy's `minimize` function |
+| `beta` | Reliability index (β). |
+| `pf` | Probability of failure. |
+| `beta_count` | Number of calls to the function that calculates β. |
+| `hbeta_count` | Number of calculations of the Hessian of β. |
+| `lsf_count` | Number of limit state function calls. |
+| `glsf_count` | Number of limit state function gradient calculations. |
+| `hlsf_count` | Number of limit state function Hessian calculations. |
+| `nit` | Number of iterations used by SciPy's `minimize` function. |
 | `min_tries` | Number of attempts to find a solution. When an attempt fails, Brinkpy tries again from a new random starting point. For a smooth function with bounds or constraints, an attempt can also succeed with a result that Brinkpy judges not yet accurate enough. Brinkpy then restarts the optimizer from that result, as many times as needed, and each restart counts as an attempt. So a `min_tries` above 1 doesn't by itself mean an attempt failed. The profile option `max_minimize_attempts` limits the total number of attempts (see [General Reliability Settings](../profiles/profile-reference.md#general-reliability-settings)). |
 | `min_method` | Optimizer used. For a non-smooth function it is SciPy's [`COBYQA`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyqa.html). For a smooth function, Brinkpy uses SciPy's [`trust-constr`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-trustconstr.html), and the column shows the algorithm `trust-constr` chose: `equality_constrained_sqp` when the problem has only equality constraints, such as the `g = 0` constraint of FORM, or `tr_interior_point` when it also has bounds or inequality constraints. See [Smooth and Non-Smooth Functions](index.md#smooth-and-non-smooth-functions). |
 | `lsf_mult` | Lagrange multiplier of the constraint `g = 0` at the design point. FORM minimizes β², so its absolute value is 2β / \|∇ᵤg\|, where \|∇ᵤg\| is the length of the gradient of the limit state function in standard normal space: about how much β² changes when the failure limit moves by one unit of the limit state function. It is empty when Brinkpy uses `COBYQA`, for a non-smooth function. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints) for the multipliers of bounds and constraints. |
@@ -76,17 +76,17 @@ The design point, also called the most probable point (MPP), is the point of the
 
 | Column | Meaning |
 |---|---|
-| `var_name` | Stochastic variable name |
-| `var_type` | Distribution type |
+| `var_name` | Stochastic variable name. |
+| `var_type` | Distribution type. |
 | `mean`, `std` | Mean and standard deviation of the distribution. For a truncated variable, of the distribution before truncation, as entered in the problem (see [Bounds and Truncation](index.md#bounds-and-truncation)). |
 | `param1`, `param2` | Natural parameters of the distribution. For a truncated variable, of the distribution before truncation. |
 | `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, the defaults are `-inf` and `inf`. |
 | `truncated` | Whether the distribution is truncated to `[lb, ub]`. If the problem does not define it, the default is `False`. |
-| `x` | Design point in real space |
-| `z` | Design point in correlated standard normal space, the intermediate step between `x` and `u` in the Nataf transformation |
-| `u` | Design point in (uncorrelated) standard normal space |
-| `alpha` | Direction cosines of the design point (the alpha vector) |
-| `importance` | Importance factors: the alpha vector transformed to real space and normalized to unit length (the γ vector in Equation 10 of Kim and Song, 2018, [→](https://doi.org/10.1016/j.ress.2018.01.005)) |
+| `x` | Design point in real space. |
+| `z` | Design point in correlated standard normal space, the intermediate step between `x` and `u` in the Nataf transformation. |
+| `u` | Design point in (uncorrelated) standard normal space. |
+| `alpha` | Direction cosines of the design point (the alpha vector). |
+| `importance` | Importance factors: the alpha vector transformed to real space and normalized to unit length (the γ vector in Equation 10 of Kim and Song, 2018, [→](https://doi.org/10.1016/j.ress.2018.01.005)). |
 | `bnds_mult` | For an active bound, about how much the reliability index changes per unit change in the bound, in the variable's own units. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
 ### Correlations
@@ -100,8 +100,8 @@ FORM transforms the variables to standard normal space with the Nataf transforma
 
 | Column | Meaning |
 |---|---|
-| `var 1`, `var 2` | The pair of correlated variables |
-| `cor_x` | The correlation defined in the problem, in real space (an input) |
+| `var 1`, `var 2` | The pair of correlated variables. |
+| `cor_x` | The correlation defined in the problem, in real space (an input). |
 | `cor_z` | The equivalent correlation in standard normal space, calculated by the Nataf transformation (a result). It differs from `cor_x` for a pair in which at least one variable is not normal or is truncated (see [Bounds and Truncation](index.md#bounds-and-truncation)). When every correlated pair consists of normal variables that are not truncated, the two are equal and the results show only `cor_x`. |
 
 The Excel file shows the correlations in one of two layouts, depending on their size:
@@ -117,10 +117,10 @@ This table appears when `StochasticVariables` defines `constraints` (see [Constr
 
 | Column | Meaning |
 |---|---|
-| `constr_name` | Name of the constraint function |
+| `constr_name` | Name of the constraint function. |
 | `constr_row` | Output number within the constraint function, starting at 1. A function that returns one value has only row 1. |
 | `lb`, `ub` | Lower and upper limits of that output, from the problem file. If the constraint leaves one out, the default is `-inf` or `inf`. |
-| `value` | Value of that output at the design point |
+| `value` | Value of that output at the design point. |
 | `constr_count` | Number of calls to the constraint function. It appears once per function, on its first row. |
 | `constr_mult` | For an active limit, about how much the reliability index changes per unit change in the limit, in the units of the constraint's output. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
@@ -130,26 +130,26 @@ This table appears when `StochasticVariables` defines `constraints` (see [Constr
 
 | Column | Meaning |
 |---|---|
-| `beta` | Reliability index (β) from SORM |
-| `pf` | Probability of failure from SORM |
+| `beta` | Reliability index (β) from SORM. |
+| `pf` | Probability of failure from SORM. |
 | `minR`, `Ravg`, `maxR` | Minimum, average, and maximum radius of curvature of the limit state surface at the design point. A curvature below 10⁻⁶ in absolute value is 0 to rounding, for example in the direction of a variable that a system component doesn't use. Brinkpy treats it as flat: its radius is infinite (`inf`), and `lsf_class` ignores it. |
-| `minabsR` | Smallest absolute radius of curvature |
-| `Ks` | Sum of the curvatures |
-| `lsf_class` | Shape classification of the limit state surface (for example, `Convex ellipsoid`) |
-| `sor_method` | SORM method used (profile option `sor_method`) |
-| `sor_approximation` | SORM approximation used (profile option `sor_approximation`) |
-| `sor_fit_method` | Fit method used (profile option `sor_fit_method`) |
+| `minabsR` | Smallest absolute radius of curvature. |
+| `Ks` | Sum of the curvatures. |
+| `lsf_class` | Shape classification of the limit state surface (for example, `Convex ellipsoid`). |
+| `sor_method` | SORM method used (profile option `sor_method`). |
+| `sor_approximation` | SORM approximation used (profile option `sor_approximation`). |
+| `sor_fit_method` | Fit method used (profile option `sor_fit_method`). |
 | `fit_radius` | Distance from the design point to the sampled points, in every direction, when fitting the limit state surface by points. Used when `sor_fit_method` is `Kiureghian` or `ZhaoPF`. |
 | `ifft_n` | Number of points used in the inverse fast Fourier transform (IFFT). Used when `sor_method` is `IFFT`. It can be larger than the profile option `ifft_n`, because Brinkpy increases the number of points (up to 2^16) when the characteristic function has not decayed enough at its tail for an accurate probability of failure. |
-| `lsf_count` | Number of limit state function calls during SORM |
+| `lsf_count` | Number of limit state function calls during SORM. |
 
 The worksheet also includes a table titled `SORM limit state function fit parameters:`. Its columns depend on the SORM options. The most common ones are:
 
 | Column | Meaning |
 |---|---|
-| `a0` | Constant term of the second-order Taylor expansion of the limit state function at the design point |
-| `gamma` | Linear terms of the expansion, one per stochastic variable |
-| `lambda` | Second-order terms of the expansion, one per stochastic variable |
+| `a0` | Constant term of the second-order Taylor expansion of the limit state function at the design point. |
+| `gamma` | Linear terms of the expansion, one per stochastic variable. |
+| `lambda` | Second-order terms of the expansion, one per stochastic variable. |
 | `k` | Principal curvatures of the limit state surface at the design point, one fewer than the number of stochastic variables. When `sor_approximation` is `Taylor2`, they appear only if the profile option `force_curvatures` is `true`. |
 
 The [`sor_approximation`](../profiles/profile-reference.md#sorm-references) entry gives the equations that use these values. The expansion has no cross terms, G ≈ a0 + Σ γᵢ yᵢ + Σ λᵢ yᵢ², where the yᵢ are standard normal variables. `a0`, `gamma`, and `lambda` appear when `sor_fit_method` is `ZhaoPF`, or when `sor_method` is `IFFT` and `sor_approximation` is `Taylor2`. With `ZhaoPF`, the yᵢ are the independent standard normal variables and the terms are fitted through points around the design point, as in Zhao and Ono (1999b). Otherwise, the yᵢ are rotated so that the second-order terms have no cross products, and the expansion is scaled by the length of the gradient at the design point, as in Tvedt (1990), Appendix I.
@@ -161,7 +161,7 @@ When `sor_method` is `SOSPA_L` or `SOSPA_H`, the table also includes the saddlep
 | `at_mean` | `SOSPA_L`, `SOSPA_H` | `true` when the mean of the second-order approximation of the limit state function is at the failure limit or close to it. The formulas below for the probability of failure then divide by numbers near zero that cancel, so Brinkpy uses their limit at the mean instead, equation 5 of Chen and Giles (2008) for `SOSPA_L` and equation 16 for `SOSPA_H`. For `SOSPA_L`, it does so when the absolute value of `wh` or `uh` is below about 1.5 × 10⁻⁸. For `SOSPA_H`, it does so already when the absolute value of `wh` is below 10⁻³, because rounding errors make its higher-order correction inaccurate sooner. The probability of failure changes by less than 0.1% across that range. |
 | `ts` | `SOSPA_L`, `SOSPA_H` | Saddlepoint t̂, the solution of the saddlepoint equation K′(t) = y (Chen and Giles 2008, equation 4). K is the cumulant generating function of the second-order approximation of the limit state function, and y is the failure limit. With `sor_approximation: Taylor2`, the approximation is that of the limit state function divided by the length of its gradient at the design point, so `ts` doesn't depend on the units of the limit state function. |
 | `wh` | `SOSPA_L`, `SOSPA_H` | ŵ = sgn(t̂) √(2 [t̂ y − K(t̂)]) (equation 2). With `uh`, it gives the Lugannani–Rice probability of failure, pf ≈ Φ(ŵ) + φ(ŵ) (1/ŵ − 1/û) (equation 1), where Φ and φ are the standard normal cumulative distribution function and probability density function. |
-| `uh` | `SOSPA_L`, `SOSPA_H` | û = t̂ √K″(t̂) (equation 3) |
+| `uh` | `SOSPA_L`, `SOSPA_H` | û = t̂ √K″(t̂) (equation 3). |
 | `E3`, `E4` | `SOSPA_H` | Standardized derivatives of the cumulant generating function at the saddlepoint, Eᵣ = K⁽ʳ⁾(t̂) / [K″(t̂)]^(r/2) (equation 5). `SOSPA_H` adds the higher-order correction of Daniels (1987) to the Lugannani–Rice formula, which uses `E3` and `E4` (equation 15). When `at_mean` is `true`, they are evaluated at t = 0 instead, where they are the skewness and excess kurtosis of the approximation. |
 | `E5` | `SOSPA_H` when `at_mean` is `true` | E₅ at t = 0, used with `E3` and `E4` in the formula at the mean (equation 16). Equation 16 as printed has two errors: it divides by 2π instead of √(2π), and its last term has E₃² instead of E₃³. Brinkpy uses the corrected form, which follows from the Edgeworth expansion at the mean and matches the √(2π) of equation 5. |
 
@@ -178,15 +178,15 @@ References for the SORM tables:
 
 | Column | Meaning |
 |---|---|
-| `beta` | Reliability index (β) corresponding to the estimated probability of failure |
-| `pf` | Estimated probability of failure |
-| `cv` | Coefficient of variation of the estimated probability of failure |
-| `max_cv` | Target coefficient of variation (profile option `mc_max_cv`) |
-| `size` | Total number of samples |
+| `beta` | Reliability index (β) corresponding to the estimated probability of failure. |
+| `pf` | Estimated probability of failure. |
+| `cv` | Coefficient of variation of the estimated probability of failure. |
+| `max_cv` | Target coefficient of variation (profile option `mc_max_cv`). |
+| `size` | Total number of samples. |
 | `%_removed` | Percentage of samples removed from the statistics. A sample is removed when the limit state function returns a value that is not a finite real number (NaN, Inf or complex), which can happen when a sampled variable becomes NaN or Inf during the transformation from standard normal space to real space. When the profile option `mc_remove_oob` is `true`, a sample is also removed when it falls outside the bounds (`lb`, `ub`) of a stochastic variable or violates a constraint on the stochastic variables. Brinkpy reports the share removed by each constraint in a note. |
-| `cycles` | Number of sampling cycles |
-| `auto_size` | Whether the sample size was chosen automatically (profile option `mc_n` is `null`) |
-| `mc_with_is` | Whether importance sampling was used |
+| `cycles` | Number of sampling cycles. |
+| `auto_size` | Whether the sample size was chosen automatically (profile option `mc_n` is `null`). |
+| `mc_with_is` | Whether importance sampling was used. |
 
 With importance sampling, more columns appear. Which ones depend on the proposal method (profile option `is_method`):
 
@@ -207,7 +207,7 @@ The `mpp_normal` method adds no columns to this table. Its proposal distribution
 
 | Column | Meaning |
 |---|---|
-| `var_name`, `var_type` | Stochastic variable name and distribution type |
+| `var_name`, `var_type` | Stochastic variable name and distribution type. |
 | `mean`, `std` | Mean and standard deviation of the distribution. For a truncated variable, of the distribution before truncation, as entered in the problem (see [Bounds and Truncation](index.md#bounds-and-truncation)). |
 | `param1`, `param2` | Natural parameters of the distribution. For a truncated variable, of the distribution before truncation. |
 | `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, the defaults are `-inf` and `inf`. |
@@ -217,9 +217,9 @@ The `mpp_normal` method adds no columns to this table. Its proposal distribution
 
 | Column | Meaning |
 |---|---|
-| `var_name` | Stochastic variable name |
+| `var_name` | Stochastic variable name. |
 | `mean`, `std` | Mean and standard deviation of the samples. For a truncated variable, these are after truncation, so they differ from the entered `mean` and `std`, and a note below the table names the truncated variables. With importance sampling, a note below the table says that the statistics differ from the original distributions. |
-| `%_oob` | Percentage of that variable's samples outside its bounds |
+| `%_oob` | Percentage of that variable's samples outside its bounds. |
 | `cor_x` and the columns after it | The sample correlation matrix, in real space. `cor_x` repeats the row variable's name, and each following column is named after a variable. Each cell is the sample correlation between the row variable and the column variable. |
 
 With importance sampling, these statistics describe the samples drawn from the proposal distribution, so they do not match the original input distributions.
@@ -235,7 +235,7 @@ With `mpp_normal` and a system problem, the section describes the mixture of sta
 | Table | Meaning |
 |---|---|
 | Weight (per design point) | Weight of each design point in the mixture, proportional to its probability of failure from FORM, or from SORM if the run includes it. The weights add up to 1. |
-| Design points on the u-space (centers of the standard normals) | Each design point in standard normal space (u-space), one column per design point |
+| Design points on the u-space (centers of the standard normals) | Each design point in standard normal space (u-space), one column per design point. |
 
 #### Gaussian Mixture Components
 
@@ -244,9 +244,9 @@ With `mixture`, the section describes the fitted Gaussian mixture. Columns `1`, 
 | Table | Meaning |
 |---|---|
 | Weight (per mixture component) | Weight of each component in the mixture. The weights add up to 1. Components with very small weights contribute almost nothing to the proposal distribution. |
-| Mean on the u-space | Mean of each component for each variable, in standard normal space (u-space) |
-| Std on the u-space | Standard deviation of each component for each variable, in u-space |
-| Mean on the x-space, Std on the x-space | The same values transformed to the original variable space (x-space), for diagnostics |
+| Mean on the u-space | Mean of each component for each variable, in standard normal space (u-space). |
+| Std on the u-space | Standard deviation of each component for each variable, in u-space. |
+| Mean on the x-space, Std on the x-space | The same values transformed to the original variable space (x-space), for diagnostics. |
 
 #### MCMC Diagnostics
 
@@ -254,12 +254,12 @@ With `mcmc`, the section has one table of statistics for the norm of the MCMC sa
 
 | Column | Meaning |
 |---|---|
-| `mean`, `sd` | Mean and standard deviation of the sample norms |
-| `eti89_lb`, `eti89_ub` | Lower and upper limits of the 89% equal-tailed interval of the sample norms |
-| `ess_bulk` | Effective sample size for the center of the distribution: the number of independent samples that would give the same precision as the correlated MCMC samples |
-| `ess_tail` | Effective sample size for the tails of the distribution |
+| `mean`, `sd` | Mean and standard deviation of the sample norms. |
+| `eti89_lb`, `eti89_ub` | Lower and upper limits of the 89% equal-tailed interval of the sample norms. |
+| `ess_bulk` | Effective sample size for the center of the distribution: the number of independent samples that would give the same precision as the correlated MCMC samples. |
+| `ess_tail` | Effective sample size for the tails of the distribution. |
 | `r_hat` | Convergence measure that compares the variation within each chain to the variation between chains. Values close to 1 mean the chains agree. Values below 1.01 are often recommended. |
-| `mcse_mean`, `mcse_sd` | Monte Carlo standard errors of `mean` and `sd` |
+| `mcse_mean`, `mcse_sd` | Monte Carlo standard errors of `mean` and `sd`. |
 
 Brinkpy reports these values but does not enforce a limit. The chains start from points spread over the failure region: Brinkpy draws candidate points with a Latin hypercube sample, which covers the standard normal space evenly, and moves each one into the failure region (see the [MCMC references](../profiles/profile-reference.md#importance-sampling-references)). When the failure region has several separate parts at different distances from the origin, chains that start in different parts can stay there, and `r_hat` then stays above 1 however long the chains run, as in the [MCMC Importance Sampling](simulate/importance-sampling-mcmc.md) example. That alone doesn't make the result wrong. The MCMC samples only build the proposal distribution, and the coefficient of variation `cv` in the [Monte Carlo Results](#monte-carlo-results) measures the precision of the probability of failure. If `r_hat` is high because a chain drifts or moves slowly (see the trace plots), or the effective sample sizes are too low, increase `is_mcmc_chain_length`, `is_mcmc_burnin`, or `is_mcmc_chains` in the profile and run again.
 
@@ -329,21 +329,21 @@ These tables appear when `DesignProblem` defines a `DesignObjectiveFunction`.
 
 | Column | Meaning |
 |---|---|
-| `obj_value` | Value of the design objective function at the optimum |
-| `target_beta`, `target_pf` | The reliability target (`TargetBeta` or `TargetPf`) |
-| `actual_beta`, `actual_pf` | The reliability reached at the optimum |
-| `use_sorm` | Whether SORM was used for the reliability constraint (`--use-sorm`) |
-| `dof_count` | Number of design objective function calls |
-| `beta_count`, `nit`, `min_tries`, `min_method` | Same as in [FORM Results](#form-results) |
+| `obj_value` | Value of the design objective function at the optimum. |
+| `target_beta`, `target_pf` | The reliability target (`TargetBeta` or `TargetPf`). |
+| `actual_beta`, `actual_pf` | The reliability reached at the optimum. |
+| `use_sorm` | Whether SORM was used for the reliability constraint (`--use-sorm`). |
+| `dof_count` | Number of design objective function calls. |
+| `beta_count`, `nit`, `min_tries`, `min_method` | Same as in [FORM Results](#form-results). |
 | `br_mult` | Lagrange multiplier for the reliability constraint. By default, Brinkpy uses the performance measure approach ([Tu, Choi, and Park, 1999](recommended-texts.md#reliability-based-design)): for each design, Inverse FORM finds the smallest value of the limit state function at a distance `target_beta` from the mean in standard normal space, and the optimizer drives that value to zero. Brinkpy scales the value so that, for a linear limit state function, it equals `beta` − `target_beta`. With `--use-sorm`, the constraint is `beta` − `target_beta`, with `beta` from SORM. |
 
 ### Objective Optimization: Design Variables Result
 
 | Column | Meaning |
 |---|---|
-| `var_name` | Design variable name (from `DesignVariables`) |
-| `opt_value` | Optimal value of the design variable |
-| `lb`, `ub` | Lower and upper bounds of the design variable (from `DesignProblem`) |
+| `var_name` | Design variable name (from `DesignVariables`). |
+| `opt_value` | Optimal value of the design variable. |
+| `lb`, `ub` | Lower and upper bounds of the design variable (from `DesignProblem`). |
 | `bnds_mult` | For an active bound, about how much the design objective function changes per unit change in the bound. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
 ### Objective Optimization: Design Constraints Result
@@ -352,7 +352,7 @@ This table appears when `DesignProblem` defines `DesignConstraints` (see [Design
 
 | Column | Meaning |
 |---|---|
-| `constr_name`, `constr_row`, `lb`, `ub`, `value`, `constr_count` | Same as in [Stochastic Variables Constraints](#stochastic-variables-constraints), evaluated at the optimal design |
+| `constr_name`, `constr_row`, `lb`, `ub`, `value`, `constr_count` | Same as in [Stochastic Variables Constraints](#stochastic-variables-constraints), evaluated at the optimal design. |
 | `constr_mult` | For an active limit, about how much the design objective function changes per unit change in the limit, in the units of the constraint's output. See [Lagrange Multipliers for Bounds and Constraints](#lagrange-multipliers-for-bounds-and-constraints). |
 
 The **FORM Results (At Optimum)** table uses the same columns as [FORM Results](#form-results), evaluated at the optimal design.
@@ -367,10 +367,10 @@ With importance sampling and the `mpp_normal` method, the Monte Carlo section of
 
 | Column | Meaning |
 |---|---|
-| `beta` | Reliability index (β) of the system |
-| `pf` | Probability of failure of the system |
-| `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM |
-| `logic` | System logic: `series`, `parallel`, or `cut_sets` |
+| `beta` | Reliability index (β) of the system. |
+| `pf` | Probability of failure of the system. |
+| `use_sorm` | `true` when the components' probabilities of failure come from SORM, `false` when they come from FORM. |
+| `logic` | System logic: `series`, `parallel`, or `cut_sets`. |
 | `lsf_calls` | Number of calls to the limit state functions, for all components. In an analysis, it counts the whole run, including the derivative checks. In a design, it counts the calls of the design search, and the notes give those of the checks. When one function returns every component, one call counts once. This is the cost of the run. The `lsf_count` of each component counts that component's evaluations in its own FORM or SORM, and in a design only in its last search. |
 
 ### Component Correlations
@@ -387,11 +387,11 @@ For a parallel system, and for each cut set with more than one component, Brinkp
 
 | Column | Meaning |
 |---|---|
-| `group` | The components of the group |
-| `joint_point_found` | `true` when Brinkpy found a point where all the components of the group fail |
+| `group` | The components of the group. |
+| `joint_point_found` | `true` when Brinkpy found a point where all the components of the group fail. |
 | `joint_beta` | Distance of the joint design point from the origin in standard normal space. Empty when no joint point was found. |
 | `pf` | Probability that all the components of the group fail, from their linearizations at the joint design point. It is 0 when no joint point was found. |
-| `method` | Optimizer used for the joint design point |
+| `method` | Optimizer used for the joint design point. |
 
 ### Calibration of a Series System
 
@@ -399,10 +399,10 @@ A calibration of a series system (a `DesignProblem` with no `DesignObjectiveFunc
 
 | Heading in the worksheet | Contents |
 |---|---|
-| `Design data:` | The columns below |
+| `Design data:` | The columns below. |
 | `Design point stochastic variables result:` | `var_name`, `fractile`, and `char_value` as in [Design Point Stochastic Variables](#design-point-stochastic-variables), then an `x` and a `partial_factor` column for each component, such as `x (stress)` and `partial_factor (stress)`. A partial factor is empty for a variable the component's limit state function doesn't use. |
-| `Load and resistance partial factors:` | The columns of [Load and Resistance Partial Factors](#load-and-resistance-partial-factors), with one row per component, named in a `component` column |
-| `System results:` | [System Results](#system-results) and [Component Correlations](#component-correlations), with the components at their common reliability index |
+| `Load and resistance partial factors:` | The columns of [Load and Resistance Partial Factors](#load-and-resistance-partial-factors), with one row per component, named in a `component` column. |
+| `System results:` | [System Results](#system-results) and [Component Correlations](#component-correlations), with the components at their common reliability index. |
 | `Component ... results:` | Each component's `Inverse FORM results:` and `Stochastic variables data and design point results from Inverse FORM:`, described in [Inverse FORM Results](#inverse-form-results) and [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). With `--use-sorm`, the titles say `Inverse FORM with SORM beta shift`, and a `SORM results:` table follows. |
 
 The `Design data:` table has these columns:
