@@ -48,7 +48,7 @@ A CLI (command-line interface) is a way to run tools by typing commands in a ter
 
 Brinkpy CLI uses this workflow because it reduces custom scripting for routine workflows, supports reproducible runs, and enables easy automation.
 
-If you are new to terminal-based tools, start with [CLI Basics for Brinkpy Users](cli/index.md) for a short orientation and first-run checklist.
+If you are new to terminal-based tools, start with [CLI Essentials](cli/index.md) for a short orientation and first-run checklist.
 
 ## Requirements
 
@@ -57,40 +57,13 @@ If you are new to terminal-based tools, start with [CLI Basics for Brinkpy Users
 
 ## Quick Start
 
-1. Create a project folder and move into it:
+```bash
+pip install brinkpy
+brinkpy examples copy
+brinkpy analyze
+```
 
-    ```bash
-    mkdir brinkpy-work
-    cd brinkpy-work
-    ```
-
-2. Install Brinkpy:
-
-    ```bash
-    pip install brinkpy
-    ```
-
-3. Confirm the CLI is available:
-
-    ```bash
-    brinkpy --help
-    ```
-
-4. Copy the packaged example problems:
-
-    ```bash
-    brinkpy examples copy
-    ```
-
-5. Run a first analysis and select one of the example problems from the file picker:
-
-    ```bash
-    brinkpy analyze
-    ```
-
-    The first time you run an analysis, Brinkpy asks you to sign in through your browser.
-
-For more on each step, see [CLI Basics for Brinkpy Users](cli/index.md). To choose among the examples, see [Packaged Example Problems](examples.md).
+Run these in a project folder of your own. `brinkpy examples copy` copies the packaged example problems into it, and `brinkpy analyze` lets you pick one and run a first analysis. The first run asks you to sign in through your browser and to accept the Terms of Service. For each step explained, see [CLI Essentials](cli/index.md). To choose among the examples, see [Packaged Example Problems](examples.md). Every command lists its options with `--help`, for example `brinkpy analyze --help`, and [Choosing a Command](cli/index.md#choosing-a-command) describes what each command does.
 
 ## Execution Model
 
@@ -112,18 +85,6 @@ Brinkpy CLI runs computations through the hosted Brinkpy API. The CLI handles lo
     Prices are in US dollars. The payment page may show them in your local currency.
 
     The start of paid plans will be announced at least 30 days in advance, and existing users will receive clear notice before any charge applies. See [Plans and Subscription](subscription.md) for details.
-
-## Commands and Help
-
-See [CLI Command Overview](cli/command-overview.md) for command behavior, usage patterns, and links to full option references for `analyze`, `design`, and `simulate`.
-
-All commands support the `--help` flag for detailed usage information:
-
-```bash
-brinkpy --help
-brinkpy analyze --help
-brinkpy profile --help
-```
 
 ## Configuration
 
@@ -148,13 +109,6 @@ If you use Brinkpy in journal papers, reports, theses, or other scholarly work, 
 - Carrasco, C. (2026). *Brinkpy CLI*. Zenodo. <https://doi.org/10.5281/zenodo.23752820>
 
 Include the exact Brinkpy version used in your work. For version-specific DOI citations, use the corresponding Zenodo release record.
-
-## Software References
-
-For third-party Python library citation guidance, see [Software and Library References](software-references/index.md). That section separates:
-
-- CLI dependencies users install in their environment
-- API dependencies documented for attribution/credit only
 
 ## Contact
 

@@ -13,9 +13,9 @@ For result-folder location and output filename conventions, see [CLI Result File
 
 This page describes the problem file format: the top-level keys, the variables, the limit state function, and the plot keys. It uses short snippets from the packaged example problems to illustrate them.
 
-The rest of the section teaches by example. The pages under **Analyze**, **Design**, **Simulate**, **Plots**, and **Systems** each walk through one or two packaged example problems: the problem file, the command that runs it, the result tables and figures, and how to read them. Use them as templates for your own problems. To run the examples yourself, copy them into your project folder with `brinkpy examples copy` (see [Packaged Example Problems](../examples.md)).
+The rest of the section teaches by example. The pages under **Analyze Examples**, **Design Examples**, **Simulate Examples**, **Plot Examples**, and **Systems** each walk through one or two packaged example problems: the problem file, the command that runs it, the result tables and figures, and how to read them. Use them as templates for your own problems. To run the examples yourself, copy them into your project folder with `brinkpy examples copy` (see [Packaged Example Problems](../examples.md)).
 
-The [Results Tables Reference](results-tables.md) explains every column of the tables in the `Results` worksheet of the Excel result file, and the example pages link to it. The **Design** group also has its own overview and a reference of the `DesignProblem` keys, and the **Systems** group an overview of the `SystemProblem` keys for problems with several failure modes.
+The [Results Tables Reference](results-tables.md) explains every column of the tables in the `Results` worksheet of the Excel result file, and the example pages link to it. The **Design Examples** group also has its own overview and a reference of the `DesignProblem` keys, and the **Systems** group an overview of the `SystemProblem` keys for problems with several failure modes.
 
 Besides the tables, each result set has notes: short messages about the run, such as the checks Brinkpy made, the settings it chose, and the limits a result reached. They appear in the Notes section at the end of the same worksheet and in the `Info` list of the JSON file. The example pages list them under **Notes Reported by Brinkpy**.
 
@@ -669,18 +669,3 @@ A problem above a limit is rejected before the run starts, with a message that n
 - Defining `cor_list` pairs with variable names not present in `name`.
 - Defining a `cor` matrix with the wrong size or variable order.
 - Forgetting `DesignProblem` when running `brinkpy design ...`.
-
-## Next Pages
-
-- [FORM Only](analyze/form-only.md): analyze example using FORM only (`BeamPlasticMomentCorrelated`).
-- [SORM and Monte Carlo](analyze/sorm-monte-carlo.md): analyze example using `-s -m` (`PileAxialCapacity`).
-- [Design Overview](design/index.md): design authoring overview and workflow split (Inverse FORM vs objective optimization).
-- [Design Keys Reference](design/design-keys.md): `DesignProblem` key reference and validation checklist.
-- [Inverse FORM Example](design/inverse-form.md): a worked inverse FORM example with multiple design cases (`FoundationSettlementDesign`).
-- [Objective Optimization](design/optimization.md): objective optimization example and checklist.
-- [Classic Monte Carlo](simulate/classic-monte-carlo.md): simulation example using plain Monte Carlo (`FootingBearingCapacity`).
-- [Importance Sampling](simulate/importance-sampling.md): simulation example using importance sampling (`AuBeck2`).
-- [MCMC Importance Sampling](simulate/importance-sampling-mcmc.md): simulation example using importance sampling with a Markov chain Monte Carlo (MCMC) proposal distribution, for a failure region with four separate parts (`Dai1`), with a short comparison for `AuBeck2`.
-- [Probability Density Functions](plots/probability-density-functions.md): plots of the probability density function of each stochastic variable (`BeamPlasticMoment`).
-- [Limit State Function](plots/limit-state-function.md): plots of the limit state function in x-space and u-space, with the profile options that control them (`BeamPlasticMoment`).
-- [Failure Assessment Diagram](plots/rfad.md): reliability-based failure assessment diagram (RFAD) plots of the probability of failure, the reliability index, and the alpha values over a grid of two parameters, here the mean resistance and the mean load (`BeamPlasticMoment`).

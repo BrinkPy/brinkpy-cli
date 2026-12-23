@@ -13,7 +13,7 @@ The examples are meant to be opened and modified. Use them as templates for your
     - Open a terminal in your project folder. Brinkpy reads and writes its `problems/`, `profiles/`, and `results/` folders in the folder you run it from.
     - The first time you run `analyze`, `design`, or `simulate`, Brinkpy asks you to sign in through your browser.
 
-    New to the command line? [CLI Basics for Brinkpy Users](cli/index.md) walks through these steps.
+    New to the command line? [CLI Essentials](cli/index.md) walks through these steps.
 
 ## Copying Examples to Your Project Folder
 
@@ -105,6 +105,6 @@ Monte Carlo simulation:
 brinkpy simulate
 ```
 
-Each command runs with its default options and the built-in `default` profile. To learn what each command does and how to change its options, see [Command Overview](cli/command-overview.md).
+Each command runs with its default options and the built-in `default` profile. To learn what each command does, see [Choosing a Command](cli/index.md#choosing-a-command), which links to the options of each one.
 
 Brinkpy asks which problem file to use each time you run a command. The choice is not saved in your profile.

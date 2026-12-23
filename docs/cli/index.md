@@ -2,9 +2,9 @@
 description: "Getting started with the Brinkpy command line: install Brinkpy, copy the example problems, run a first reliability analysis, and read what the terminal shows."
 ---
 
-# CLI Basics for Brinkpy Users
+# CLI Essentials
 
-This page is for users who are new to command-line tools.
+This page covers what you need to run Brinkpy from a terminal: a first run step by step, what the terminal shows, where results are saved, and the usage limits. If you are new to command-line tools, start with [What Is a CLI?](#what-is-a-cli).
 
 !!! note "Prerequisites"
     You need Python 3.11 or newer and a working terminal. An IDE is optional but recommended for editing problem files, especially if you are new to Python. If you are starting from scratch, guides such as [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and PyCharm's [Create and Run Your First Project](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html) walk you through the setup.
@@ -26,6 +26,16 @@ Example:
 ```bash
 brinkpy analyze default --include-sorm --plot-rfad
 ```
+
+## Choosing a Command
+
+| Command | Use it to | Details |
+|---|---|---|
+| `analyze` | Estimate the failure probability, the reliability index, and the design point with FORM, with SORM and Monte Carlo as options | [Analyze](analyze.md) |
+| `design` | Calibrate partial factors with Inverse FORM or Inverse SORM, or minimize an objective with reliability-based design optimization. The problem file needs a `DesignProblem` section. | [Design](design.md) |
+| `simulate` | Estimate the failure probability, including of rare events, with Monte Carlo simulation, importance sampling as an option, and FORM and SORM to compare | [Simulate](simulate.md) |
+
+`analyze` and `simulate` can both run FORM and Monte Carlo. Use `analyze` when FORM is the result you need, and `simulate` when the simulation is.
 
 ## First-Run Checklist
 
