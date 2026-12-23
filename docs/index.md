@@ -69,8 +69,8 @@ Run these in a project folder of your own. `brinkpy examples copy` copies the pa
 
 Brinkpy CLI runs computations through the hosted Brinkpy API. The CLI handles local orchestration (profile loading, problem-file selection, command options, and local result saving), while the numerical reliability/design/simulation solve is executed on the API side.
 
-!!! info "Data handling and file retention"
-    Brinkpy does not retain uploaded problem modules or generated run files on the API side after a run completes. The backend uses secure deletion (`srm`) to remove submitted problem files and generated artifacts (such as Excel, PDF, and pickled Matplotlib files) after processing.
+!!! info "Data handling"
+    Your problem file runs on the API in an isolated worker process. The process runs without administrator rights, can't open network connections, and can reach only its own files, so one run can't see another run's files. The problem file and the result files are deleted from the server when the run ends, and the connection between the CLI and the API is encrypted. For what the API records and for how long, see the [Privacy Policy](legal/privacy.md).
 
 ## Pricing
 

@@ -101,4 +101,4 @@ Replace the path with the one for your run. Once loaded, the figures can be edit
 `design` runs do not generate plots, so no `.pdf` or `.pickle` file is created for them.
 
 !!! info "API-side file retention"
-	Brinkpy does not retain run files on the API side after processing completes. Submitted problem modules and generated artifacts (for example `.xlsx`, `.pdf`, and `.pickle`) are removed using secure deletion (`srm`).
+	The API deletes the problem file and the result files when the run ends (see [Data handling](../index.md#execution-model)).
