@@ -69,7 +69,7 @@ nav:
       - Probability Density Functions: problem-authoring/plots/probability-density-functions.md
       - Limit State Function: problem-authoring/plots/limit-state-function.md
       - Failure Assessment Diagram: problem-authoring/plots/rfad.md
-    - Systems:
+    - System Examples:
       - Overview and Keys: problem-authoring/systems/index.md
       - Analyze Example: problem-authoring/systems/analyze.md
       - Simulate Example: problem-authoring/systems/simulate.md

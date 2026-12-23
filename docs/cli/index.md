@@ -105,7 +105,7 @@ See [Result Files](results-files.md) for path and filename patterns. To reopen t
 
 ## Usage Limits
 
-The Brinkpy service runs problems for many users on shared servers. These limits keep it responsive for everyone. They count the runs of each signed-in user, so people who share a network, such as a class on a campus network, each have their own. Someone running problems one at a time, editing between runs, won't reach them.
+The Brinkpy service runs problems for many users on shared servers. These limits keep it responsive for everyone, and they may be raised as the service grows. They count the runs of each signed-in user, so people who share a network, such as a class on a campus network, each have their own. Someone running problems one at a time, editing between runs, won't reach them.
 
 | Limit | Value |
 |---|---|
@@ -116,13 +116,11 @@ The Brinkpy service runs problems for many users on shared servers. These limits
 | `brinkpy user subscribe` and `brinkpy user billing` | 5 per minute and 20 per day, per network address |
 | Time for one run | 4 minutes 45 seconds |
 
-A count starts with the first run and lasts one minute or 24 hours, so the daily limit starts over 24 hours after its first run, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts, names the limit, and suggests what to do. For example, a fifth run started within a minute:
+Each per-minute and per-day limit starts counting at the first request it covers. After one minute or 24 hours, the count goes back to zero, and the next request starts a new count. So the daily limit resets 24 hours after the request that started its count, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts, names the limit, and suggests what to do. For example, a fifth run started within a minute:
 
 ![Terminal output of brinkpy analyze refused by the rate limit: the profile notice, the options table, the file picker prompt and validation, then a yellow Rate limit exceeded panel naming the endpoint, the minute limit of 4 requests per minute per user, all the limits, the reason, and the suggestion to wait a minute and try again](images/rate-limit-terminal.svg)
 
-Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes longer, including any wait for a free server, ends with a timeout error and no results. A Monte Carlo simulation usually stops in time instead: when its next cycle of samples wouldn't leave time to report the results, it stops and returns them. A note then gives the number of samples the target coefficient of variation would need and what to try, such as importance sampling (`-i`). To shorten a run, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
-
-The values may be raised over time.
+Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes longer than the time limit in the table, including any wait for a free server, ends with a timeout error and no results. A Monte Carlo simulation usually stops in time instead: when its next cycle of samples wouldn't leave time to report the results, it stops and returns them. A note then gives the number of samples the target coefficient of variation would need and what to try, such as importance sampling (`-i`). To shorten a run, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
 
 ## Useful Help Commands
 
