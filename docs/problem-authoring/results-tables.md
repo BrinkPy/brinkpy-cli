@@ -18,26 +18,26 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 
 | Heading in the worksheet | Section on this page |
 |---|---|
-| `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables). |
-| `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together). |
-| `Component ... results:` | The FORM and SORM tables of one component of a system, described in [FORM](#form) and [SORM](#sorm). In a calibration, the Inverse FORM tables (see [Calibration of a Series System](#calibration-of-a-series-system)). |
-| `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design. |
-| `Stochastic variables data and design point results from FORM:` | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), followed by [Correlations](#correlations) when the problem defines them. |
-| `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints). |
-| `SORM results:` | [SORM Results](#sorm-results). |
-| `SORM limit state function fit parameters:` | Values that depend on the SORM method (see [SORM Results](#sorm-results)). |
-| `Monte Carlo results:` or `Monte Carlo results (with importance sampling):` | [Monte Carlo Results](#monte-carlo-results), followed by [Monte Carlo Variable Statistics and Correlations](#monte-carlo-variable-statistics-and-correlations). |
-| `Stochastic variables data:` | [Stochastic Variables Definition](#stochastic-variables-definition). |
-| `Importance sampling method-specific results (...):` | [Importance Sampling Method-Specific Results](#importance-sampling-method-specific-results). |
-| `Design results:` | [Design Results](#design-results). The tables of each design case follow under `Design case '...':`. |
-| `Inverse FORM results:` | [Inverse FORM Results](#inverse-form-results). |
-| `Design point stochastic variables result:` | [Design Point Stochastic Variables](#design-point-stochastic-variables). |
-| `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables). |
-| `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints). |
-| `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors). |
-| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data). |
-| `Design variables result:` | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result). |
-| `Design constraints result:` | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result). |
+| `Deterministic variables data:` | [Deterministic Variables](#deterministic-variables) |
+| `System results:` | [System Results](#system-results), followed by [Component Correlations](#component-correlations) and, for some systems, [Cut Sets](#cut-sets) and [Groups of Components That Fail Together](#groups-of-components-that-fail-together) |
+| `Component ... results:` | The FORM and SORM tables of one component of a system (see [FORM](#form) and [SORM](#sorm)), or its Inverse FORM tables in a calibration (see [Calibration of a Series System](#calibration-of-a-series-system)) |
+| `FORM results:` | [FORM Results](#form-results), also used for the FORM results at the optimum of a design |
+| `Stochastic variables data and design point results from FORM:` | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs), followed by [Correlations](#correlations) when the problem defines them |
+| `Stochastic variables constraints results from FORM:` | [Stochastic Variables Constraints](#stochastic-variables-constraints) |
+| `SORM results:` | [SORM Results](#sorm-results) |
+| `SORM limit state function fit parameters:` | Values that depend on the SORM method (see [SORM Results](#sorm-results)) |
+| `Monte Carlo results:` or `Monte Carlo results (with importance sampling):` | [Monte Carlo Results](#monte-carlo-results), followed by [Monte Carlo Variable Statistics and Correlations](#monte-carlo-variable-statistics-and-correlations) |
+| `Stochastic variables data:` | [Stochastic Variables Definition](#stochastic-variables-definition) |
+| `Importance sampling method-specific results (...):` | [Importance Sampling Method-Specific Results](#importance-sampling-method-specific-results) |
+| `Design results:` | [Design Results](#design-results), followed by the tables of each design case under `Design case '...':` |
+| `Inverse FORM results:` | [Inverse FORM Results](#inverse-form-results) |
+| `Design point stochastic variables result:` | [Design Point Stochastic Variables](#design-point-stochastic-variables) |
+| `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) |
+| `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) |
+| `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors) |
+| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data) |
+| `Design variables result:` | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result) |
+| `Design constraints result:` | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result) |
 
 </div>
 
