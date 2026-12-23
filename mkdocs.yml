@@ -81,7 +81,7 @@ nav:
   - Account:
     - User Authentication: auth.md
     - Plans and Subscription: subscription.md
-  - About:
+  - Credits and Legal:
     - Software References:
       - Overview: software-references/index.md
       - CLI Dependencies and Citations: software-references/cli.md
