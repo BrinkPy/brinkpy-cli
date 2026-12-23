@@ -63,21 +63,21 @@ The sections below describe each key in detail. The keys of type `bool` are call
 
 | Key | Required | Type | Purpose |
 |---|---|---|---|
-| `Name` | Yes | `str` | Human-readable problem name used in outputs |
-| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)) |
-| `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) |
+| `Name` | Yes | `str` | Human-readable problem name used in outputs. |
+| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)). |
+| `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)). |
 | `LSFisSmooth` | Yes | `bool` | Whether the limit state function is smooth. Selects the optimizer for FORM and Inverse FORM (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)). |
-| `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate a function that is not vectorized at several samples at the same time (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)) |
+| `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate a function that is not vectorized at several samples at the same time (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)). |
 | `LSFreturnsGradient` | Yes | `bool` | Whether `LSF` returns the gradient `gg` for a single point. If `False`, Brinkpy ignores `gg` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). |
 | `LSFreturnsHessian` | Yes | `bool` | Whether `LSF` returns the Hessian `gh` for a single point. If `False`, Brinkpy ignores `gh` (see [LSF Derivative Return Modes](#lsf-derivative-return-modes)). |
 | `LSFreturnsLandR` | Yes | `bool` | Whether `LSF` returns the load `L` and resistance `R`, used for the load and resistance histogram and partial factors. If `False`, Brinkpy ignores `L` and `R` (see [Required Return Values](#required-return-values)). |
-| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)) |
-| `StochasticVariables` | Yes | `dict` | Random variable definition: names, distributions, moments, and correlations (see [`StochasticVariables` Keys](#stochasticvariables-keys)) |
-| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)) |
-| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)) |
-| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)) |
-| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)) |
-| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)) |
+| `DeterministicVariables` | Yes | `dict` | Deterministic variables and fixed values (see [`DeterministicVariables` Keys](#deterministicvariables-keys)). |
+| `StochasticVariables` | Yes | `dict` | Random variable definition: names, distributions, moments, and correlations (see [`StochasticVariables` Keys](#stochasticvariables-keys)). |
+| `LSFplot` | Optional | `dict` | Axis mapping and limits for limit state function (LSF) plots (see [`LSFplot`](#lsfplot)). |
+| `RFADplot` | Optional | `dict` | Axis mapping and limits for reliability-based failure assessment diagram (RFAD) plots (see [`RFADplot`](#rfadplot)). |
+| `ISplot` | Optional | `dict` | Axis mapping for importance sampling (IS) diagnostic plots (see [`ISplot`](#isplot)). |
+| `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)). |
+| `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)). |
 
 ## Limit State Function Contract
 
@@ -109,9 +109,9 @@ The function always returns five values, in this order: `return g, gg, gh, L, R`
 | Value | Meaning | Return it when | Otherwise return |
 |---|---|---|---|
 | `g` | The limit state function value, with failure when `g <= 0`. It has one value per point. | Always | |
-| `gg` | The gradient of `g` with respect to the stochastic variables (see [Gradient](#gradient-gg-definition)) | `LSFreturnsGradient` is `True` and `X` is a single point | `[]` |
-| `gh` | The Hessian of `g` with respect to the stochastic variables (see [Hessian](#hessian-gh-definition)) | `LSFreturnsHessian` is `True` and `X` is a single point | `[]` |
-| `L` | The load, or demand, with the same shape as `g` | `LSFreturnsLandR` is `True` | `[]` |
+| `gg` | The gradient of `g` with respect to the stochastic variables (see [Gradient](#gradient-gg-definition)). | `LSFreturnsGradient` is `True` and `X` is a single point | `[]` |
+| `gh` | The Hessian of `g` with respect to the stochastic variables (see [Hessian](#hessian-gh-definition)). | `LSFreturnsHessian` is `True` and `X` is a single point | `[]` |
+| `L` | The load, or demand, with the same shape as `g`. | `LSFreturnsLandR` is `True` | `[]` |
 | `R` | The resistance, or capacity, with the same shape as `g`. Brinkpy assumes `g = R - L`. | `LSFreturnsLandR` is `True` | `[]` |
 
 For example, a function with a gradient, but without a Hessian or load and resistance values, returns `g, gg, [], [], []` for a single point and `g, [], [], [], []` for many points.
@@ -186,7 +186,7 @@ When `LSFisVectorized` is `False` and `LSFisParallelizable` is missing, a simula
 | `LSFisSmooth` | Optimizer | Kind |
 |---|---|---|
 | `True` | SciPy's [`trust-constr`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-trustconstr.html) | Uses gradients and Hessians. Those the function does not return are approximated: gradients with finite differences and Hessians with BFGS updates. |
-| `False` | SciPy's [`COBYQA`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyqa.html) | Derivative-free |
+| `False` | SciPy's [`COBYQA`](https://docs.scipy.org/doc/scipy/reference/optimize.minimize-cobyqa.html) | Derivative-free. |
 
 `DOFisSmooth` makes the same choice for the design objective function in objective optimization (see [Design Keys](design/design-keys.md#additional-keys-for-objective-optimization)). In a design run, each flag applies to its own optimization: `DOFisSmooth` to the search for the optimal design, and `LSFisSmooth` to the FORM analysis inside it.
 
@@ -407,8 +407,8 @@ A linear constraint limits weighted sums of the stochastic variables, such as `x
 | Key | Required | Meaning |
 |---|---|---|
 | `A` | Yes | Matrix with one row per output and one column per stochastic variable. The outputs are `A @ X`. |
-| `lb`, `ub` | At least one | Same as for a nonlinear constraint |
-| `keep_feasible` | No | Same as for a nonlinear constraint, with one value per row of `A` when it is a list |
+| `lb`, `ub` | At least one | Same as for a nonlinear constraint. |
+| `keep_feasible` | No | Same as for a nonlinear constraint, with one value per row of `A` when it is a list. |
 
 Both kinds of constraint are written in terms of the stochastic variables in real space. FORM and Inverse FORM search in standard normal space, so Brinkpy transforms each point of the search to real space before it evaluates the constraints. That transformation is nonlinear for non-normal variables, so a linear constraint is in general not linear in standard normal space. Brinkpy therefore passes it to SciPy as a nonlinear constraint, with `fun` returning `A @ X` and `jac` returning `A`. To limit a single variable, use the variable's `lb` and `ub` instead (see [Bounds and Truncation](#bounds-and-truncation)).
 
@@ -519,10 +519,10 @@ These blocks are optional for computation but needed for plot commands and riche
 
 | Key | Type | Required | Meaning |
 |---|---|---|---|
-| `x_var` | `str` | Yes | Stochastic variable name for x axis |
-| `x_lim` | `list[float]` | Yes | Plot window `[min, max]` for x axis |
-| `y_var` | `str` | Yes | Stochastic variable name for y axis |
-| `y_lim` | `list[float]` | Yes | Plot window `[min, max]` for y axis |
+| `x_var` | `str` | Yes | Stochastic variable name for x axis. |
+| `x_lim` | `list[float]` | Yes | Plot window `[min, max]` for x axis. |
+| `y_var` | `str` | Yes | Stochastic variable name for y axis. |
+| `y_lim` | `list[float]` | Yes | Plot window `[min, max]` for y axis. |
 | `x_func` | `callable` or omitted | No | Transformation function `lambda S, D: ...` for x axis. If omitted, x axis displays `x_var` directly. |
 | `y_func` | `callable` or omitted | No | Transformation function `lambda S, D: ...` for y axis. If omitted, y axis displays `y_var` directly. |
 | `x_label` | `str` or omitted | No | Custom label for the x axis, which can include math symbols (see [Axis Labels](#axis-labels)). If omitted, defaults to the variable name. |
@@ -567,12 +567,12 @@ Here, stochastic variables are indexed as `S[0]` for Y, `S[1]` for Z, and `S[2]`
 
 | Key | Type | Required | Meaning |
 |---|---|---|---|
-| `x_var` | `str` | Yes | Stochastic variable whose parameter is swept along the x axis |
-| `x_param` | `str` | Yes | Parameter to sweep: `"mean"`, `"std"`, `"param1"`, or `"param2"` |
-| `x_lim` | `list[float]` | Yes | Sweep range `[min, max]` for the x parameter |
-| `y_var` | `str` | Yes | Stochastic variable whose parameter is swept along the y axis |
-| `y_param` | `str` | Yes | Parameter to sweep: `"mean"`, `"std"`, `"param1"`, or `"param2"` |
-| `y_lim` | `list[float]` | Yes | Sweep range `[min, max]` for the y parameter |
+| `x_var` | `str` | Yes | Stochastic variable whose parameter is swept along the x axis. |
+| `x_param` | `str` | Yes | Parameter to sweep: `"mean"`, `"std"`, `"param1"`, or `"param2"`. |
+| `x_lim` | `list[float]` | Yes | Sweep range `[min, max]` for the x parameter. |
+| `y_var` | `str` | Yes | Stochastic variable whose parameter is swept along the y axis. |
+| `y_param` | `str` | Yes | Parameter to sweep: `"mean"`, `"std"`, `"param1"`, or `"param2"`. |
+| `y_lim` | `list[float]` | Yes | Sweep range `[min, max]` for the y parameter. |
 | `x_func` | `callable` or omitted | No | Transformation `lambda S, D: ...` mapping the swept stochastic values to the plotted x quantity. If omitted, the swept parameter value is plotted directly. |
 | `y_func` | `callable` or omitted | No | Transformation `lambda S, D: ...` mapping the swept stochastic values to the plotted y quantity. If omitted, the swept parameter value is plotted directly. |
 | `x_label` | `str` or omitted | No | Custom label for the x axis, which can include math symbols (see [Axis Labels](#axis-labels)). If omitted, defaults to the variable name. |

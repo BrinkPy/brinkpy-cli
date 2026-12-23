@@ -31,9 +31,9 @@ brinkpy analyze default --include-sorm --plot-rfad
 
 | Command | Use it to | Details |
 |---|---|---|
-| `analyze` | Estimate the failure probability, the reliability index, and the design point with FORM, with SORM and Monte Carlo as options | [Analyze](analyze.md) |
+| `analyze` | Estimate the failure probability, the reliability index, and the design point with FORM, with SORM and Monte Carlo as options. | [Analyze](analyze.md) |
 | `design` | Calibrate partial factors with Inverse FORM or Inverse SORM, or minimize an objective with reliability-based design optimization. The problem file needs a `DesignProblem` section. | [Design](design.md) |
-| `simulate` | Estimate the failure probability, including of rare events, with Monte Carlo simulation, importance sampling as an option, and FORM and SORM to compare | [Simulate](simulate.md) |
+| `simulate` | Estimate the failure probability, including of rare events, with Monte Carlo simulation, importance sampling as an option, and FORM and SORM to compare. | [Simulate](simulate.md) |
 
 `analyze` and `simulate` can both run FORM and Monte Carlo. Use `analyze` when FORM is the result you need, and `simulate` when the simulation is.
 
