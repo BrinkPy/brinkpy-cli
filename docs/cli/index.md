@@ -7,7 +7,7 @@ description: "Getting started with the Brinkpy command line: install Brinkpy, co
 This page covers what you need to run Brinkpy from a terminal: a first run step by step, what the terminal shows, where results are saved, and the usage limits.
 
 !!! note "Prerequisites"
-    You need Python 3.11 or newer and a working terminal. An IDE is optional but recommended for editing problem files, especially if you are new to Python. If you are starting from scratch, guides such as [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and PyCharm's [Create and Run Your First Project](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html) walk you through the setup. On Windows, Microsoft's [Python setup guide](https://learn.microsoft.com/windows/dev-environment/python) installs Python and VS Code with WinGet. When VS Code asks whether you trust the authors of your project folder, choose to trust it, or the Python extension stays off. When you create a virtual environment, VS Code asks at the top of the window which packages to install. Choose to skip it, or the creation waits.
+    You need Python 3.11 or newer and a working terminal. An IDE is optional but recommended for editing problem files, especially if you are new to Python. If you are starting from scratch, guides such as [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and PyCharm's [Create and Run Your First Project](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html) walk you through the setup. Outside an IDE, create and activate a virtual environment first (see Python's [venv](https://docs.python.org/3/library/venv.html) documentation). On Windows, Microsoft's [Python setup guide](https://learn.microsoft.com/windows/dev-environment/python) installs Python and VS Code with WinGet. When VS Code asks whether you trust the authors of your project folder, choose to trust it, or the Python extension stays off. When you create a virtual environment, VS Code asks at the top of the window which packages to install. Choose to skip it, or the creation waits.
 
 ## What Is a CLI?
 
@@ -39,7 +39,7 @@ brinkpy analyze default --include-sorm --plot-rfad
 
 ## First-Run Checklist
 
-1. Create a project folder and move into it:
+1. Open a terminal in your project folder. In VS Code or PyCharm, this is the folder or project you opened, and the IDE's terminal already starts there. In a terminal outside an IDE, create the folder and move into it:
 
     ```bash
     mkdir brinkpy-work
