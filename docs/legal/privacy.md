@@ -5,7 +5,7 @@ description: "What information Brinkpy CLI, the Brinkpy API, and the brinkpy.app
 
 # Privacy Policy
 
-Last updated: December 17, 2026
+Last updated: December 23, 2026
 
 This policy explains what information Brinkpy collects, why, who it is shared with, and how long it is kept. Brinkpy means Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app. Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). We do not sell your information, and we do not use it for advertising.
 
@@ -73,7 +73,7 @@ You can ask us to:
 - Correct it.
 - Close your account and delete your information, except what the law requires us to keep, such as payment records.
 
-Write to brinkpy.app@gmail.com from the email address of your account. We will answer within 30 days. Depending on where you live, you may have other rights under local law, such as the right to object to some uses or to complain to a data protection authority. We will honor them as the law requires.
+Write to brinkpy.app@gmail.com from the email address of your account. We usually answer within a few days, and always within 30 days. Depending on where you live, you may have other rights under local law, such as the right to object to some uses or to complain to a data protection authority. We will honor them as the law requires.
 
 ## Children
 
