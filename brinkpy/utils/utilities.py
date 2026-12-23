@@ -25,12 +25,14 @@ def safe_write_json(data: json.JSONEncoder, path: Path, indent: int = 4) -> None
             f.flush()
             os.fsync(f.fileno())
         tmp.replace(path)
-        # Ensure directory entry is flushed to disk
-        dir_fd = os.open(path.parent, os.O_DIRECTORY)
-        try:
-            os.fsync(dir_fd)
-        finally:
-            os.close(dir_fd)
+        # Ensure the directory entry is flushed to disk. Windows has no os.O_DIRECTORY and can't fsync a directory,
+        # so there the replace alone has to do.
+        if hasattr(os, "O_DIRECTORY"):
+            dir_fd = os.open(path.parent, os.O_DIRECTORY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
     except Exception as e:
         console.print(f"{ICON_ERR} Failed to write JSON file {path}: {e}")
 
