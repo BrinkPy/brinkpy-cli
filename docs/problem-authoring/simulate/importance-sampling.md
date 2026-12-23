@@ -78,7 +78,7 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 - `ISplot` key defined, required for the importance sampling diagnostics plots
 
 !!! note "`ISplot` key"
-    The `ISplot` key works like `LSFplot` and `RFADplot`: it specifies the axis variables and plot extents used to render the IS proposal distribution diagnostics. When running with `-i`, Brinkpy uses `ISplot` to produce the **IS Proposal Diagnostics** figures (both u-space and x-space views), and with `is_method: mcmc` also the **MCMC: Samples by Chain** figures. If `ISplot` is absent, the diagnostics plots will not be generated.
+    The `ISplot` key works like `LSFplot` and `RFADplot`: it specifies the axis variables and plot extents used to render the IS proposal distribution diagnostics. When running with `-i`, Brinkpy uses `ISplot` to produce the **IS Proposal Diagnostics** figures (both u-space and x-space views), and with `is_method: mcmc` also the **MCMC: Samples by Chain** figures. If the problem has no `ISplot`, Brinkpy skips these figures and adds a note to the run's notes.
     
     **Important:** If samples from the proposal distribution fall outside the specified plot limits, the axis ranges will be automatically expanded to include all samples. This ensures the entire sampled region is visible in the diagnostics plots.
 

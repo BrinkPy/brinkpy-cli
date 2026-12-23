@@ -513,7 +513,7 @@ These blocks are optional for computation but needed for plot commands and riche
 
 ### `LSFplot`
 
-`LSFplot` defines a 3D plot of the limit state function (LSF) over two stochastic variables on the x and y axes. It is used when running `brinkpy analyze -l` or `brinkpy simulate -l`. The plot style (surface or contour) and whether the mean point and design point are shown are set in the profile (see [LSF Plot Options](../profiles/profile-reference.md#lsf-plot-options)). For a worked example, see [Limit State Function](plots/limit-state-function.md).
+`LSFplot` defines a 3D plot of the limit state function (LSF) over two stochastic variables on the x and y axes. It is used when running `brinkpy analyze -l` or `brinkpy simulate -l`. If the problem has no `LSFplot`, Brinkpy skips the plot and adds a note to the run's notes. The plot style (surface or contour) and whether the mean point and design point are shown are set in the profile (see [LSF Plot Options](../profiles/profile-reference.md#lsf-plot-options)). For a worked example, see [Limit State Function](plots/limit-state-function.md).
 
 **Required and optional keys:**
 
@@ -561,7 +561,7 @@ Here, stochastic variables are indexed as `S[0]` for Y, `S[1]` for Z, and `S[2]`
 
 ### `RFADplot`
 
-`RFADplot` defines the axes of a Reliability-based Failure Assessment Diagram (RFAD). Brinkpy sweeps the `x_param` of `x_var` across `x_lim` and the `y_param` of `y_var` across `y_lim`, computing the reliability index, probability of failure, and alpha vectors for each combination to produce an iso-reliability contour map. Run with `brinkpy analyze -r`.
+`RFADplot` defines the axes of a Reliability-based Failure Assessment Diagram (RFAD). Brinkpy sweeps the `x_param` of `x_var` across `x_lim` and the `y_param` of `y_var` across `y_lim`, computing the reliability index, probability of failure, and alpha vectors for each combination to produce an iso-reliability contour map. Run with `brinkpy analyze -r`. If the problem has no `RFADplot`, Brinkpy skips the plot and adds a note to the run's notes.
 
 **Required and optional keys:**
 
@@ -609,7 +609,7 @@ To format a label yourself, include `$` in it. Brinkpy then shows the label exac
 
 ### `ISplot`
 
-`ISplot` defines the axis variables and plot extents used for importance sampling (IS) proposal diagnostics when running `brinkpy simulate -i` or `brinkpy analyze -i` (in `analyze`, `-i` automatically enables Monte Carlo). With `is_method: mcmc`, it also sets the axes of the **MCMC: Samples by Chain** figures, which show the samples of each chain in a different color. If `ISplot` is omitted, none of these figures are generated.
+`ISplot` defines the axis variables and plot extents used for importance sampling (IS) proposal diagnostics when running `brinkpy simulate -i` or `brinkpy analyze -i` (in `analyze`, `-i` automatically enables Monte Carlo). With `is_method: mcmc`, it also sets the axes of the **MCMC: Samples by Chain** figures, which show the samples of each chain in a different color. If the problem has no `ISplot`, importance sampling still runs, and Brinkpy skips these figures and adds a note to the run's notes.
 
 | Key | Required if `ISplot` exists | Meaning |
 |---|---|---|

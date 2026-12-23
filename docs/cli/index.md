@@ -4,7 +4,7 @@ description: "Getting started with the Brinkpy command line: install Brinkpy, co
 
 # CLI Essentials
 
-This page covers what you need to run Brinkpy from a terminal: a first run step by step, what the terminal shows, where results are saved, and the usage limits. If you are new to command-line tools, start with [What Is a CLI?](#what-is-a-cli).
+This page covers what you need to run Brinkpy from a terminal: a first run step by step, what the terminal shows, where results are saved, and the usage limits.
 
 !!! note "Prerequisites"
     You need Python 3.11 or newer and a working terminal. An IDE is optional but recommended for editing problem files, especially if you are new to Python. If you are starting from scratch, guides such as [Getting Started with Python in VS Code](https://code.visualstudio.com/docs/python/python-tutorial) and PyCharm's [Create and Run Your First Project](https://www.jetbrains.com/help/pycharm/creating-and-running-your-first-python-project.html) walk you through the setup.
