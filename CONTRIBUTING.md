@@ -6,7 +6,7 @@ Brinkpy is developed by one person, Cesar Carrasco. Building it, from the numeri
 
 Your feedback is very welcome and shapes what comes next:
 
-- **Bug reports.** Open an [issue](https://github.com/BrinkPy/brinkpy-cli/issues) with the Brinkpy version (shown by `pip show brinkpy`), the command you ran, what you expected, and what happened. If the run produced result files, include the request ID from them.
+- **Bug reports.** Open an [issue](https://github.com/BrinkPy/brinkpy-cli/issues) with the Brinkpy version (shown by `brinkpy --version`), the command you ran, what you expected, and what happened. If the run produced result files, include the request ID from them.
 - **Suggestions.** Open an issue to suggest a feature, a method, an example problem, or a change to the documentation.
 - **Results that disagree with a published source.** Open an issue with the reference and the values you compared. Checking Brinkpy against the literature is part of how it is tested.
 

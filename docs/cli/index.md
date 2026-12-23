@@ -54,10 +54,10 @@ brinkpy analyze default --include-sorm --plot-rfad
     pip install brinkpy
     ```
 
-3. Confirm the CLI is available:
+3. Confirm the CLI is available and check its version:
 
     ```bash
-    brinkpy --help
+    brinkpy --version
     ```
 
 4. Copy the packaged example problems:
