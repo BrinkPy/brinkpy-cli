@@ -23,9 +23,7 @@ The authors of these packages publish a preferred way to cite them, either a pap
 
 This list includes the packages above. To cite a package without a published citation, give its name and its project page.
 
-- `arviz`: <https://www.arviz.org/en/latest/support.html#cite>
 - `arviz-base`: <https://pypi.org/project/arviz-base/>
-- `arviz-plots`: <https://pypi.org/project/arviz-plots/>
 - `arviz-stats`: <https://pypi.org/project/arviz-stats/>
 - `asyncpg`: <https://magicstack.github.io/asyncpg/>
 - `auth0-api-python`: <https://pypi.org/project/auth0-api-python/>
