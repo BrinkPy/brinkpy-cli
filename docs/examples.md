@@ -23,12 +23,6 @@ First, copy the packaged example problems into your project folder:
 brinkpy examples copy
 ```
 
-Alias:
-
-```bash
-brinkpy examples cp
-```
-
 This creates a `problems/` folder in your project folder and copies the examples into it.
 
 Copying never overwrites files that already exist in `problems/`, so your edits are safe if you run the command again. To restore the original versions of the examples, add `--force`:
@@ -45,25 +39,19 @@ List the packaged example files available in your installed Brinkpy package:
 brinkpy examples list
 ```
 
-Alias:
-
-```bash
-brinkpy examples ls
-```
-
-This displays a table of packaged example problems.
+This displays a table of packaged example problems. `brinkpy examples cp` and `brinkpy examples ls` are short forms of `copy` and `list`.
 
 To see the files copied into your project folder, open `problems/` directly.
 
 ## Available Examples
 
-Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Fourteen examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
+Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Fifteen examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
 
 | Example | Source | Design | Walkthrough |
 |---|---|:-:|---|
 | `AuBeck1` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 1 | | |
 | `AuBeck2` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2 | | [Importance Sampling](problem-authoring/simulate/importance-sampling.md), [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md), [Systems Simulate Example](problem-authoring/systems/simulate.md) |
-| `BeamPlasticMoment` | Ang and Tang (1984), Vol. II, Example 6.8 | | |
+| `BeamPlasticMoment` | Ang and Tang (1984), Vol. II, Example 6.8 | | [Probability Density Functions](problem-authoring/plots/probability-density-functions.md), [Limit State Function](problem-authoring/plots/limit-state-function.md), [Failure Assessment Diagram](problem-authoring/plots/rfad.md) |
 | `BeamPlasticMomentCorrelated` | Ang and Tang (1984), Vol. II, Example 6.10 | | [FORM](problem-authoring/analyze/form-only.md) |
 | `CantileverBeam` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | [Systems Design Example](problem-authoring/systems/design.md) |
 | `CantileverBeamCalibration` | Made-up, with the variables of [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292) | ✓ | [Systems Calibration Example](problem-authoring/systems/calibration.md), [Systems Plot Examples](problem-authoring/systems/plots.md#failure-assessment-diagram-cantilever-beam) |

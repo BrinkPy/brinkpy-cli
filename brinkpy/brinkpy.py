@@ -417,7 +417,7 @@ def plots(
     console.print()
 
 
-@examples.command(help="[bold green]Copy[/bold green] packaged example problems to working directory")
+@examples.command(help="[bold green]Copy[/bold green] packaged example problems to the project folder")
 def copy(
     force: Annotated[
         bool, typer.Option("--force", "-f", help="Overwrite existing files in problems/", rich_help_panel="Examples")
