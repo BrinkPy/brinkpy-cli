@@ -779,7 +779,7 @@ def auth(
         typer.Option(
             "--force",
             "-f",
-            help="Sign in again even if you are signed in, for example to switch accounts or after verifying your email",
+            help="Sign in again even if you are signed in, for example to switch accounts",
             rich_help_panel="General",
         ),
     ] = False,

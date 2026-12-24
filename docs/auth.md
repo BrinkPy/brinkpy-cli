@@ -27,10 +27,9 @@ The sign-in flow works as follows:
 1. Brinkpy prints a sign-in link and a user code, and opens the link in your browser at `auth.brinkpy.app`.
 2. Check that the code shown in the browser matches the code printed in the terminal.
 3. **First time:** select **Sign up** to create your account. On later sign-ins, select **Log in**.
-4. Authorize the application.
-5. Return to the terminal. Sign-in completes automatically.
+4. Return to the terminal. Sign-in completes automatically.
 
-The sign-in link already includes the user code, so you do not need to type it.
+The sign-in link already includes the user code, so you do not need to type it. If the browser doesn't open, for example on a remote server, copy the printed link into a browser.
 
 If you are already signed in, `brinkpy user auth` keeps your current sign-in. To sign in again, for example with a different account, add `--force`:
 
@@ -81,7 +80,6 @@ Brinkpy checks whether your stored token is still valid, refreshes it when possi
 1. Make sure you have an active internet connection.
 2. Check that you can open `https://auth.brinkpy.app` in your browser.
 3. If you see `Device code expired`, run the command again to start a new sign-in.
-4. Sign in again with `brinkpy user auth`.
-5. To force a fresh sign-in, delete the `auth_tokens.json` file (see [Authentication Notes](#authentication-notes)) and run `brinkpy user auth`.
+4. Sign in again with `brinkpy user auth --force`.
 
 For persistent issues, contact support at [brinkpy.app@gmail.com](mailto:brinkpy.app@gmail.com).
