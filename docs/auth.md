@@ -31,6 +31,8 @@ The sign-in flow works as follows:
 
 The sign-in link already includes the user code, so you do not need to type it. If the browser doesn't open, for example on a remote server, copy the printed link into a browser.
 
+Auth0 also sends you an email with a verification link. You can run Brinkpy without clicking it. It's needed only for the Academic plan (see [Plans and Subscription](subscription.md)).
+
 If you are already signed in, `brinkpy user auth` keeps your current sign-in. To sign in again, for example with a different account, add `--force`:
 
 ```bash
