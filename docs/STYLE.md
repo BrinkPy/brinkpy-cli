@@ -1,0 +1,35 @@
+# Documentation Style: Citations
+
+This file is for the people who write the Brinkpy documentation. It is not published on the website (see `exclude_docs` in `mkdocs.yml`). `tests/test_docs_citations.py` checks the rules marked "(tested)" on every page under `docs/`.
+
+## Full References
+
+A full reference follows the form of the [Recommended Texts](problem-authoring/recommended-texts.md) page:
+
+- Paper: `Author, A. B., and Author, C. (Year). Title of the paper. *Full Journal Name*, volume(issue), first–last. [→](https://doi.org/...)`
+- Paper in proceedings: `Author, A. B. (Year). Title of the paper. In *Proceedings Name*, first–last. [→](link)`
+- Book: `Author, A. B. (Year). *Title of the Book* (2nd ed.). Publisher. [→](link)`
+
+The rules:
+
+- The title of a paper is plain text in sentence case, with a capital letter after a colon. Only the journal or proceedings name is in italics (tested).
+- The title of a book or of software is in italics.
+- No quotation marks around titles (tested).
+- Journal names are written in full, not abbreviated.
+- Page ranges use an en dash (–), not a hyphen (tested).
+- Two authors are joined with "and", and three or more end with "et al." after the first three.
+- Papers link to their DOI. A book gets a link only when it has a verified DOI or an official free copy. Otherwise it has no link, and the page gives its full details in a plain sentence.
+- Every page gives the full reference of each work it cites, on that page. A short citation linked straight to the source, as in a table, is enough.
+- Every literature reference in the docs is also listed in Recommended Texts, under "Additional References Used in Documentation".
+
+### Links
+
+- Most pages link with `[→](link)` at the end of the reference (tested).
+- Pages whose purpose is to give a citation to copy show the DOI as visible text instead: `<https://doi.org/...>`. These pages are the Citing Brinkpy section of `index.md`, `software-references/cli.md`, and `software-references/api.md`. The test lists them in `COPY_PAGES`. A new page of this kind must be added there.
+
+## Citations in the Text
+
+- Author and year in parentheses, with a comma: `(Au and Beck, 1999)`, `(Ji et al., 2023)` (tested).
+- In a sentence, the year in parentheses: `Au and Beck (1999) show that...`.
+- Equations are capitalized when numbered: `Equation 4` (tested).
+- The "**Source:**" line of a walkthrough is the full reference followed by a locator, for example `Example 6.10, p. 368.`
