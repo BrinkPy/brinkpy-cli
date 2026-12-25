@@ -5,17 +5,17 @@ description: "How cancellations and refunds work for Brinkpy subscriptions, incl
 
 # Refund Policy
 
-Last updated: November 22, 2026
+Last updated: December 25, 2026
 
 Brinkpy is free to use at this time. This policy applies once paid plans are available (see [Terms of Service](terms.md#free-access-and-paid-plans)).
 
 ## Try Before You Pay
 
-Every new user can use Brinkpy free for 14 days from their first run, without a payment method. We encourage you to use the trial to decide whether Brinkpy fits your work before you subscribe.
+Every new user can use Brinkpy free for 14 days from their first run, without a payment method. Users who already use Brinkpy when the paid plans start get 14 days from the start date. We encourage you to use the trial to decide whether Brinkpy fits your work before you subscribe.
 
 ## Canceling
 
-You can cancel a subscription at any time, from the subscription management page that Stripe provides (open it with the CLI or from the link in your receipt). Cancellation takes effect at the end of the current billing period. You keep access until then, and you are not charged again.
+You can cancel a subscription at any time: with `brinkpy user billing`, at [link.com](https://link.com) with the email address you used to pay, or from the link in your receipt. Cancellation takes effect at the end of the current billing period. You keep access until then, and you are not charged again.
 
 ## Refunds
 
@@ -25,7 +25,7 @@ You can cancel a subscription at any time, from the subscription management page
 - **Billing errors.** If you were charged in error, for example twice for the same period, we will refund the extra charge.
 - **If we stop offering Brinkpy,** we refund any prepaid time you cannot use.
 
-To ask for a refund, write to brinkpy.app@gmail.com from the email address of your account, with the date of the payment. Refunds are issued through Stripe to the original payment method, and usually appear within 5 to 10 business days, depending on your bank.
+To ask for a refund, write to brinkpy.app@gmail.com from the email address of your account, with the date of the payment. You can also ask Link support, which handles payment questions for Stripe. Refunds are issued through Stripe to the original payment method, and usually appear within 5 to 10 business days, depending on your bank.
 
 This policy does not take away any right to a refund or to withdraw from a purchase that you have under the consumer laws of the country where you live.
 

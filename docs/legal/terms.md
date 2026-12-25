@@ -12,7 +12,7 @@ Legal terms can be long, so here is what matters most. With Brinkpy:
 - **We don't train AI on your problems or results.**
 - **We never sell your problems or results.** Our request logs keep only the details listed in the [Privacy Policy](privacy.md).
 
-Last updated: December 22, 2026
+Last updated: December 25, 2026
 
 These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms, including the arbitration of disputes described in [Disputes](#disputes). Brinkpy CLI asks you to confirm your agreement before your first run, and again when these terms change. If you do not agree, do not use Brinkpy.
 
@@ -30,7 +30,7 @@ You must be at least 13 years old to use Brinkpy, or older if the law where you 
 
 Brinkpy is free to use at this time. Paid plans will be introduced later, and we will announce them at least 30 days before any charge applies. When paid plans are available:
 
-- **Free trial.** A new user can use Brinkpy free for 14 days from their first run. No payment method is needed for the trial.
+- **Free trial.** A new user can use Brinkpy free for 14 days from their first run. Users who already use Brinkpy when the paid plans start get 14 days from the start date. No payment method is needed for the trial.
 - **Plans.** An Academic plan for students and teachers, and a Professional plan for everyone else, each billed monthly or yearly. Current prices are shown on the [home page](../index.md#pricing).
 - **Academic eligibility.** The Academic plan is offered automatically when the verified email address of your account belongs to a university or other academic institution. If you believe you qualify but are not offered it, write to us. We may ask for reasonable proof, and we may move an account to the Professional plan at its next renewal if it no longer qualifies.
 - **Course codes.** We may give teachers promotion codes for their students. A code may be used only as stated when it is issued.
