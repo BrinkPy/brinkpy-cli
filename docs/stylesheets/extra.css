@@ -98,3 +98,9 @@
     padding-left: 0.2rem;
   }
 }
+
+/* Repository widget: show the latest release, hide the star and fork counts while they are small */
+.md-source__fact--stars,
+.md-source__fact--forks {
+  display: none;
+}
