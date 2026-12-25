@@ -34,53 +34,53 @@ For detailed documentation of all available profile options, see the [Profile Op
 
 ## Creating a New Profile
 
-Create a new profile with default settings:
+Create a profile with default settings, saved as `profiles/<name>.yaml`.
 
 Usage: `brinkpy profile new <name> [--description "Description"] [--force]`
+
+Alias: `brinkpy profile create <name>`
 
 - `--description`, `-d`: A short description stored in the profile (default: `User-defined profile`)
 - `--force`, `-f`: Overwrite the profile if one with the same name already exists
 
 Example:
+
 ```bash
 brinkpy profile new custom --description "My custom profile"
 ```
 
 ## Editing Profiles
 
-Open a profile in a terminal text editor:
+Open a profile in a terminal text editor.
 
-- `brinkpy profile nano <name>`: Edit with nano
-- `brinkpy profile vim <name>`: Edit with vim (alias: `brinkpy profile vi <name>`)
+Usage: `brinkpy profile nano <name>` or `brinkpy profile vim <name>`
+
+Alias: `brinkpy profile vi <name>` (for vim)
 
 These commands require nano or vim to be installed. They are usually available on macOS and Linux but not on Windows, where editing the YAML file in your IDE is the practical choice.
 
 ## Viewing Profiles
 
-Display a profile's contents:
+Display a profile's contents.
 
-- `brinkpy profile show <name>`: Formatted view of every option a run uses, including the defaults of options the profile leaves out, with the values that differ from the defaults highlighted (alias: `brinkpy profile echo <name>`)
-- `brinkpy profile show <name> --raw`: The options as written in the file (short form: `-r`)
+Usage: `brinkpy profile show <name> [--raw]`
+
+Alias: `brinkpy profile echo <name>`
+
+- Without options: A formatted view of every option a run uses, including the defaults of options the profile leaves out, with the values that differ from the defaults highlighted
+- `--raw`, `-r`: The YAML file as written, including your comments
 
 ## Listing All Profiles
 
-List all available profiles:
+List the built-in `default` profile and every profile in your project folder, with their descriptions.
 
-```bash
-brinkpy profile list
-```
+Usage: `brinkpy profile list`
 
-Alias:
-
-```bash
-brinkpy profile ls
-```
+Alias: `brinkpy profile ls`
 
 ## Validating Profiles
 
-Validation checks that every section and option name is recognized and that each value has the expected type and is within its limits.
-
-Validate a profile's configuration:
+Check a profile for errors. Validation checks that every section and option name is recognized and that each value has the expected type and is within its limits. Every run also validates its profile before it starts, so this command is a way to catch errors early.
 
 Usage: `brinkpy profile validate <name>`
 
@@ -88,7 +88,7 @@ Alias: `brinkpy profile val <name>`
 
 ## Copying Profiles
 
-Copy an existing profile:
+Copy an existing profile to a new name.
 
 Usage: `brinkpy profile copy <source> <destination> [--validate]`
 
@@ -97,13 +97,14 @@ Alias: `brinkpy profile cp <source> <destination>`
 - `--validate`, `-v`: Validate the source profile before copying
 
 Example:
+
 ```bash
-brinkpy profile copy default mycopy
+brinkpy profile copy myprofile myprofile2
 ```
 
 ## Renaming Profiles
 
-Rename a profile:
+Rename a profile.
 
 Usage: `brinkpy profile rename <old_name> <new_name> [--validate]`
 
@@ -113,10 +114,11 @@ Alias: `brinkpy profile mv <old_name> <new_name>`
 
 ## Deleting Profiles
 
-Delete a profile (requires confirmation):
+Delete a profile. Brinkpy asks you to confirm first.
 
 Usage: `brinkpy profile delete <name>`
 
 Aliases: `brinkpy profile del <name>`, `brinkpy profile rm <name>`
 
-Note: The `default` profile cannot be deleted.
+!!! note "The default profile"
+    The `default` profile is reserved: you cannot delete or rename it, or use `default` as the name of another profile.

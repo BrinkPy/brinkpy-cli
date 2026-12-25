@@ -53,8 +53,8 @@ brinkpy profile vim custom
 # Validate, list, copy, rename
 brinkpy profile validate custom
 brinkpy profile list
-brinkpy profile copy default mycopy
-brinkpy profile rename oldname newname
+brinkpy profile copy custom custom2
+brinkpy profile rename custom2 custom3
 ```
 
 ## Full Documentation

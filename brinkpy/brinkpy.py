@@ -23,7 +23,6 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from pprint import pprint
 
 import typer
 from rich.console import Console
@@ -42,7 +41,7 @@ from brinkpy.utils.path_helpers import (
     list_packaged_example_problems,
 )
 from brinkpy.utils.profile_management import (
-    load_profile_dict,
+    load_profile_text,
     load_profile_models,
     load_yaml_profile,
     save_yaml_profile,
@@ -494,12 +493,13 @@ profiles.command(name="create", help="Alias for new", hidden=True)(new)
 @profiles.command(help="[bold green]Display[/bold green] a configuration profile")
 def show(
     name: Annotated[str, typer.Argument(help="Name of the profile to display")],
-    raw: Annotated[bool, typer.Option("--raw", "-r", help="Show raw YAML instead of formatted view")] = False,
+    raw: Annotated[
+        bool, typer.Option("--raw", "-r", help="Show the YAML file as written instead of the formatted view")
+    ] = False,
 ):
     """Display a configuration profile."""
     if raw:
-        profile_data = load_profile_dict(name)
-        pprint(profile_data, indent=2)
+        print(load_profile_text(name), end="")
     else:
         show_profile_rich(name)
     console.print()

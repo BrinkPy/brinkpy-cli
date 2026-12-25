@@ -105,3 +105,58 @@ class TestPartialProfiles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestShowRaw(unittest.TestCase):
+    def test_raw_view_is_the_file_as_written(self):
+        from typer.testing import CliRunner
+
+        from brinkpy.brinkpy import app
+
+        previous_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            try:
+                os.chdir(temp_dir)
+                profile_path = Path(temp_dir) / "profiles" / "custom.yaml"
+                profile_path.parent.mkdir()
+                profile_text = "# my notes\nname: custom\nreliability_options:\n  analysis_type: SORM\n"
+                profile_path.write_text(profile_text)
+                result = CliRunner().invoke(app, ["profile", "show", "custom", "--raw"])
+                self.assertEqual(result.exit_code, 0, result.output)
+                self.assertIn(profile_text, result.output)
+                self.assertNotIn("OrderedDict", result.output)
+            finally:
+                os.chdir(previous_cwd)
+
+    def test_raw_view_of_default_matches_a_new_profile(self):
+        from brinkpy.utils.profile_management import load_profile_text
+
+        previous_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            try:
+                os.chdir(temp_dir)
+                save_yaml_profile("default_copy", "Default configuration profile")
+                new_text = (Path(temp_dir) / "profiles" / "default_copy.yaml").read_text()
+                self.assertEqual(load_profile_text("default"), new_text.replace("default_copy", "default"))
+                self.assertEqual(yaml.safe_load(load_profile_text("default"))["name"], "default")
+            finally:
+                os.chdir(previous_cwd)
+
+
+class TestExistingProfileMessage(unittest.TestCase):
+    def test_message_names_the_force_flag(self):
+        from typer.testing import CliRunner
+
+        from brinkpy.brinkpy import app
+
+        previous_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            try:
+                os.chdir(temp_dir)
+                save_yaml_profile("custom", "User-defined profile")
+                result = CliRunner().invoke(app, ["profile", "new", "custom"])
+                self.assertNotEqual(result.exit_code, 0)
+                self.assertIn("--force", result.output)
+                self.assertNotIn("--overwrite", result.output)
+            finally:
+                os.chdir(previous_cwd)

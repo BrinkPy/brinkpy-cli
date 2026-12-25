@@ -116,7 +116,7 @@ def save_yaml_profile(profile_name: str, profile_description: str = "", overwrit
     """Save a new configuration profile (yaml file) with default settings."""
     file_path = get_profiles_dir() / f"{profile_name}.yaml"
     if file_path.exists() and not overwrite:
-        console.print(f"{ICON_ERR} Error: Profile '{profile_name}' already exists. Use --overwrite to overwrite.")
+        console.print(f"{ICON_ERR} Error: Profile '{profile_name}' already exists. Use --force to overwrite it.")
         raise typer.Exit(code=1)
 
     default_as_dict = default_profile_dict()
@@ -275,13 +275,24 @@ def load_profile_models(
     return run_configuration, reporting_options, rfad_plot_options, lsf_plot_options, reliability_options
 
 
-def load_profile_dict(profile_name: str) -> dict:
-    """Load a configuration profile and return as a dictionary."""
+def load_profile_text(profile_name: str) -> str:
+    """
+    Return a profile's YAML as written in its file. The built-in default profile has no file, so it is rendered the
+    way 'brinkpy profile new' writes a profile.
+    """
     if profile_name == "default":
-        profile_data = default_profile_dict()
-    else:
-        profile_data = load_yaml_profile(profile_name)
-    return profile_data
+        default_as_dict = default_profile_dict()
+        default_as_dict.pop("run_configuration", None)  # Saved profiles leave out run_configuration
+        return _format_profile_yaml(default_as_dict)
+    file_path = get_profiles_dir() / f"{profile_name}.yaml"
+    if not file_path.exists():
+        console.print(f"{ICON_ERR} Error: Profile '{profile_name}' does not exist.")
+        raise typer.Exit(code=1)
+    try:
+        return file_path.read_text()
+    except Exception as e:
+        console.print(f"{ICON_ERR} Error loading profile '{profile_name}': {e}")
+        raise typer.Exit(code=1)
 
 
 def _dict_to_table(title: str, data: dict, defaults: dict | None = None) -> Table:
