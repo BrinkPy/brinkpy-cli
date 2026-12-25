@@ -16,7 +16,9 @@ Run forward reliability analysis to estimate the failure probability, the reliab
 
 ## Basic Usage
 
-Usage: `brinkpy analyze <profile> [OPTIONS]`
+Usage: `brinkpy analyze [<profile>] [OPTIONS]`
+
+Without a profile, Brinkpy uses `default`.
 
 ## Command Options
 

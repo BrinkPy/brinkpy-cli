@@ -663,7 +663,7 @@ def run_app(
             "y",
             "yes",
         ]:
-            copy_examples_to_working_dir(problems_path)
+            copy_examples_to_working_dir()
             console.print(f"{ICON_OK} Example problem files copied to: {problems_path}\n")
         else:
             console.print(f"{ICON_WARN} No problem files available. Please add problem .py files to: {problems_path}\n")

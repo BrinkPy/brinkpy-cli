@@ -16,7 +16,9 @@ Run Monte Carlo simulation to estimate the failure probability, including rare e
 
 ## Basic Usage
 
-Usage: `brinkpy simulate <profile> [OPTIONS]`
+Usage: `brinkpy simulate [<profile>] [OPTIONS]`
+
+Without a profile, Brinkpy uses `default`.
 
 ## Command Options
 

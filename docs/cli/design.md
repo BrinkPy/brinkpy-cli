@@ -16,7 +16,9 @@ Run design workflows that support two distinct modes depending on the problem de
 
 ## Basic Usage
 
-Usage: `brinkpy design <profile> [OPTIONS]`
+Usage: `brinkpy design [<profile>] [OPTIONS]`
+
+Without a profile, Brinkpy uses `default`.
 
 ## Command Options
 

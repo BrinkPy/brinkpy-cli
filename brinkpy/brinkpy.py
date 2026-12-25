@@ -79,7 +79,7 @@ def _print_version(value: bool):
 def _main_callback(
     version: Annotated[
         bool,
-        typer.Option("--version", "-V", help="Show the installed version and exit.", callback=_print_version, is_eager=True),
+        typer.Option("--version", "-V", help="Show the installed version and exit", callback=_print_version, is_eager=True),
     ] = False,
 ):
     """
@@ -90,18 +90,20 @@ def _main_callback(
     ensure_runtime_dirs()
 
 
-profile_help = "Profile name for predefined configurations"
-use_sorm_help = "Use second order reliability method (SORM) in design optimization"
-include_sorm_help = "Include second order reliability (SORM) analysis"
+profile_help = "Name of the profile with the run options (a file in profiles/, or default)"
+use_sorm_help = "Use the second order reliability method (SORM) instead of FORM, in calibration and optimization"
+include_sorm_help = "Include second order reliability method (SORM) analysis"
+simulate_include_sorm_help = "Include second order reliability method (SORM) analysis (turns on --include-form)"
 include_mc_help = "Include Monte Carlo (MC) simulation"
 include_form_help = "Include first order reliability method (FORM) analysis"
 mc_with_is_help = "Use importance sampling (IS) with Monte Carlo (MC) simulation"
-plot_rfad_help = "Plot reliability based failure assessment diagram (RFAD)"
-plot_lsf_help = "Plot limit state function (LSF)"
-plot_pdfs_help = "Plot probability density functions (PDFs) of stochastic variables"
-open_results_help = "Open results (e.g., excel report, pdf report and plots)"
+analyze_mc_with_is_help = "Use importance sampling (IS) with Monte Carlo (MC) simulation (turns on --include-mc)"
+plot_rfad_help = "Plot the reliability-based failure assessment diagram (RFAD)"
+plot_lsf_help = "Plot the limit state function (LSF)"
+plot_pdfs_help = "Plot the probability density functions (PDFs) of the stochastic variables"
+open_results_help = "Open the Excel and PDF files, and show the plots until you press Enter"
 
-@app.command(help="[bold green]Run[/bold green] reliability analysis with specified options")
+@app.command(help="[bold green]Run[/bold green] a FORM reliability analysis, with SORM and Monte Carlo as options")
 def analyze(
     profile: Annotated[str, typer.Argument(help=profile_help)] = "default",
     include_sorm: Annotated[
@@ -114,7 +116,7 @@ def analyze(
     ] = False,
     mc_with_is: Annotated[
         bool,
-        typer.Option("--mc-with-is", "-i", help=mc_with_is_help, rich_help_panel="Monte Carlo"),
+        typer.Option("--mc-with-is", "-i", help=analyze_mc_with_is_help, rich_help_panel="Monte Carlo"),
     ] = False,
     plot_rfad: Annotated[
         bool,
@@ -142,7 +144,7 @@ def analyze(
         ),
     ] = None,
 ):
-    """Run reliability analysis with specified options."""
+    """Run a reliability analysis: FORM, with SORM and Monte Carlo as options."""
     (
         run_configuration,
         reporting_options,
@@ -208,7 +210,7 @@ def analyze(
 app.command(name="analyse", help="Alias for analyze", hidden=True)(analyze)
 app.command(name="an", help="Alias for analyze", hidden=True)(analyze)
 
-@app.command(help="[bold green]Run[/bold green] reliability-based design optimization with specified options")
+@app.command(help="[bold green]Calibrate[/bold green] partial factors or run reliability-based design optimization")
 def design(
     profile: Annotated[str, typer.Argument(help=profile_help)] = "default",
     use_sorm: Annotated[
@@ -229,7 +231,7 @@ def design(
         ),
     ] = None,
 ):
-    """Run reliability-based design optimization with specified options."""
+    """Calibrate partial factors (no objective) or run reliability-based design optimization (with an objective)."""
     (
         run_configuration,
         reporting_options,
@@ -271,7 +273,7 @@ def design(
 app.command(name="des", help="Alias for design", hidden=True)(design)
 
 
-@app.command(help="[bold green]Simulate[/bold green] using Monte Carlo with specified options")
+@app.command(help="[bold green]Run[/bold green] a Monte Carlo simulation, with importance sampling, FORM, and SORM as options")
 def simulate(
     profile: Annotated[str, typer.Argument(help=profile_help)] = "default",
     mc_with_is: Annotated[
@@ -284,7 +286,7 @@ def simulate(
     ] = False,
     include_sorm: Annotated[
         bool,
-        typer.Option("--include-sorm", "-s", help=include_sorm_help, rich_help_panel="Reliability Methods"),
+        typer.Option("--include-sorm", "-s", help=simulate_include_sorm_help, rich_help_panel="Reliability Methods"),
     ] = False,
     plot_lsf: Annotated[
         bool,
@@ -308,7 +310,7 @@ def simulate(
         ),
     ] = None,
 ):
-    """Run Monte Carlo simulation with specified options."""
+    """Run a Monte Carlo simulation, with importance sampling, FORM, and SORM as options."""
     (
         run_configuration,
         reporting_options,
@@ -425,11 +427,13 @@ def copy(
     """Copy packaged example problems into the current working directory's `problems/` folder."""
     try:
         dst = copy_examples_to_working_dir(overwrite=force)
-        console.print(f"{ICON_OK} Examples copied to '{dst}'. Overwrite={'yes' if force else 'no'}")
+        kept = "Existing files with the same names were replaced." if force else "Files that were already there were kept."
+        console.print(f"{ICON_OK} Examples copied to '{dst}'. {kept}")
         console.print()
     except Exception as e:
         console.print(f"{ICON_ERR} Error copying examples: {e}")
         console.print()
+        raise typer.Exit(code=1)
 
 
 # Register alias 'cp' that points to the same function
@@ -454,6 +458,7 @@ def list():
     except Exception as e:
         console.print(f"{ICON_ERR} Error listing example problems: {e}")
         console.print()
+        raise typer.Exit(code=1)
 
 
 # Register alias 'ls' that points to the same function
@@ -532,6 +537,7 @@ def list():
     except Exception as e:
         console.print(f"{ICON_ERR} Error listing profiles: {e}")
         console.print()
+        raise typer.Exit(code=1)
 
 
 # Register alias 'ls' that points to the same function
@@ -772,7 +778,7 @@ profiles.command(name="del", help="Alias for delete", hidden=True)(delete)
 profiles.command(name="rm", help="Alias for delete", hidden=True)(delete)
 
 
-@user.command(help="[bold green]Authenticate[/bold green] user and obtain token")
+@user.command(help="[bold green]Sign in[/bold green] through your browser, if you are not signed in")
 def auth(
     force: Annotated[
         bool,
@@ -784,7 +790,7 @@ def auth(
         ),
     ] = False,
 ):
-    """Authenticate user and obtain token."""
+    """Sign in through the browser, unless already signed in (or with --force)."""
     if (device_login_flow() is not None) if force else get_token():
         console.print(f"{ICON_OK} User authenticated successfully.")
     else:
@@ -792,9 +798,9 @@ def auth(
     console.print()
 
 
-@user.command(help="[bold green]Get[/bold green] user authentication id")
+@user.command(help="[bold green]Show[/bold green] the user ID of the account you are signed in with")
 def id():
-    """Get user authentication id."""
+    """Show the user ID of the signed-in account."""
     user = get_user_id()  # Assume this function extracts user info from token
     if user:
         console.print(f"{ICON_OK} User is authenticated as: {user}")

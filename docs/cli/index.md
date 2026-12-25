@@ -16,10 +16,10 @@ A command-line interface (CLI) lets you run software by typing commands in a ter
 To run an analysis, design, or simulation with Brinkpy, the pattern is:
 
 ```text
-brinkpy <command> <profile> [options]
+brinkpy <command> [<profile>] [options]
 ```
 
-Replace the parts in `< >` with your own values. Parts in `[ ]` are optional. A profile is a named settings file, and Brinkpy includes a built-in one called `default`.
+Replace the parts in `< >` with your own values. Parts in `[ ]` are optional. A profile is a named settings file, and Brinkpy includes a built-in one called `default`. Without a profile, Brinkpy uses `default`.
 
 Example:
 
@@ -85,9 +85,9 @@ From top to bottom:
 1. **Profile notice.** Shown only with the `default` profile, as a reminder that you can name a profile of your own (see [Profiles](../profiles/index.md)).
 2. **Command and profile.** The command that runs and the profile it uses.
 3. **Options table.** The command options of this run: `True` for each option that is on, `False` for the others. These options come from the command line, not from the profile. When an option needs another one, Brinkpy turns the other one on, prints a warning above the table, and shows it as `True`. The columns depend on the command (see [Analyze](analyze.md#terminal-output), [Design](design.md#terminal-output), and [Simulate](simulate.md#terminal-output)).
-4. **Sign-in.** On your first run, Brinkpy asks you to sign in through your browser. Later, when your sign-in has expired, it prints `Refreshing access token...` and renews it. Before your first run, and again when the Terms of Service change, Brinkpy also asks you to accept them by typing `yes` (see [Terms of Service](../auth.md#terms-of-service)).
-5. **Problem file.** A file picker opens in the `problems/` folder. If the folder has no problem files, or you close the picker without choosing one, Brinkpy stops with a message.
-6. **Validated problem module.** Before sending the problem, Brinkpy loads the module and calls its `Problem()` function. If that fails, the message points to the line of your module that caused the error, and nothing is sent.
+4. **Sign-in.** On your first run, Brinkpy asks you to sign in through your browser. Later, when your sign-in has expired, it prints `Refreshing access token...` and renews it.
+5. **Problem file.** A file picker opens in the `problems/` folder. If the folder has no problem files, Brinkpy first offers to copy the packaged examples into it. If you decline, or you close the picker without choosing a file, Brinkpy stops with a message.
+6. **Validated problem module.** Before sending the problem, Brinkpy loads the module and calls its `Problem()` function. If that fails, the message points to the line of your module that caused the error, and nothing is sent. On your first run, and again when the Terms of Service change, Brinkpy then asks you to accept them by typing `yes` (see [Terms of Service](../auth.md#terms-of-service)).
 7. **Processing.** While the problem runs, a spinner shows `Processing BeamPlasticMoment.py...`. It disappears when the run finishes, so it isn't in the picture above.
 8. **Run completed.** The problem name and the request ID of the run. The last five characters of the request ID end the names of the result files. Include the request ID when you contact support about a run.
 9. **Results folder.** The timestamped folder in `results/` where the files are saved.
@@ -129,7 +129,10 @@ brinkpy --help
 brinkpy analyze --help
 brinkpy design --help
 brinkpy simulate --help
+brinkpy plots --help
+brinkpy examples --help
 brinkpy profile --help
+brinkpy user --help
 ```
 
 ## Common Beginner Tips

@@ -53,7 +53,7 @@ This prints `User is authenticated as:` followed by your user ID, or `User is no
 
 ## Terms of Service
 
-Before your first run, Brinkpy asks you to accept the [Terms of Service](legal/terms.md). It shows the link and a short summary, and you type `yes` to accept. The command then continues by itself. Brinkpy asks again only when the terms change. If you type anything else, nothing runs, and Brinkpy asks again on your next run.
+On your first run, after you choose the problem file, Brinkpy asks you to accept the [Terms of Service](legal/terms.md). It shows the link and a short summary, and you type `yes` to accept. The command then continues by itself. Brinkpy asks again only when the terms change. If you type anything else, nothing runs, and Brinkpy asks again on your next run.
 
 To accept the terms without a run, for example before using Brinkpy from a script that can't answer the question, run:
 

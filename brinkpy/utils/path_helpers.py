@@ -54,7 +54,7 @@ def list_packaged_example_problems() -> List[str]:
     d = get_packaged_example_problems_dir()
     if not d.exists():
         return []
-    return [p.stem for p in d.iterdir() if p.is_file() and p.suffix == ".py"]
+    return sorted(p.stem for p in d.iterdir() if p.is_file() and p.suffix == ".py")
 
 
 def copy_examples_to_working_dir(overwrite: bool = False) -> Path:
