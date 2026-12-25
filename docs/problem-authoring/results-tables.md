@@ -420,18 +420,18 @@ The common reliability index is the `beta` of each component's Inverse FORM resu
 
 ## Lagrange Multipliers for Bounds and Constraints
 
-The `bnds_mult` and `constr_mult` columns show how strongly each bound or constraint limit affects the result. Both come from the Lagrange multipliers of the optimization, which Brinkpy reports only for smooth functions (see [Smooth and Non-Smooth Functions](index.md#smooth-and-non-smooth-functions)). Brinkpy scales them differently in each table, so that each value is a change in the quantity being minimized per unit change in the bound or limit:
+The `bnds_mult` and `constr_mult` columns show how strongly each bound or constraint limit affects the result. Both come from the Lagrange multipliers of the optimization, which Brinkpy reports only for smooth functions (see [Smooth and Non-Smooth Functions](index.md#smooth-and-non-smooth-functions)). For the meaning of a multiplier as the rate of change of the optimum, see Boyd and Vandenberghe (2004), *Convex Optimization*, Section 5.6.3 ([free PDF](https://web.stanford.edu/~boyd/cvxbook/)). The multipliers of each method's main constraint, `lsf_mult` ([FORM Results](#form-results)), `bsr_mult` ([Inverse FORM Results](#inverse-form-results)), and `br_mult` ([Objective Optimization: Design Data](#objective-optimization-design-data)), are described in their own tables. Brinkpy scales `bnds_mult` and `constr_mult` differently in each table, so that each value is a change in the quantity being minimized per unit change in the bound or limit:
 
 | Table | Column | Value | Change in, per unit change in the bound or limit |
 |---|---|---|---|
 | [Stochastic Variable Inputs and FORM Design Point Outputs](#stochastic-variable-inputs-and-form-design-point-outputs) | `bnds_mult` | Multiplier divided by 2\|β\|, since FORM minimizes β², and converted from standard normal space to the variable's units | Reliability index |
 | [Stochastic Variables Constraints](#stochastic-variables-constraints) | `constr_mult` | Multiplier divided by 2\|β\| | Reliability index |
 | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) | `bnds_mult` | Multiplier converted from standard normal space to the variable's units | Limit state function at the design point |
-| [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) | `constr_mult` | Multiplier as the optimizer reports it | Limit state function at the design point |
+| [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) | `constr_mult` | Multiplier, with the scaling undone | Limit state function at the design point |
 | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result) | `bnds_mult` | Multiplier as the optimizer reports it | Design objective function |
 | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result) | `constr_mult` | Multiplier as the optimizer reports it | Design objective function |
 
-FORM and Inverse FORM search in standard normal space, so the multiplier of a bound on a stochastic variable is converted to the variable's units. A constraint limit applies to the output of the constraint function, in its own units, and design variables are deterministic, so the other values need no conversion.
+FORM and Inverse FORM search in standard normal space, so the multiplier of a bound on a stochastic variable is converted to the variable's units. A constraint limit applies to the output of the constraint function, in its own units, and design variables are deterministic, so the other values need no conversion. Inverse FORM also searches on a scaled limit state function (see [Why Use Brinkpy](../why-brinkpy.md#details-that-are-easy-to-miss)), and Brinkpy undoes that scaling, so its values are in the units of the limit state function.
 
 The same rules apply in every table:
 
