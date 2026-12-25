@@ -35,7 +35,7 @@ The `Results` worksheet starts each table with a heading. Find the heading in th
 | `Stochastic variables data and design point results from Inverse FORM:` | [Inverse FORM Stochastic Variables](#inverse-form-stochastic-variables) |
 | `Stochastic variables constraints results from Inverse FORM:` | [Inverse FORM Stochastic Variables Constraints](#inverse-form-stochastic-variables-constraints) |
 | `Load and resistance partial factors:` | [Load and Resistance Partial Factors](#load-and-resistance-partial-factors) |
-| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data) |
+| `Design data:` | [Objective Optimization: Design Data](#objective-optimization-design-data), or [Inverse SORM: Design Data](#inverse-sorm-design-data) for a calibration with `--use-sorm` |
 | `Design variables result:` | [Objective Optimization: Design Variables Result](#objective-optimization-design-variables-result) |
 | `Design constraints result:` | [Objective Optimization: Design Constraints Result](#objective-optimization-design-constraints-result) |
 
@@ -322,6 +322,23 @@ This table appears only when the limit state function returns load and resistanc
 |---|---|
 | `Load` | Load at the design point divided by load at the characteristic values |
 | `Resistance` | Resistance at the design point divided by resistance at the characteristic values |
+
+### Inverse SORM: Design Data
+
+With `--use-sorm`, the calibration of a single limit state function writes this `Design data:` table for each design case. Inverse SORM searches for a shift of the target reliability index: Inverse FORM runs at the shifted target, and SORM at the design point it finds must give `target_beta`.
+
+| Column | Meaning |
+|---|---|
+| `beta_shift` | The shift found. Inverse FORM ran at `target_beta` + `beta_shift`. The shift corrects for the curvature of the limit state surface. |
+| `target_beta`, `target_pf` | The reliability target, as in [Design Results](#design-results). |
+| `actual_beta`, `actual_pf` | SORM reliability index and probability of failure at the final design point. They match the target when the search converged. |
+| `use_sorm` | `true`, since Inverse SORM was used. |
+| `beta_shift_count` | Number of shifts evaluated. Each one runs Inverse FORM and SORM. |
+| `nit` | Number of iterations of the search for the shift, over all attempts. |
+| `root_method` | Method of the search, from SciPy's `root_scalar` (`secant`). |
+| `root_tries` | Number of attempts. After a failed attempt, Brinkpy starts again from a random pair of shifts. |
+
+The Inverse FORM tables of an Inverse SORM run come from its last search, at `target_beta` + `beta_shift`. Their `beta` is that shifted distance, and their `bsr_mult` and `bnds_mult` belong to that search.
 
 ### Objective Optimization: Design Data
 
