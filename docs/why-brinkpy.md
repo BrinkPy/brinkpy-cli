@@ -23,7 +23,7 @@ Some mistakes in reliability code produce no error message, only a wrong number.
 
 - **Scaling of the limit state function.** Optimizers stop when the constraint g = 0 is met within an absolute tolerance, so the units of g matter. With g in very small units, a search can accept any point, even the origin, as lying on the limit state surface. Brinkpy divides g by its rate of change in standard normal space, which makes the tolerances distances in that space, whatever the units, without moving the surface.
 - **The sign of the reliability index.** β is a distance, so code that takes the length of the design point vector always reports a positive value. When the mean point already lies in the failure region, β is negative and the probability of failure is above 0.5. Brinkpy gives β its sign from the limit state function at the median.
-- **Importance sampling with bounds.** When the samples outside the bounds are removed, plain Monte Carlo estimates the probability of failure given the variables are within them. Importance sampling draws its samples near the failure region, where few lie outside the bounds, so removing them makes it estimate a different quantity: the probability of failing *and* being within the bounds. Brinkpy corrects for this, so both methods report the same probability.
+- **Importance sampling with bounds.** When the variables have bounds or constraints, the samples outside them can be removed. Plain Monte Carlo then answers the question: of the cases within the bounds, what share fails? Importance sampling draws its samples near the failure region instead of across the whole distribution, so the same removal answers a different question: what share of all cases fails and is also within the bounds? The two answers differ by the share of cases within the bounds. Brinkpy estimates that share from a separate sample of the variables and divides by it, so both methods report the probability of failure among the cases within the bounds.
 - **Variables with no influence.** SORM rotates the standard normal space so that one axis points to the design point, and builds the rotation with the Gram–Schmidt process from the direction of the design point. When a variable has no effect at the design point, for example one that a system component doesn't use, that process can fail or produce invalid values. Brinkpy perturbs the direction slightly (about 10⁻⁸) and reports it in a note.
 
 ## Many Methods, One Problem File
@@ -41,11 +41,11 @@ Comparing methods on the same problem, for example FORM against several SORM app
 
 ## Verification
 
-Brinkpy is verified against published results. Every [packaged example](examples.md), and a larger set of problems from the literature, was checked against the results in the paper or book it comes from. The results agree, or the example's page explains the difference. These problems are part of the test suite of the Brinkpy API, which runs every time the API changes, so a change that breaks a known answer is caught before it is released.
+Brinkpy is verified against published results. Every [packaged example](examples.md) taken from a paper or book, and a larger set of problems from the literature, was checked against the results in that source, and the made-up `LinearSeriesCalibration` against an exact solution. The results agree, or the example's page explains the difference. These problems are part of the test suite of the Brinkpy API, which is run before every update of the API is deployed, so a change that breaks a known answer is caught before it reaches users.
 
 ## Reproducible Results
 
-Each run saves a copy of the problem file, the profile with every setting used, a request ID, and the results in Excel, JSON, and PDF files. Another person can rerun the same problem with the same settings, or check exactly how a result was produced. See [CLI Result Files](cli/results-files.md).
+Each run saves a copy of the problem file, the profile with every setting used and the command of the run, a request ID, and the results in Excel and JSON files, with a PDF of the plots when the run makes them. Another person can rerun the same problem with the same settings, or check exactly how a result was produced. See [CLI Result Files](cli/results-files.md).
 
 ## Who Benefits Most
 
