@@ -57,7 +57,7 @@ To create and edit a profile, see [Profiles](../../profiles/index.md). For every
 
 ## Problem File Used
 
-**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
+**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
 `Dai1.py` defines:
 
@@ -234,4 +234,4 @@ The mixture has two centers, one for each component, each with a weight of 0.5:
 !!! tip "When to use `mpp_normal` for a system"
     `mpp_normal` is efficient when each component has one design point, which FORM finds: it needs no samples to build the proposal and few to reach the target `cv`. When a component may fail in more than one part of the variable space, as `g2` here, use `mcmc`, whose chains start from points spread over the failure region, and check the **MCMC: Samples by Chain** figures for every part (see [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md)).
 
-**Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+**Source:** Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)

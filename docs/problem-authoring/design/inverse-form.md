@@ -69,7 +69,7 @@ This example uses the `default` profile. Inverse FORM behavior can be adjusted i
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1984, p. 428, Example 6.24.
+**Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.24, p. 428.
 
 !!! note "Comparison with the book"
     Brinkpy's partial factors agree with the book's to within 0.4% in all four cases. The cases differ in the means of `M` and `Y`, and every partial factor uses the mean as its characteristic value (`fractiles` of 0.5):

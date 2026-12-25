@@ -56,7 +56,7 @@ brinkpy analyze -l
 
 ### Problem File Used
 
-**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
+**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
 `Dai1.py` is the series system of four components of the [Simulate Example](simulate.md#problem-file-used), with two standard normal variables, `X1` and `X2`. Its `LSFplot` block covers both variables from −8 to 8:
 

@@ -19,13 +19,13 @@ A profile YAML file starts with two identifying fields, followed by four option 
 
 A profile doesn't need every section or option. Brinkpy uses the default value for anything the profile leaves out, so a profile can hold only the options you change. A misspelled section or option name stops the run with an error, and the profile saved with each result set lists every option used, so the run can be reproduced.
 
-Text values can be written with or without quotes, so `sor_approximation: Paraboloid` and `sor_approximation: "Paraboloid"` are the same. `brinkpy profile new` writes them without quotes. Write `null` without quotes, because `"null"` is text, not an empty value.
+Text values can be written with or without quotes, so `sor_approximation: Paraboloid` and `sor_approximation: "Paraboloid"` are the same, and options with a fixed list of values accept them in any letter case. `brinkpy profile new` writes them without quotes. Write `null` without quotes, because `"null"` is text, not an empty value.
 
 ---
 
 ## Reliability Options
 
-Options for reliability calculations and related numerical settings. This section collects tolerances, algorithm choices, finite-difference settings, plotting flags, Monte Carlo controls and various checks used across FORM, SORM, inverse problems and design optimization routines.
+Settings for FORM, Inverse FORM, design optimization, SORM, Monte Carlo simulation, importance sampling, and derivative checks.
 
 ### General Reliability Settings
 
@@ -47,7 +47,7 @@ The setting changes the signs of the alpha values and the importance factors onl
 References:
 
 - Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons.
-- Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
+- Tvedt, L. (1990). Distribution of quadratic forms in normal space: Application to structural reliability. *Journal of Engineering Mechanics*, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
 
 ### FORM and Inverse FORM Settings
 
@@ -60,8 +60,8 @@ Used by: `analyze`, `design`, and `simulate` when FORM runs.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `form_xtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (variable changes). |
-| `form_gtol` | float | `0.0001` | [1e-8, 1e-2] | Tolerance for FORM termination (Lagrangian gradient norm changes). |
+| `form_xtol` | float | `0.0001` | [1e-8, 1e-2] | The search stops when its step size (trust-region radius) falls below this value, in standard normal space. |
+| `form_gtol` | float | `0.0001` | [1e-8, 1e-2] | The search stops when the norm of the Lagrangian gradient falls below this value. With `COBYQA`, for a non-smooth function, it is the tolerance on constraint violation. |
 | `form_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for FORM. |
 | `form_random_start` | bool | `false` | - | Starting point of the first FORM and Inverse FORM attempt. If `false`, the search starts at the median of every variable (u = 0 in standard normal space). If `true`, it starts at a random point drawn from the standard normal distribution. Either way, a start outside the variable bounds is moved just inside them. Later attempts always start from random points (see `max_minimize_attempts`). |
 | `form_seed` | int or null | `null` | - | Random seed for FORM/Inverse FORM random starts. |
@@ -72,8 +72,8 @@ Used by: `design` when the problem defines an objective function. `design_random
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `design_xtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (variable changes). |
-| `design_gtol` | float | `0.001` | [1e-8, 1e-2] | Tolerance for design optimization termination (Lagrangian gradient norm changes). |
+| `design_xtol` | float | `0.001` | [1e-8, 1e-2] | The optimization stops when its step size (trust-region radius) falls below this value, in the units of the design variables. |
+| `design_gtol` | float | `0.001` | [1e-8, 1e-2] | The optimization stops when the norm of the Lagrangian gradient falls below this value. With `COBYQA`, for a non-smooth design objective function, it is the tolerance on constraint violation. |
 | `design_maxiter` | int | `1000` | [1, 10000] | Maximum iterations for design optimization. |
 | `design_random_start` | bool | `false` | - | Starting point of the first design optimization attempt. If `false`, the optimization starts at the problem's [`InitialGuess`](../problem-authoring/design/design-keys.md). If `true`, Brinkpy adds a small random step to each value of `InitialGuess`, with a standard deviation of 10% of the range between the variable's bounds, or 10% of the value (at least 0.1) when the variable is not bounded on both sides. Either way, the start is moved inside the bounds and, if needed, to a point that satisfies the design constraints. Later attempts start farther from `InitialGuess`: anywhere between the bounds, or with steps five times larger when a variable isn't bounded on both sides (see `max_minimize_attempts`). With `--use-sorm`, `true` also makes the starting values of the Inverse SORM search random. |
 | `design_seed` | int or null | `null` | - | Random seed for the random starts of design optimization and Inverse SORM. |
@@ -95,24 +95,24 @@ Used by: `analyze --include-sorm`, `simulate --include-sorm`, and `design --use-
 
 #### SORM References
 
-Use these references as starting points for method details and derivation nuances. Keep in mind that explanations on this page are intentionally brief and implementation-focused.
+Use these references as starting points for method details and derivations.
 
 **`sor_method`**
 
-- `Breitung`: Breitung, K. (1984). "Asymptotic approximations for multinormal integrals." *J. Eng. Mech.*, ASCE, 110(3), 357–366. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281984%29110%3A3%28357%29)
-- `Tvedt3T`, `TvedtSI`, `TvedtDI`: Although not the original reference, Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987) provides a thorough description of these methods in Appendix I — "Second-order reliability approximations." *J. Eng. Mech.*, ASCE, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
-- `Hohenbichler`: Hohenbichler, M., and Rackwitz, R. (1988). "Improvement of second-order reliability estimates by importance sampling." *J. Eng. Mech.*, ASCE, 114(12), 2195–2199. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281988%29114%3A12%282195%29)
-- `Koyluoglu`: Köylüoğlu, H. U., and Nielsen, S. R. K. (1994). "New approximations for SORM integrals." *Structural Safety*, 13(4), 235–246. [→](https://www.sciencedirect.com/science/article/pii/0167473094900310)
-- `ZhaoEmpirical`: Zhao, Y.-G., and Ono, T. (1999a). "New approximations for SORM: Part 1." *J. Eng. Mech.*, ASCE, 125(1), 79–85. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2879%29)
+- `Breitung`: Breitung, K. (1984). Asymptotic approximations for multinormal integrals. *Journal of Engineering Mechanics*, 110(3), 357–366. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281984%29110%3A3%28357%29)
+- `Tvedt3T`, `TvedtSI`, `TvedtDI`: Der Kiureghian, Lin, and Hwang (1987) describe these methods in their Appendix I, although it isn't the original reference: Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987). Second-order reliability approximations. *Journal of Engineering Mechanics*, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
+- `Hohenbichler`: Hohenbichler, M., and Rackwitz, R. (1988). Improvement of second-order reliability estimates by importance sampling. *Journal of Engineering Mechanics*, 114(12), 2195–2199. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281988%29114%3A12%282195%29)
+- `Koyluoglu`: Köylüoğlu, H. U., and Nielsen, S. R. K. (1994). New approximations for SORM integrals. *Structural Safety*, 13(4), 235–246. [→](https://www.sciencedirect.com/science/article/pii/0167473094900310)
+- `ZhaoEmpirical`: Zhao, Y.-G., and Ono, T. (1999a). New approximations for SORM: Part 1. *Journal of Engineering Mechanics*, 125(1), 79–85. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2879%29)
 - `SOSPA_L`, `SOSPA_H`:
-    - Hu, Z., and Du, X. (2018). "Saddlepoint approximation reliability method for quadratic functions in normal variables." *Structural Safety*, 71, 24–32. [→](https://www.sciencedirect.com/science/article/pii/S0167473017301169)
-    - Du, X., and Sudjianto, A. (2004). "A saddlepoint approximation method for uncertainty analysis." *Proc. ASME IDETC/CIE 2004*, Paper DETC2004-57269, pp. 445–452. [→](https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings-abstract/IDETC-CIE2004/46946/445/308224)
-    - Daniels, H. E. (1987). "Tail probability approximations." *International Statistical Review*, 55(1), 37–48. [→](https://doi.org/10.2307/1403269)
-    - Chen, Q., and Giles, D. E. (2008). "General saddlepoint approximations: Application to the Anderson-Darling test statistic." *Communications in Statistics – Simulation and Computation*, 37(4), 789–804. [→](https://doi.org/10.1080/03610910701730141)
+    - Hu, Z., and Du, X. (2018). Saddlepoint approximation reliability method for quadratic functions in normal variables. *Structural Safety*, 71, 24–32. [→](https://www.sciencedirect.com/science/article/pii/S0167473017301169)
+    - Du, X., and Sudjianto, A. (2004). A saddlepoint approximation method for uncertainty analysis. In *Proceedings of the ASME 2004 International Design Engineering Technical Conferences and Computers and Information in Engineering Conference* (Paper DETC2004-57269), 445–452. [→](https://asmedigitalcollection.asme.org/IDETC-CIE/proceedings-abstract/IDETC-CIE2004/46946/445/308224)
+    - Daniels, H. E. (1987). Tail probability approximations. *International Statistical Review*, 55(1), 37–48. [→](https://doi.org/10.2307/1403269)
+    - Chen, Q., and Giles, D. E. (2008). General saddlepoint approximations: Application to the Anderson-Darling test statistic. *Communications in Statistics – Simulation and Computation*, 37(4), 789–804. [→](https://doi.org/10.1080/03610910701730141)
 - `IFFT`:
-    - Zhao, Y.-G., and Ono, T. (1999b). "New approximations for SORM: Part 2." *J. Eng. Mech.*, ASCE, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
-    - Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
-    - Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987). "Second-order reliability approximations." *J. Eng. Mech.*, ASCE, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
+    - Zhao, Y.-G., and Ono, T. (1999b). New approximations for SORM: Part 2. *Journal of Engineering Mechanics*, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
+    - Tvedt, L. (1990). Distribution of quadratic forms in normal space: Application to structural reliability. *Journal of Engineering Mechanics*, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
+    - Der Kiureghian, A., Lin, H.-Z., and Hwang, S.-J. (1987). Second-order reliability approximations. *Journal of Engineering Mechanics*, 113(8), 1208–1225. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281987%29113%3A8%281208%29)
 
 **`sor_approximation`**
 
@@ -121,14 +121,14 @@ Use these references as starting points for method details and derivation nuance
 
 In the Paraboloid, β is the reliability index from FORM. The values of k, a0, γ, and λ appear in the results, in the table `SORM limit state function fit parameters:`.
 
-Both approximations are described in Tvedt, L. (1990). "Distribution of quadratic forms in normal space—application to structural reliability." *J. Eng. Mech.*, ASCE, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
+Both approximations are described in Tvedt, L. (1990). Distribution of quadratic forms in normal space: Application to structural reliability. *Journal of Engineering Mechanics*, 116(6), 1183–1197. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281990%29116%3A6%281183%29)
 
 **`sor_fit_method`**
 
 - `FiniteDiff`: numerical gradient and Hessian from [`scipy.differentiate`](https://docs.scipy.org/doc/scipy/reference/differentiate.html) when `LSFisVectorized` is `True`, and from [numdifftools](https://pypi.org/project/numdifftools/) otherwise. `scipy.differentiate` chooses its own step sizes, so `sor_fdm` applies only to numdifftools.
 - `SR1`: quasi-Newton symmetric rank-one update — [Wikipedia: Symmetric rank-one](https://en.wikipedia.org/wiki/Symmetric_rank-one). It builds the Hessian from the gradients computed during FORM, so it needs no extra limit state function calls. The gradients come from the points FORM visits on its way to the design point, so the curvatures are approximate, even when every direction is measured. To check an SR1 result, run SORM again with `sor_fit_method: FiniteDiff` and compare. It requires `LSFisSmooth = True` (see [Smooth and Non-Smooth Functions](../problem-authoring/index.md#smooth-and-non-smooth-functions)).
 - `Kiureghian`: point-fitting procedure following Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press. [→](https://doi.org/10.1017/9781108991889)
-- `ZhaoPF`: point-fitting procedure following Zhao, Y.-G., and Ono, T. (1999b). "New approximations for SORM: Part 2." *J. Eng. Mech.*, ASCE, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
+- `ZhaoPF`: point-fitting procedure following Zhao, Y.-G., and Ono, T. (1999b). New approximations for SORM: Part 2. *Journal of Engineering Mechanics*, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
 - `AnalyticAll`: uses user-provided analytic gradient and Hessian from the problem definition.
 - `null` (auto): Brinkpy uses the most accurate method that the other SORM settings allow:
     - `AnalyticAll` when the limit state function returns both its gradient and Hessian, and `FiniteDiff` otherwise.
@@ -167,10 +167,10 @@ Used by: `analyze --include-mc` and `simulate`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `mc_n` | float or null | `null` | [1e3, 1e8] or `null` (auto) | Total number of Monte Carlo samples. `null` chooses the number of samples automatically (see below) |
-| `mc_max_cv` | float | `0.05` | [0.01, 1.0] | If `mc_n` is `null`, Monte Carlo runs in cycles until the coefficient of variation (CV) of the estimated failure probability is <= `mc_max_cv`. Halving `mc_max_cv` takes about four times as many samples |
-| `mc_seed` | int or null | `null` | - | Random seed for Monte Carlo simulations. Set a value for repeatable results, or leave as `null` to allow small run-to-run differences |
-| `mc_remove_oob` | bool | `true` | - | Remove the samples outside the bounds or violating a constraint. The probability of failure is then the probability given the variables are within the bounds and constraints. With `false`, the samples are kept and the probability of failure is over all values of the variables (see [Bounds and Truncation](../problem-authoring/index.md#bounds-and-truncation)) |
+| `mc_n` | float or null | `null` | [1e3, 1e8] or `null` (auto) | Total number of Monte Carlo samples. `null` chooses the number of samples automatically (see below). |
+| `mc_max_cv` | float | `0.05` | [0.01, 1.0] | If `mc_n` is `null`, Monte Carlo runs in cycles until the coefficient of variation (CV) of the estimated failure probability is <= `mc_max_cv`. Halving `mc_max_cv` takes about four times as many samples. |
+| `mc_seed` | int or null | `null` | - | Random seed for Monte Carlo simulations. Set a value for repeatable results, or leave as `null` to allow small run-to-run differences. |
+| `mc_remove_oob` | bool | `true` | - | Remove the samples outside the bounds or violating a constraint. The probability of failure is then the probability given the variables are within the bounds and constraints. With `false`, the samples are kept and the probability of failure is over all values of the variables (see [Bounds and Truncation](../problem-authoring/index.md#bounds-and-truncation)). |
 
 When `mc_n` is `null`, Brinkpy sizes the run to reach a CV of at most `mc_max_cv`:
 
@@ -197,15 +197,15 @@ Used by: importance sampling runs with `is_method: mcmc`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `is_mcmc_chains` | int | `8` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. Each chain usually stays in the part of the failure region where it starts, so more chains make it more likely that every part gets one. For problems with many stochastic variables, a practical value is about 2 times their number |
-| `is_mcmc_chain_length` | int | `500` | [100, 10000] | Number of samples kept from each MCMC chain after burn-in and thinning. Each chain runs `is_mcmc_burnin + is_mcmc_chain_length × is_mcmc_thinning` steps |
-| `is_mcmc_thinning` | int | `3` | [1, 100] | Thinning interval: after burn-in, every `is_mcmc_thinning`-th step of each chain is kept. `1` keeps every step |
-| `is_mcmc_burnin` | int | `200` | [100, 1000] | Number of initial steps discarded from each MCMC chain as burn-in |
-| `is_mcmc_fit_method` | str | `kde` | `kde`, `mixture` | Method used to fit the MCMC proposal distribution |
+| `is_mcmc_chains` | int | `8` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. Each chain usually stays in the part of the failure region where it starts, so more chains make it more likely that every part gets one. For problems with many stochastic variables, a practical value is about 2 times their number. |
+| `is_mcmc_chain_length` | int | `500` | [100, 10000] | Number of samples kept from each MCMC chain after burn-in and thinning. Each chain runs `is_mcmc_burnin + is_mcmc_chain_length × is_mcmc_thinning` steps. |
+| `is_mcmc_thinning` | int | `3` | [1, 100] | Thinning interval: after burn-in, every `is_mcmc_thinning`-th step of each chain is kept. `1` keeps every step. |
+| `is_mcmc_burnin` | int | `200` | [100, 1000] | Number of initial steps discarded from each MCMC chain as burn-in. |
+| `is_mcmc_fit_method` | str | `kde` | `kde`, `mixture` | Method used to fit the MCMC proposal distribution. |
 
 #### Importance Sampling References
 
-Use these references as starting points for method details and implementation background. Keep in mind that explanations on this page are intentionally brief and implementation-focused.
+Use these references as starting points for method details and implementation background.
 
 **`is_method: kde`**
 
@@ -217,10 +217,10 @@ Use these references as starting points for method details and implementation ba
 
 **`is_method: mcmc`**
 
-- Xiao, S., and Nowak, W. (2022). "Reliability sensitivity analysis based on a two-stage Markov chain Monte Carlo simulation." *Aerospace Science and Technology*, 130, 107938. [→](https://doi.org/10.1016/j.ast.2022.107938)
-- Cotter, S. L., Roberts, G. O., Stuart, A. M., and White, D. (2013). "MCMC methods for functions: modifying old algorithms to make them faster." *Statistical Science*, 28(3), 424–446. [→](https://doi.org/10.1214/13-STS421)
-- Roberts, G. O., and Rosenthal, J. S. (2007). "Coupling and ergodicity of adaptive Markov chain Monte Carlo algorithms." *Journal of Applied Probability*, 44(2), 458–475. [→](https://www.jstor.org/stable/27595854)
-- McKay, M. D., Beckman, R. J., and Conover, W. J. (1979). "A comparison of three methods for selecting values of input variables in the analysis of output from a computer code." *Technometrics*, 21(2), 239–245. [→](https://doi.org/10.1080/00401706.1979.10489755)
+- Xiao, S., and Nowak, W. (2022). Reliability sensitivity analysis based on a two-stage Markov chain Monte Carlo simulation. *Aerospace Science and Technology*, 130, 107938. [→](https://doi.org/10.1016/j.ast.2022.107938)
+- Cotter, S. L., Roberts, G. O., Stuart, A. M., and White, D. (2013). MCMC methods for functions: Modifying old algorithms to make them faster. *Statistical Science*, 28(3), 424–446. [→](https://doi.org/10.1214/13-STS421)
+- Roberts, G. O., and Rosenthal, J. S. (2007). Coupling and ergodicity of adaptive Markov chain Monte Carlo algorithms. *Journal of Applied Probability*, 44(2), 458–475. [→](https://www.jstor.org/stable/27595854)
+- McKay, M. D., Beckman, R. J., and Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. *Technometrics*, 21(2), 239–245. [→](https://doi.org/10.1080/00401706.1979.10489755)
 - `LatinHypercube` from SciPy, the implementation Brinkpy uses for the chains' starting points: [scipy.stats.qmc.LatinHypercube](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html).
 
 **`is_method: mpp_normal`**
@@ -242,16 +242,16 @@ The numerical derivatives of a vectorized limit state function or design objecti
 
 | Option | Type | Default | Values | Description |
 |--------|------|---------|--------|-------------|
-| `check_lsf_diffs_wrtx` | bool | `false` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. real-space variables |
-| `check_lsf_diffs_wrtu` | bool | `true` | - | Validate user-provided LSF derivatives against numerical diffs w.r.t. standard-normal (U-space) variables |
-| `lsf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for LSF derivative checks |
-| `check_varscf_diffs_wrtx` | bool | `false` | - | Validate user-provided stochastic variables constraints (real-space) |
-| `check_varscf_diffs_wrtu` | bool | `true` | - | Validate user-provided stochastic variables constraints (U-space) |
-| `varscf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for stochastic variables constraint derivative checks |
-| `check_dof_diffs` | bool | `true` | - | Validate user-provided design objective function derivatives against numerical diffs |
-| `dof_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for design objective function derivative checks |
-| `check_dcf_diffs` | bool | `true` | - | Validate user-provided design constraint function derivatives against numerical diffs |
-| `dcf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for design constraint function derivative checks |
+| `check_lsf_diffs_wrtx` | bool | `false` | - | Check the derivatives the limit state function returns against numerical derivatives with respect to the variables in real space |
+| `check_lsf_diffs_wrtu` | bool | `true` | - | Check the derivatives the limit state function returns against numerical derivatives with respect to the variables in standard normal space |
+| `lsf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for the limit state function derivative checks |
+| `check_varscf_diffs_wrtx` | bool | `false` | - | Check the derivatives of the stochastic variable constraint functions with respect to the variables in real space |
+| `check_varscf_diffs_wrtu` | bool | `true` | - | Check the derivatives of the stochastic variable constraint functions with respect to the variables in standard normal space |
+| `varscf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for the stochastic variable constraint derivative checks |
+| `check_dof_diffs` | bool | `true` | - | Check the derivatives the design objective function returns against numerical derivatives |
+| `dof_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for the design objective function derivative checks |
+| `check_dcf_diffs` | bool | `true` | - | Check the derivatives the design constraint functions return against numerical derivatives |
+| `dcf_diffs_check_method` | str | `forward` | `central`, `forward`, `backward` | Method for the design constraint function derivative checks |
 
 ### Example
 
@@ -418,11 +418,3 @@ reporting_options:
   save_plots_to_pickle: true
   save_excel_summary: true
 ```
-
----
-
-## Notes
-
-- Enum-style fields accept either the enum member name (case-insensitive) or the enum value
-- Out-of-range or invalid values trigger a profile validation error
-- Set `form_seed`, `design_seed`, and/or `mc_seed` to a non-null integer for repeatable results when random number generation is involved

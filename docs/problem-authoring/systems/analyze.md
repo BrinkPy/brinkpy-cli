@@ -67,7 +67,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 ## Problem File Used
 
-**Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, 1999, vol. 21, no. 2, p. 135–158, Example 3. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+**Source:** Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. Example 3. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
 `RigidPlasticFrame.py` defines:
 
@@ -99,7 +99,7 @@ Each mode uses only some of the variables: `mode1` doesn't use `T2`, `mode2` doe
 
     Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 T2 + T4 + T5 - 5 T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
 
-    **Source of the frame:** Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W., "On efficient computational schemes to calculate structural failure probabilities," *Probabilistic Engineering Mechanics*, vol. 4, no. 1, 1989, pp. 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
+    **Source of the frame:** Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W. (1989). On efficient computational schemes to calculate structural failure probabilities. *Probabilistic Engineering Mechanics*, 4(1), 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
 
 ## Extracted Results Worksheet Tables
 

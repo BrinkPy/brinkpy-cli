@@ -60,7 +60,7 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 ## Problem File Used
 
-**Source:** Hu, Z. and Du, X., "Efficient reliability-based design with second order approximations," *Engineering Optimization*, 2019, vol. 51, no. 1, p. 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
+**Source:** Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
 
 The stochastic variables are the deviations `b` and `h` of the width and height from their means (in), the loads `Px` and `Py` (lb), the modulus of elasticity `E` (psi), and the yield strength `Sy` (psi). All are normal and uncorrelated. Hu and Du (2019) give `b` and `h` a standard deviation of 0.01 in around the design values, so the problem file models them as deviations with a mean of 0 and adds them to `mb` and `mh`. The length `L` is 100 in and the allowed deflection `Do` is 2.25 in.
 

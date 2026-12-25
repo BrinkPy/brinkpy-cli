@@ -80,7 +80,7 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 ## Problem File Used
 
-**Source:** Ji et al. (2023), *Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm*, Example 1. [→](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524)
+**Source:** Ji, J., Wang, Z., Zhang, Z., and Liao, W. (2023). Robust reliability-based design approach by inverse FORM with adaptive conjugate search algorithm. *International Journal for Numerical and Analytical Methods in Geomechanics*, 47(8), 1481–1495. Example 1. [→](https://doi.org/10.1002/nag.3524)
 
 The random variables `x1` to `x4` are uncorrelated standard normal. `t` is lognormal with a coefficient of variation of 0.8, and its mean is the design parameter. The target reliability index is 2.0 and the starting value of the mean is 0.15. The limit state function is:
 

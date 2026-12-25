@@ -73,7 +73,7 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1984, p. 363, Example 6.8.
+**Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.8, p. 363.
 
 `BeamPlasticMoment.py` defines the three variables by their means and coefficients of variation:
 

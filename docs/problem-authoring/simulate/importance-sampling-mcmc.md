@@ -70,7 +70,7 @@ With `is_mcmc_fit_method: kde`, the MCMC samples are fitted with a kernel densit
 
 ## Problem File Used
 
-**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W., "Wavelet density-based adaptive importance sampling method," *Structural Safety*, vol. 52, 2015, pp. 161–169, Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
+**Source:** Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. Example 1. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
 
 `Dai1.py` defines:
 
@@ -238,7 +238,7 @@ This section runs a different problem, `AuBeck2` (`problems/AuBeck2.py`), the se
 
     With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the region the paper's figures show, the same profile (`Au_and_Beck_2_T2_bounded-da2df.xlsx`) gives `pf = 1.362e−6` with `cv = 0.025`. That is the probability of failure given `T2 ≥ 0`, because Brinkpy removes the samples outside the bounds (see [Bounds and Truncation](../index.md#bounds-and-truncation)). To get it, Brinkpy divided by the probability of `T2 ≥ 0`, which it estimated as 0.5008 and reports in a note. Multiplied back, the probability of failing with `T2 ≥ 0`, the quantity the paper publishes, is 6.822e−7, 2.1% below the published value. Over all values of the variables, the MCMC estimate above, `9.186e−7`, and the KDE estimate on the [Importance Sampling](importance-sampling.md) page, `9.077e−7`, are 35% and 33% above 6.822e−7: the lower-left part adds about a quarter of the probability of failure.
 
-    **Source:** Au, S. K. and Beck, J. L., "A new adaptive importance sampling scheme for reliability calculations," *Structural Safety*, vol. 21, no. 2, 1999, pp. 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+    **Source:** Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
 
 ### AuBeck2 Figure 5: MCMC Samples by Chain (u-space)
 

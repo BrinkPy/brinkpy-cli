@@ -69,7 +69,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 ## Problem File Used
 
-**Source:** Chan, C. L. and Low, B. K., "Practical second-order reliability analysis applied to foundation engineering," *International Journal for Numerical and Analytical Methods in Geomechanics*, 2012, vol. 36, no. 11, p. 1387–1409, Example 3, p. 1399. [→](https://doi.org/10.1002/nag.1057)
+**Source:** Chan, C. L., and Low, B. K. (2012). Practical second-order reliability analysis applied to foundation engineering. *International Journal for Numerical and Analytical Methods in Geomechanics*, 36(11), 1387–1409. Example 3, p. 1399. [→](https://doi.org/10.1002/nag.1057)
 
 `PileAxialCapacity.py` defines `d`, `L` and `a` as deterministic variables, and the beta variables of the table above by their shape parameters (`param1` and `param2`) and bounds (`lb` and `ub`), with the correlation in `cor_list` as `["cp", "cs", 0.5]`. Its limit state function returns the resistance `9 cp Ap + a cs As`, the load `Qv`, their difference `g`, and the analytic gradient of `g`.
 

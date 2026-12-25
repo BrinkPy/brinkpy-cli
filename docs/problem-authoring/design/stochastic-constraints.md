@@ -78,7 +78,7 @@ With `mc_remove_oob: true`, the default, Monte Carlo removes the samples that vi
 
 ## Problem File Used
 
-**Source:** Ahammed, M., "Probabilistic estimation of remaining life of a pipeline in the presence of active corrosion defects," *International Journal of Pressure Vessels and Piping*, vol. 75, no. 4, 1998, pp. 321–329. [→](https://doi.org/10.1016/S0308-0161(98)00006-4)
+**Source:** Ahammed, M. (1998). Probabilistic estimation of remaining life of a pipeline in the presence of active corrosion defects. *International Journal of Pressure Vessels and Piping*, 75(4), 321–329. [→](https://doi.org/10.1016/S0308-0161(98)00006-4)
 
 The stochastic variables are uncorrelated, all normal except the lognormal yield strength:
 

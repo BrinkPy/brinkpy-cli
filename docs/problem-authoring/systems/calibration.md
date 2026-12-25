@@ -72,7 +72,7 @@ This example uses the `default` profile. The Inverse FORM search of each compone
 
 ## Problem File Used
 
-**Source:** made-up, with the variables of Hu, Z. and Du, X., "Efficient reliability-based design with second order approximations," *Engineering Optimization*, 2019, vol. 51, no. 1, p. 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
+**Source:** Made-up, with the variables of Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
 
 The stochastic variables are the width `b` and height `h` (in), the loads `Px` and `Py` (lb), the modulus of elasticity `E` (psi), and the yield strength `Sy` (psi). All are normal and uncorrelated. The length `L` is 100 in and the allowed deflection `Do` is 2.25 in.
 

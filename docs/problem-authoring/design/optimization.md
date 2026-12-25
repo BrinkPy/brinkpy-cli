@@ -66,7 +66,7 @@ This example uses the `default` profile. Objective optimization can be adjusted 
 
 ## Problem File Used
 
-**Source:** Sørensen, J. D., *Notes in Structural Reliability Theory and Risk Analysis*, Aalborg University, 2004, Note 8, Example 1, pp. 141–142. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
+**Source:** Sørensen, J. D. (2004). *Notes in Structural Reliability Theory and Risk Analysis*. Aalborg University. Note 8, Example 1, pp. 141–142. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
 
 ### `DesignProblem` Keys Used in This Example
 

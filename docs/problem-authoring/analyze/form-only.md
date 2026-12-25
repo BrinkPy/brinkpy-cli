@@ -61,7 +61,7 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 
 ## Problem File Used
 
-**Source:** Ang, A. H-S. and Tang, W. H., *Probability Concepts in Engineering Planning and Design, Vol. II*, Wiley, 1984, p. 368, Example 6.10.
+**Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.10, p. 368.
 
 `BeamPlasticMomentCorrelated.py` defines the three variables of the table above by their mean and standard deviation, with the types `lognormal`, `lognormal` and `gumbelmax`, and the correlation in `cor_list` as `["Y", "Z", 0.4]`. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`, together with the analytic gradient and Hessian of `g`.
 

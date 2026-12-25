@@ -59,7 +59,7 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 ## Problem File Used
 
-**Source:** Kuschel, N. and Rackwitz, R., "Two basic problems in reliability-based structural optimization," *Mathematical Methods of Operations Research*, 1997, vol. 46, no. 3, p. 309–333. [→](https://doi.org/10.1007/BF01194859)
+**Source:** Kuschel, N., and Rackwitz, R. (1997). Two basic problems in reliability-based structural optimization. *Mathematical Methods of Operations Research*, 46(3), 309–333. [→](https://doi.org/10.1007/BF01194859)
 
 The stochastic variables are the yield stress `Y` (lognormal, mean 5, standard deviation 0.5), the bending moment `M` (normal, mean 2000, standard deviation 400), and the axial load `P` (normal, mean 500, standard deviation 100). `M` and `P` have a correlation of 0.5. The limit state function computes `g` from them and from the design variables `b` and `h`, which are deterministic variables:
 
@@ -154,7 +154,7 @@ The optimum above is a narrow, deep section, with `b/h = 0.35`. To keep the aspe
 ],
 ```
 
-**Source of the constraint:** Royset, J. O., Der Kiureghian, A. and Polak, E., "Reliability-based optimal structural design by the decoupling approach," *Reliability Engineering & System Safety*, 2001, vol. 73, p. 213–221. [→](https://doi.org/10.1016/S0951-8320(01)00048-5) Their problem is the column with two bending moments, as given in section 5.2 of Dubourg, V., Sudret, B. and Bourinet, J.-M., "Reliability-based design optimization using kriging surrogates and subset simulation," *Structural and Multidisciplinary Optimization*, 2011, vol. 44, no. 5, p. 673–690. [→](https://doi.org/10.1007/s00158-011-0653-8)
+**Source of the constraint:** Royset, J. O., Der Kiureghian, A., and Polak, E. (2001). Reliability-based optimal structural design by the decoupling approach. *Reliability Engineering & System Safety*, 73, 213–221. [→](https://doi.org/10.1016/S0951-8320(01)00048-5) Their problem is the column with two bending moments, as given in Section 5.2 of Dubourg, Sudret, and Bourinet (2011): Dubourg, V., Sudret, B., and Bourinet, J.-M. (2011). Reliability-based design optimization using kriging surrogates and subset simulation. *Structural and Multidisciplinary Optimization*, 44(5), 673–690. [→](https://doi.org/10.1007/s00158-011-0653-8)
 
 The constraint functions, already in the problem file, take the design variables `d` and the remaining deterministic variables `D`, as the design objective function does. `b_over_h_jacobian` returns a 1 × 2 matrix, one row per output. `b_over_h_hessian` also receives `v`, which holds one Lagrange multiplier per output, and returns the 2 × 2 Hessian of `v[0] (b / h)`:
 
