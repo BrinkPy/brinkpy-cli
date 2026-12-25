@@ -10,6 +10,27 @@ from brinkpy.config.data_models import ReliabilityOptions
 from brinkpy.utils.profile_management import construct_profile_models, save_yaml_profile, show_profile_rich
 
 
+class TestRepairCorrelationName(unittest.TestCase):
+    def test_old_name_use_nearest_correlation_still_loads(self):
+        # Profiles written before the rename use use_nearest_correlation
+        options = ReliabilityOptions.model_validate({"use_nearest_correlation": True})
+        self.assertTrue(options.repair_correlation)
+        self.assertIn("repair_correlation", options.model_dump())
+        self.assertNotIn("use_nearest_correlation", options.model_dump())
+
+    def test_new_profiles_use_repair_correlation(self):
+        previous_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            try:
+                os.chdir(temp_dir)
+                save_yaml_profile("custom", "User-defined profile")
+                profile_text = (Path(temp_dir) / "profiles" / "custom.yaml").read_text()
+                self.assertIn("  repair_correlation: false", profile_text)
+                self.assertNotIn("use_nearest_correlation", profile_text)
+            finally:
+                os.chdir(previous_cwd)
+
+
 class TestProfileFormatting(unittest.TestCase):
     def test_save_yaml_profile_groups_reliability_options(self):
         previous_cwd = Path.cwd()

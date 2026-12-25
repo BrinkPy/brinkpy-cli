@@ -6,7 +6,7 @@ from typing import ClassVar, Tuple
 import matplotlib as mpl
 import numpy as np
 from matplotlib import pyplot as plt
-from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 
 class RunTypeEnum(StrEnum):
@@ -244,8 +244,10 @@ class ReliabilityOptions(BaseEnumModel):
         Number of parallel workers (-1 means auto). Range: [-1, 12]. Default: 2.
     - alpha_direction: AlphaDirectionEnum
         Direction convention for alpha (outward / inward). Default: outward.
-    - use_nearest_correlation: bool
-        Use nearest PSD correlation representation for stochastic variables. Default: False.
+    - repair_correlation: bool
+        If the correlation matrix in standard normal space is not positive definite, replace it with a nearby one
+        that is (see nataf.utilities.valid_correlation_matrix) instead of stopping with an error. Default: False.
+        The old name use_nearest_correlation is still accepted.
     - sor_method: SORMethodEnum
         SORM method to use (Breitung, Tvedt3T, TvedtSI, TvedtDI, Hohenbichler, Koyluoglu, ZhaoEmpirical, SOSPA_L, SOSPA_H, IFFT). Default: SOSPA_H.
     - sor_approximation: SORApproximationEnum
@@ -342,7 +344,7 @@ class ReliabilityOptions(BaseEnumModel):
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
     PROFILE_GROUPS: ClassVar[tuple[tuple[str, tuple[str, ...]], ...]] = (
-        ("General", ("alpha_direction", "use_nearest_correlation", "max_minimize_attempts")),
+        ("General", ("alpha_direction", "repair_correlation", "max_minimize_attempts")),
         ("FORM", ("form_xtol", "form_gtol", "form_maxiter", "form_random_start", "form_seed")),
         ("Design", ("design_xtol", "design_gtol", "design_maxiter", "design_random_start", "design_seed")),
         (
@@ -407,7 +409,10 @@ class ReliabilityOptions(BaseEnumModel):
     max_minimize_attempts: int = Field(default=8, ge=1, le=12)
     max_workers: int = Field(default=2, ge=-1, le=12, exclude=True)
     alpha_direction: AlphaDirectionEnum = Field(default=AlphaDirectionEnum.outward)
-    use_nearest_correlation: bool = Field(default=False)
+    # use_nearest_correlation is the old name, still accepted from older CLIs and profiles
+    repair_correlation: bool = Field(
+        default=False, validation_alias=AliasChoices("repair_correlation", "use_nearest_correlation")
+    )
     sor_method: SORMethodEnum = Field(default=SORMethodEnum.SOSPA_H)
     sor_approximation: SORApproximationEnum = Field(default=SORApproximationEnum.Paraboloid)
     sor_fit_method: SORFitMethodEnum | None = Field(default=None)
