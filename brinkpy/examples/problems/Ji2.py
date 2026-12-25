@@ -1,6 +1,9 @@
 # Author: Cesar Carrasco
-# Description: A design problem, Example 2 of Ji et al. (2023): find the smallest Lambda that gives a reliability
-# index of 2.3 for g = (x1 * Lambda)**3 + (x1 * Lambda)**2 * x2 + x2**3 - C, with x1 and x2 normal.
+# Description: A design problem, Example 2 of Ji et al. (2023): find the smallest mean of X1 that gives a reliability
+# index of 2.3 for g = X1**3 + X1**2 * x2 + x2**3 - C, with X1 and x2 normal with a standard deviation of 5.
+# The mean of X1 is the design variable Lambda. Design variables are deterministic in Brinkpy, so X1 = Lambda + x1,
+# with x1 normal with a mean of 0 and the standard deviation of X1 (a shift keeps the standard deviation fixed, see
+# the Random Design Parameters page of the docs).
 # Ji, Wang, Zhang and Liao (2023), Robust reliability-based design approach by inverse FORM with adaptive conjugate
 # search algorithm, International Journal for Numerical and Analytical Methods in Geomechanics 47(8), 1481-1495:
 # https://doi.org/10.1002/nag.3524
@@ -24,9 +27,8 @@ def Problem():
         "StochasticVariables": {
             "name": ["x1", "x2"],
             "type": ["normal", "normal"],
-            "mean": [1, 9.9],
-            # "std": [0.5, 5],
-            "cv": [0.5, 0.5050505],  # knowing cv makes more sense (cheating?!?!)
+            "mean": [0, 9.9],  # x1 is X1 - Lambda
+            "std": [5, 5],
         },
         "DesignProblem": {
             "DesignObjectiveFunction": DOF,
@@ -35,7 +37,7 @@ def Problem():
             "DOFreturnsGradient": True,
             "DOFreturnsHessian": True,
             "DesignVariables": ["Lambda"],
-            "InitialGuess": [10],
+            "InitialGuess": [1],
             "lb": [0.0],
             "ub": [np.inf],
             "TargetBeta": 2.3,
@@ -69,9 +71,10 @@ def LSF(X, D):
 
     x1, x2 = X
     C, Lambda = D
+    X1 = Lambda + x1  # The random variable whose mean is the design variable
 
     L = C  # Load
-    R = (x1 * Lambda) ** 3 + ((x1 * Lambda) ** 2) * x2 + x2**3  # Resistance
+    R = X1**3 + X1**2 * x2 + x2**3  # Resistance
 
     # Limit state
     g = R - L
@@ -84,16 +87,16 @@ def LSF(X, D):
         # Gradient of limit state
         gg = np.array(
             [
-                3 * (x1 * Lambda) ** 2 * Lambda + 2 * x1 * Lambda * x2 * Lambda,
-                (x1 * Lambda) ** 2 + 3 * x2**2,
+                3 * X1**2 + 2 * X1 * x2,
+                X1**2 + 3 * x2**2,
             ]
         )
 
         # Hessian of limit state
         gh = np.array(
             [
-                [6 * x1 * Lambda**3 + 2 * Lambda * x2 * Lambda, 2 * x1 * Lambda * Lambda],
-                [2 * x1 * Lambda * Lambda, 6 * x2],
+                [6 * X1 + 2 * x2, 2 * X1],
+                [2 * X1, 6 * x2],
             ]
         )
 
