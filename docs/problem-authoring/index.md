@@ -478,12 +478,12 @@ Example pattern (`None` marks the unused pair for that variable):
 | `pareto` | `pareto` | Yes | Yes | `xm` (scale, the minimum value) | `α` (shape) | Optional |
 | `rayleigh` | `rayleigh` | Yes | `None` | `σ` (scale) | `None` | Optional |
 
+The `mean` and `std` columns apply to a variable defined by its moments, where Yes means the value is required (`cv` can replace `std`). The `param1` and `param2` columns apply to one defined by its natural parameters, and name each parameter. In all four columns, `None` marks a value the distribution does not take: set it to `None`, or Brinkpy stops with an error. The exponential and Rayleigh distributions are defined by a single value, their `mean` or `param1`, and the triangular distribution by a single value together with its bounds `lb` and `ub`. So for these three, `std` (or `cv`) and `param2` are always `None`.
+
 `*` A uniform distribution does not take `param1` and `param2`, so set both to `None`. Define it in one of two ways:
 
 - By `mean` and `std`. Set `lb` and `ub` to `None`.
 - By `lb` and `ub`, which are the lower and upper limits of the distribution. Set `mean` and `std` to `None`.
-
-The `mean` and `std` columns apply to a variable defined by its moments, and the `param1` and `param2` columns to one defined by its natural parameters. In all four columns, `None` marks a value the distribution does not take: set it to `None`, or Brinkpy stops with an error. The exponential and Rayleigh distributions are defined by a single value, their `mean` or `param1`, and the triangular distribution by a single value together with its bounds `lb` and `ub`. So for these three, `std` (or `cv`) and `param2` are always `None`.
 
 `param1` and `param2` are the parameters as the linked Wikipedia pages define them, which is the usual textbook definition. Brinkpy converts them to the arguments of the SciPy distribution, which do not always have the same meaning. For example, SciPy's `lognorm` takes `s = σ_ln` and `scale = exp(μ_ln)`, `expon` takes `scale = 1/λ`, and `triang` takes the mode as a fraction of the interval from `lb` to `ub`. Enter the parameters as in the table, not as SciPy's arguments. The beta distribution is the standard one stretched from [0, 1] to [`lb`, `ub`].
 
