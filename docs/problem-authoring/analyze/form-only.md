@@ -9,7 +9,7 @@ This page documents a basic `analyze` run without SORM or Monte Carlo.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
-    - Advanced solver diagnostics (for example `lsf_mult` and bound multipliers) are included in the Excel/JSON outputs.
+    - The `bnds_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
 
 ## The Modeling Problem
 

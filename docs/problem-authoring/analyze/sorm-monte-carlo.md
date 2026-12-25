@@ -9,6 +9,7 @@ This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
+    - The `bnds_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
 
 ## The Modeling Problem
 

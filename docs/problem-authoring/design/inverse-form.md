@@ -8,7 +8,7 @@ This page documents a `design` run that uses Inverse FORM to find the design poi
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
-    - Advanced solver diagnostics (for example `bsr_mult` and `bnds_mult` Lagrange multipliers) are included in the Excel/JSON result files and are not shown in the tables below.
+    - The `bsr_mult` and `bnds_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
 
 **Inverse SORM:** Pass `--use-sorm` (or `-s`) to the `design` command to switch the solution algorithm from Inverse FORM to Inverse SORM. The example on this page was run without this flag (Inverse FORM). The problem file structure is identical for both methods.
 

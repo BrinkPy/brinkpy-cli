@@ -8,7 +8,7 @@ This page explains the columns of the tables in the `Results` worksheet of the E
 
 For where result files are saved and what each file contains, see [Result Files](../cli/results-files.md).
 
-The example pages omit some columns to keep their tables readable: `lb`, `ub`, and `truncated` of the stochastic variables, `param1`, `param2`, and `z` in the FORM tables, and the `bnds_mult` and `constr_mult` columns. Your own result files always include them.
+The example pages omit some columns to keep their tables readable: `lb`, `ub`, and `truncated` of the stochastic variables, `param1`, `param2`, and `z` in the FORM tables, and some Lagrange multiplier columns (each page's note says which). Your own result files always include them.
 
 ## How to Use This Page
 

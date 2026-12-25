@@ -9,7 +9,7 @@ This page shows how to keep the search for the design point inside the range whe
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
-    - Advanced solver diagnostics (for example `br_mult`, `lsf_mult`, `bnds_mult`, and `constr_mult` Lagrange multipliers) are included in the Excel/JSON result files and are not shown in the tables below.
+    - The `br_mult`, `lsf_mult`, `bnds_mult`, and `constr_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
 
 ## The Modeling Problem
 

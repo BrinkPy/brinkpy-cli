@@ -9,6 +9,7 @@ This page documents a `simulate` run of a series system with importance sampling
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
+    - The `bnds_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
     - The worksheet has one section per component. The tables below put the components side by side, one row or column per component.
 
 ## The Modeling Problem
