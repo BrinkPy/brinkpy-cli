@@ -517,7 +517,7 @@ class ReliabilityOptions(BaseEnumModel):
             return None
         if isinstance(v, (int, float)):
             if not (1e3 <= float(v) <= 1e8):
-                raise ValueError(f"{info.field_name} must be between 1e3 and 1e8 or 'auto'. Got: {v!r}")
+                raise ValueError(f"{info.field_name} must be between 1e3 and 1e8, or null to size the run automatically. Got: {v!r}")
             return float(v)
         raise ValueError(f"{info.field_name} must be a float or None. Got: {v!r}")
 
