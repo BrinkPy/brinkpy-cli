@@ -133,15 +133,16 @@ def save_yaml_profile(profile_name: str, profile_description: str = "", overwrit
         raise typer.Exit(code=1)
 
 
-def save_result_yaml_profile(file_path: Path, profile_data: dict) -> None:
+def save_result_yaml_profile(file_path: Path, profile_data: dict, command_line: str = "") -> None:
     """
-    Save a request configuration profile (yaml file) from provided data dictionary.
-    Used to save the profile used to the results directory.
+    Save the profile of a run to its results folder, as a profile that can be copied into profiles/ and used again.
+    The command line of the run goes in a comment at the top, as a record of the command options.
     """
+    header = f"# Saved from the run: {command_line}\n\n" if command_line else ""
     try:
         file_path.parent.mkdir(parents=True, exist_ok=True)
         with open(file_path, "w") as f:
-            f.write(_format_profile_yaml(profile_data))
+            f.write(header + _format_profile_yaml(profile_data))
     except Exception as e:
         console.print(f"{ICON_ERR} Error saving profile '{file_path.name}' to results directory: {e}")
         raise typer.Exit(code=1)
@@ -177,7 +178,8 @@ def load_yaml_profile(profile_name: str) -> dict:
     return profile_data
 
 
-# Top-level keys of a profile. run_configuration appears in the profiles saved with each result set.
+# Top-level keys of a profile. run_configuration appears in the profiles that result sets saved before v0.4.3. It is
+# accepted, so those files still load, but a run ignores it: the command options come from the command line.
 PROFILE_IDENTITY_KEYS = ("name", "description")
 PROFILE_SECTIONS = (
     "run_configuration",
@@ -216,11 +218,11 @@ def construct_profile_models(profile_name: str, profile_data: dict) -> None:
     check_profile_keys(profile_name, profile_data)
     # A section that is missing, or present with no options (null), takes its default values
     try:
-        run_configuration = (
+        # Checked, then replaced by the defaults: each command sets the run options from its command line, so options
+        # recorded in an older saved result profile must not carry over to a run with other command options
+        if profile_data.get("run_configuration") is not None:
             RunConfiguration.model_validate(profile_data["run_configuration"])
-            if profile_data.get("run_configuration") is not None
-            else RunConfiguration()
-        )
+        run_configuration = RunConfiguration()
         reporting_options = (
             ReportingOptions.model_validate(profile_data["reporting_options"])
             if profile_data.get("reporting_options") is not None

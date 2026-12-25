@@ -35,13 +35,21 @@ The profile file is the exception. It is saved as `profile-<suffix>.yaml`.
 | `.pickle` | The same plots as Matplotlib figure objects, which you can reopen and edit | `save_plots_to_pickle` is `true` (default) and the run produces plots |
 | `.json` | The problem definition, the values and settings Brinkpy derived from it (such as distribution parameters and correlation matrices), and all results | Always |
 | `.py` | A copy of your original problem file | Always |
-| `profile-<suffix>.yaml` | The profile used for the run | Always |
+| `profile-<suffix>.yaml` | The profile used for the run, with every option including the defaults, and the command line of the run as a comment at the top | Always |
 
 The PDF file has one page per plot, in the order Brinkpy made them. The worked examples in this documentation number their figures by these pages, so a page that shows only some of the plots skips numbers.
 
 The Excel file is the main place to read your results. The JSON file contains the same results in raw form, so most users will not need it.
 
-The `.py` and `.yaml` files are saved so that each results folder is self-contained. They let you check the problem setup and settings that produced the results, and reproduce the run later. They are also a useful reference when learning how problem files and profiles work.
+The `.py` and `.yaml` files are saved so that each results folder is self-contained. They let you check the problem setup and settings that produced the results, and repeat the run later. They are also a useful reference when learning how problem files and profiles work.
+
+The saved profile starts with the command of the run, for example:
+
+```yaml
+# Saved from the run: brinkpy analyze myprofile --include-sorm --plot-rfad
+```
+
+To repeat the run, copy the profile into `profiles/` under the profile name in that command, or under a new name you then use in the command. The command options, such as `--include-sorm`, come from the command line, not from the profile.
 
 ## Choosing Which Files Are Saved
 
@@ -66,7 +74,7 @@ To reopen the plots of an earlier run, use the `plots` command:
 brinkpy plots
 ```
 
-A file picker opens at the most recent run in `results/`, where you choose a `.pickle` file. The figures open in Matplotlib windows. Press Enter in the terminal to close them. To skip the file picker, give the path of the file:
+A file picker opens at the most recent run in `results/` that saved plots, where you choose a `.pickle` file. The figures open in Matplotlib windows. Press Enter in the terminal to close them. To skip the file picker, give the path of the file:
 
 ```bash
 brinkpy plots results/2026-10-30/14-05-12/Beam_Plastic_Moment_Correlated-ab12c.pickle

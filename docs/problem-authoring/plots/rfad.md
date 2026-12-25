@@ -43,13 +43,7 @@ Problem module:
 
 Recorded result set: `Beam_Plastic_Moment-3123e` (.xlsx, .json, .py, .pickle, .pdf) and `profile-3123e.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: analyze`
-- `plot_pdfs: true`
-- `plot_lsf: true`
-- `plot_rfad: true`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

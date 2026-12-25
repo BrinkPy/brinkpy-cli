@@ -39,13 +39,7 @@ Problem module:
 
 Recorded result set: `Pile_Axial_Capacity-4d5df` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4d5df.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: analyze`
-- `include_sorm: true`
-- `include_mc: true`
-- `mc_with_is: false`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

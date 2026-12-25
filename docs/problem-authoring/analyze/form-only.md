@@ -39,13 +39,7 @@ Problem module:
 
 Recorded result set: `Beam_Plastic_Moment_Correlated-58ff5` (.xlsx, .json, .py, .pickle, .pdf) and `profile-58ff5.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: analyze`
-- `include_sorm: false`
-- `include_mc: false`
-- `mc_with_is: false`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

@@ -68,7 +68,7 @@ The command first prints the profile it uses and a table of the command options 
 
 `use_sorm` is `--use-sorm`, and `open_results` is `--open-results`. The same line and table appear for calibration with Inverse FORM or Inverse SORM and for objective optimization.
 
-For the progress lines that follow, see [What the Terminal Shows](index.md#what-the-terminal-shows). A design run without plots saves only the problem JSON file and the Excel workbook.
+For the progress lines that follow, see [What the Terminal Shows](index.md#what-the-terminal-shows). A design run makes no plots, so it saves no PDF or pickle file.
 
 ## Design Problem Requirements
 

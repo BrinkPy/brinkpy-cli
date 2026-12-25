@@ -40,12 +40,7 @@ Problem module:
 
 Recorded result set: `Footing_Bearing_Capacity-92792` (.xlsx, .json, .py, .pickle, .pdf) and `profile-92792.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: simulate`
-- `include_mc: true`
-- `mc_with_is: false`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

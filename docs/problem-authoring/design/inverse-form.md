@@ -42,11 +42,7 @@ Problem module:
 
 Recorded result set: `Foundation_Settlement_Design-bb301` (.xlsx, .json, .py) and `profile-bb301.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: design`
-- `use_sorm: false`, because the command was run without `--use-sorm`. The saved profile records it as `include_sorm: false`.
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

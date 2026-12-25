@@ -37,11 +37,7 @@ Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 - Design: `Cantilever_Beam-dde84` (.xlsx, .json, .py) and `profile-dde84.yaml`
 - Monte Carlo at the optimal design: `Cantilever_Beam-efc15` (.xlsx, .json, .py, .pickle, .pdf) and `profile-efc15.yaml`
 
-Profile and run modes from the saved profiles:
-
-- Profile used: `default`
-- Design: `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
-- Monte Carlo: `run_type: analyze`, `include_sorm: false`, `include_mc: true`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

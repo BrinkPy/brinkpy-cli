@@ -26,13 +26,7 @@ Problem module:
 
 Recorded result set: `Dai_1-4fd55` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4fd55.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `mpp-normal`, a custom profile shown under [Profile Customization](#profile-customization) below
-- `run_type: simulate`
-- `include_mc: true`
-- `mc_with_is: true`
-- `is_method: mpp_normal`
+Profile used: `mpp-normal`, a custom profile shown under [Profile Customization](#profile-customization) below.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

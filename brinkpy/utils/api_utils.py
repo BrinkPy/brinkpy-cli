@@ -629,6 +629,37 @@ def validate_problem_module(problem_file_path: Path, run_configuration: Dict) ->
     return True
 
 
+# The command options of each run command, in the order of its help, as run_configuration field and flag
+RUN_COMMAND_FLAGS = {
+    "analyze": [
+        ("include_sorm", "--include-sorm"),
+        ("include_mc", "--include-mc"),
+        ("mc_with_is", "--mc-with-is"),
+        ("plot_rfad", "--plot-rfad"),
+        ("plot_lsf", "--plot-lsf"),
+        ("plot_pdfs", "--plot-pdfs"),
+    ],
+    "design": [("include_sorm", "--use-sorm")],
+    "simulate": [
+        ("mc_with_is", "--mc-with-is"),
+        ("include_form", "--include-form"),
+        ("include_sorm", "--include-sorm"),
+        ("plot_lsf", "--plot-lsf"),
+        ("plot_pdfs", "--plot-pdfs"),
+    ],
+}
+
+
+def run_command_line(run_configuration: Dict, profile_name: str) -> str:
+    """
+    The command that repeats a run, for the comment at the top of the saved profile. It lists the options as the run
+    used them, so an option that another one turned on (such as --include-form with --include-sorm) is listed too.
+    """
+    run_type = str(run_configuration.get("run_type", "analyze"))
+    flags = [flag for field, flag in RUN_COMMAND_FLAGS.get(run_type, []) if run_configuration.get(field)]
+    return " ".join(["brinkpy", run_type, profile_name or "default", *flags])
+
+
 def run_app(
     run_configuration: Dict,
     reporting_options: Dict,
@@ -836,7 +867,6 @@ def run_app(
         {
             "name": profile_name,
             "description": f"Configuration profile for '{problem_json.get('name', problem_file_path.stem)}' run",
-            "run_configuration": run_configuration,
             "reliability_options": reliability_options,
             "lsf_plot_options": lsf_plot_options,
             "rfad_plot_options": rfad_plot_options,
@@ -844,7 +874,7 @@ def run_app(
         }
     )
     profile_path = Path(timestamped_dir, f"profile-{request_id[-5:]}.yaml")
-    save_result_yaml_profile(profile_path, profile_data)
+    save_result_yaml_profile(profile_path, profile_data, run_command_line(run_configuration, profile_name))
     console.print(f"{ICON_OK} Saved configuration profile: {profile_path.name}")
 
     # 12) Open files and show pickles

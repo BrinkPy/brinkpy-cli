@@ -42,11 +42,7 @@ Recorded result set: `Dai_1-faa72` (.xlsx, .json, .py, .pickle, .pdf) and `profi
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: analyze`
-- `plot_lsf: true`
+Profile used: `default`.
 
 Equivalent command:
 
@@ -103,11 +99,7 @@ Problem module:
 
 Recorded result set: `Cantilever_Beam_Calibration-4a0d1` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4a0d1.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: analyze`
-- `plot_rfad: true`
+Profile used: `default`.
 
 Equivalent command:
 

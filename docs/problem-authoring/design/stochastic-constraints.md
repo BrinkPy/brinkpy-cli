@@ -37,10 +37,10 @@ Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
-Profiles and run modes from the saved profiles:
+Profiles used:
 
-- Design: profile `default`, `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
-- Monte Carlo: profiles `mc-remove-oob` and `mc-keep-oob`, two custom profiles shown under [Profile Customization](#profile-customization) below, `run_type: analyze`, `include_sorm: false`, `include_mc: true`
+- Design: the `default` profile
+- Monte Carlo: `mc-remove-oob` and `mc-keep-oob`, two custom profiles shown under [Profile Customization](#profile-customization) below
 
 Equivalent commands:
 

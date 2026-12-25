@@ -50,11 +50,7 @@ Problem module:
 
 Recorded result set: `Cantilever_Beam_Calibration-f3d6b` (.xlsx, .json, .py) and `profile-f3d6b.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile and run mode from saved profile:
-
-- Profile used: `default`
-- `run_type: design`
-- `include_sorm: false`
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 

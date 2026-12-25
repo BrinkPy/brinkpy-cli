@@ -40,10 +40,7 @@ Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 - Design as defined by Kuschel and Rackwitz (1997): `Short_Column-ee927` (.xlsx, .json, .py) and `profile-ee927.yaml`
 - Design with the aspect ratio constraint: `Short_Column-1a992` (.xlsx, .json, .py) and `profile-1a992.yaml`
 
-Profile and run mode from the saved profiles:
-
-- Profile used: `default`
-- `run_type: design`, with `use_sorm: false` (saved in the profile as `include_sorm: false`)
+Profile used: `default`.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
