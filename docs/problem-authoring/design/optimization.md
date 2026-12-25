@@ -80,7 +80,7 @@ Keys specific to objective optimization (the design objective function, the desi
 "ub": [np.inf],
 ```
 
-Keys shared with Inverse FORM (the reliability target and the fractiles for characteristic values, which are optional in objective optimization):
+Keys shared with Inverse FORM (the reliability target and the fractiles for characteristic values, which are optional):
 
 ```python
 "TargetBeta": 3.8,

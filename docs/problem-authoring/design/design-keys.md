@@ -11,14 +11,14 @@ This page documents the design-specific dictionary keys, which a design problem 
 
 | Key | Required | Type | Meaning |
 |---|---|---|---|
-| `TargetBeta` | Exactly one of `TargetBeta` / `TargetPf` | `float` | Target reliability index (β) |
-| `TargetPf` | Exactly one of `TargetBeta` / `TargetPf` | `float` | Target probability of failure |
-| `fractiles` | Yes for Inverse FORM, optional for objective optimization | `list[float]` | Fractile level for each stochastic variable, used to compute characteristic values and partial factors |
+| `TargetBeta` | Exactly one of `TargetBeta` / `TargetPf` | `float` | Target reliability index (β), a positive number |
+| `TargetPf` | Exactly one of `TargetBeta` / `TargetPf` | `float` | Target probability of failure, between 0 and 0.5 |
+| `fractiles` | Optional (both design types) | `list[float]` | Fractile level for each stochastic variable, between 0 and 1, used to compute characteristic values and partial factors |
 | `cases` | Optional (both design types) | `dict` | Named design scenarios overriding base stochastic definitions |
 
-`TargetBeta` and `TargetPf` apply to both Inverse FORM and objective optimization.
+`TargetBeta` and `TargetPf` apply to both Inverse FORM and objective optimization. Giving both stops the run with an error.
 
-In objective optimization, `fractiles` is optional because calibrating partial factors is not the main goal. When `fractiles` is provided, the results also include characteristic values and partial factors.
+When `fractiles` is provided, the results also include the characteristic values and partial factors. Without it, a calibration still finds the design point, and the Excel file notes that the partial factors were not calculated. In objective optimization, calibrating partial factors is not the main goal, so `fractiles` is usually left out.
 
 A fractile p gives the characteristic value x_k of a variable, the value with P(X ≤ x_k) = p. For example, 0.05 gives the value a strength falls below with a probability of 5%, and 0.95 the value a load stays below with a probability of 95%. Fractile is the term of ISO 2394 and the Eurocodes (EN 1990). Other texts call the same value a quantile, or a percentile when it is written in percent (the 95th percentile for 0.95), and some codes speak of an exclusion limit, such as the 5% exclusion limit of a strength.
 
@@ -27,11 +27,11 @@ If `cases` is omitted, Brinkpy builds a `default` case from the top-level `Stoch
 
 ## Additional Keys For Objective Optimization
 
-When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in `MemberDesignDeadLive.py`), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
+When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in `MemberDesignDeadLive.py`), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). Without `DesignObjectiveFunction`, the design is a calibration, and any of the other keys below stops the run with an error. The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
 
 | Key | Required | Type | Meaning |
 |---|---|---|---|
-| `DesignObjectiveFunction` | Yes | callable | Objective function that the design optimizer minimizes (see [Design Objective Function Contract](#design-objective-function-contract)). |
+| `DesignObjectiveFunction` | Yes | callable | Objective function that the design optimizer minimizes (see [Design Objective Function Contract](#design-objective-function-contract)). Define it with `def` in the problem file (see [Module Self-Containment](../index.md#module-self-containment)). |
 | `DOFisVectorized` | Yes | `bool` | Whether objective can process vectorized design inputs (see [Design Objective Function Contract](#design-objective-function-contract)). |
 | `DOFisSmooth` | Yes | `bool` | Whether the design objective function is smooth. Selects the optimizer for objective optimization (see [Smooth and Non-Smooth Functions](../index.md#smooth-and-non-smooth-functions)). |
 | `DOFreturnsGradient` | Yes | `bool` | If `True`, objective must return gradient in single-point mode (see [DOF Derivative Return Modes](#dof-derivative-return-modes)). |
@@ -76,8 +76,9 @@ Typical shape:
 Rules:
 
 - `fractiles` length must match the number of stochastic variables.
-- Cases do not list variable names. Each array in a case follows the variable order of `StochasticVariables.name`.
-- Each case defines `mean` and the same spread parameter as the top-level `StochasticVariables`: `std` if the top level uses `std`, or `cv` (coefficient of variation) if it uses `cv`. Arrays must have consistent lengths.
+- A case replaces keys of the top-level `StochasticVariables`, such as `mean`, `std`, `cv` (coefficient of variation), or `type`. The keys a case leaves out keep their top-level values.
+- A case can use only keys that the top-level `StochasticVariables` has. So a case gives `std` if the top level uses `std`, or `cv` if it uses `cv`.
+- Cases do not need to list variable names. Each list in a case has one value per variable, in the order of `StochasticVariables.name`.
 - If `cases` is not provided, a `default` case is created from `StochasticVariables`.
 
 ## Objective Optimization Pattern
@@ -271,8 +272,8 @@ See [Design Constraints Example](design-constraints.md) for a worked example.
 
 1. `DesignProblem` exists when running `brinkpy design ...`.
 2. Exactly one of `TargetBeta` or `TargetPf` is provided.
-3. If `fractiles` is provided, its length matches the number of stochastic variables. It is required for Inverse FORM and optional for objective optimization.
-4. If `cases` are provided, each case defines `mean` and the same spread parameter (`std` or `cv`) as the top-level `StochasticVariables`, in the same variable order as `StochasticVariables.name`.
+3. If `fractiles` is provided, it has one value between 0 and 1 for each stochastic variable. Without it, the results have no partial factors.
+4. If `cases` are provided, each case uses only keys of the top-level `StochasticVariables`, with one value per variable in the order of `StochasticVariables.name`.
 5. If `cases` are omitted, confirm the implicit `default` case from `StochasticVariables` is the intended scenario.
 6. If analytic derivatives are advertised (`LSFreturnsGradient`/`LSFreturnsHessian`), `LSF` actually returns valid derivatives in single-point mode.
 7. For objective optimization, `DesignObjectiveFunction` accepts `(d, D)`, with `d` in `DesignVariables` order and `D` holding the remaining deterministic variables in `DeterministicVariables.name` order.

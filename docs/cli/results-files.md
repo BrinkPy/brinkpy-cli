@@ -20,7 +20,7 @@ Inside that folder, files are named:
 <ProblemName>-<suffix>.<ext>
 ```
 
-- `<ProblemName>` is the `Name` key of the problem definition, with each space, dot, slash (`/`), and colon (`:`) replaced by an underscore. For example, `"Pile Axial Capacity"` becomes `Pile_Axial_Capacity`.
+- `<ProblemName>` is the `Name` key of the problem definition, with each space and dot, and each character that Windows doesn't allow in file names (`/ \ : * ? " < > |`), replaced by an underscore. For example, `"Pile Axial Capacity"` becomes `Pile_Axial_Capacity`.
 - `<suffix>` is the last 5 characters of the server request ID. It changes on every run.
 - `<ext>` is the file type (see below).
 

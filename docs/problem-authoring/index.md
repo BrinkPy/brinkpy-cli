@@ -64,7 +64,7 @@ The sections below describe each key in detail. The keys of type `bool` are call
 | Key | Required | Type | Purpose |
 |---|---|---|---|
 | `Name` | Yes | `str` | Human-readable problem name used in outputs. |
-| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)). |
+| `LimitStateFunction` | Yes | callable | Function implementing `g(X, D)` that returns `g, gg, gh, L, R` (see [Required Return Values](#required-return-values)). Define it with `def` in the problem file (see [Module Self-Containment](#module-self-containment)). |
 | `LSFisVectorized` | Yes | `bool` | Whether `LSF` can process batched samples, with `X` of shape `(n_var, n_samples)` (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)). |
 | `LSFisSmooth` | Yes | `bool` | Whether the limit state function is smooth. Selects the optimizer for FORM and Inverse FORM (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)). |
 | `LSFisParallelizable` | No (default `False`) | `bool` | Whether simulations may evaluate a function that is not vectorized at several samples at the same time (see [Vectorized and Parallel Evaluation](#vectorized-and-parallel-evaluation)). |
@@ -396,7 +396,7 @@ A nonlinear constraint uses these keys:
 
 | Key | Required | Meaning |
 |---|---|---|
-| `fun` | Yes | Constraint function `fun(X, D)`, with `X` the stochastic variables in the order of `name` and `D` the deterministic variables, as in the limit state function. It returns one value per output. |
+| `fun` | Yes | Constraint function `fun(X, D)`, with `X` the stochastic variables in the order of `name` and `D` the deterministic variables, as in the limit state function. It returns one value per output. Define it with `def` in the problem file (see [Module Self-Containment](#module-self-containment)). |
 | `lb`, `ub` | At least one | Lists with the lower and upper limit of each output. A missing `lb` means no lower limits (`-np.inf`) and a missing `ub` means no upper limits (`np.inf`). Inside a list, use `-np.inf` or `np.inf` for an output with no limit on that side, and the same value in `lb` and `ub` for an equality. |
 | `jac` | No | Function `jac(X, D)` that returns the gradient of each output with respect to `X`, one row per output. Without it, SciPy approximates the gradient with finite differences. |
 | `hess` | No | Function `hess(X, v, D)` that returns the Hessian with respect to `X` of `np.dot(fun(X, D), v)`, the sum of the outputs weighted by `v`, as an `n x n` matrix, with `n` the number of stochastic variables. `v` is an array with one weight per output, chosen by SciPy during the search, also when there is a single output. With a single output, return `v[0]` times the Hessian of that output, or `v` times it, as in the [short column example](design/design-constraints.md). Without `hess`, SciPy approximates the Hessian with a quasi-Newton (BFGS) update. This follows SciPy's [`NonlinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.NonlinearConstraint.html). |
@@ -623,6 +623,8 @@ If `x_lim` and `y_lim` are omitted, the axis limits are set automatically to sho
 ## Module Self-Containment
 
 Problem modules may define additional variables, arrays, dictionaries, helper functions, and preprocessing logic beyond the required contracts such as `LimitStateFunction` and (for design runs) `DesignObjectiveFunction`.
+
+The limit state function, the design objective function, and the `fun` of each nonlinear constraint must be functions defined with `def` at the top level of the problem module. A lambda, a function imported from another module, or a function defined inside another function stops the run with an error. The plot functions `x_func`, `y_func`, and `z_func` can be lambdas.
 
 All data structures and helper logic used by the problem must be defined inside the same problem module (`*.py`). External data files are not supported for problem execution. A problem module also can't run external programs, read or write files, or connect to the network.
 

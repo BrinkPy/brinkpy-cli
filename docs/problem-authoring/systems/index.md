@@ -101,7 +101,7 @@ Each function follows the [Limit State Function Contract](../index.md#limit-stat
 | `LSFreturnsHessian` | With a `list` of components | `bool` | Whether the function returns the Hessians `gh` |
 | `LSFreturnsLandR` | With a `list` of components | `bool` | Whether the function returns the loads `L` and resistances `R` |
 
-The flags mean the same as for a problem with one limit state function (see [Top-Level Problem Keys](../index.md#top-level-problem-keys)). With a `dict` of components, each component's dictionary holds its `LimitStateFunction` and the same flags.
+The flags mean the same as for a problem with one limit state function (see [Top-Level Problem Keys](../index.md#top-level-problem-keys)). With a `dict` of components, each component's dictionary holds its `LimitStateFunction` and the same flags. Define each limit state function with `def` in the problem file (see [Module Self-Containment](../index.md#module-self-containment)).
 
 A system problem must follow these rules:
 

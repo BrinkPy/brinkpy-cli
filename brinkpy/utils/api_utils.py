@@ -63,9 +63,9 @@ def result_file_stem(problem_json: Dict) -> str:
     """
     Return the stem shared by the result files of a run: <name>-<suffix>.
 
-    The name is the problem's Name with each space, dot, slash, and colon
-    replaced by an underscore. The suffix is the last 5 characters of the
-    request ID.
+    The name is the problem's Name with each space and dot, and each character
+    that Windows doesn't allow in file names (/ \\ : * ? " < > |), replaced by
+    an underscore. The suffix is the last 5 characters of the request ID.
 
     Args:
         problem_json: Problem dictionary with name and Request_ID
@@ -73,7 +73,8 @@ def result_file_stem(problem_json: Dict) -> str:
     Returns:
         File name stem without extension
     """
-    name = problem_json.get("name", "result").translate(str.maketrans(" ./:", "____"))
+    unsafe = ' ./\\:*?"<>|'
+    name = problem_json.get("name", "result").translate(str.maketrans(unsafe, "_" * len(unsafe)))
     request_id = problem_json.get("Request_ID", "unknown")
     return f"{name}-{request_id[-5:]}"
 
