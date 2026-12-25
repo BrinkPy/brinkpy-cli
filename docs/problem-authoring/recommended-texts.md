@@ -11,9 +11,9 @@ This page lists commonly used references for reliability methods and probabilist
 These textbooks and papers cover the methods Brinkpy uses: FORM, SORM, reliability-based design, and Monte Carlo simulation.
 
 - Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons.
-- Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press.
+- Der Kiureghian, A. (2022). *Structural and System Reliability*. Cambridge University Press. [→](https://doi.org/10.1017/9781108991889)
 - Hu, Z., and Du, X. (2019). Efficient reliability-based design with second order approximations. *Engineering Optimization*, 51(1), 101–119. [→](https://doi.org/10.1080/0305215X.2018.1440292)
-- Robert, C. P., and Casella, G. (2004). *Monte Carlo Statistical Methods* (2nd ed.). Springer.
+- Robert, C. P., and Casella, G. (2004). *Monte Carlo Statistical Methods* (2nd ed.). Springer. [→](https://doi.org/10.1007/978-1-4757-4145-2)
 - Sørensen, J. D. (2004). *Notes in Structural Reliability Theory and Risk Analysis*. Aalborg University. [→](https://filelist.tudelft.nl/TBM/Over%20faculteit/Afdelingen/Values%2C%20Technology%20and%20Innovation/People/Full%20Professors/Pieter%20van%20Gelder/Citations/citatie215.pdf)
 
 ## Additional References Used in Documentation
