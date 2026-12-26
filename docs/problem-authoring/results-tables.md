@@ -80,7 +80,7 @@ The design point, also called the most probable point (MPP), is the point of the
 | `var_type` | Distribution type. |
 | `mean`, `std` | Mean and standard deviation of the distribution. For a truncated variable, of the distribution before truncation, as entered in the problem (see [Bounds and Truncation](index.md#bounds-and-truncation)). |
 | `param1`, `param2` | Natural parameters of the distribution. For a truncated variable, of the distribution before truncation. |
-| `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, the defaults are `-inf` and `inf`. |
+| `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, they are the natural bounds of the distribution, for example `0` and `inf` for a lognormal variable, and `-inf` and `inf` for a normal variable. |
 | `truncated` | Whether the distribution is truncated to `[lb, ub]`. If the problem does not define it, the default is `False`. |
 | `x` | Design point in real space. |
 | `z` | Design point in correlated standard normal space, the intermediate step between `x` and `u` in the Nataf transformation. |
@@ -210,7 +210,7 @@ The `mpp_normal` method adds no columns to this table. Its proposal distribution
 | `var_name`, `var_type` | Stochastic variable name and distribution type. |
 | `mean`, `std` | Mean and standard deviation of the distribution. For a truncated variable, of the distribution before truncation, as entered in the problem (see [Bounds and Truncation](index.md#bounds-and-truncation)). |
 | `param1`, `param2` | Natural parameters of the distribution. For a truncated variable, of the distribution before truncation. |
-| `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, the defaults are `-inf` and `inf`. |
+| `lb`, `ub` | Lower and upper bounds of the variable. If the problem does not define them, they are the natural bounds of the distribution, for example `0` and `inf` for a lognormal variable, and `-inf` and `inf` for a normal variable. |
 | `truncated` | Whether the distribution is truncated to `[lb, ub]`. If the problem does not define it, the default is `False`. |
 
 ### Monte Carlo Variable Statistics and Correlations
