@@ -91,12 +91,6 @@ In this example, the objective function is `DOF(d, D) = z`, so the solver seeks 
 
 `DesignProblem.cases` is not explicitly defined in `MemberDesignDeadLive.py`, so Brinkpy creates a `default` case from `StochasticVariables`.
 
-!!! note "Comparison with the notes"
-    Brinkpy's results agree with Sørensen's. For a target reliability index of 3.8 and a coefficient of variation of 0.4 for `Q`, he finds `z` = 15.6 and the design point (r\*, g\*, q\*) = (0.76, 2.04, 9.83), against Brinkpy's 15.58 and (0.7612, 2.040, 9.820). His characteristic value of `Q`, 6.12, and his partial factors of `G` and `Q`, 1.02 and 1.61, match Brinkpy's 6.111, 1.02, and 1.607. Two differences come from the notes, not from the calculation:
-
-    - Sørensen divides the characteristic value of a resistance by its design value, so his partial factor of `R`, 0.77 / 0.76 = 1.01, is the reciprocal of Brinkpy's 0.9837. Without rounding, 0.7738 / 0.7612 = 1.017: his 1.01 comes from rounding both values to two decimals.
-    - The notes print the characteristic value of `G` as 1.0, but their partial factor of `G`, 1.02, is 2.04 / 2.0, with the median of `G`, 2.0, that Brinkpy uses.
-
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Member_Design_Dead_Live-90946.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
@@ -147,6 +141,12 @@ The tables below are transcribed from the `Results` worksheet in `Member_Design_
 2. Validation: Design problem validation required 2 calls to the design objective function.
 3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 37 function calls.
 4. Validation: Validation of the design objective function's analytic gradient and Hessian required 18 function calls.
+
+!!! note "Comparison with the notes"
+    Brinkpy's results agree with Sørensen's. For a target reliability index of 3.8 and a coefficient of variation of 0.4 for `Q`, he finds `z` = 15.6 and the design point (r\*, g\*, q\*) = (0.76, 2.04, 9.83), against Brinkpy's 15.58 and (0.7612, 2.040, 9.820). His characteristic value of `Q`, 6.12, and his partial factors of `G` and `Q`, 1.02 and 1.61, match Brinkpy's 6.111, 1.02, and 1.607. Two differences come from the notes, not from the calculation:
+
+    - Sørensen divides the characteristic value of a resistance by its design value, so his partial factor of `R`, 0.77 / 0.76 = 1.01, is the reciprocal of Brinkpy's 0.9837. Without rounding, 0.7738 / 0.7612 = 1.017: his 1.01 comes from rounding both values to two decimals.
+    - The notes print the characteristic value of `G` as 1.0, but their partial factor of `G`, 1.02, is 2.04 / 2.0, with the median of `G`, 2.0, that Brinkpy uses.
 
 ## Interpretation Snapshot
 

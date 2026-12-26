@@ -86,9 +86,6 @@ This example uses the `default` profile. Importance sampling and Monte Carlo beh
 },
 ```
 
-!!! note "Comparison with the paper"
-    Au and Beck (1999) build the importance sampling proposal with Markov chain Monte Carlo (MCMC). Brinkpy's estimate differs from the published one for a known reason. See [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) for the comparison.
-
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-08f85.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
@@ -138,6 +135,9 @@ The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-
 2. Monte Carlo: Creation of importance sampling proposal distribution required 120000 calls to the limit state function.
 3. Monte Carlo: Completed 2 cycles with `2.00e+03` samples per cycle.
 4. Monte Carlo: Load and resistance histograms are not available for system problems.
+
+!!! note "Comparison with the paper"
+    Au and Beck (1999) build the importance sampling proposal with Markov chain Monte Carlo (MCMC). Brinkpy's estimate differs from the published one for a known reason. See [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) for the comparison.
 
 ## Interpretation Snapshot
 

@@ -198,20 +198,6 @@ def DOF(d, D):
 
 The lower bound of `T` is the time of the last inspection, `T0`. The design defines no `fractiles`, so the results include no partial factors.
 
-!!! note "Comparison with the paper"
-    Brinkpy reproduces Ahammed's results. Setting `T` in `DeterministicVariables` to each exposure period of the paper and running `brinkpy analyze` gives:
-
-    | `T` (years) | β, paper | β, Brinkpy | pf, paper | pf, Brinkpy |
-    |---:|---:|---:|---:|---:|
-    | 20 | 5.442 | 5.442 | 2.642e-8 | 2.636e-8 |
-    | 30 | 3.777 | 3.777 | 7.95e-5 | 7.933e-5 |
-    | 40 | 2.226 | 2.226 | 0.0130 | 0.01302 |
-    | 50 | 0.973 | 0.973 | 0.1653 | 0.1653 |
-
-    The paper's probabilities of failure come from its reliability indices rounded to three decimals, which explains the small differences at 20 and 30 years. The contributions of the variables in the paper's Table 2, the squares of the alpha values in percent, also match Brinkpy's, except that of `d0` at 20 years, which reads 14.8: Brinkpy gives 14.08, and with that value the paper's column adds up to 100%.
-
-    With a minimum reliability index of 3, the paper reads a remaining life of about 25 years from its Figure 2, an exposure period of about 35 years. The design below finds it exactly: 34.80 years, a remaining life of 24.80 years.
-
 ## Design Results
 
 The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Remaining_Life-608dd.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
@@ -269,6 +255,20 @@ See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables
 2. Validation: Design problem validation required 2 calls to the design objective function.
 3. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 773 function calls.
 4. Validation: Validation of the design objective function analytic gradient and Hessian required 19 function calls.
+
+!!! note "Comparison with the paper"
+    Brinkpy reproduces Ahammed's results. Setting `T` in `DeterministicVariables` to each exposure period of the paper and running `brinkpy analyze` gives:
+
+    | `T` (years) | β, paper | β, Brinkpy | pf, paper | pf, Brinkpy |
+    |---:|---:|---:|---:|---:|
+    | 20 | 5.442 | 5.442 | 2.642e-8 | 2.636e-8 |
+    | 30 | 3.777 | 3.777 | 7.95e-5 | 7.933e-5 |
+    | 40 | 2.226 | 2.226 | 0.0130 | 0.01302 |
+    | 50 | 0.973 | 0.973 | 0.1653 | 0.1653 |
+
+    The paper's probabilities of failure come from its reliability indices rounded to three decimals, which explains the small differences at 20 and 30 years. The contributions of the variables in the paper's Table 2, the squares of the alpha values in percent, also match Brinkpy's, except that of `d0` at 20 years, which reads 14.8: Brinkpy gives 14.08, and with that value the paper's column adds up to 100%.
+
+    With a minimum reliability index of 3, the paper reads a remaining life of about 25 years from its Figure 2, an exposure period of about 35 years. The design above finds it exactly: 34.80 years, a remaining life of 24.80 years.
 
 ## Monte Carlo Results
 

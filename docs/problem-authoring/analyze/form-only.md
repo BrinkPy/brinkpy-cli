@@ -59,9 +59,6 @@ This example uses the `default` profile. FORM behavior can be adjusted in a cust
 
 `BeamPlasticMomentCorrelated.py` defines the three variables of the table above by their mean and standard deviation, with the types `lognormal`, `lognormal` and `gumbelmax`, and the correlation in `cor_list` as `["Y", "Z", 0.4]`. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`, together with the analytic gradient and Hessian of `g`.
 
-!!! note "Comparison with the book"
-    Brinkpy's results agree with the book's. The book stops after four iterations with β = 2.658, slightly below the converged value of 2.664. The alpha values of `Y` and `Z` look different because the book gives them for uncorrelated variables obtained from the eigenvectors of the correlation matrix, while Brinkpy uses the Cholesky decomposition. Expressed in the book's variables, Brinkpy's alpha values match the book's to three decimals: 0.491 and 0.137 against 0.492 and 0.138.
-
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_Moment_Correlated-58ff5.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#form).
@@ -100,6 +97,9 @@ The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_M
 2. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 31 function calls.
 
 Brinkpy reports no note about active bounds because the problem does not define bounds for any variable. See [Bounds and Truncation](../index.md#bounds-and-truncation).
+
+!!! note "Comparison with the book"
+    Brinkpy's results agree with the book's. The book stops after four iterations with β = 2.658, slightly below the converged value of 2.664. The alpha values of `Y` and `Z` look different because the book gives them for uncorrelated variables obtained from the eigenvectors of the correlation matrix, while Brinkpy uses the Cholesky decomposition. Expressed in the book's variables, Brinkpy's alpha values match the book's to three decimals: 0.491 and 0.137 against 0.492 and 0.138.
 
 ## Interpretation Snapshot
 

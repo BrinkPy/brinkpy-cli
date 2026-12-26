@@ -89,9 +89,6 @@ def LSF(X, D):
 
 The [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#figure-5-mcmc-samples-by-chain-u-space) example shows the four parts in a figure.
 
-!!! note "Comparison with the paper"
-    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The `mpp_normal` importance sampling estimate below, 0.002111 with `cv = 0.039`, is 4.5% lower, 1.05 standard errors of the difference between the two estimates. FORM gives 0.003164, 43% higher, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
-
 ## How the Proposal Is Built
 
 For a problem with one limit state function, `mpp_normal` samples a standard normal distribution centered at the design point (the most probable point, MPP) that FORM finds. For a system, the proposal is a mixture of standard normal distributions, one centered at each design point that leads to failure:
@@ -186,9 +183,12 @@ The worksheet also gives the design point and `alpha` of each component. The des
 4. Monte Carlo: Completed 3 cycles with `1.00e+03` samples per cycle.
 5. Monte Carlo: Load and resistance histograms are not available for system problems.
 
+!!! note "Comparison with the paper"
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The `mpp_normal` importance sampling estimate above, 0.002111 with `cv = 0.039`, is 4.5% lower, 1.05 standard errors of the difference between the two estimates. FORM gives 0.003164, 43% higher, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
+
 ## Interpretation Snapshot
 
-- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison under [Problem File Used](#problem-file-used)). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
+- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison above). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
 - The four components count 44 calls (`lsf_count`), more than the 31 actual calls, because they share one function, and a call at a point gives the values of all four (see [System Results](../results-tables.md#system-results)).
 - The FORM system probability of failure, `0.003164`, is 43% higher than Dai et al.'s 2.21 × 10⁻³. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact: Φ(−3.5) = 2.326 × 10⁻⁴ each. The excess, about 0.00095, comes from `g1` and `g2`, with `0.001350` each. Their surfaces curve away from the origin, so the plane FORM puts in their place also includes points that don't fail. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
 - SORM accounts for that curvature. An `analyze -s` run of the same file (`Dai_1-bc33a.xlsx`) gives SORM's system `pf = 0.002222` (`beta = 2.845`), 0.5% from Dai et al.'s value and 5.3% above the importance sampling estimate, 1.4 of its standard errors. SORM lowers `g1` and `g2` to `8.787e-4` each and leaves `g3` and `g4` unchanged. It needed 127 calls to the limit state function, because the function returns no derivatives and SORM computes them by finite differences.

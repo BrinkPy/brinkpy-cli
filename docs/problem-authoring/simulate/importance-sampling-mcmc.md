@@ -93,9 +93,6 @@ The problem also defines the `ISplot` key, which turns on the importance samplin
 },
 ```
 
-!!! note "Comparison with the paper"
-    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The MCMC importance sampling estimate below, 2.238 × 10⁻³ with `cv = 0.029`, is 1.3% higher, 0.4 standard errors of the difference between the two estimates.
-
 ## Extracted Results Worksheet Tables
 
 The tables below are transcribed from the `Results` worksheet in `Dai_1-aba20.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
@@ -150,9 +147,12 @@ For what each column means and how to use it, see [MCMC Diagnostics](../results-
 3. Monte Carlo: Completed 1 cycle with `2.00e+03` samples.
 4. Monte Carlo: Load and resistance histograms are not available for system problems.
 
+!!! note "Comparison with the paper"
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The MCMC importance sampling estimate above, 2.238 × 10⁻³ with `cv = 0.029`, is 1.3% higher, 0.4 standard errors of the difference between the two estimates.
+
 ## Interpretation Snapshot
 
-- The probability of failure is `pf ≈ 2.24 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0293` is well below `max_cv = 0.05` after one cycle of 2,000 samples (note 3). The estimate is within 0.4 standard errors of Dai et al.'s Monte Carlo value, 2.21 × 10⁻³ (see the comparison under [Problem File Used](#problem-file-used)).
+- The probability of failure is `pf ≈ 2.24 × 10⁻³` (`beta ≈ 2.84`), and `cv = 0.0293` is well below `max_cv = 0.05` after one cycle of 2,000 samples (note 3). The estimate is within 0.4 standard errors of Dai et al.'s Monte Carlo value, 2.21 × 10⁻³ (see the comparison above).
 - **Figure 5** shows where each chain went. Every part of the failure region has at least one chain: chains 1, 5, and 6 in the upper-right curved part, chain 0 in the lower-left curved part, chains 3 and 4 in the upper-left band, and chains 2 and 7 in the lower-right band.
 - `r_hat = 1.287` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 22. Both come from the two distances: the chains in the curved parts stay just above 3 from the origin, and those in the bands just above 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 0, 1, 5, and 6 hold all the low ranks and the other chains all the high ranks.
 - Each chain mixes within its part: its trace moves around a stable level without trends, and its autocorrelation decays within about 20 steps (**Figure 4**). Longer chains would not lower `r_hat`, because the chains would still sample different parts.

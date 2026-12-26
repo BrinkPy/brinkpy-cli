@@ -38,19 +38,30 @@ Split the random design parameter `t` into a deterministic design variable and a
 
 The physical random variable is `t = Lambda * t0`, with mean `Lambda` and standard deviation `Lambda` times the coefficient of variation.
 
+### Scale or Shift
+
+The steps above use the scale form. Which form to use depends on what stays fixed as the mean `Lambda` changes, which is usually how the source states the variability of `t`:
+
+| Fixed as `Lambda` changes | Form | `t0` in `StochasticVariables` | Distributions | Example |
+|---|---|---|---|---|
+| Coefficient of variation V | `t = Lambda * t0` | Mean 1, `std` V | Lognormal, normal, Weibull, gamma, exponential | `Ji1.py`, V = 0.8 |
+| Standard deviation σ | `t = Lambda + t0` | Mean 0, `std` σ | Normal, Gumbel | `Ji2.py`, σ = 5 |
+
+The `std` key describes `t0`, not `t`. In the scale form, `t0` has a mean of 1, so its standard deviation equals the coefficient of variation of `t`. The standard deviation of `t` itself is `Lambda` V, which changes with `Lambda`. A problem gives `std` or `cv` for all its stochastic variables, and variables with a mean of 0, such as Ji1's `x1` to `x4`, have no coefficient of variation, so `std` is the key to use.
+
+The shift form works only for distributions that are closed under shifting. It does not work for lognormal, because shifting moves its lower bound away from 0.
+
 ### Why It Is Exact
 
-The substitution is not an approximation. If `t0` is lognormal with mean 1 and coefficient of variation V, then multiplying it by a positive `Lambda` shifts `ln t` by `ln Lambda` and leaves the shape parameter unchanged. So `Lambda * t0` is lognormal with mean `Lambda` and the same coefficient of variation V, exactly the distribution of the original `t`.
+The substitution is not an approximation. If `t0` is lognormal with mean 1 and coefficient of variation V, then multiplying it by a positive `Lambda` shifts `ln t` by `ln Lambda` and leaves the shape parameter unchanged. So `Lambda * t0` is lognormal with mean `Lambda` and the same coefficient of variation V, exactly the distribution of the original `t`. In the shift form, adding `Lambda` to a normal or Gumbel variable moves its location and leaves its scale unchanged, so the shift is exact too.
 
 The transformation to standard normal space gives the same result as well. A point in standard normal space maps to the same physical value of `t` whether `t` is defined directly, as lognormal with mean `Lambda`, or as `Lambda * t0`. The limit state surface in standard normal space, the reliability index, the design point and the sensitivities are therefore the same as if `t` could be defined directly, for every value of `Lambda`.
 
 ### Limitations and Exceptions
 
-- **Fixed coefficient of variation.** Multiplying by `Lambda` keeps the coefficient of variation constant as the mean changes. This works for distributions that are closed under scaling: lognormal, normal, Weibull, gamma and exponential.
-- **Fixed standard deviation.** If the standard deviation must stay constant instead, add rather than multiply: `t = Lambda + t0`, with `t0` having a mean of 0. This works only for distributions that are closed under shifting, such as normal and Gumbel. It does not work for lognormal, because shifting moves its lower bound away from 0. The packaged example `Ji2.py` uses this form: the mean of a normal variable with a standard deviation of 5 is the design variable `Lambda`, and the limit state function uses `Lambda + x1`.
-- **`Lambda` must stay positive.** A negative `Lambda` flips the distribution of `t`, which has no physical meaning. Set a positive lower bound in `lb`. In this example, the reliability index is the same for `Lambda` and `-Lambda`, so without a positive bound the optimizer could converge to the mirror solution.
-- **Results report `t0`, not `t`.** The stochastic variable tables and the design point show the normalized variable, with mean 1. Multiply by the optimized `Lambda` to obtain physical values of `t`. The same applies to plots of `t` from `analyze` or `simulate` runs.
-- **Correlations carry over.** If `t` is correlated with other variables, give `t0` the same correlations. Multiplying by a positive constant does not change correlation coefficients.
+- **`Lambda` must stay positive in the scale form.** A negative `Lambda` flips the distribution of `t`, which has no physical meaning. Set a positive lower bound in `lb`. In this example, the reliability index is the same for `Lambda` and `-Lambda`, so without a positive bound the optimizer could converge to the mirror solution.
+- **Results report `t0`, not `t`.** The stochastic variable tables and the design point show the normalized variable. To obtain physical values of `t`, multiply them by the optimized `Lambda` in the scale form, or add `Lambda` in the shift form. The same applies to plots of `t` from `analyze` or `simulate` runs.
+- **Correlations carry over.** If `t` is correlated with other variables, give `t0` the same correlations. Neither multiplying by a positive constant nor adding a constant changes correlation coefficients.
 
 ## Run Context
 
@@ -177,11 +188,11 @@ Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 37 function calls.
 4. Validation: Validation of the design objective function analytic gradient and Hessian required 31 function calls.
 
+!!! note "Comparison with the paper"
+    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3998 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³. The design points agree too. In standard normal space, Brinkpy's is (0.2129, 0.4257, 0.6386, 1.780, 0.4462) for `x1` to `x4` and `t0`, and the paper's FSL method gives (0.2131, 0.4261, 0.6392, 1.7792, 0.4460). The paper's conjugate FORM method differs from both only in the last value, 0.4253.
+
 ## Interpretation Snapshot
 
 - Starting from 0.15, the optimizer converged in `7` iterations and found `Lambda = 0.3998`, which is the mean of `t`.
 - The reliability index is 2.0004, within the 0.001 tolerance of the target of 2.0.
 - FORM is conservative here. An `analyze -m` run of the same file with `Lambda` set to 0.399750 (`Ji_1-76af6.xlsx`) gives FORM's `pf = 0.02273`, but Monte Carlo gives `pf = 0.01423` (β = 2.191) with `cv = 0.042` from 40,000 samples. FORM overestimates the probability of failure by 60%, so the design is safer than its target.
-
-!!! note "Comparison with the paper"
-    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3998 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³. The design points agree too. In standard normal space, Brinkpy's is (0.2129, 0.4257, 0.6386, 1.780, 0.4462) for `x1` to `x4` and `t0`, and the paper's FSL method gives (0.2131, 0.4261, 0.6392, 1.7792, 0.4460). The paper's conjugate FORM method differs from both only in the last value, 0.4253.

@@ -67,16 +67,6 @@ This example uses the `default` profile. Inverse FORM behavior can be adjusted i
 
 **Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.24, p. 428.
 
-!!! note "Comparison with the book"
-    Brinkpy's partial factors agree with the book's to within 0.4% in all four cases. The cases differ in the means of `M` and `Y`, and every partial factor uses the mean as its characteristic value (`fractiles` of 0.5):
-
-    | case | mean of `M` | mean of `Y` | `M`, book | `M`, Brinkpy | `Y`, book | `Y`, Brinkpy | `N`, book | `N`, Brinkpy |
-    |---|---:|---:|---:|---:|---:|---:|---:|---:|
-    | 1 | 0.01 | 126 | 1.262 | 1.259 | 1.362 | 1.367 | 1.071 | 1.070 |
-    | 2 | 0.05 | 25.8 | 1.258 | 1.256 | 1.367 | 1.370 | 1.071 | 1.070 |
-    | 3 | 0.10 | 13.3 | 1.253 | 1.252 | 1.370 | 1.373 | 1.072 | 1.071 |
-    | 4 | 0.50 | 3.22 | 1.228 | 1.229 | 1.391 | 1.390 | 1.075 | 1.075 |
-
 ## Extracted Results Worksheet Tables
 
 For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
@@ -121,6 +111,16 @@ Design point stochastic variables result (all cases):
 Load and resistance partial factors:
 
 - The workbook has no load and resistance partial factors table, because `FoundationSettlementDesign.py` sets `LSFreturnsLandR = False`. When the limit state function returns the load and resistance, the design results also include their partial factors (see [Load and Resistance Partial Factors](../results-tables.md#load-and-resistance-partial-factors)).
+
+!!! note "Comparison with the book"
+    Brinkpy's partial factors agree with the book's to within 0.4% in all four cases. The cases differ in the means of `M` and `Y`, and every partial factor uses the mean as its characteristic value (`fractiles` of 0.5):
+
+    | case | mean of `M` | mean of `Y` | `M`, book | `M`, Brinkpy | `Y`, book | `Y`, Brinkpy | `N`, book | `N`, Brinkpy |
+    |---|---:|---:|---:|---:|---:|---:|---:|---:|
+    | 1 | 0.01 | 126 | 1.262 | 1.259 | 1.362 | 1.367 | 1.071 | 1.070 |
+    | 2 | 0.05 | 25.8 | 1.258 | 1.256 | 1.367 | 1.370 | 1.071 | 1.070 |
+    | 3 | 0.10 | 13.3 | 1.253 | 1.252 | 1.370 | 1.373 | 1.072 | 1.071 |
+    | 4 | 0.50 | 3.22 | 1.228 | 1.229 | 1.391 | 1.390 | 1.075 | 1.075 |
 
 Notes:
 

@@ -82,9 +82,6 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 
 Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
 
-!!! note "Comparison with the book"
-    Brinkpy's results agree with the book's. Ang and Tang (1984) solve this example by hand, with equivalent normal distributions at each assumed design point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the design point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the design point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
-
 ## How to Read the Plots
 
 Each figure shows one stochastic variable:
@@ -118,6 +115,9 @@ The subtitle values follow from the mean and coefficient of variation of `Y`: `�
 ![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-3123e-04-M-pdf.png)
 
 `M` is the load, so failure lies toward large values and the upper tail is shaded. The design point value `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
+
+!!! note "Comparison with the book"
+    Brinkpy's results agree with the book's. Ang and Tang (1984) solve this example by hand, with equivalent normal distributions at each assumed design point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the design point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the design point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
 
 ## Interpretation Snapshot
 

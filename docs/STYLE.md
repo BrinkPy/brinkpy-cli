@@ -1,4 +1,4 @@
-# Documentation Style: Citations
+# Documentation Style: Citations and Comparisons
 
 This file is for the people who write the Brinkpy documentation. It is not published on the website (see `exclude_docs` in `mkdocs.yml`). `tests/test_docs_citations.py` checks the rules marked "(tested)" on every page under `docs/`.
 
@@ -33,3 +33,12 @@ The rules:
 - In a sentence, the year in parentheses: `Au and Beck (1999) show that...`.
 - Equations are capitalized when numbered: `Equation 4` (tested).
 - The "**Source:**" line of a walkthrough is the full reference followed by a locator, for example `Example 6.10, p. 368.`
+
+## Comparison Boxes on Walkthrough Pages
+
+A walkthrough that has a published or exact reference compares Brinkpy's results with it in a note box titled "Comparison with the book", "Comparison with the paper", "Comparison with the notes", or "Comparison with the exact solution".
+
+- Place the box right after the results tables it compares, before "Interpretation Snapshot" (or before the interpretation notes of a page without that section). The reader has then seen Brinkpy's numbers, and the interpretation can build on results already checked.
+- On a page with several runs, place it after the results of the run it compares.
+- Refer to the results as "above", never "below".
+- Use only published values, or values computed independently, and explain every difference. A made-up example has no box.
