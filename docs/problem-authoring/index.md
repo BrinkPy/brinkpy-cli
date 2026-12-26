@@ -315,6 +315,7 @@ Advanced/optional fields can also be used depending on model needs:
 | `ub` | Conditional | `list[float]` | Upper bounds per stochastic variable; required for some distributions and optional otherwise |
 | `keep_feasible` | No | `bool` or `list[bool]` | Whether FORM and Inverse FORM must keep every point they try inside `[lb, ub]`, either one value for all variables or one per variable (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)) |
 | `truncated` | No | `list[bool]` | Whether each variable distribution is truncated to `[lb, ub]` |
+| `threshold` | No | `list[float]` | The lowest value of a lognormal, exponential, gamma, Weibull, Fréchet, Pareto, or Rayleigh variable, or `None` for a variable without one (see [Threshold](#threshold)) |
 | `constraints` | No | `list[dict]` | Linear or nonlinear constraints on functions of the stochastic variables (see [Constraints on Stochastic Variables](#constraints-on-stochastic-variables)) |
 
 Rules:
@@ -377,6 +378,29 @@ By default, the optimizer may try points outside `[lb[i], ub[i]]` while it searc
 | When to set it | Values outside the bounds are physically impossible | Values outside the bounds are possible, but the limit state function cannot be evaluated there |
 
 When `truncated[i]` is `True`, `keep_feasible[i]` has no effect, because the truncated distribution already keeps every point the optimizer tries inside the bounds. Brinkpy starts the search at a point inside the bounds, so the starting point needs no change. Keeping every point inside the bounds can slow the search. `keep_feasible` is used only by the optimizer for smooth functions, so it has no effect when `LSFisSmooth` is `False` (see [Smooth and Non-Smooth Functions](#smooth-and-non-smooth-functions)).
+
+### Threshold
+
+Some variables can't fall below a threshold, for example a fatigue life or a strength with a guaranteed minimum. The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh distributions start at 0, and the `threshold` key moves that start to a value of your choice. This gives the three-parameter Weibull distribution and the shifted lognormal, gamma, exponential, and Rayleigh distributions:
+
+```python
+"StochasticVariables": {
+    "name": ["N", "S"],
+    "type": ["weibull", "lognormal"],
+    "mean": [120000, 350],
+    "std": [40000, 30],
+    "threshold": [20000, 250],
+},
+```
+
+- `mean` and `std` (or `cv`) are the moments of the variable itself, threshold included. Brinkpy subtracts the threshold from the mean to find the parameters of the distribution, and uses the standard deviation as it is, because a shift doesn't change it.
+- With natural parameters, `param1` and `param2` describe the distribution before the shift, as on the reference pages linked under [Supported Statistical Distributions](#supported-statistical-distributions), and `threshold` moves it.
+- The mean must be above the threshold, and `lb` can't be below it. Without `lb`, the range starts at the threshold.
+- A Pareto distribution starts at `xm` rather than at 0, so with a threshold its range starts at the threshold plus `xm`.
+- Use `None` for a variable without a threshold. The normal and Gumbel distributions are placed by their mean or `param1`, and the beta, triangular, and uniform distributions by `lb` and `ub`, so they don't take one.
+- The results report it in a `threshold` column of the stochastic variables table, which appears only when the problem uses the `threshold` key.
+
+Statistics texts often call this value the location parameter, the name SciPy uses (`loc`). Brinkpy calls it the threshold because the distributions table above already uses "location" for `param1` of the normal and Gumbel distributions.
 
 ### Constraints on Stochastic Variables
 
@@ -480,6 +504,8 @@ Example pattern (`None` marks the unused pair for that variable):
 | `rayleigh` | `rayleigh` | Yes | `None` | `σ` (scale) | `None` | Optional |
 
 The `mean` and `std` columns apply to a variable defined by its moments, where Yes means the value is required (`cv` can replace `std`). The `param1` and `param2` columns apply to one defined by its natural parameters, and name each parameter. In all four columns, `None` marks a value the distribution does not take: set it to `None`, or Brinkpy stops with an error. The exponential and Rayleigh distributions are defined by a single value, their `mean` or `param1`, and the triangular distribution by a single value together with its bounds `lb` and `ub`. So for these three, `std` (or `cv`) and `param2` are always `None`.
+
+The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh distributions also take a `threshold`, which moves the start of their range (see [Threshold](#threshold)).
 
 `*` A uniform distribution does not take `param1` and `param2`, so set both to `None`. Define it in one of two ways:
 

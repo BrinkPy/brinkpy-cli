@@ -51,7 +51,7 @@ The `std` key describes `t0`, not `t`. In the scale form, `t0` has a mean of 1, 
 
 The shift form doesn't work for distributions with a fixed lower bound, such as lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh, because shifting moves that bound.
 
-In both forms, the bounds `lb` and `ub`, and the mode of a triangular distribution, are given for `t0`, so they move with `Lambda`. A range that must stay fixed whatever the design can't be modeled this way.
+In both forms, the bounds `lb` and `ub`, a [threshold](../index.md#threshold), and the mode of a triangular distribution are given for `t0`, so they move with `Lambda`. A range that must stay fixed whatever the design can't be modeled this way.
 
 ### Why It Is Exact
 
