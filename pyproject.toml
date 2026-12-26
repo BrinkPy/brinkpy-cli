@@ -11,13 +11,29 @@ authors = [{name = "Cesar Carrasco"}]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
+keywords = [
+  "reliability",
+  "structural reliability",
+  "FORM",
+  "SORM",
+  "Monte Carlo",
+  "importance sampling",
+  "RBDO",
+  "partial factors",
+]
 classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering",
 ]
 dependencies = [
   "typer>=0.15.4",
