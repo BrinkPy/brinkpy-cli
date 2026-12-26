@@ -66,7 +66,7 @@ def DOF(d, D):
 def b_over_h(d, D):
     # Aspect ratio of the cross section
     # d is a (n,) design variable array where n is the number of design variables
-    # D is a (m,) deterministic variable array where m is the number of deterministic variables excluding the design variables
+    # D is a (m,) array of the deterministic variables excluding the design variables, a number when m = 1
     b, h = d
     return b / h
 
@@ -87,7 +87,8 @@ def b_over_h_hessian(d, v, D):
 def short_column_func(X, D):
     # X is a nxs matrix where n is the number of stochastic variables and s is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of stochastic variables
-    # D is a (m,) array where m is the number of deterministic variables
+    # D holds the deterministic variables: a (n,) array where n is the number of deterministic variables, a number when n = 1
+    # A vectorized LSF drawing the LSF plot gets a (n, m) array instead, one column per point ((m,) when n = 1)
     Y, M, P = X
     b, h = D
 

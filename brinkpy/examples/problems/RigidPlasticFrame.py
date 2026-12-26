@@ -79,7 +79,8 @@ def mode1(X, D):
     # m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of
     # stochastic variables
-    # D is a (n,) array where n is the number of deterministic variables
+    # D holds the deterministic variables: a (n,) array where n is the number of deterministic variables, a number when n = 1
+    # A vectorized LSF drawing the LSF plot gets a (n, m) array instead, one column per point ((m,) when n = 1)
     T1, T2, T3, T4, T5, T6, T7 = X
 
     # Limit state

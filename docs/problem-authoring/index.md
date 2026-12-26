@@ -98,9 +98,10 @@ Expected shape behavior:
 - With `LSFisVectorized=True`, Brinkpy evaluates many points in a single call whenever it can (for example, all Monte Carlo samples at once). `X` then has shape `(n_var, n_samples)`, and each row corresponds to one variable in `StochasticVariables.name` order.
 - Your function must still accept a single point, `X` with shape `(n_var,)`, because some steps evaluate one point at a time even with `LSFisVectorized=True`. This is why the worked example below checks `X.ndim == 1`.
 - With `LSFisVectorized=False`, Brinkpy evaluates one point at a time, so `X` always has shape `(n_var,)`.
-- `D` follows the deterministic-variable ordering from `DeterministicVariables.name`.
+- `D` holds the deterministic values in the order of `DeterministicVariables.name`, the same for all the points: an array with one value per deterministic variable, a number when there is one, and an empty array when there are none.
+- With `LSFisVectorized=True`, the limit state function plot (`--plot-lsf`) evaluates its whole grid in one call and gives each point its own deterministic values. `D` then has shape `(n_det, n_points)`, one column per point, or `(n_points,)` when there is one deterministic variable. This happens in every such plot, whichever variables are on its axes.
 
-Read each variable from its row of `X`, either by unpacking, as in `Y, Z, M = X` in the worked example below, or by indexing, as in `X[0]` for the first variable. Both work for a single point and for a batch of points. To learn how indexing works, see NumPy's [Indexing on ndarrays](https://numpy.org/doc/stable/user/basics.indexing.html#basic-indexing), or start with the beginner's guide, [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html#indexing-and-slicing).
+Read each variable from its row of `X`, either by unpacking, as in `Y, Z, M = X` in the worked example below, or by indexing, as in `X[0]` for the first variable. Both work for a single point and for a batch of points. Read the deterministic variables by unpacking too, as in `C, Lambda = D`, or `c = D` when there is one. Unpacking works for every shape of `D`, while indexing such as `D[0]` fails when `D` is a number. To learn how indexing works, see NumPy's [Indexing on ndarrays](https://numpy.org/doc/stable/user/basics.indexing.html#basic-indexing), or start with the beginner's guide, [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html#indexing-and-slicing).
 
 ### Required return values
 

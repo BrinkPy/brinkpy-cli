@@ -61,7 +61,7 @@ def Problem():
 def DOF(d, D):
     # Objective function returns the function value, gradient and hessian
     # d is a (n,) design variable array where n is the number of design variables
-    # D is a (m,) deterministic variable array where m is the number of deterministic variables excluding the design variables
+    # D is a (m,) array of the deterministic variables excluding the design variables, a number when m = 1
 
     z = d
     f = z
@@ -80,7 +80,8 @@ def LSF(X, D):
     # m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of
     # stochastic variables
-    # D is a (n,) array where n is the number of deterministic variables
+    # D holds the deterministic variables: a (n,) array where n is the number of deterministic variables, a number when n = 1
+    # A vectorized LSF drawing the LSF plot gets a (n, m) array instead, one column per point ((m,) when n = 1)
 
     z = D
     R, G, Q = X

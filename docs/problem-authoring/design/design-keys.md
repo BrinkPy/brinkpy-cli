@@ -136,9 +136,9 @@ Expected shape behavior:
 - With `DOFisVectorized=True`, Brinkpy evaluates many points in a single call whenever it can. `d` then has shape `(n_design, n_samples)`, and each row corresponds to one design variable in `DesignVariables` order.
 - Your function must still accept a single point, `d` with shape `(n_design,)`, because some steps evaluate one point at a time even with `DOFisVectorized=True`. This is why the worked example below checks `d.ndim == 1`.
 - With `DOFisVectorized=False`, Brinkpy evaluates one point at a time, so `d` always has shape `(n_design,)`.
-- `D` follows the deterministic-variable ordering from `DeterministicVariables.name`, with the design variables removed.
+- `D` holds the remaining deterministic values in the order of `DeterministicVariables.name`, the same for all the points: an array with one value per remaining deterministic variable, a number when one remains, and an empty array when none remain.
 
-Read each design variable from its row of `d`, for example `d[0]` for the first one. This works for a single point and for a batch of points. See [Limit State Function Contract](../index.md#limit-state-function-contract) for the same rule for `X`, with links to NumPy's guides on indexing.
+Read each design variable from its row of `d`, for example `d[0]` for the first one. This works for a single point and for a batch of points. Read the remaining deterministic variables by unpacking, as in `L, Do = D`, or `c = D` when one remains. See [Limit State Function Contract](../index.md#limit-state-function-contract) for the same rule for `X`, with links to NumPy's guides on indexing.
 
 ### Required return values
 
