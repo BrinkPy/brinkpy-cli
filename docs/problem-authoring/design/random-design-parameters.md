@@ -44,12 +44,14 @@ The steps above use the scale form. Which form to use depends on what stays fixe
 
 | Fixed as `Lambda` changes | Form | `t0` in `StochasticVariables` | Distributions | Example |
 |---|---|---|---|---|
-| Coefficient of variation V | `t = Lambda * t0` | Mean 1, `std` V | Lognormal, normal, Weibull, gamma, exponential | `Ji1.py`, V = 0.8 |
-| Standard deviation σ | `t = Lambda + t0` | Mean 0, `std` σ | Normal, Gumbel | `Ji2.py`, σ = 5 |
+| Coefficient of variation V | `t = Lambda * t0` | Mean 1, `std` V | All the distributions Brinkpy supports | `Ji1.py`, V = 0.8 |
+| Standard deviation σ | `t = Lambda + t0` | Mean 0, `std` σ | Normal, Gumbel (max and min), uniform, triangular, beta | `Ji2.py`, σ = 5 |
 
 The `std` key describes `t0`, not `t`. In the scale form, `t0` has a mean of 1, so its standard deviation equals the coefficient of variation of `t`. The standard deviation of `t` itself is `Lambda` V, which changes with `Lambda`. A problem gives `std` or `cv` for all its stochastic variables, and variables with a mean of 0, such as Ji1's `x1` to `x4`, have no coefficient of variation, so `std` is the key to use.
 
-The shift form works only for distributions that are closed under shifting. It does not work for lognormal, because shifting moves its lower bound away from 0.
+The shift form doesn't work for distributions with a fixed lower bound, such as lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh, because shifting moves that bound.
+
+In both forms, the bounds `lb` and `ub`, and the mode of a triangular distribution, are given for `t0`, so they move with `Lambda`. A range that must stay fixed whatever the design can't be modeled this way.
 
 ### Why It Is Exact
 

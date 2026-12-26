@@ -54,7 +54,7 @@ Set `keep_feasible` to `True` for a design variable when the design objective fu
 When the optimum lies on a bound of a design variable, a note lists each active bound and about how much relaxing it would reduce the design objective function. The same values appear in the `bnds_mult` column of the results (see [Lagrange Multipliers for Bounds and Constraints](../results-tables.md#lagrange-multipliers-for-bounds-and-constraints)).
 
 !!! note "RBDO modeling assumption"
-    In Brinkpy's objective-optimization workflow, the optimized variables are assumed to be deterministic design variables, not stochastic variables. This is the standard RBDO formulation: the optimizer chooses deterministic design values, and reliability is then evaluated with respect to the stochastic variables. To model a design parameter that is also random, see [Random Design Parameters Example](random-design-parameters.md).
+    In Brinkpy's objective-optimization workflow, the optimized variables are assumed to be deterministic design variables, not stochastic variables. This is the standard RBDO formulation: the optimizer chooses deterministic design values, and reliability is then evaluated with respect to the stochastic variables. To model a design parameter that is also random, write the random variable as the design variable times a normalized random variable (scale form), or plus one (shift form). See [Random Design Parameters Example](random-design-parameters.md#scale-or-shift) for when to use each and their limitations.
 
 ## Inverse FORM Pattern
 
