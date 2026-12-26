@@ -31,9 +31,9 @@ Problem module:
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design: `Corroded_Pipe_Remaining_Life-eb4b2` (.xlsx, .json, .py) and `profile-eb4b2.yaml`
-- Monte Carlo at the design exposure period, removing the samples that violate the constraint: `Corroded_Pipe_Remaining_Life-44ec2` (.xlsx, .json, .py, .pickle, .pdf) and `profile-44ec2.yaml`
-- Monte Carlo at the design exposure period, keeping those samples: `Corroded_Pipe_Remaining_Life-2ff3c` (.xlsx, .json, .py, .pickle, .pdf) and `profile-2ff3c.yaml`
+- Design: `Corroded_Pipe_Remaining_Life-608dd` (.xlsx, .json, .py) and `profile-608dd.yaml`
+- Monte Carlo at the design exposure period, removing the samples that violate the constraint: `Corroded_Pipe_Remaining_Life-8184c` (.xlsx, .json, .py, .pickle, .pdf) and `profile-8184c.yaml`
+- Monte Carlo at the design exposure period, keeping those samples: `Corroded_Pipe_Remaining_Life-b7682` (.xlsx, .json, .py, .pickle, .pdf) and `profile-b7682.yaml`
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
@@ -210,31 +210,31 @@ The lower bound of `T` is the time of the last inspection, `T0`. The design defi
 
     The paper's probabilities of failure come from its reliability indices rounded to three decimals, which explains the small differences at 20 and 30 years. The contributions of the variables in the paper's Table 2, the squares of the alpha values in percent, also match Brinkpy's, except that of `d0` at 20 years, which reads 14.8: Brinkpy gives 14.08, and with that value the paper's column adds up to 100%.
 
-    With a minimum reliability index of 3, the paper reads a remaining life of about 25 years from its Figure 2, an exposure period of about 35 years. The design below finds it exactly: 34.81 years, a remaining life of 24.81 years.
+    With a minimum reliability index of 3, the paper reads a remaining life of about 25 years from its Figure 2, an exposure period of about 35 years. The design below finds it exactly: 34.80 years, a remaining life of 24.80 years.
 
 ## Design Results
 
-The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Remaining_Life-eb4b2.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_Remaining_Life-608dd.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Corroded Pipe Remaining Life` |
-| Request ID | `12c5bcd0b69549499bd94ad58feeb4b2` |
-| Run time | `00 min 01.55 sec` |
+| Request ID | `3f65e092275545b39b9ec5cb50d608dd` |
+| Run time | `00 min 02.79 sec` |
 
 ### Design Data
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| -34.81 | 3 | 3.000 | 0.001350 | 0.001351 | False | 6 | 14 | 9 | 2 | tr_interior_point |
+| -34.80 | 3 | 3.000 | 0.001350 | 0.001350 | False | 15 | 32 | 23 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
 | var_name | opt_value | lb | ub |
 |---|---:|---:|---:|
-| T | 34.81 | 10 | 60 |
+| T | 34.80 | 10 | 60 |
 
 ### Design Point Stochastic Variables Result
 
@@ -253,7 +253,7 @@ The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 3.000 | 0.001351 | 11 | 11 | 727 | 0 | 0 | tr_interior_point |
+| 3.000 | 0.001350 | 11 | 11 | 1,900 | 0 | 0 | tr_interior_point |
 
 ### Stochastic Variables Constraints
 
@@ -261,14 +261,14 @@ See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables
 
 | constr_name | constr_row | lb | ub | value | constr_count |
 |---|---:|---:|---:|---:|---:|
-| depth_ratio | 1 | 0 | 0.8 | 0.7356 | 260 |
+| depth_ratio | 1 | 0 | 0.8 | 0.7356 | 756 |
 
 ### Notes Reported by Brinkpy
 
 1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
 3. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 773 function calls.
-4. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
+4. Validation: Validation of the design objective function analytic gradient and Hessian required 19 function calls.
 
 ## Monte Carlo Results
 
@@ -277,19 +277,19 @@ To check the probability of failure at the design, set `T` in `DeterministicVari
 ```python
 "DeterministicVariables": {
     "name": ["T", "T0"],
-    "value": [34.8052, 10.0],
+    "value": [34.8035, 10.0],
 },
 ```
 
-The tables below are transcribed from the `Results` worksheets in `Corroded_Pipe_Remaining_Life-44ec2.xlsx` (`mc-remove-oob`) and `Corroded_Pipe_Remaining_Life-2ff3c.xlsx` (`mc-keep-oob`).
+The tables below are transcribed from the `Results` worksheets in `Corroded_Pipe_Remaining_Life-8184c.xlsx` (`mc-remove-oob`) and `Corroded_Pipe_Remaining_Life-b7682.xlsx` (`mc-keep-oob`).
 
 ### Header Information
 
 | Field | `mc-remove-oob` | `mc-keep-oob` |
 |---|---|---|
 | Problem | `Corroded Pipe Remaining Life` | `Corroded Pipe Remaining Life` |
-| Request ID | `fcc6ea5cc1194f6d84401155ff144ec2` | `dbc2d91280b949bd93ed39bacbd2ff3c` |
-| Run time | `00 min 08.35 sec` | `00 min 08.75 sec` |
+| Request ID | `54ef45e4f613401cab12456cdcb8184c` | `8ebf34d0d8a84cd6909cc63e961b7682` |
+| Run time | `00 min 14.22 sec` | `00 min 12.60 sec` |
 
 ### FORM Results
 
@@ -297,7 +297,7 @@ Both runs give the same FORM results:
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 3.000 | 0.001351 | 11 | 11 | 98 | 0 | 0 | 16 | 2 | tr_interior_point |
+| 3.000 | 0.001350 | 11 | 11 | 98 | 0 | 0 | 16 | 2 | tr_interior_point |
 
 ### Stochastic Variables Constraints
 
@@ -311,8 +311,8 @@ Both runs give the same constraint value at the design point:
 
 | Profile | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2,500,000 | 0.01796 | 4 | False | False |
-| `mc-keep-oob` | 2.985 | 0.001419 | 0.01678 | 0.05 | 2,500,000 | 0 | 4 | False | False |
+| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2,500,000 | 0.01792 | 4 | False | False |
+| `mc-keep-oob` | 2.985 | 0.001418 | 0.01678 | 0.05 | 2,500,000 | 0 | 4 | False | False |
 
 `max_cv` doesn't apply, because `mc_n` sets the number of samples (`auto_size` is `False`).
 
@@ -329,19 +329,19 @@ Both runs give the same constraint value at the design point:
 `mc-keep-oob`:
 
 1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
-2. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 783 function calls.
+2. Validation: Validation of stochastic variables constraint function 'depth_ratio' analytic gradient and Hessian required 773 function calls.
 3. Monte Carlo: Completed 4 cycles with 6.25e+05 samples per cycle.
 4. Monte Carlo: 0.02% of samples violated the following constraints: 'depth_ratio' out of 2.50e+06 total samples but were included in the Monte Carlo statistics.
 5. Monte Carlo: If a large fraction of samples were not finite, out of bounds or violated constraints, consider adjusting the statistical distributions of the variables, truncating them to finite lower (lb) and upper (ub) bounds, and reviewing any constraints on the variables to make sure they are valid.
 
-The PDF result files of these runs are `Corroded_Pipe_Remaining_Life-44ec2.pdf` and `Corroded_Pipe_Remaining_Life-2ff3c.pdf`.
+The PDF result files of these runs are `Corroded_Pipe_Remaining_Life-8184c.pdf` and `Corroded_Pipe_Remaining_Life-b7682.pdf`.
 
 ## Interpretation Snapshot
 
-- The pipeline reaches the target reliability index of 3 up to an exposure period of 34.81 years, 24.81 years after the last inspection, within the 0.001 tolerance of the design.
+- The pipeline reaches the target reliability index of 3 up to an exposure period of 34.80 years, 24.80 years after the last inspection, within the 0.001 tolerance of the design.
 - At the design point, `d / t` is 0.7356, below the limit of 0.8, so the reliability index comes from the range where the failure pressure model applies. No limit is active, so Brinkpy reports no note about the constraint. The constraint would become active only near an exposure period of 60 years.
 - At the design point, the wall thickness `t`, the corrosion rate `Rd`, the defect depth `d0`, and the fluid pressure `pa` contribute most to the reliability index, with 41%, 33%, 12%, and 9% of the squared alpha values.
-- Of the 2,500,000 samples, 449 (0.01796%) have `d / t > 0.8`. With `mc-keep-oob`, 3,548 samples fail. With `mc-remove-oob`, 3,142 of the remaining samples fail, so 406 of the 449 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 0.001419 to 0.001257, which makes it smaller than FORM's.
-- With every sample kept, FORM's 0.001351 is 5% below Monte Carlo's 0.001419, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
+- Of the 2,500,000 samples, 448 (0.01792%) have `d / t > 0.8`. With `mc-keep-oob`, 3,546 samples fail. With `mc-remove-oob`, 3,141 of the remaining samples fail, so 405 of the 448 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 0.001418 to 0.001257, which makes it smaller than FORM's.
+- With every sample kept, FORM's 0.001350 is 5% below Monte Carlo's 0.001418, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
 - Removing samples that violate a constraint is right when the limit marks values the model can't describe, so that their outcome is unknown. Here the limit marks defects that Ahammed considers unsafe, so these samples are failures and should stay in the statistics, as with `mc_remove_oob: false`. A limit like this can also be modeled as a second failure mode, `0.8 - d / t`, of a series system with the burst (see [Systems: Overview and Keys](../systems/index.md)). The constraint still serves FORM and the design, because it is inactive at the design point.
-- `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3). The limit state function has no analytic gradient, so the design needed 727 calls to it for the gradients by finite differences.
+- `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3). The limit state function has no analytic gradient, so the design needed 1,900 calls to it for the gradients by finite differences.

@@ -37,8 +37,8 @@ Problem module:
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
-- Design as defined by Kuschel and Rackwitz (1997): `Short_Column-ee927` (.xlsx, .json, .py) and `profile-ee927.yaml`
-- Design with the aspect ratio constraint: `Short_Column-1a992` (.xlsx, .json, .py) and `profile-1a992.yaml`
+- Design as defined by Kuschel and Rackwitz (1997): `Short_Column-6c436` (.xlsx, .json, .py) and `profile-6c436.yaml`
+- Design with the aspect ratio constraint: `Short_Column-e4855` (.xlsx, .json, .py) and `profile-e4855.yaml`
 
 Profile used: `default`.
 
@@ -93,28 +93,28 @@ The area is smooth, and `DOF` returns its gradient and Hessian, so `DOFisSmooth`
 
 ## Design Results
 
-The tables below are transcribed from the `Results` worksheet in `Short_Column-ee927.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Short_Column-6c436.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Short Column` |
-| Request ID | `6d4c59713d8a404c92db4638d6aee927` |
-| Run time | `00 min 00.70 sec` |
+| Request ID | `2f844b6740e340c8a6a2d80c2816c436` |
+| Run time | `00 min 00.31 sec` |
 
 ### Design Data (Default Case)
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 216.7 | 2.5 | 2.500 | 0.006210 | 0.006210 | False | 6 | 21 | 9 | 2 | tr_interior_point |
+| 216.7 | 2.5 | 2.500 | 0.006210 | 0.006209 | False | 6 | 21 | 9 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
 | var_name | opt_value | lb | ub | bnds_mult |
 |---|---:|---:|---:|---:|
-| b | 8.669 | 5 | 15 | -6.483e-8 |
-| h | 25.00 | 15 | 25 | 2.456 |
+| b | 8.669 | 5 | 15 | -6.635e-8 |
+| h | 25.00 | 15 | 25 | 2.504 |
 
 ### Design Point Stochastic Variables Result
 
@@ -128,14 +128,14 @@ The tables below are transcribed from the `Results` worksheet in `Short_Column-e
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.500 | 0.006210 | 7 | 7 | 446 | 0 | 0 | equality_constrained_sqp |
+| 2.500 | 0.006209 | 7 | 7 | 454 | 0 | 0 | equality_constrained_sqp |
 
 ### Notes Reported by Brinkpy
 
 1. Validation: Limit state function 'short_column_func' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of the design objective function analytic gradient and Hessian required 19 function calls.
-4. Design case 'default': The upper bound of design variable 'h' is active. Relaxing it would reduce the design objective function by about 2.46 per unit change in the bound. If values beyond this bound are physically possible, widen it.
+3. Validation: Validation of the design objective function analytic gradient and Hessian required 37 function calls.
+4. Design case 'default': The upper bound of design variable 'h' is active. Relaxing it would reduce the design objective function by about 2.50 per unit change in the bound. If values beyond this bound are physically possible, widen it.
 
 !!! note "Comparison with the paper"
     Kuschel and Rackwitz (1997) report the optimum `b = 8.668`, `h = 25.0`, with an area of 216.7. Brinkpy finds `b = 8.669` and `h = 25.00`, with the same area.
@@ -175,32 +175,32 @@ See [Design Constraints](design-keys.md#design-constraints) for the keys.
 
 ### Results With the Constraint
 
-The tables below are transcribed from the `Results` worksheet in `Short_Column-1a992.xlsx` (Request ID `cab7dddf02b0444184fbc9e1b851a992`). The run took `00 min 06.24 sec`.
+The tables below are transcribed from the `Results` worksheet in `Short_Column-e4855.xlsx` (Request ID `6f40127c3e3d4e8c8a2f26b6586e4855`). The run took `00 min 01.93 sec`.
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 227.6 | 2.5 | 2.499 | 0.006210 | 0.006226 | False | 58 | 174 | 60 | 2 | tr_interior_point |
+| 227.6 | 2.5 | 2.500 | 0.006210 | 0.006215 | False | 58 | 174 | 60 | 2 | tr_interior_point |
 
 | var_name | opt_value | lb | ub | bnds_mult |
 |---|---:|---:|---:|---:|
 | b | 10.67 | 5 | 15 | 5.447e-10 |
-| h | 21.33 | 15 | 25 | 1.150e-9 |
+| h | 21.33 | 15 | 25 | 1.151e-9 |
 
 See [Design Constraints Result](../results-tables.md#objective-optimization-design-constraints-result) for the columns:
 
 | constr_name | constr_row | lb | ub | value | constr_count | constr_mult |
 |---|---:|---:|---:|---:|---:|---:|
-| b_over_h | 1 | 0.5 | 2 | 0.5001 | 58 | -65.39 |
+| b_over_h | 1 | 0.5 | 2 | 0.5000 | 58 | -65.39 |
 
 | var_name | x |
 |---|---:|
 | Y | 4.276 |
 | M | 2,608 |
-| P | 686.5 |
+| P | 686.6 |
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.499 | 0.006226 | 7 | 7 | 3,425 | 0 | 0 | equality_constrained_sqp |
+| 2.500 | 0.006215 | 7 | 7 | 3,434 | 0 | 0 | equality_constrained_sqp |
 
 The notes repeat notes 1 and 2 of the first run, and continue:
 
@@ -208,11 +208,11 @@ The notes repeat notes 1 and 2 of the first run, and continue:
 4. Validation: Validation of design constraint function 'b_over_h' analytic gradient and Hessian required 104 function calls.
 5. Design case 'default': The lower limit of design constraint 'b_over_h' is active. Relaxing it would reduce the design objective function by about 65.4 per unit change in the limit. If values beyond this limit are acceptable, widen it.
 
-The derivative checks use a random point, so their number of calls changes from run to run (19 in the first run, 37 here).
+The derivative checks use a random point, so their number of calls can change from run to run.
 
 ## Interpretation Snapshot
 
-- The first design reproduces the published optimum. Its active limit is the upper bound of `h`: a deeper section resists the bending moment with less area, so the search pushes `h` to its bound. Its `bnds_mult` of 2.46 means that raising the bound by 1 would reduce the area by about 2.46 (note 4).
+- The first design reproduces the published optimum. Its active limit is the upper bound of `h`: a deeper section resists the bending moment with less area, so the search pushes `h` to its bound. Its `bnds_mult` of 2.50 means that raising the bound by 1 would reduce the area by about 2.50 (note 4).
 - With the aspect ratio constraint, the active limit moves from the bound to the constraint. The section is now as narrow as allowed, `b/h = 0.5`, and `h = 21.33` is below its bound, whose multiplier is now zero. The area rises by 5%, from 216.7 to 227.6. Its `constr_mult` of −65.4 means that lowering the limit of 0.5 by 0.01 would reduce the area by about 0.65 (note 5).
 - Both designs reach the target reliability index of 2.5 within the 0.001 tolerance. The design points are almost the same, because the failure mode is the same: the yield stress about 1.4 standard deviations below its mean, and the moment and the load about 1.5 and 1.9 standard deviations above theirs.
-- The constrained search took 60 iterations and 3,425 limit state function calls in FORM, against 9 and 446 without the constraint, because the optimizer moves along the constraint to the optimum.
+- The constrained search took 60 iterations and 3,434 limit state function calls in FORM, against 9 and 454 without the constraint, because the optimizer moves along the constraint to the optimum.

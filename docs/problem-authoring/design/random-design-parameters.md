@@ -33,8 +33,8 @@ In Brinkpy, design variables are deterministic. They are taken from `Determinist
 Split the random design parameter `t` into a deterministic design variable and a normalized random variable:
 
 1. Add a design variable, `Lambda`, to `DeterministicVariables` and list it in `DesignVariables`. `Lambda` plays the role of the mean of `t`.
-2. Define `t` in `StochasticVariables` with a mean of 1 and a standard deviation equal to the coefficient of variation of `t`. Call this normalized variable `t0`.
-3. In the limit state function, use `Lambda * t0` everywhere `t` appears. If the function returns its gradient and Hessian, they must include the factor `Lambda` too.
+2. Define a normalized variable `t0` in `StochasticVariables`, with a mean of 1 and a standard deviation equal to the coefficient of variation of `t`.
+3. In the limit state function, compute `t = Lambda * t0` and use `t` as before. If the function returns its gradient and Hessian, they are with respect to `t0`, so each derivative with respect to `t0` includes the factor `Lambda`.
 
 The physical random variable is `t = Lambda * t0`, with mean `Lambda` and standard deviation `Lambda` times the coefficient of variation.
 
@@ -58,7 +58,7 @@ Problem module:
 
 - `problems/Ji1.py`
 
-Recorded result set: `Ji_1-8a722` (.xlsx, .json, .py) and `profile-8a722.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Ji_1-f5f4b` (.xlsx, .json, .py) and `profile-f5f4b.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
 Profile used: `default`.
 
@@ -86,7 +86,7 @@ g = exp(-t (x1 + 2 x2 + 3 x3)) - x4 + 1.5
 
 ### Keys That Implement the Technique
 
-`Lambda` is the design variable and `t` is defined as the normalized variable `t0`, with mean 1 and standard deviation 0.8:
+`Lambda` is the design variable, and the normalized variable `t0` has a mean of 1 and a standard deviation of 0.8, the coefficient of variation of `t`:
 
 ```python
 "DeterministicVariables": {
@@ -94,9 +94,10 @@ g = exp(-t (x1 + 2 x2 + 3 x3)) - x4 + 1.5
     "value": [0.15],
 },
 "StochasticVariables": {
-    "name": ["x1", "x2", "x3", "x4", "t"],
+    "name": ["x1", "x2", "x3", "x4", "t0"],  # t0 is the normalized t: t = Lambda * t0 (see LSF)
     "type": ["normal", "normal", "normal", "normal", "lognormal"],
     "mean": [0, 0, 0, 0, 1],
+    # t0 has a mean of 1, so its std of 0.8 is the paper's coefficient of variation of 0.8, which t keeps
     "std": [1, 1, 1, 1, 0.8],
 },
 ```
@@ -111,54 +112,55 @@ The design problem starts at the paper's value of 0.15 and keeps `Lambda` positi
 "TargetBeta": 2.0,
 ```
 
-In the limit state function, `t` is always multiplied by `Lambda`:
+The limit state function computes `t` from `t0` and `Lambda`, then uses it as in the paper:
 
 ```python
-x1, x2, x3, x4, t = X
+x1, x2, x3, x4, t0 = X
 Lambda = D
+t = Lambda * t0  # The random design parameter: lognormal with mean Lambda and a coefficient of variation of 0.8
 
-g = np.exp(-t * Lambda * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
+g = np.exp(-t * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 ```
 
-The gradient and Hessian in `Ji1.py` are derived from this expression, so they also include `Lambda`.
+The gradient and Hessian in `Ji1.py` are with respect to `t0`, so the derivatives with respect to `t0` include the factor `Lambda`.
 
 The objective function is `DOF(d, D) = Lambda`. `DesignProblem.cases` is not defined, so Brinkpy creates a `default` case from `StochasticVariables`.
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Ji_1-8a722.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
+The tables below are transcribed from the `Results` worksheet in `Ji_1-f5f4b.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#design).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
 | Problem | `Ji 1` |
-| Request ID | `ee92706d2ba4449f84f527b08b18a722` |
-| Run time | `00 min 00.11 sec` |
+| Request ID | `7e3fdd85d5354d4289a77681694f5f4b` |
+| Run time | `00 min 00.17 sec` |
 
 ### Design Data (Default Case)
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 0.3993 | 2 | 2.001 | 0.02275 | 0.02271 | False | 3 | 8 | 6 | 2 | tr_interior_point |
+| 0.3998 | 2 | 2.000 | 0.02275 | 0.02273 | False | 3 | 8 | 7 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
 | var_name | opt_value | lb | ub |
 |---|---:|---:|---:|
-| Lambda | 0.3993 | 0.01 | 10 |
+| Lambda | 0.3998 | 0.01 | 10 |
 
 ### Design Point Stochastic Variables Result
 
 | var_name | x |
 |---|---:|
 | x1 | 0.2129 |
-| x2 | 0.4258 |
-| x3 | 0.6387 |
-| x4 | 1.78 |
-| t | 1.069 |
+| x2 | 0.4257 |
+| x3 | 0.6386 |
+| x4 | 1.780 |
+| t0 | 1.069 |
 
-The value for `t` is the normalized variable `t0`. The physical design point value is 0.3993 × 1.069 ≈ 0.4268.
+The physical design point value of `t` is 0.3998 × 1.069 ≈ 0.4272.
 
 Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 
@@ -166,20 +168,20 @@ Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.001 | 0.02271 | 48 | 48 | 48 | 48 | 48 | equality_constrained_sqp |
+| 2.000 | 0.02273 | 5 | 5 | 59 | 60 | 60 | equality_constrained_sqp |
 
 ### Notes Reported by Brinkpy
 
 1. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
 2. Validation: Design problem validation required 2 calls to the design objective function.
-3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 49 function calls.
-4. Validation: Validation of the design objective function's analytic gradient and Hessian required 36 function calls.
+3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 37 function calls.
+4. Validation: Validation of the design objective function analytic gradient and Hessian required 31 function calls.
 
 ## Interpretation Snapshot
 
-- Starting from 0.15, the optimizer converged in `6` iterations and found `Lambda = 0.3993`, which is the mean of `t`.
-- The reliability index is 2.00075, within the 0.001 tolerance of the target of 2.0.
-- FORM is conservative here. An `analyze -m` run of the same file with `Lambda` set to 0.399306 (`Ji_1-fde7a.xlsx`) gives FORM's `pf = 0.02271`, but Monte Carlo gives `pf = 0.01491` (β = 2.173) with `cv = 0.045` from 32,000 samples. FORM overestimates the probability of failure by 52%, so the design is safer than its target.
+- Starting from 0.15, the optimizer converged in `7` iterations and found `Lambda = 0.3998`, which is the mean of `t`.
+- The reliability index is 2.0004, within the 0.001 tolerance of the target of 2.0.
+- FORM is conservative here. An `analyze -m` run of the same file with `Lambda` set to 0.399750 (`Ji_1-76af6.xlsx`) gives FORM's `pf = 0.02273`, but Monte Carlo gives `pf = 0.01423` (β = 2.191) with `cv = 0.042` from 40,000 samples. FORM overestimates the probability of failure by 60%, so the design is safer than its target.
 
 !!! note "Comparison with the paper"
-    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3993 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³.
+    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3998 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³. The design points agree too. In standard normal space, Brinkpy's is (0.2129, 0.4257, 0.6386, 1.780, 0.4462) for `x1` to `x4` and `t0`, and the paper's FSL method gives (0.2131, 0.4261, 0.6392, 1.7792, 0.4460). The paper's conjugate FORM method differs from both only in the last value, 0.4253.

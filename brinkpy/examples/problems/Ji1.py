@@ -25,9 +25,10 @@ def Problem():
             "value": [0.15],
         },
         "StochasticVariables": {
-            "name": ["x1", "x2", "x3", "x4", "t"],
+            "name": ["x1", "x2", "x3", "x4", "t0"],  # t0 is the normalized t: t = Lambda * t0 (see LSF)
             "type": ["normal", "normal", "normal", "normal", "lognormal"],
             "mean": [0, 0, 0, 0, 1],
+            # t0 has a mean of 1, so its std of 0.8 is the paper's coefficient of variation of 0.8, which t keeps
             "std": [1, 1, 1, 1, 0.8],
         },
         "DesignProblem": {
@@ -68,12 +69,12 @@ def LSF(X, D):
     # X is a nxm matrix where n is the number of stochatic variables and m is the number of samples
     # If X.ndim == 1 then X is a (n,) matrix where n is the number of stochastic variables
     # D is a (n,) array where n is the number of deterministic variables
-    # print(X,D)
-    x1, x2, x3, x4, t = X
+    x1, x2, x3, x4, t0 = X
     Lambda = D
+    t = Lambda * t0  # The random design parameter: lognormal with mean Lambda and a coefficient of variation of 0.8
 
     # Limit state
-    g = np.exp(-t * Lambda * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
+    g = np.exp(-t * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 
     R = []
     L = []
@@ -84,14 +85,14 @@ def LSF(X, D):
 
     if X.ndim == 1:
         A = x1 + 2 * x2 + 3 * x3
-        E = np.exp(-t * Lambda * A)
+        E = np.exp(-t * A)
 
-        # Gradient of limit state
+        # Gradient of limit state with respect to x1, x2, x3, x4 and t0 (dt/dt0 = Lambda)
         gg = np.array(
             [
-                -t * Lambda * E,
-                -2 * t * Lambda * E,
-                -3 * t * Lambda * E,
+                -t * E,
+                -2 * t * E,
+                -3 * t * E,
                 -1,
                 -Lambda * A * E,
             ]
@@ -103,14 +104,14 @@ def LSF(X, D):
         # x1, x2, x3 block
         for i in range(3):
             for j in range(3):
-                gh[i, j] = coeffs[i] * coeffs[j] * (t * Lambda) ** 2 * E
-        # x1, x2, x3 with t
+                gh[i, j] = coeffs[i] * coeffs[j] * t**2 * E
+        # x1, x2, x3 with t0
         for i in range(3):
-            gh[i, 4] = gh[4, i] = coeffs[i] * Lambda * E * (-1 + t * Lambda * A)
+            gh[i, 4] = gh[4, i] = coeffs[i] * Lambda * E * (-1 + t * A)
         # x4 derivatives
         gh[3, :] = 0
         gh[:, 3] = 0
-        # t, t
+        # t0, t0
         gh[4, 4] = Lambda**2 * A**2 * E
 
     return g, gg, gh, L, R
