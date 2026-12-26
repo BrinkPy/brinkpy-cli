@@ -49,7 +49,7 @@ The steps above use the scale form. Which form to use depends on what stays fixe
 
 The `std` key describes `t0`, not `t`. In the scale form, `t0` has a mean of 1, so its standard deviation equals the coefficient of variation of `t`. The standard deviation of `t` itself is `Lambda` × V, which changes with `Lambda`. A problem gives `std` or `cv` for all its stochastic variables, and variables with a mean of 0, such as Ji1's `x1` to `x4`, have no coefficient of variation, so `std` is the key to use.
 
-The shift form doesn't work for distributions with a fixed lower bound, such as lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh, because shifting moves that bound.
+The shift form doesn't work for distributions with a fixed lower bound, such as lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, and generalized Pareto, because shifting moves that bound.
 
 In both forms, the bounds `lb` and `ub`, a [threshold](../index.md#threshold), and the mode of a triangular distribution are given for `t0`, so they move with `Lambda`. A range that must stay fixed whatever the design can't be modeled this way.
 

@@ -315,7 +315,7 @@ Advanced/optional fields can also be used depending on model needs:
 | `ub` | Conditional | `list[float]` | Upper bounds per stochastic variable; required for some distributions and optional otherwise |
 | `keep_feasible` | No | `bool` or `list[bool]` | Whether FORM and Inverse FORM must keep every point they try inside `[lb, ub]`, either one value for all variables or one per variable (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)) |
 | `truncated` | No | `list[bool]` | Whether each variable distribution is truncated to `[lb, ub]` |
-| `threshold` | No | `list[float]` | The lowest value of a lognormal, exponential, gamma, Weibull, Fréchet, Pareto, or Rayleigh variable, or `None` for a variable without one (see [Threshold](#threshold)) |
+| `threshold` | No | `list[float]` | The lowest value of a lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, or generalized Pareto variable, or `None` for a variable without one (see [Threshold](#threshold)) |
 | `constraints` | No | `list[dict]` | Linear or nonlinear constraints on functions of the stochastic variables (see [Constraints on Stochastic Variables](#constraints-on-stochastic-variables)) |
 
 Rules:
@@ -381,7 +381,7 @@ When `truncated[i]` is `True`, `keep_feasible[i]` has no effect, because the tru
 
 ### Threshold
 
-Some variables can't fall below a threshold, for example a fatigue life or a strength with a guaranteed minimum. The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh distributions start at 0, and the `threshold` key moves that start to a value of your choice. This gives the three-parameter Weibull distribution and the shifted lognormal, gamma, exponential, and Rayleigh distributions:
+Some variables can't fall below a threshold, for example a fatigue life or a strength with a guaranteed minimum. The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, and generalized Pareto distributions start at 0, and the `threshold` key moves that start to a value of your choice. This gives the three-parameter Weibull distribution and the shifted lognormal, gamma, exponential, and Rayleigh distributions:
 
 ```python
 "StochasticVariables": {
@@ -502,15 +502,18 @@ Example pattern (`None` marks the unused pair for that variable):
 | `frechet` | `invweibull` | Yes | Yes | `s` (scale) | `α` (shape) | Optional |
 | `pareto` | `pareto` | Yes | Yes | `xm` (scale, the minimum value) | `α` (shape) | Optional |
 | `rayleigh` | `rayleigh` | Yes | `None` | `σ` (scale) | `None` | Optional |
+| `genpareto` | `genpareto` | Yes | Yes | `σ` (scale) | `ξ` (shape, of any sign) | Optional |
 
 The `mean` and `std` columns apply to a variable defined by its moments, where Yes means the value is required (`cv` can replace `std`). The `param1` and `param2` columns apply to one defined by its natural parameters, and name each parameter. In all four columns, `None` marks a value the distribution does not take: set it to `None`, or Brinkpy stops with an error. The exponential and Rayleigh distributions are defined by a single value, their `mean` or `param1`, and the triangular distribution by a single value together with its bounds `lb` and `ub`. So for these three, `std` (or `cv`) and `param2` are always `None`.
 
-The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, and Rayleigh distributions also take a `threshold`, which moves the start of their range (see [Threshold](#threshold)).
+The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, and generalized Pareto distributions also take a `threshold`, which moves the start of their range (see [Threshold](#threshold)).
 
 `*` A uniform distribution does not take `param1` and `param2`, so set both to `None`. Define it in one of two ways:
 
 - By `mean` and `std`. Set `lb` and `ub` to `None`.
 - By `lb` and `ub`, which are the lower and upper limits of the distribution. Set `mean` and `std` to `None`.
+
+The generalized Pareto distribution is the only one whose shape `ξ` (`param2`) can be negative or zero. With `ξ < 0`, its range ends at `threshold + σ / (-ξ)`, and a `ub` above that is lowered to it. Defined by `mean` and `std`, it needs `std / (mean - threshold)` to be at least 0.577 (`1/√3`), or Brinkpy stops with an error. Below that, `ξ` would be less than −1, and the density would grow without bound at the upper end. Without a threshold, this means a coefficient of variation of at least 0.577. For a smaller one, give the threshold the distribution starts at.
 
 `param1` and `param2` are the parameters as the linked reference pages define them, which is the usual textbook definition. Brinkpy converts them to the arguments of the SciPy distribution, which do not always have the same meaning. For example, SciPy's `lognorm` takes `s = σ_ln` and `scale = exp(μ_ln)`, `expon` takes `scale = 1/λ`, and `triang` takes the mode as a fraction of the interval from `lb` to `ub`. Enter the parameters as in the table, not as SciPy's arguments. The beta distribution is the standard one stretched from [0, 1] to [`lb`, `ub`].
 
@@ -531,6 +534,7 @@ Reference links:
 - `frechet`: [Wikipedia](https://en.wikipedia.org/wiki/Fr%C3%A9chet_distribution), [SciPy `invweibull`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.invweibull.html)
 - `pareto`: [Wikipedia](https://en.wikipedia.org/wiki/Pareto_distribution), [SciPy `pareto`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pareto.html)
 - `rayleigh`: [Wikipedia](https://en.wikipedia.org/wiki/Rayleigh_distribution), [SciPy `rayleigh`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.rayleigh.html)
+- `genpareto`: [Wikipedia](https://en.wikipedia.org/wiki/Generalized_Pareto_distribution), [SciPy `genpareto`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.genpareto.html)
 
 Type strings are case-insensitive: both lowercase (for example `"lognormal"`) and camelCase (for example `"gumbelMax"`) are accepted.
 
