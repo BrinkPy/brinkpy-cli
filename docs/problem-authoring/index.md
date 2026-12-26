@@ -435,7 +435,7 @@ The results include a table of the constraint values at the design point (see [S
 
 ## Supported Statistical Distributions
 
-The table below lists all supported `StochasticVariables.type` values with their `scipy.stats` equivalents and natural parameters. Reference links to Wikipedia and SciPy documentation are provided for each distribution.
+The table below lists all supported `StochasticVariables.type` values with their `scipy.stats` equivalents and natural parameters. Reference links to Wikipedia, or to the NIST handbook for the two Gumbel distributions, and to the SciPy documentation are provided for each distribution.
 
 For each stochastic variable, you can define the distribution either with:
 
@@ -486,7 +486,7 @@ The `mean` and `std` columns apply to a variable defined by its moments, where Y
 - By `mean` and `std`. Set `lb` and `ub` to `None`.
 - By `lb` and `ub`, which are the lower and upper limits of the distribution. Set `mean` and `std` to `None`.
 
-`param1` and `param2` are the parameters as the linked Wikipedia pages define them, which is the usual textbook definition. Brinkpy converts them to the arguments of the SciPy distribution, which do not always have the same meaning. For example, SciPy's `lognorm` takes `s = σ_ln` and `scale = exp(μ_ln)`, `expon` takes `scale = 1/λ`, and `triang` takes the mode as a fraction of the interval from `lb` to `ub`. Enter the parameters as in the table, not as SciPy's arguments. The beta distribution is the standard one stretched from [0, 1] to [`lb`, `ub`].
+`param1` and `param2` are the parameters as the linked reference pages define them, which is the usual textbook definition. Brinkpy converts them to the arguments of the SciPy distribution, which do not always have the same meaning. For example, SciPy's `lognorm` takes `s = σ_ln` and `scale = exp(μ_ln)`, `expon` takes `scale = 1/λ`, and `triang` takes the mode as a fraction of the interval from `lb` to `ub`. Enter the parameters as in the table, not as SciPy's arguments. The beta distribution is the standard one stretched from [0, 1] to [`lb`, `ub`].
 
 For correlated non-normal variables, Brinkpy uses an isoprobabilistic transformation (Nataf) to map variables into standard normal space during reliability computations.
 
@@ -494,8 +494,8 @@ Reference links:
 
 - `normal`: [Wikipedia](https://en.wikipedia.org/wiki/Normal_distribution), [SciPy `norm`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html)
 - `lognormal`: [Wikipedia](https://en.wikipedia.org/wiki/Log-normal_distribution), [SciPy `lognorm`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.lognorm.html)
-- `gumbelmax`: [NIST Gumbel](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366g.htm), [SciPy `gumbel_r`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gumbel_r.html)
-- `gumbelmin`: [NIST Gumbel](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366g.htm), [SciPy `gumbel_l`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gumbel_l.html)
+- `gumbelmax`: [NIST handbook (maximum case)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366g.htm), [SciPy `gumbel_r`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gumbel_r.html)
+- `gumbelmin`: [NIST handbook (minimum case)](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366g.htm), [SciPy `gumbel_l`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gumbel_l.html)
 - `exponential`: [Wikipedia](https://en.wikipedia.org/wiki/Exponential_distribution), [SciPy `expon`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.expon.html)
 - `gamma`: [Wikipedia](https://en.wikipedia.org/wiki/Gamma_distribution), [SciPy `gamma`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gamma.html)
 - `weibull`: [Wikipedia](https://en.wikipedia.org/wiki/Weibull_distribution), [SciPy `weibull_min`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.weibull_min.html)
