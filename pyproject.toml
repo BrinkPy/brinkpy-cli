@@ -48,7 +48,7 @@ dev = [
 ]
 
 [project.scripts]
-brinkpy = "brinkpy.brinkpy:app"
+brinkpy = "brinkpy.brinkpy:cli"
 
 [project.urls]
 Homepage = "https://brinkpy.app"

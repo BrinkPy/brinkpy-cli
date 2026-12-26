@@ -16,6 +16,6 @@ __email__ = "brinkpy.app@gmail.com"  # Optional
 __description__ = "Command-line interface for reliability analysis and design using the Brinkpy API"
 
 # You can also expose main components if needed
-from brinkpy.brinkpy import app as main
+from brinkpy.brinkpy import cli as main  # The entry point: clears leftover completion variables, then runs the app
 
 __all__ = ["main", "__version__"]

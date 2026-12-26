@@ -891,7 +891,50 @@ def status():
         raise typer.Exit(code=1)
 
 
+# The environment variables of shell completion. A shell's completion script sets them, starts brinkpy with no
+# arguments to get the completions for the command line in _TYPER_COMPLETE_ARGS, and clears them.
+COMPLETION_VARIABLES = (
+    "_BRINKPY_COMPLETE",
+    "_TYPER_COMPLETE_ARGS",
+    "_TYPER_COMPLETE_WORD_TO_COMPLETE",
+    "_TYPER_COMPLETE_FISH_ACTION",
+)
+
+
+def clear_stale_completion_variables(argv=None, environ=None) -> bool:
+    """
+    Remove completion variables left over from a completion that didn't finish, so that the command runs.
+
+    Typer's PowerShell script clears the variables only when it ends normally: an error during a Tab press leaves them
+    set for the rest of the window. While _BRINKPY_COMPLETE is set, every brinkpy command runs in completion mode,
+    reads its arguments from _TYPER_COMPLETE_ARGS instead of the command line, prints no completions, and exits
+    without doing anything (found on Windows, 2026-12-25: brinkpy profile new created no profile). The completion
+    scripts of every shell start brinkpy with no arguments, so the variable together with arguments on the command
+    line can only be a leftover.
+
+    Args:
+        argv: The command line (sys.argv by default).
+        environ: The environment (os.environ by default).
+
+    Returns:
+        bool: True if leftover variables were removed.
+    """
+    argv = sys.argv if argv is None else argv
+    environ = os.environ if environ is None else environ
+    if not environ.get("_BRINKPY_COMPLETE") or len(argv) <= 1:
+        return False  # No completion variable, or a real completion request
+    for name in COMPLETION_VARIABLES:
+        environ.pop(name, None)
+    return True
+
+
+def cli():
+    """The entry point of the brinkpy command (pyproject.toml) and of python -m brinkpy."""
+    clear_stale_completion_variables()
+    return app()
+
+
 if __name__ == "__main__":
-    sys.exit(app())
+    sys.exit(cli())
 
 # brinkpy.py
