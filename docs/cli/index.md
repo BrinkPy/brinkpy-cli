@@ -54,6 +54,8 @@ brinkpy analyze default --include-sorm --plot-rfad
     pip install brinkpy
     ```
 
+    To upgrade later, run `pip install --upgrade brinkpy`, and to uninstall, run `pip uninstall brinkpy`. Uninstalling leaves your project folders and your sign-in file in place (see [Authentication Notes](../auth.md#authentication-notes)). The changes in each version are listed in the [release notes](https://github.com/BrinkPy/brinkpy-cli/releases).
+
 3. Confirm the CLI is available and check its version:
 
     ```bash

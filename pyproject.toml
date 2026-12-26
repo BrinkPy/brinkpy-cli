@@ -54,6 +54,8 @@ brinkpy = "brinkpy.brinkpy:app"
 Homepage = "https://brinkpy.app"
 Documentation = "https://brinkpy.app"
 Repository = "https://github.com/BrinkPy/brinkpy-cli"
+Issues = "https://github.com/BrinkPy/brinkpy-cli/issues"
+Changelog = "https://github.com/BrinkPy/brinkpy-cli/releases"
 
 [tool.hatch.build.targets.wheel]
 packages = ["brinkpy"]

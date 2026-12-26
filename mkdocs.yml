@@ -44,6 +44,7 @@ nav:
     - Overview: index.md
     - Why Use Brinkpy: why-brinkpy.md
     - Packaged Examples: examples.md
+    - Release Notes: https://github.com/BrinkPy/brinkpy-cli/releases
   - CLI:
     - CLI Essentials: cli/index.md
     - Analyze: cli/analyze.md
