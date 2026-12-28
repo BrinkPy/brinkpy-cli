@@ -315,6 +315,8 @@ Advanced/optional fields can also be used depending on model needs:
 | `ub` | Conditional | `list[float]` | Upper bounds per stochastic variable; required for some distributions and optional otherwise |
 | `keep_feasible` | No | `bool` or `list[bool]` | Whether FORM and Inverse FORM must keep every point they try inside `[lb, ub]`, either one value for all variables or one per variable (see [Keeping the Search Inside the Bounds](#keeping-the-search-inside-the-bounds)) |
 | `truncated` | No | `list[bool]` | Whether each variable distribution is truncated to `[lb, ub]` |
+| `skewness` | Conditional | `list[float]` | Skewness of each generalized extreme value variable defined by its moments, or `None` for the other variables (see [Generalized Extreme Value Distribution](#generalized-extreme-value-distribution)) |
+| `param3` | Conditional | `list[float]` | Shape `ξ` of each generalized extreme value variable defined by its natural parameters, or `None` for the other variables (see [Generalized Extreme Value Distribution](#generalized-extreme-value-distribution)) |
 | `threshold` | No | `list[float]` | The lowest value of a lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, or generalized Pareto variable, or `None` for a variable without one (see [Threshold](#threshold)) |
 | `constraints` | No | `list[dict]` | Linear or nonlinear constraints on functions of the stochastic variables (see [Constraints on Stochastic Variables](#constraints-on-stochastic-variables)) |
 
@@ -473,6 +475,7 @@ Per-variable input rule:
     - either `mean[i]` and `std[i]`, with `param1[i] = None` and `param2[i] = None`
     - or `param1[i]` and `param2[i]`, with `mean[i] = None` and `std[i] = None`
 - This allows mixed entry modes across variables in one model (for example, one variable by moments and another by natural parameters).
+- A generalized extreme value variable takes a third value in each mode: `skewness[i]` with `mean[i]` and `std[i]`, or `param3[i]` with `param1[i]` and `param2[i]` (see [Generalized Extreme Value Distribution](#generalized-extreme-value-distribution)).
 
 Example pattern (`None` marks the unused pair for that variable):
 
@@ -503,6 +506,7 @@ Example pattern (`None` marks the unused pair for that variable):
 | `pareto` | `pareto` | Yes | Yes | `xm` (scale, the minimum value) | `α` (shape) | Optional |
 | `rayleigh` | `rayleigh` | Yes | `None` | `σ` (scale) | `None` | Optional |
 | `genpareto` | `genpareto` | Yes | Yes | `σ` (scale) | `ξ` (shape, of any sign) | Optional |
+| `genextreme` | `genextreme` | Yes, with `skewness` | Yes | `μ` (location) | `σ` (scale), with `ξ` (shape) as `param3` | Optional |
 
 The `mean` and `std` columns apply to a variable defined by its moments, where Yes means the value is required (`cv` can replace `std`). The `param1` and `param2` columns apply to one defined by its natural parameters, and name each parameter. In all four columns, `None` marks a value the distribution does not take: set it to `None`, or Brinkpy stops with an error. The exponential and Rayleigh distributions are defined by a single value, their `mean` or `param1`, and the triangular distribution by a single value together with its bounds `lb` and `ub`. So for these three, `std` (or `cv`) and `param2` are always `None`.
 
@@ -514,6 +518,8 @@ The lognormal, exponential, gamma, Weibull, Fréchet, Pareto, Rayleigh, and gene
 - By `lb` and `ub`, which are the lower and upper limits of the distribution. Set `mean` and `std` to `None`.
 
 The generalized Pareto distribution is the only one whose shape `ξ` (`param2`) can be negative or zero. With `ξ < 0`, its range ends at `threshold + σ / (-ξ)`, and a `ub` above that is lowered to it. Defined by `mean` and `std`, it needs `std / (mean - threshold)` to be at least 0.577 (`1/√3`), or Brinkpy stops with an error. Below that, `ξ` would be less than −1, and the density would grow without bound at the upper end. Without a threshold, this means a coefficient of variation of at least 0.577. For a smaller one, give the threshold the distribution starts at.
+
+The shape `α` of the Fréchet and Pareto distributions must be larger than 2, and the shape `ξ` of the generalized Pareto distribution lower than 0.5, or Brinkpy stops with an error. At those limits the variance becomes infinite, so the distribution has no standard deviation. This only concerns values entered as `param2`: a distribution defined by its `mean` and `std` always has a finite variance.
 
 `param1` and `param2` are the parameters as the linked reference pages define them, which is the usual textbook definition. Brinkpy converts them to the arguments of the SciPy distribution, which do not always have the same meaning. For example, SciPy's `lognorm` takes `s = σ_ln` and `scale = exp(μ_ln)`, `expon` takes `scale = 1/λ`, and `triang` takes the mode as a fraction of the interval from `lb` to `ub`. Enter the parameters as in the table, not as SciPy's arguments. The beta distribution is the standard one stretched from [0, 1] to [`lb`, `ub`].
 
@@ -535,8 +541,36 @@ Reference links:
 - `pareto`: [Wikipedia](https://en.wikipedia.org/wiki/Pareto_distribution), [SciPy `pareto`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pareto.html)
 - `rayleigh`: [Wikipedia](https://en.wikipedia.org/wiki/Rayleigh_distribution), [SciPy `rayleigh`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.rayleigh.html)
 - `genpareto`: [Wikipedia](https://en.wikipedia.org/wiki/Generalized_Pareto_distribution), [SciPy `genpareto`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.genpareto.html)
+- `genextreme`: [Wikipedia](https://en.wikipedia.org/wiki/Generalized_extreme_value_distribution), [SciPy `genextreme`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.genextreme.html)
 
 Type strings are case-insensitive: both lowercase (for example `"lognormal"`) and camelCase (for example `"gumbelMax"`) are accepted.
+
+### Generalized Extreme Value Distribution
+
+The generalized extreme value distribution describes the largest of many values, for example the annual maximum of a flood discharge, a wind speed, or a load. It needs a third value besides the two of the other distributions: the `skewness` with `mean` and `std` (or `cv`), or the shape `ξ` as `param3` with the location `param1` and the scale `param2`. Add a `skewness` or `param3` list to `StochasticVariables`, with `None` for the variables that don't use it. Giving both for the same variable, or neither, stops the run with an error.
+
+```python
+"StochasticVariables": {
+        "name":     ["Q",          "W"],
+        "type":     ["genextreme", "genextreme"],
+        "mean":     [500.0,        None],
+        "std":      [150.0,        None],
+        "skewness": [2.0,          None],
+        "param1":   [None,         30.0],
+        "param2":   [None,         4.0],
+        "param3":   [None,         -0.1],
+}
+```
+
+The shape sets the tail:
+
+- `ξ = 0` is the Gumbel distribution of maxima (`gumbelmax`), with a skewness of 1.1395.
+- `ξ > 0`, a skewness above 1.1395, gives a heavier upper tail, and the range starts at `μ - σ/ξ`.
+- `ξ < 0`, a skewness below 1.1395, gives a range that ends at `μ - σ/ξ`, which is above `μ`.
+
+Many reliability texts present these three cases as separate distributions, the Type I, II, and III extreme value distributions. With `ξ > 0`, the generalized extreme value distribution is the same as a Fréchet (Type II) distribution with shape `α = 1/ξ`, scale `σ/ξ`, and a [threshold](#threshold) of `μ - σ/ξ`, so `frechet` with that threshold gives the same results. With `ξ < 0`, it is the reversed Weibull distribution, the Type III distribution of maxima, which has an upper limit. It is not the same as `weibull`, the Weibull distribution of minima, which has a lower limit and models weakest-link strength. Use `genextreme` for a maximum with an upper limit.
+
+An `lb` or `ub` beyond the end of the range is moved to it. `ξ` must be lower than 0.5, where the variance becomes infinite, and the skewness at least −2, which corresponds to `ξ = −1`. A skewness of any size above that is accepted, because it gives a `ξ` below 1/3, where the skewness becomes infinite. `ξ` follows the sign convention of the linked Wikipedia page, where a positive `ξ` gives the heavier tail. SciPy's `genextreme` takes `c = -ξ`. The result files show the `skewness` and `param3` columns when the problem has a generalized extreme value variable (see [Results Tables Reference](results-tables.md#stochastic-variable-inputs-and-form-design-point-outputs)).
 
 ## Plot Definition Keys (`LSFplot`, `RFADplot`, `ISplot`)
 
