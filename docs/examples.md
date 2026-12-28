@@ -45,20 +45,24 @@ To see the files copied into your project folder, open `problems/` directly.
 
 ## Available Examples
 
-Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Fifteen examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
+Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Eighteen examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
 
 | Example | Source | Design | Walkthrough |
 |---|---|:-:|---|
+| `AssemblyHallEvacuation` | [Magnusson et al. (1996)](https://doi.org/10.1016/S0379-7112(96)00050-1), scenario 6 | | [Non-Normal Variables](problem-authoring/analyze/non-normal-variables.md) |
 | `AuBeck1` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 1 | | |
 | `AuBeck2` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2 | | [Importance Sampling](problem-authoring/simulate/importance-sampling.md), [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md), [Systems Simulate Example](problem-authoring/systems/simulate.md) |
 | `BeamPlasticMoment` | Ang and Tang (1984), Vol. II, Example 6.8 | | [Probability Density Functions](problem-authoring/plots/probability-density-functions.md), [Limit State Function](problem-authoring/plots/limit-state-function.md), [Failure Assessment Diagram](problem-authoring/plots/rfad.md) |
 | `BeamPlasticMomentCorrelated` | Ang and Tang (1984), Vol. II, Example 6.10 | | [FORM](problem-authoring/analyze/form-only.md) |
 | `CantileverBeam` | [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292), cantilever beam | ✓ | [Systems Design Example](problem-authoring/systems/design.md) |
 | `CantileverBeamCalibration` | Made-up, with the variables of [Hu and Du (2019)](https://doi.org/10.1080/0305215X.2018.1440292) | ✓ | [Systems Calibration Example](problem-authoring/systems/calibration.md), [Systems Plot Examples](problem-authoring/systems/plots.md#failure-assessment-diagram-cantilever-beam) |
+| `ContaminantTransport` | [Sitar et al. (1987)](https://doi.org/10.1029/WR023i005p00794), Example 2 | | |
 | `CorrodedPipeRemainingLife` | [Ahammed (1998)](https://doi.org/10.1016/S0308-0161(98)00006-4) | ✓ | [Stochastic Variable Constraints](problem-authoring/design/stochastic-constraints.md) |
+| `CutSlopeDrawdown` | [Sitar et al. (1987)](https://doi.org/10.1029/WR023i005p00794), Example 1 | | [Probability of Exceeding a Target](problem-authoring/analyze/probability-of-exceedance.md) |
 | `Dai1` | [Dai et al. (2015)](https://doi.org/10.1016/j.strusafe.2014.02.003), Example 1 | | [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md), [Systems Simulate Example](problem-authoring/systems/simulate.md), [Systems Plot Examples](problem-authoring/systems/plots.md) |
 | `FootingBearingCapacity` | [Chan and Low (2012)](https://onlinelibrary.wiley.com/doi/full/10.1002/nag.1057), Example 2 | | [Classic Monte Carlo](problem-authoring/simulate/classic-monte-carlo.md) |
 | `FoundationSettlementDesign` | Ang and Tang (1984), Vol. II, Example 6.24 | ✓ | [Inverse FORM](problem-authoring/design/inverse-form.md) |
+| `HeterogeneousSoilHead` | [Sitar et al. (1987)](https://doi.org/10.1029/WR023i005p00794), Example 3 | | [Strongly Curved Limit State](problem-authoring/analyze/strongly-curved-limit-state.md) |
 | `Ji1` | [Ji et al. (2023)](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524), Example 1 | ✓ | [Random Design Parameters](problem-authoring/design/random-design-parameters.md) |
 | `Ji2` | [Ji et al. (2023)](https://onlinelibrary.wiley.com/doi/10.1002/nag.3524), Example 2 | ✓ | |
 | `LinearSeriesCalibration` | Made-up, with an exact solution | ✓ | [Systems Calibration Example](problem-authoring/systems/calibration.md#check-with-an-exact-solution-linear-series) |
