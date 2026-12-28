@@ -89,12 +89,14 @@ def LSF(X, D):
     Resistance = cp * Nc * sc * ic + g * D * Nq * sq * iq + 0.5 * g * Bp * Ng * sg * ig
     Load = Pv / Bp
 
-    g = Resistance - Load
+    # g is the unit weight of the soil here, so the limit state value has another name. Brinkpy reads the returned
+    # values by their position, not their names
+    margin = Resistance - Load
 
     gg = []
     gh = []
 
-    return g, gg, gh, Load, Resistance
+    return margin, gg, gh, Load, Resistance
 
 
 # Path: problems/FootingBearingCapacity.py

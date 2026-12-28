@@ -79,6 +79,10 @@ The sections below describe each key in detail. The keys of type `bool` are call
 | `DesignProblem` | Required for `design` runs | `dict` | Design-specific definitions: objective, constraints, and variables (see [`DesignProblem` Keys](design/design-keys.md)). |
 | `SystemProblem` | For a system with several failure modes, in place of `LimitStateFunction` and its flags | `dict` | The components, each with its limit state function, and how they combine (see [Systems: Overview and Keys](systems/index.md)). |
 
+## Names in Your Functions
+
+Brinkpy calls the functions your problem file defines: the limit state function and, depending on the problem, the design objective function, constraint functions, and plot axis functions. It passes their arguments by position and reads the values they return by position, so the names are yours to choose. These pages write `X` and `D` for the arguments of a limit state function and `g`, `gg`, `gh`, `L`, and `R` for its returned values only as a convention: a function `def LSF(x, det)` that returns `margin, grad, hess, load, resistance` works the same. What matters is the order, which each function's contract gives. The names you unpack the variables into, as in `Y, Z, M = X`, don't have to match the names in `StochasticVariables` either, though matching them makes the function easier to read. In `FootingBearingCapacity.py`, for example, `g` is the unit weight of the soil, one of the stochastic variables.
+
 ## Limit State Function Contract
 
 Your `LSF` must accept:

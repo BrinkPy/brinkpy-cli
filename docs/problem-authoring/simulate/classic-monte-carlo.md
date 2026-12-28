@@ -54,7 +54,7 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 
 **Source:** Chan, C. L., and Low, B. K. (2012). Practical second-order reliability analysis applied to foundation engineering. *International Journal for Numerical and Analytical Methods in Geomechanics*, 36(11), 1387–1409. Example 2, p. 1397. [→](https://doi.org/10.1002/nag.1057)
 
-`FootingBearingCapacity.py` defines `B`, `L`, `D` and `h` as deterministic variables and the five variables of the table above, with their correlations as a full 5 × 5 matrix under the `cor` key (see the note below). Its limit state function returns the bearing capacity as the resistance, the bearing pressure `Pv / Bp` as the load, and their difference `g`, without a gradient (`LSFreturnsGradient: False`).
+`FootingBearingCapacity.py` defines `B`, `L`, `D` and `h` as deterministic variables and the five variables of the table above, with their correlations as a full 5 × 5 matrix under the `cor` key (see the note below). Its limit state function returns the bearing capacity as the resistance, the bearing pressure `Pv / Bp` as the load, and their difference, without a gradient (`LSFreturnsGradient: False`).
 
 !!! note "Using `cor` vs `cor_list`"
     `FootingBearingCapacity.py` specifies the correlation matrix as a full **n × n list of lists** under the `cor` key.
