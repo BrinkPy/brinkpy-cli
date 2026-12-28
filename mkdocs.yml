@@ -59,6 +59,8 @@ nav:
     - Analyze Examples:
       - FORM Only: problem-authoring/analyze/form-only.md
       - SORM and Monte Carlo: problem-authoring/analyze/sorm-monte-carlo.md
+      - Non-Normal Variables: problem-authoring/analyze/non-normal-variables.md
+      - Probability of Exceeding a Target: problem-authoring/analyze/probability-of-exceedance.md
     - Design Examples:
       - Overview: problem-authoring/design/index.md
       - Design Keys Reference: problem-authoring/design/design-keys.md
