@@ -15,11 +15,11 @@ This page shows how to keep the search for the design point inside the range whe
 
 A pipeline carries a fluid at the pressure `pa`. A corrosion defect of depth `d` and length `L` in its wall lowers the pressure at which it fails, and the defect keeps growing. Ahammed (1998) estimates the failure pressure from the hoop stress at failure, with the flow strength `sy + 68.95` MPa and the Folias factor `M`, which accounts for the bulging of the wall at the defect. The pipe fails when the fluid pressure exceeds the failure pressure:
 
-```text
-g = 2 (sy + 68.95) (t / Dp) (1 - d / t) / (1 - d / (t M)) - pa
+```python
+g = 2 * (sy + 68.95) * (t / Dp) * (1 - d / t) / (1 - d / (t * M)) - pa
 ```
 
-The defect was last measured at `T0` = 10 years and grows linearly with the corrosion rates `Rd` and `RL`, so at the exposure period `T` its depth is `d = d0 + Rd (T - T0)` and its length `L = L0 + RL (T - T0)`. The design finds the longest exposure period `T` for which the reliability index is at least 3, which gives the remaining life of the pipeline.
+The defect was last measured at `T0` = 10 years and grows linearly with the corrosion rates `Rd` and `RL`, so at the exposure period `T` its depth is `d = d0 + Rd × (T - T0)` and its length `L = L0 + RL × (T - T0)`. The design finds the longest exposure period `T` for which the reliability index is at least 3, which gives the remaining life of the pipeline.
 
 Ahammed adds that defects deeper than 0.8 times the wall thickness are not considered safe, because such deep defects might leak even when the failure pressure model predicts no rupture. A constraint on the stochastic variables, `d / t <= 0.8`, keeps the search for the design point inside the range where the failure pressure model applies. The results then show where the design point lies within that range, and a note reports any limit that stops the search. An active limit would mean that the most probable failure lies at the edge of the range. See [Constraints on Stochastic Variables](../index.md#constraints-on-stochastic-variables) for the keys and their effect on each method.
 

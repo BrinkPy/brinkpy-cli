@@ -14,9 +14,9 @@ This page documents a simulate run with importance sampling enabled (`-i`).
 
 This example is a mathematical benchmark, not a physical model. Au and Beck (1999) designed it to test importance sampling methods on a failure region with several parts at the same distance from the origin. It is a series system of two components with two standard normal variables, `T1` and `T2`, and the constant `c` = 5:
 
-```text
-g1 = c - 1 - T2 + exp(-T1² / 10) + (T1 / 5)⁴
-g2 = c² / 2 - T1 T2
+```python
+g1 = c - 1 - T2 + np.exp(-T1**2 / 10) + (T1 / 5)**4
+g2 = c**2 / 2 - T1 * T2
 ```
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |

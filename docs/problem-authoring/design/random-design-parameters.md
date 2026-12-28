@@ -15,8 +15,8 @@ This page shows how to model a design problem where the design parameter is also
 
 This example is a mathematical benchmark, not a physical model. Ji et al. (2023) use it to test design methods in which a design variable is the mean of a random variable:
 
-```text
-g = exp(-t (x1 + 2 x2 + 3 x3)) - x4 + 1.5
+```python
+g = np.exp(-t * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 ```
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
@@ -36,7 +36,7 @@ Split the random design parameter `t` into a deterministic design variable and a
 2. Define a normalized variable `t0` in `StochasticVariables`, with a mean of 1 and a standard deviation equal to the coefficient of variation of `t`.
 3. In the limit state function, compute `t = Lambda * t0` and use `t` as before. If the function returns its gradient and Hessian, they are with respect to `t0`, so each derivative with respect to `t0` includes the factor `Lambda`.
 
-The physical random variable is `t = Lambda * t0`, with mean `Lambda` and standard deviation `Lambda` times the coefficient of variation.
+The physical random variable is `t = Lambda × t0`, with mean `Lambda` and standard deviation `Lambda` times the coefficient of variation.
 
 ### Scale or Shift
 
@@ -44,7 +44,7 @@ The steps above use the scale form. Which form to use depends on what stays fixe
 
 | Fixed as `Lambda` changes | Form | `t0` in `StochasticVariables` | Distributions | Example |
 |---|---|---|---|---|
-| Coefficient of variation V | `t = Lambda * t0` | Mean 1, `std` V | All the distributions Brinkpy supports | `Ji1.py`, V = 0.8 |
+| Coefficient of variation V | `t = Lambda × t0` | Mean 1, `std` V | All the distributions Brinkpy supports | `Ji1.py`, V = 0.8 |
 | Standard deviation σ | `t = Lambda + t0` | Mean 0, `std` σ | Normal, Gumbel (max and min), uniform, triangular, beta | `Ji2.py`, σ = 5 |
 
 The `std` key describes `t0`, not `t`. In the scale form, `t0` has a mean of 1, so its standard deviation equals the coefficient of variation of `t`. The standard deviation of `t` itself is `Lambda` × V, which changes with `Lambda`. A problem gives `std` or `cv` for all its stochastic variables, and variables with a mean of 0, such as Ji1's `x1` to `x4`, have no coefficient of variation, so `std` is the key to use.
@@ -55,9 +55,9 @@ In both forms, the bounds `lb` and `ub`, a [threshold](../index.md#threshold), a
 
 ### Why It Is Exact
 
-The substitution is not an approximation. If `t0` is lognormal with mean 1 and coefficient of variation V, then multiplying it by a positive `Lambda` shifts `ln t` by `ln Lambda` and leaves the shape parameter unchanged. So `Lambda * t0` is lognormal with mean `Lambda` and the same coefficient of variation V, exactly the distribution of the original `t`. In the shift form, adding `Lambda` to a normal or Gumbel variable moves its location and leaves its scale unchanged, so the shift is exact too.
+The substitution is not an approximation. If `t0` is lognormal with mean 1 and coefficient of variation V, then multiplying it by a positive `Lambda` shifts `ln t` by `ln Lambda` and leaves the shape parameter unchanged. So `Lambda × t0` is lognormal with mean `Lambda` and the same coefficient of variation V, exactly the distribution of the original `t`. In the shift form, adding `Lambda` to a normal or Gumbel variable moves its location and leaves its scale unchanged, so the shift is exact too.
 
-The transformation to standard normal space gives the same result as well. A point in standard normal space maps to the same physical value of `t` whether `t` is defined directly, as lognormal with mean `Lambda`, or as `Lambda * t0`. The limit state surface in standard normal space, the reliability index, the design point and the sensitivities are therefore the same as if `t` could be defined directly, for every value of `Lambda`.
+The transformation to standard normal space gives the same result as well. A point in standard normal space maps to the same physical value of `t` whether `t` is defined directly, as lognormal with mean `Lambda`, or as `Lambda × t0`. The limit state surface in standard normal space, the reliability index, the design point and the sensitivities are therefore the same as if `t` could be defined directly, for every value of `Lambda`.
 
 ### Limitations and Exceptions
 
@@ -93,8 +93,8 @@ This example uses the `default` profile, where `design_xtol` and `design_gtol` a
 
 The random variables `x1` to `x4` are uncorrelated standard normal. `t` is lognormal with a coefficient of variation of 0.8, and its mean is the design parameter. The target reliability index is 2.0 and the starting value of the mean is 0.15. The limit state function is:
 
-```text
-g = exp(-t (x1 + 2 x2 + 3 x3)) - x4 + 1.5
+```python
+g = np.exp(-t * (x1 + 2 * x2 + 3 * x3)) - x4 + 1.5
 ```
 
 ### Keys That Implement the Technique

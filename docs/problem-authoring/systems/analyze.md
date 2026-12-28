@@ -16,10 +16,10 @@ This page documents an `analyze` run of a series system with SORM and Monte Carl
 
 A single-bay portal frame, 10 m wide and 5 m high and fixed at both column bases, carries a horizontal load `T6` at the top of the left column and a vertical load `T7` at midspan of the beam. The frame is rigid-plastic: it stays rigid until plastic hinges form at enough of its five critical sections to turn it into a mechanism, which then collapses. `T1` to `T5` are the plastic moment capacities of these sections: `T1` and `T5` at the column bases, `T2` and `T4` at the corners, and `T3` at midspan. The frame can collapse in three ways, and each mechanism has its own limit state function, the work done by the plastic moments minus the work done by the loads:
 
-```text
-mode1 = T1 + 2 T3 + 2 T4 + T5 - 5 T6 - 5 T7   (combined mechanism)
-mode2 = T1 + T2 + T4 + T5 - 5 T6              (sway mechanism)
-mode3 = T2 + 2 T3 + T4 - 5 T7                 (beam mechanism)
+```python
+mode1 = T1 + 2 * T3 + 2 * T4 + T5 - 5 * T6 - 5 * T7  # combined mechanism
+mode2 = T1 + T2 + T4 + T5 - 5 * T6  # sway mechanism
+mode3 = T2 + 2 * T3 + T4 - 5 * T7  # beam mechanism
 ```
 
 The coefficients of the plastic moments, 1 or 2, are the rotations of the hinges as multiples of the rotation of the mechanism. The factor 5 is the height of the frame and half its span, the distances that turn a rotation of the mechanism into the displacement of each load. The source gives only these dimensions, so any consistent units of force work: the table uses kN. The variables are uncorrelated:
@@ -170,7 +170,7 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 !!! note "Comparison with the paper"
     Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 2.0 × 10⁻². Brinkpy's Monte Carlo gives 0.0213 with `cv = 0.048`, 1.2 standard errors from it, and SORM gives 0.0214, 7% higher.
 
-    Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 T2 + T4 + T5 - 5 T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
+    Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 × T2 + T4 + T5 - 5 × T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
 
     **Source of the frame:** Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W. (1989). On efficient computational schemes to calculate structural failure probabilities. *Probabilistic Engineering Mechanics*, 4(1), 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
 

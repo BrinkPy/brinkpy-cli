@@ -27,8 +27,8 @@ Unlike the limit state function plot and the reliability-based failure assessmen
 
 A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
 
-```text
-g = Y Z - M
+```python
+g = Y * Z - M
 ```
 
 The beam fails when `g < 0`. The three variables are uncorrelated:
@@ -80,7 +80,7 @@ The profile has no options for these plots. The [Reporting Options](../../profil
 },
 ```
 
-Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
+Its limit state function returns the resistance `R = Y × Z`, the load `L = M`, and `g = R - L`.
 
 ## How to Read the Plots
 

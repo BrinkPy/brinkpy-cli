@@ -249,9 +249,9 @@ def LSF(X, D):
 
 For that example:
 
-- `R = Y * Z`
+- `R = Y × Z`
 - `L = M`
-- `g = R - L = YZ - M`
+- `g = R - L = Y × Z - M`
 
 Analytical gradient:
 
@@ -429,7 +429,7 @@ A nonlinear constraint uses these keys:
 | `hess` | No | Function `hess(X, v, D)` that returns the Hessian with respect to `X` of `np.dot(fun(X, D), v)`, the sum of the outputs weighted by `v`, as an `n x n` matrix, with `n` the number of stochastic variables. `v` is an array with one weight per output, chosen by SciPy during the search, also when there is a single output. With a single output, return `v[0]` times the Hessian of that output, or `v` times it, as in the [short column example](design/design-constraints.md). Without `hess`, SciPy approximates the Hessian with a quasi-Newton (BFGS) update. This follows SciPy's [`NonlinearConstraint`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.NonlinearConstraint.html). |
 | `keep_feasible` | No | Whether the optimizer must keep every iterate inside the limits, either one `bool` for all outputs or a list with one `bool` per output. Values for outputs that are equalities are ignored. The default is `False`. See the warning below. |
 
-A linear constraint limits weighted sums of the stochastic variables, such as `x1 - 2 x2 >= 0`. It uses these keys:
+A linear constraint limits weighted sums of the stochastic variables, such as `x1 - 2 × x2 >= 0`. It uses these keys:
 
 | Key | Required | Meaning |
 |---|---|---|

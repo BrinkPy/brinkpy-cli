@@ -13,17 +13,17 @@ This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s
 
 ## The Modeling Problem
 
-A fire starts in an assembly hall, such as a theater, a restaurant, or a shopping center. The people inside are safe if they leave before the smoke comes down to 1.6 m above the floor. The time available is the smoke filling time `Ms S`, and the time needed is the sum of the detection time `MD D`, the time people take to respond `R`, and the time they take to walk out through the doors `ME E`. Evacuation fails when the time needed exceeds the time available:
+A fire starts in an assembly hall, such as a theater, a restaurant, or a shopping center. The people inside are safe if they leave before the smoke comes down to 1.6 m above the floor. The time available is the smoke filling time `Ms × S`, and the time needed is the sum of the detection time `MD × Dt`, the time people take to respond `R`, and the time they take to walk out through the doors `ME × E`. Evacuation fails when the time needed exceeds the time available:
 
-```text
-g = Ms S - MD D - R - ME E
+```python
+g = Ms * S - MD * Dt - R - ME * E
 
-S = 1.67 alpha^-0.26 H^0.44 A^0.54
-D = 5.36 alpha^-0.478 H^0.7
-E = N A / (F W)
+S = 1.67 * alpha**-0.26 * H**0.44 * A**0.54
+Dt = 5.36 * alpha**-0.478 * H**0.7
+E = N * A / (F * W)
 ```
 
-The fire grows as `Q = alpha t²`, with a fire growth rate `alpha`. `S` and `D` are response surfaces, equations fitted to the results of a fire model and of a detector model over the range of the variables. `E` is the time for `N A` people to pass through doors of total width `W` = 4.8 m at a flow of `F` = 1.0 person per second per meter of width. The model factors `Ms`, `MD`, and `ME` correct each time for the error of its model.
+The fire grows as `Q = alpha × t²`, with a fire growth rate `alpha`. `S` and `Dt` are response surfaces, equations fitted to the results of a fire model and of a detector model over the range of the variables. `E` is the time for `N × A` people to pass through doors of total width `W` = 4.8 m at a flow of `F` = 1.0 person per second per meter of width. The model factors `Ms`, `MD`, and `ME` correct each time for the error of its model.
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
@@ -78,7 +78,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 The paper summarizes a project report, which gives the flow `F` and the standard deviation of `Ms`: Magnusson, S. E., Frantzich, H., and Harada, K. (1995). *Fire Safety Design Based on Calculations: Uncertainty Analysis and Safety Verification* (Report LUTVDG/TVBB--3078--SE). Department of Fire Safety Engineering, Lund University. Appendix C, Figure C5, p. 120. [→](https://www.lunduniversity.lu.se/publication/84d00213-3d56-486a-8211-ef5ea6725c85)
 
-`AssemblyHallEvacuation.py` defines `F` and `W` as deterministic variables. It defines the uniform variables by their bounds (`lb` and `ub`), the triangular variable by its mode (`param1`) and bounds, and the lognormal and normal variables by their mean and standard deviation, with `-np.inf` and `np.inf` for the bounds those variables do not have. Its limit state function returns the time available `Ms S` as the resistance, the time needed `MD D + R + ME E` as the load, their difference `g`, and the analytic gradient of `g`.
+`AssemblyHallEvacuation.py` defines `F` and `W` as deterministic variables. It defines the uniform variables by their bounds (`lb` and `ub`), the triangular variable by its mode (`param1`) and bounds, and the lognormal and normal variables by their mean and standard deviation, with `-np.inf` and `np.inf` for the bounds those variables do not have. Its limit state function returns the time available `Ms × S` as the resistance, the time needed `MD × Dt + R + ME × E` as the load, their difference `g`, and the analytic gradient of `g`.
 
 ## Extracted Results Worksheet Tables
 
@@ -147,7 +147,7 @@ The tables below are transcribed from the `Results` worksheet in `Assembly_Hall_
 
     The paper calls its method first-order second-moment, but the report's spreadsheet (Appendix C) replaces each variable that is not normal with a normal one that has the same density and distribution function at the design point. This is the Rackwitz–Fiessler form of FORM, so the two methods give the same result.
 
-    The paper's list of distributions differs from the inputs of the spreadsheet in two places. It gives a standard deviation of 0.1 for `Ms`, where the report derives 0.11 (Appendix D) and uses it. It also lists a lognormal detection time with mean 10 s and standard deviation 5 s, which the report uses for the scenarios without a working alarm. In scenario 6 the alarm works, and the detection time is the equation for `D` above. The paper does not give `F`, which the spreadsheet sets to 1.0.
+    The paper's list of distributions differs from the inputs of the spreadsheet in two places. It gives a standard deviation of 0.1 for `Ms`, where the report derives 0.11 (Appendix D) and uses it. It also lists a lognormal detection time with mean 10 s and standard deviation 5 s, which the report uses for the scenarios without a working alarm. In scenario 6 the alarm works, and the detection time is the equation for `Dt` above. The paper does not give `F`, which the spreadsheet sets to 1.0.
 
     The paper's simulation of scenario 6, with 1,000 Latin hypercube samples, gives pf = 0.229. Brinkpy's SORM result above, 0.2256, is within 2% of it.
 

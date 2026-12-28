@@ -16,21 +16,21 @@ This page documents a `design` run that uses Inverse FORM to find the design poi
 
 A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1984) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation:
 
-```text
-S = Cc / (1 + e0) H log10((p0 + Δp) / p0)
+```python
+S = Cc / (1 + e0) * H * np.log10((p0 + Δp) / p0)
 ```
 
 `Cc` is the compression index of the clay, `e0` its void ratio before loading, `p0` the initial effective overburden pressure at the middle of the clay layer, and `Δp` the pressure added by the structure. The design limits the settlement to 1 in, so the limit state function, in inches, is:
 
-```text
-g = 1 - N Y log10(1 + M)
+```python
+g = 1 - N * Y * np.log10(1 + M)
 ```
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
 | `N` | Model correction factor of the settlement formula | none | Normal | 1 | 0.1 | 0.10 |
 | `M` | Ratio of the design pressure to the initial overburden pressure, `Δp / p0` | none | Normal | 0.05 | 0.0105 | 0.21 |
-| `Y` | Generalized flexibility factor, `Cc H / (1 + e0)` | in | Normal | 25.8 | 6.708 | 0.26 |
+| `Y` | Generalized flexibility factor, `Cc × H / (1 + e0)` | in | Normal | 25.8 | 6.708 | 0.26 |
 
 The variables are uncorrelated, and the table gives case 2. The four cases change the means of `M` and `Y` together, from (0.01, 126) to (0.50, 3.22): a stiffer clay under a larger pressure ratio, or a more flexible one under a smaller ratio. In every case the settlement at the mean values is about 0.55 in. Inverse FORM finds, for each case, the design point that gives a reliability index of 2 and the partial factors that a design check would apply to the means. The cases show how much the partial factors change when the means change by a factor of 50.
 

@@ -27,8 +27,8 @@ Brinkpy draws two plots of the same limit state function: one in the original va
 
 A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
 
-```text
-g = Y Z - M
+```python
+g = Y * Z - M
 ```
 
 The beam fails when `g < 0`. The three variables are uncorrelated:
@@ -39,7 +39,7 @@ The beam fails when `g < 0`. The three variables are uncorrelated:
 | `Z` | Plastic section modulus | in³ | Lognormal | 50 | 2.5 | 0.05 |
 | `M` | Applied bending moment | kip-in | Gumbel (largest values) | 1,000 | 200 | 0.20 |
 
-The limit state function is the difference between the resistance `Y Z` and the load `M`, so its plots show how the margin of safety changes with the yield strength and the moment, and where it reaches zero: the limit state surface that separates the safe values from the failures. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
+The limit state function is the difference between the resistance `Y × Z` and the load `M`, so its plots show how the margin of safety changes with the yield strength and the moment, and where it reaches zero: the limit state surface that separates the safe values from the failures. The [Probability Density Functions](probability-density-functions.md#the-modeling-problem) example explains the distributions.
 
 ## Run Context
 
@@ -65,7 +65,7 @@ This run made the plots of all three plot pages at once: the probability density
 
 **Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.8, p. 363.
 
-`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
+`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y × Z`, the load `L = M`, and `g = R - L`.
 
 The `LSFplot` block puts the resistance on the x axis and the load on the y axis:
 
@@ -82,7 +82,7 @@ The `LSFplot` block puts the resistance on the x axis and the load on the y axis
 },
 ```
 
-Brinkpy varies `x_var` (`Y`) over `x_lim` and `y_var` (`M`) over `y_lim`, and holds every other stochastic variable (here `Z`) at its mean. `x_func` and `y_func` change only what the axes show: the x axis shows `Y * Z` instead of `Y`. Because `z_var` is omitted, the z axis shows the value of the limit state function, `g(S,D)`.
+Brinkpy varies `x_var` (`Y`) over `x_lim` and `y_var` (`M`) over `y_lim`, and holds every other stochastic variable (here `Z`) at its mean. `x_func` and `y_func` change only what the axes show: the x axis shows `Y × Z` instead of `Y`. Because `z_var` is omitted, the z axis shows the value of the limit state function, `g(S,D)`.
 
 ## How to Read the Plots
 
@@ -99,11 +99,11 @@ The PDF result file of this run is `Beam_Plastic_Moment-3123e.pdf`. Because `ana
 
 ![BeamPlasticMoment limit state function in x-space](../images/beam-plastic-moment-3123e-05-lsf-x-space.png)
 
-The x axis shows the resistance `Y * Z` from 1500 to 2500, that is, `Y` from 30 to 50 times `Z = 50`. The y axis shows the load `M`. Because `g = Y * Z - M`, the surface is a plane that rises with resistance and falls with load.
+The x axis shows the resistance `Y × Z` from 1500 to 2500, that is, `Y` from 30 to 50 times `Z = 50`. The y axis shows the load `M`. Because `g = Y × Z - M`, the surface is a plane that rises with resistance and falls with load.
 
-The base point is at `Y * Z = 2000` and `M = 1000`, where `g = 1000`. Over this window, `g` runs from 1700 down to −300, so the surface crosses into the failure region `g ≤ 0` in the corner with low resistance and high load. The contour lines are drawn every 300, so the darkest line, which passes near the design point, is `g = 0`, the limit state surface.
+The base point is at `Y × Z = 2000` and `M = 1000`, where `g = 1000`. Over this window, `g` runs from 1700 down to −300, so the surface crosses into the failure region `g ≤ 0` in the corner with low resistance and high load. The contour lines are drawn every 300, so the darkest line, which passes near the design point, is `g = 0`, the limit state surface.
 
-The design point (labeled MPP) is at `Y * Z = 1673` and `M = 1673`, where resistance equals load. It is the most likely way the beam fails: a moment 67% above its mean on a beam whose capacity is 16% below its mean. `y_lim` extends to 1800 so that the plot window includes the design point and the failure region around it. When you choose `x_lim` and `y_lim` for your own problem, include the design point, or the surface may not reach `g = 0` at all.
+The design point (labeled MPP) is at `Y × Z = 1673` and `M = 1673`, where resistance equals load. It is the most likely way the beam fails: a moment 67% above its mean on a beam whose capacity is 16% below its mean. `y_lim` extends to 1800 so that the plot window includes the design point and the failure region around it. When you choose `x_lim` and `y_lim` for your own problem, include the design point, or the surface may not reach `g = 0` at all.
 
 The design point is drawn at `g = 0` but sits slightly below the surface. The surface holds `Z` at its mean of 50, while at the design point `Z = 48.78`. With `Z = 50`, the surface at that point has `g = 42`.
 
@@ -141,7 +141,7 @@ lsf_plot_options:
 | `plot_base_point` | Hide the base point with `false`. |
 | `plot_failure_point` | Hide the design point and the red line with `false`. With `simulate`, this also stops Brinkpy from turning on FORM. |
 | `with_labels` | Hide the `BP` and `MPP` labels with `false`. |
-| `ignore_axis_funcs` | Plot `x_var` and `y_var` directly with `true`, ignoring `x_func` and `y_func`. In this example the x axis would show `Y` instead of `Y * Z`. |
+| `ignore_axis_funcs` | Plot `x_var` and `y_var` directly with `true`, ignoring `x_func` and `y_func`. In this example the x axis would show `Y` instead of `Y × Z`. |
 | `view` | The viewing angle of the 3D plot. `auto` (the default) chooses the elevation and azimuth that best show the details of the figure. `default` uses the Matplotlib default view. `XY`, `XZ`, and `YZ` look straight at that plane, and the versions with a minus sign (for example `-XY`) look at it from the opposite side. A tuple sets the elevation, azimuth, and roll in degrees, for example `(30, 120, 0)`. |
 | `cmap` | The colormap of the surface, as a Matplotlib colormap name. |
 | `type` | `contour` to draw only the contour lines of `g`, still in a 3D plot, instead of the shaded surface. |

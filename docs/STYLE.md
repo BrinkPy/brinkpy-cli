@@ -1,4 +1,4 @@
-# Documentation Style: Citations and Comparisons
+# Documentation Style: Citations, Comparisons, and Formulas
 
 This file is for the people who write the Brinkpy documentation. It is not published on the website (see `exclude_docs` in `mkdocs.yml`). `tests/test_docs_citations.py` checks the rules marked "(tested)" on every page under `docs/`.
 
@@ -42,3 +42,11 @@ A walkthrough that has a published or exact reference compares Brinkpy's results
 - On a page with several runs, place it after the results of the run it compares.
 - Refer to the results as "above", never "below".
 - Use only published values, or values computed independently, and explain every difference. A made-up example has no box.
+
+## Formulas
+
+Formulas appear in two forms, each written for how a reader uses it.
+
+- A formula block, which has a copy button, is valid Python, so that it can be pasted into a limit state function. Write every product with `*`, including numeric coefficients (`2 * T3`), powers with `**` (`alpha**-0.26`, `(T1 / 5)**4`), functions and constants as in the problem files (`np.exp`, `np.log10`, `np.pi`), variable names as in the problem file, and labels as Python comments (`# sway mechanism`). Mark the block ` ```python `.
+- A formula in the prose, in inline code, is written as a textbook would write it, within what inline code allows: products with `×`, including numeric coefficients (`Ms × S`, `2 × T3`), powers as superscripts (`d²`), and `π`. Never `*` or `**` in the prose. Variable names are the problem file's, so that the prose and the code refer to the same things.
+- Inline code that is Python for the reader to write, or a code construct from the problem file, stays Python: "In the limit state function, compute `t = Lambda * t0`", `K = X[:M]`, `np.sum(..., axis=0)`. A description of what a formula is, including what a limit state function returns ("the resistance `R = Y × Z`"), is prose.

@@ -12,10 +12,10 @@ This page documents a simulate run in plain Monte Carlo mode (without importance
 
 ## The Modeling Problem
 
-A rectangular footing, `B` = 5 m wide and `L` = 25 m long, rests at a depth `D` = 1.8 m below the ground surface. It carries a vertical load `Pv` and a horizontal load `Ph` applied at a height `h` = 2.5 m above its base. The horizontal load moves the resultant away from the center of the footing by the eccentricity `e = Ph h / Pv`, so only the effective width `B' = B - 2e` carries the load. The footing fails when the bearing pressure on the effective width exceeds the bearing capacity of the soil:
+A rectangular footing, `B` = 5 m wide and `L` = 25 m long, rests at a depth `D` = 1.8 m below the ground surface. It carries a vertical load `Pv` and a horizontal load `Ph` applied at a height `h` = 2.5 m above its base. The horizontal load moves the resultant away from the center of the footing by the eccentricity `eb = Ph × h / Pv`, so only the effective width `Bp = B - 2 × eb` carries the load. The footing fails when the bearing pressure on the effective width exceeds the bearing capacity of the soil:
 
-```text
-g = qu - Pv / B'
+```python
+g = qu - Pv / Bp
 ```
 
 The bearing capacity `qu` adds three terms, from the cohesion of the soil, from the weight of the soil above the base, and from the weight of the soil below it. Each term has a bearing capacity factor, which grows quickly with the friction angle, and shape and inclination factors, which account for the length of the footing and the inclination of the load. The five random variables are normal:
@@ -60,7 +60,7 @@ This example uses the `default` profile. Monte Carlo behavior can be adjusted in
 
 **Source:** Chan, C. L., and Low, B. K. (2012). Practical second-order reliability analysis applied to foundation engineering. *International Journal for Numerical and Analytical Methods in Geomechanics*, 36(11), 1387–1409. Example 2, p. 1397. [→](https://doi.org/10.1002/nag.1057)
 
-`FootingBearingCapacity.py` defines `B`, `L`, `D` and `h` as deterministic variables and the five variables of the table above, with their correlations as a full 5 × 5 matrix under the `cor` key (see the note below). Its limit state function returns the bearing capacity as the resistance, the bearing pressure `Pv / B'` as the load, and their difference `g`, without a gradient (`LSFreturnsGradient: False`).
+`FootingBearingCapacity.py` defines `B`, `L`, `D` and `h` as deterministic variables and the five variables of the table above, with their correlations as a full 5 × 5 matrix under the `cor` key (see the note below). Its limit state function returns the bearing capacity as the resistance, the bearing pressure `Pv / Bp` as the load, and their difference `g`, without a gradient (`LSFreturnsGradient: False`).
 
 !!! note "Using `cor` vs `cor_list`"
     `FootingBearingCapacity.py` specifies the correlation matrix as a full **n × n list of lists** under the `cor` key.
@@ -151,7 +151,7 @@ The sampled statistics confirm the input distributions and correlation structure
 - FORM (`brinkpy analyze`) shows what drives the failure. At its design point, the friction angle drops from 25° to 18.5°, 1.3 standard deviations below its mean, and the unit weight, correlated with it, drops to 17.9 kN/m³. The cohesion, 14.9 kPa, stays near its mean, and the loads rise only slightly, to 423 and 808 kN/m. The bearing capacity factors grow quickly with the friction angle, so a low friction angle is the main cause of failure.
 - The coefficient of variation (`cv = 0.0392`) is below `max_cv = 0.05`. A `simulate` run has no FORM estimate of pf, so Brinkpy starts with 10,000 samples and sizes the next cycles from the pf estimated so far (note 2). A pf of about 6% needs only about 9,000 samples for the target, so the first cycle was enough and the run stopped.
 - The sampled correlations match the targets within the sampling error of 10,000 samples: `cor(cp, fp) ≈ −0.503`, `cor(fp, g) ≈ 0.501`, `cor(Ph, Pv) ≈ 0.495`.
-- The limit state function returns NaN by design when `1 - Ph / (Pv + B'L'cp / tan(fp))` is not positive, in the inclination factors. This happens in about 1 of 100,000 samples, so this run had none. When it happens, Brinkpy reports the number of NaN values in a note and leaves those samples out of the statistics.
+- The limit state function returns NaN by design when `1 - Ph / (Pv + Bp × Lp × cp / tan(fp))` is not positive, in the inclination factors. This happens in about 1 of 100,000 samples, so this run had none. When it happens, Brinkpy reports the number of NaN values in a note and leaves those samples out of the statistics.
 
 !!! note "Precision of the default settings"
     With the `default` profile, `mc_n` is `null` and `mc_max_cv` is 0.05, so Monte Carlo stops as soon as the coefficient of variation of pf is at most 0.05. For a more precise pf, set a smaller `mc_max_cv` in a custom profile. The number of samples grows with 1 / `mc_max_cv`², so halving `mc_max_cv` takes about four times as many samples. See [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings).

@@ -15,11 +15,11 @@ This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s
 
 A pile in clay carries a vertical load `Qv`. It resists the load by end bearing at its base and by adhesion along its shaft, and it fails when the load exceeds the sum of the two:
 
-```text
-g = 9 cp Ap + a cs As - Qv
+```python
+g = 9 * cp * Ap + a * cs * As - Qv
 ```
 
-`Ap = π d² / 4` is the area of the base and `As = π d L` the area of the shaft, for a pile of diameter `d` = 0.5 m and length `L` = 10 m. `cp` is the undrained shear strength of the clay at the base and `cs` along the shaft. 9 is the bearing capacity factor of the base, and the adhesion factor `a` = 1 takes the full shear strength along the shaft. The three random variables have beta distributions, bounded below and above:
+`Ap = π × d² / 4` is the area of the base and `As = π × d × L` the area of the shaft, for a pile of diameter `d` = 0.5 m and length `L` = 10 m. `cp` is the undrained shear strength of the clay at the base and `cs` along the shaft. 9 is the bearing capacity factor of the base, and the adhesion factor `a` = 1 takes the full shear strength along the shaft. The three random variables have beta distributions, bounded below and above:
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
@@ -65,7 +65,7 @@ This example uses the `default` profile. SORM and Monte Carlo behavior can be ad
 
 **Source:** Chan, C. L., and Low, B. K. (2012). Practical second-order reliability analysis applied to foundation engineering. *International Journal for Numerical and Analytical Methods in Geomechanics*, 36(11), 1387–1409. Example 3, p. 1399. [→](https://doi.org/10.1002/nag.1057)
 
-`PileAxialCapacity.py` defines `d`, `L` and `a` as deterministic variables, and the beta variables of the table above by their shape parameters (`param1` and `param2`) and bounds (`lb` and `ub`), with the correlation in `cor_list` as `["cp", "cs", 0.5]`. Its limit state function returns the resistance `9 cp Ap + a cs As`, the load `Qv`, their difference `g`, and the analytic gradient of `g`.
+`PileAxialCapacity.py` defines `d`, `L` and `a` as deterministic variables, and the beta variables of the table above by their shape parameters (`param1` and `param2`) and bounds (`lb` and `ub`), with the correlation in `cor_list` as `["cp", "cs", 0.5]`. Its limit state function returns the resistance `9 × cp × Ap + a × cs × As`, the load `Qv`, their difference `g`, and the analytic gradient of `g`.
 
 ## Extracted Results Worksheet Tables
 

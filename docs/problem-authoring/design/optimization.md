@@ -17,8 +17,8 @@ This page documents a full `design` run where the objective function is minimize
 
 A structural member has a cross section of area `z` in m², the design variable, and a material strength `R`. It carries a permanent load `G`, such as the weight of the structure, and a variable load `Q`, such as a load from use, snow or wind. The member fails when the load exceeds its resistance, the strength times the area:
 
-```text
-g = z R - G - Q
+```python
+g = z * R - G - Q
 ```
 
 The design finds the smallest area `z` that reaches a reliability index of 3.8. The variables are uncorrelated:

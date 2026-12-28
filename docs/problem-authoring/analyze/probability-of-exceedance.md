@@ -15,13 +15,13 @@ Many reliability questions ask how likely a predicted quantity is to exceed a ta
 
 A cut is made in a soil layer saturated with water, whose water table lies `h0` = 30 m above an impervious base. After the cut is made, the water drains into it and the water table drops. The time for the water table to drop to half its height at a distance `d` = 50 m from the face of the cut is
 
-```text
-t = (d / (2 zeta))² S / (K h0)
+```python
+t = (d / (2 * zeta))**2 * S / (K * h0)
 ```
 
-where `S` is the storage coefficient of the soil, `K` its hydraulic conductivity, and `zeta = erf⁻¹(0.5)`, rounded to 0.477 in the source. With these values, `t = 91.56 S / K` days. The event of interest is that the drawdown takes longer than a target time `t_target`:
+where `S` is the storage coefficient of the soil, `K` its hydraulic conductivity, and `zeta = erf⁻¹(0.5)`, rounded to 0.477 in the source. With these values, `t = 91.56 × S / K` days. The event of interest is that the drawdown takes longer than a target time `t_target`:
 
-```text
+```python
 g = t_target - t
 ```
 
@@ -32,7 +32,7 @@ g = t_target - t
 
 The two soil properties are correlated, with a correlation coefficient of 0.5. Sitar et al. keep the distributions and the correlation of an earlier Monte Carlo study of the same problem, to compare their results with it. At the mean values, the drawdown takes 45.78 days.
 
-`g` is negative when `S / K` exceeds `t_target / 91.56`, so for positive `K` the limit state surface is the straight line `S = (t_target / 91.56) K`. The transformation of normal variables to standard normal variables is linear, so the surface stays a plane in standard normal space, and FORM is exact. Only negative values of `K` break this, and their probability, about 10⁻²³, is negligible. Each run gives the probability that the drawdown time exceeds one target, so two targets give two points of its distribution.
+`g` is negative when `S / K` exceeds `t_target / 91.56`, so for positive `K` the limit state surface is the straight line `S = (t_target / 91.56) × K`. The transformation of normal variables to standard normal variables is linear, so the surface stays a plane in standard normal space, and FORM is exact. Only negative values of `K` break this, and their probability, about 10⁻²³, is negligible. Each run gives the probability that the drawdown time exceeds one target, so two targets give two points of its distribution.
 
 ## Run Context
 

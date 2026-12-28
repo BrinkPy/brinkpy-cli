@@ -24,8 +24,8 @@ The RFAD is available only with `analyze`. Brinkpy builds a grid over the two pa
 
 A steel beam fails in bending when the applied bending moment exceeds its plastic moment capacity, the moment at which the whole cross section has yielded. The capacity is the yield strength of the steel times the plastic section modulus of the cross section, so the limit state function is:
 
-```text
-g = Y Z - M
+```python
+g = Y * Z - M
 ```
 
 The beam fails when `g < 0`. The three variables are uncorrelated:
@@ -62,7 +62,7 @@ This run made the plots of all three plot pages at once: the probability density
 
 **Source:** Ang, A. H.-S., and Tang, W. H. (1984). *Probability Concepts in Engineering Planning and Design, Vol. II: Decision, Risk, and Reliability*. John Wiley and Sons. Example 6.8, p. 363.
 
-`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y * Z`, the load `L = M`, and `g = R - L`.
+`BeamPlasticMoment.py` defines the variables of the table above. Its limit state function returns the resistance `R = Y × Z`, the load `L = M`, and `g = R - L`.
 
 The `RFADplot` block sweeps the mean of `Y` on the x axis and the mean of `M` on the y axis:
 

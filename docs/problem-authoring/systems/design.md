@@ -13,7 +13,7 @@ This page documents a `design` run of a series system: a cantilever beam that fa
 
 ## The Modeling Problem
 
-A cantilever beam of length `L` carries a horizontal load `Px` and a vertical load `Py` at its free end. It fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The design variables are the mean width `mb` and the mean height `mh` of the cross section, and the objective is the volume `mb mh L`. The beam is `L` = 100 in long, and the allowed deflection is `Do` = 2.25 in. The variables are uncorrelated:
+A cantilever beam of length `L` carries a horizontal load `Px` and a vertical load `Py` at its free end. It fails if the bending stress at the fixed end exceeds the yield strength `Sy`, or if the deflection at the free end exceeds the allowed deflection `Do`. The design variables are the mean width `mb` and the mean height `mh` of the cross section, and the objective is the volume `mb × mh × L`. The beam is `L` = 100 in long, and the allowed deflection is `Do` = 2.25 in. The variables are uncorrelated:
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|

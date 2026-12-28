@@ -15,13 +15,13 @@ FORM replaces the limit state surface with a plane at the design point, and SORM
 
 Water flows steadily through a soil column of length `L` = 100 cm made of 10 sections of 10 cm each. Each section has its own hydraulic conductivity, `K1` to `K10`, numbered from the upstream end, and the fluid potentials (heads) at the two ends, `phi0` and `phiL`, are random too. The same flow passes through every section, so by Darcy's law the head drops across each section in proportion to its length divided by its conductivity. The head at a distance `x` from the upstream end is
 
-```text
-phi = phi0 + (phiL - phi0) A / T
+```python
+phi = phi0 + (phiL - phi0) * A / T
 ```
 
 where `T` is the sum of the section length divided by the conductivity over all 10 sections, and `A` is the same sum up to `x`. The same formula gives the temperature inside a wall made of layers or the voltage along resistors in series. The event of interest is that the head at `x` = 45 cm exceeds a target head `phi_target`:
 
-```text
+```python
 g = phi_target - phi
 ```
 
