@@ -68,6 +68,10 @@ The packaged example problems come from these sources. [Packaged Example Problem
 - Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., and Bürkner, P.-C. (2021). Rank-normalization, folding, and localization: An improved R̂ for assessing convergence of MCMC (with discussion). *Bayesian Analysis*, 16(2), 667–718. [→](https://doi.org/10.1214/20-BA1221)
 - Xiao, S., and Nowak, W. (2022). Reliability sensitivity analysis based on a two-stage Markov chain Monte Carlo simulation. *Aerospace Science and Technology*, 130, 107938. [→](https://doi.org/10.1016/j.ast.2022.107938)
 
+### Distributions
+
+- Strupczewski, W. G., Kochanek, K., Bogdanowicz, E., and Markiewicz, I. (2013). Inundation risk for embanked rivers. *Hydrology and Earth System Sciences*, 17, 3111–3125. [→](https://doi.org/10.5194/hess-17-3111-2013)
+
 ### Correlation Matrix Conditioning
 
 - Ghosh, S., and Henderson, S. G. (2003). Behavior of the NORTA method for correlated random vector generation as the dimension increases. *ACM Transactions on Modeling and Computer Simulation*, 13(3), 276–294. [→](https://doi.org/10.1145/937332.937336)

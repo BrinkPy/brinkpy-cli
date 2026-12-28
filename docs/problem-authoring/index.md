@@ -574,6 +574,8 @@ A reversed Weibull distribution given by its shape `κ`, scale `λ`, and upper l
 
 An `lb` or `ub` beyond the end of the range is moved to it. `ξ` must be lower than 0.5, where the variance becomes infinite, and the skewness at least −2, which corresponds to `ξ = −1`. A skewness of any size above that is accepted, because it gives a `ξ` below 1/3, where the skewness becomes infinite. `ξ` follows the sign convention of the linked Wikipedia page, where a positive `ξ` gives the heavier tail. SciPy's `genextreme` takes `c = -ξ`. The result files show the `skewness` and `param3` columns when the problem has a generalized extreme value variable (see [Results Tables Reference](results-tables.md#stochastic-variable-inputs-and-form-design-point-outputs)).
 
+Many sources, including SciPy and much of the hydrology literature, write the shape with the opposite sign, so check the convention of a published fit before entering it. A heavy upper tail, the usual case for annual maxima, has `ξ > 0` in Brinkpy. For example, [Strupczewski et al. (2013)](https://doi.org/10.5194/hess-17-3111-2013) fit the 1951–2006 annual maximum flows of the Vistula River at Szczucin, Poland, with a location of 1260.02 m³/s, a scale of 671.39 m³/s, and a shape of −0.33 in the opposite convention. In Brinkpy this is `param1 = 1260.02`, `param2 = 671.39`, and `param3 = 0.33`, and the probability that the annual maximum exceeds 10,500 m³/s, the flow that overtops the levees, is 0.005563, which the paper gives as 0.005. With `param3 = -0.33`, the range would end at 3,295 m³/s, and that probability would be 0.
+
 ## Plot Definition Keys (`LSFplot`, `RFADplot`, `ISplot`)
 
 These blocks are optional for computation but needed for plot commands and richer diagnostics.
