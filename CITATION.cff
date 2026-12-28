@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: Carrasco
     given-names: Cesar
-version: 0.4.3
-date-released: 2026-12-25
+version: 0.5.0
+date-released: 2026-12-27
 abstract: >-
   Brinkpy CLI is a Python-based command-line interface for reliability analysis, reliability-based design optimization, and simulation workflows with profile-based configuration.
 
