@@ -12,13 +12,7 @@ This page documents a simulate run in plain Monte Carlo mode (without importance
 
 ## The Modeling Problem
 
-A rectangular footing, `B` = 5 m wide and `L` = 25 m long, rests at a depth `D` = 1.8 m below the ground surface. It carries a vertical load `Pv` and a horizontal load `Ph` applied at a height `h` = 2.5 m above its base. The horizontal load moves the resultant away from the center of the footing by the eccentricity `eb = Ph × h / Pv`, so only the effective width `Bp = B - 2 × eb` carries the load. The footing fails when the bearing pressure on the effective width exceeds the bearing capacity of the soil:
-
-```python
-g = qu - Pv / Bp
-```
-
-The bearing capacity `qu` adds three terms, from the cohesion of the soil, from the weight of the soil above the base, and from the weight of the soil below it. Each term has a bearing capacity factor, which grows quickly with the friction angle, and shape and inclination factors, which account for the length of the footing and the inclination of the load. The five random variables are normal:
+A rectangular footing, `B` = 5 m wide and `L` = 25 m long, rests at a depth `D` = 1.8 m below the ground surface. It carries a vertical load `Pv` and a horizontal load `Ph` applied at a height `h` = 2.5 m above its base. The horizontal load moves the resultant away from the center of the footing by the eccentricity `eb = Ph × h / Pv`, so only the effective width `Bp = B - 2 × eb` carries the load. The footing fails when the bearing pressure on the effective width, `Pv / Bp`, exceeds the bearing capacity of the soil, `qu`, so the limit state function is `qu - Pv / Bp`. The bearing capacity `qu` adds three terms, from the cohesion of the soil, from the weight of the soil above the base, and from the weight of the soil below it. Each term has a bearing capacity factor, which grows quickly with the friction angle, and shape and inclination factors, which account for the length of the footing and the inclination of the load. The five random variables are normal:
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|

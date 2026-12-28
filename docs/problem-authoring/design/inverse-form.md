@@ -14,13 +14,7 @@ This page documents a `design` run that uses Inverse FORM to find the design poi
 
 ## The Modeling Problem
 
-A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1984) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation:
-
-```python
-S = Cc / (1 + e0) * H * np.log10((p0 + Δp) / p0)
-```
-
-`Cc` is the compression index of the clay, `e0` its void ratio before loading, `p0` the initial effective overburden pressure at the middle of the clay layer, and `Δp` the pressure added by the structure. The design limits the settlement to 1 in, so the limit state function, in inches, is:
+A structure rests on a layer of sand over a normally consolidated clay layer of thickness `H`. The pressure of the structure compresses the clay, and the foundation settles as the clay consolidates. Ang and Tang (1984) take the consolidation settlement from Peck et al. (1974), neglecting secondary consolidation, as `S = Cc × H / (1 + e0) × log10((p0 + Δp) / p0)`. `Cc` is the compression index of the clay, `e0` its void ratio before loading, `p0` the initial effective overburden pressure at the middle of the clay layer, and `Δp` the pressure added by the structure. The problem groups these into two variables, the generalized flexibility factor `Y = Cc × H / (1 + e0)` and the pressure ratio `M = Δp / p0`, so that `S = Y × log10(1 + M)`, and multiplies the settlement by a model correction factor `N`. The design limits the settlement to 1 in, so the limit state function, in inches, is:
 
 ```python
 g = 1 - N * Y * np.log10(1 + M)
