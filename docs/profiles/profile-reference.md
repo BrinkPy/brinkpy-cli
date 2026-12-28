@@ -93,6 +93,14 @@ Used by: `analyze --include-sorm`, `simulate --include-sorm`, and `design --use-
 | `force_curvatures` | bool | `false` | - | Force curvature computations even if not strictly required by selected SORM options, for example with `ZhaoEmpirical`. Set it to `true` to have the curvatures and the minimum and maximum radii of curvature reported in the Excel file. |
 | `qn_epsilon` | float | `1e-8` | [1e-8, 1e-2] | Tolerance used by the quasi-Newton SR1 (Symmetric Rank 1) update when `sor_fit_method` is set to `SR1`. |
 
+#### When a SORM Method Fails
+
+Methods that use the principal curvatures, such as `Breitung`, `Tvedt3T`, `TvedtSI`, `TvedtDI`, and `Hohenbichler`, can break down when the limit state surface curves strongly toward the origin at the design point. They can then give a probability of failure that is not a number or is outside [0, 1]. Brinkpy stops the run with an error that names the method and suggests `SOSPA_H` or `IFFT`. When the curvatures are strongly negative, the message also gives the lowest value of 1 + |β| k over the principal curvatures k, which is close to 0 where the formulas break down.
+
+With `TvedtSI` or `TvedtDI`, Brinkpy also computes `SOSPA_H` with the same curvatures. When the two differ by more than 5%, it adds a note with both values to the run's notes, because one of the two formulas is inaccurate for that surface.
+
+A method can also give a probability in [0, 1] that is far off without either check catching it. When the curvatures are strongly negative, compare the result with `IFFT`, which computes the probability of failure of the fitted surface numerically, without the approximations of the other formulas, and with a Monte Carlo simulation (`simulate`), which doesn't depend on the fitted surface. In a failure assessment diagram, a grid point where SORM gives no valid probability is left out of the plots instead of stopping the run (see [Failure Assessment Diagram](../problem-authoring/plots/rfad.md)).
+
 #### SORM References
 
 Use these references as starting points for method details and derivations.

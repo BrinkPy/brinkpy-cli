@@ -124,6 +124,9 @@ brinkpy analyze -r
 
 At every grid point, Brinkpy runs FORM for both components and computes the reliability of the system. With the default profile, the grid has 30 × 29 = 870 points, and the run took 30 s.
 
+!!! note "Grid points without a reliability index"
+    If FORM finds no design point for any component at a grid point, or SORM gives no valid probability of failure for one, the system has no result there, and the point is left out of the plots, as for one limit state function (see [Failure Assessment Diagram](../plots/rfad.md#how-to-generate-the-plots)). Where the system can't fail (`pf = 0`) or always fails (`pf = 1`), its probability of failure is plotted, but its reliability index is infinite, so those points are left out of the reliability index plot only. Each case adds a note to the run's notes with the number of points. This grid has none of them.
+
 ### System Results at the Base Point
 
 | beta | pf | use_sorm | logic | lsf_calls |

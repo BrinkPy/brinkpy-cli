@@ -15,7 +15,10 @@ Add an `RFADplot` block to the problem file (see [`RFADplot`](../index.md#rfadpl
 brinkpy analyze -r
 ```
 
-The RFAD is available only with `analyze`. Brinkpy builds a grid over the two parameters and runs a FORM analysis at every grid point. It then plots the probability of failure, the reliability index, and the alpha value of each stochastic variable over the grid.
+The RFAD is available only with `analyze`. Brinkpy builds a grid over the two parameters and runs a FORM analysis at every grid point, and also a SORM analysis when the command includes `--include-sorm` (`-s`). It then plots the probability of failure, the reliability index, and the alpha value of each stochastic variable over the grid.
+
+!!! note "Grid points without a result"
+    At some grid points FORM may find no design point, for example where the limit state function can't reach zero within the bounds of the variables. With `--include-sorm`, the SORM method may also give no valid probability of failure there (see [When a SORM Method Fails](../../profiles/profile-reference.md#when-a-sorm-method-fails)). Brinkpy leaves those points out of the plots, so the surfaces have gaps, and adds one note to the run's notes with the number of points left out and the message of the first one. If no grid point has a result, the run stops with an error. Each point where FORM fails costs all of its attempts, so if many points are left out, narrow `x_lim` and `y_lim`.
 
 ## The Modeling Problem
 
