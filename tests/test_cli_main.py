@@ -17,6 +17,7 @@ class TestBrinkpyCliMain(unittest.TestCase):
         import os
         import tempfile
 
+        import click
         from typer.testing import CliRunner
 
         from brinkpy import __version__
@@ -29,7 +30,8 @@ class TestBrinkpyCliMain(unittest.TestCase):
                 for flag in ("--version", "-V"):
                     result = CliRunner().invoke(app, [flag])
                     self.assertEqual(result.exit_code, 0, result.output)
-                    self.assertIn(f"brinkpy {__version__}", result.output)
+                    # unstyle: a terminal that sets FORCE_COLOR makes Rich color the version numbers
+                    self.assertIn(f"brinkpy {__version__}", click.unstyle(result.output))
                 self.assertEqual(os.listdir(temp_dir), [])
             finally:
                 os.chdir(previous_cwd)
