@@ -59,7 +59,7 @@ nav:
     - Analyze Examples:
       - FORM Only: problem-authoring/analyze/form-only.md
       - SORM and Monte Carlo: problem-authoring/analyze/sorm-monte-carlo.md
-      - Non-Normal Variables: problem-authoring/analyze/non-normal-variables.md
+      - Uniform and Triangular Variables: problem-authoring/analyze/uniform-triangular-variables.md
       - Probability of Exceeding a Target: problem-authoring/analyze/probability-of-exceedance.md
       - Strongly Curved Limit State: problem-authoring/analyze/strongly-curved-limit-state.md
     - Design Examples:

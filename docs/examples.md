@@ -49,7 +49,7 @@ Every example works with `analyze` and `simulate`. Examples marked in the **Desi
 
 | Example | Source | Design | Walkthrough |
 |---|---|:-:|---|
-| `AssemblyHallEvacuation` | [Magnusson et al. (1996)](https://doi.org/10.1016/S0379-7112(96)00050-1), scenario 6 | | [Non-Normal Variables](problem-authoring/analyze/non-normal-variables.md) |
+| `AssemblyHallEvacuation` | [Magnusson et al. (1996)](https://doi.org/10.1016/S0379-7112(96)00050-1), scenario 6 | | [Uniform and Triangular Variables](problem-authoring/analyze/uniform-triangular-variables.md) |
 | `AuBeck1` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 1 | | |
 | `AuBeck2` | [Au and Beck (1999)](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf), Example 2 | | [Importance Sampling](problem-authoring/simulate/importance-sampling.md), [MCMC Importance Sampling](problem-authoring/simulate/importance-sampling-mcmc.md), [Systems Simulate Example](problem-authoring/systems/simulate.md) |
 | `BeamPlasticMoment` | Ang and Tang (1984), Vol. II, Example 6.8 | | [Probability Density Functions](problem-authoring/plots/probability-density-functions.md), [Limit State Function](problem-authoring/plots/limit-state-function.md), [Failure Assessment Diagram](problem-authoring/plots/rfad.md) |
