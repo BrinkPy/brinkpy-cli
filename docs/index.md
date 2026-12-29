@@ -16,6 +16,8 @@ It supports First-Order Reliability Method (FORM), Second-Order Reliability Meth
 
 Run outputs include reliability metrics and design points, tabulated summaries (Excel/JSON), plot reports (PDF), and pickled Matplotlib figure objects for post-processing.
 
+Brinkpy is free to use at this time. Two paid plans with a 14-day free trial are planned, and their start will be announced at least 30 days in advance (see [Pricing](#pricing)).
+
 This documentation focuses on how to use Brinkpy, not on theory. Method descriptions are kept brief and cite the original sources where relevant. For a full treatment of the theory, see [Recommended Texts and References](problem-authoring/recommended-texts.md), which lists textbooks and papers that cover each method in depth.
 
 ## Who This Tool Is For

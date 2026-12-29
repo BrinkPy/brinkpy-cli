@@ -87,9 +87,9 @@ nav:
       - Plot Examples: problem-authoring/systems/plots.md
     - Results Tables Reference: problem-authoring/results-tables.md
     - Recommended Texts and References: problem-authoring/recommended-texts.md
-  - Account:
-    - User Authentication: auth.md
+  - Account and Pricing:
     - Plans and Subscription: subscription.md
+    - User Authentication: auth.md
   - Credits and Legal:
     - Software References:
       - Overview: software-references/index.md
