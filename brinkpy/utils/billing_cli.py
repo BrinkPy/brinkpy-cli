@@ -13,6 +13,7 @@ from rich.table import Table
 from brinkpy.utils.api_utils import get_api_url
 from brinkpy.utils.auth_cli import get_token
 from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
+from brinkpy.utils.terminal import print_link
 
 console = Console()
 
@@ -97,7 +98,8 @@ def checkout_summary(session: dict) -> list[str]:
 
 
 def open_url(url: str, what: str, open_browser: bool) -> None:
-    console.print(f"{ICON_INFO} {what}: {url}")
+    console.print(f"{ICON_INFO} {what}:")
+    print_link(url)
     if not open_browser:
         return
     if webbrowser.open(url):

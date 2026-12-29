@@ -16,6 +16,7 @@ from platformdirs import user_config_dir
 from rich.console import Console
 
 from brinkpy.utils.icons import ICON_ERR, ICON_INFO, ICON_LINK, ICON_LOGIN, ICON_OK, ICON_WARN
+from brinkpy.utils.terminal import print_link
 from brinkpy.utils.utilities import safe_write_json
 
 console = Console()
@@ -150,8 +151,10 @@ def device_login_flow() -> dict | None:
         console.print(f"{ICON_ERR} Missing verification link in response.")
         return None
     console.print(
-        f"{ICON_LINK} Going to: [bold blue]{link}[/bold blue] to authorize device [bold green]{device_data.get('user_code', '')}[/bold green]."
+        f"{ICON_LINK} To sign in, open this link and confirm the code "
+        f"[bold green]{device_data.get('user_code', '')}[/bold green] (type it if the page asks for it):"
     )
+    print_link(link)
     webbrowser.open(link)
 
     # Start polling

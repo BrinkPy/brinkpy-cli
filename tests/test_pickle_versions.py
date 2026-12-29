@@ -63,6 +63,10 @@ class ShowFiguresTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.pickle_path = Path(self.tmp.name) / "Run-ab12c.pickle"
+        # These tests use the Agg backend but test the path where figure windows can open
+        windows = patch.object(api_utils, "figure_windows_available", return_value=True)
+        windows.start()
+        self.addCleanup(windows.stop)
 
     def test_unreadable_pickle_gives_guidance_not_a_traceback(self):
         self.pickle_path.write_bytes(b"not a pickle")

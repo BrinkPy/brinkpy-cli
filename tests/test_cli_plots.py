@@ -58,6 +58,7 @@ class TestPlotsCommand(unittest.TestCase):
         selected = Path("results/2026-11-03/18-10-59/AT68-0c097.pickle")
         with (
             patch("brinkpy.brinkpy.ensure_runtime_dirs"),
+            patch("brinkpy.brinkpy.figure_windows_available", return_value=True),
             patch("brinkpy.brinkpy.get_pickle_file_name", return_value=selected) as picker_mock,
             patch("brinkpy.brinkpy.show_figures_from_pickle", return_value=True) as show_mock,
         ):
@@ -70,6 +71,7 @@ class TestPlotsCommand(unittest.TestCase):
     def test_cancelled_picker_does_nothing(self):
         with (
             patch("brinkpy.brinkpy.ensure_runtime_dirs"),
+            patch("brinkpy.brinkpy.figure_windows_available", return_value=True),
             patch("brinkpy.brinkpy.get_pickle_file_name", return_value=None),
             patch("brinkpy.brinkpy.show_figures_from_pickle") as show_mock,
         ):
@@ -87,7 +89,10 @@ class TestShowFiguresFromPickle(unittest.TestCase):
             with open(pickle_file, "wb") as f:
                 pickle.dump(figures, f)
             plt.close("all")
-            with patch("builtins.input", return_value=""):
+            with (
+                patch("brinkpy.utils.api_utils.figure_windows_available", return_value=True),
+                patch("builtins.input", return_value=""),
+            ):
                 self.assertTrue(show_figures_from_pickle(pickle_file))
 
     def test_pickle_without_figures_is_rejected(self):
@@ -95,7 +100,8 @@ class TestShowFiguresFromPickle(unittest.TestCase):
             pickle_file = Path(tmp, "plots.pickle")
             with open(pickle_file, "wb") as f:
                 pickle.dump({"not": "figures"}, f)
-            self.assertFalse(show_figures_from_pickle(pickle_file))
+            with patch("brinkpy.utils.api_utils.figure_windows_available", return_value=True):
+                self.assertFalse(show_figures_from_pickle(pickle_file))
 
 
 if __name__ == "__main__":

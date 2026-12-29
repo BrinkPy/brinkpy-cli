@@ -30,7 +30,13 @@ from rich.table import Table
 from typing_extensions import Annotated
 
 from brinkpy.config.data_models import IsMethodEnum, RunTypeEnum
-from brinkpy.utils.api_utils import get_pickle_file_name, run_app, show_figures_from_pickle
+from brinkpy.utils.api_utils import (
+    get_pickle_file_name,
+    latest_plots_pdf,
+    report_no_figure_windows,
+    run_app,
+    show_figures_from_pickle,
+)
 from brinkpy.utils.auth_cli import device_login_flow, get_token, get_user_id
 from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_RUN, ICON_WARN
 from brinkpy.utils.path_helpers import (
@@ -47,6 +53,7 @@ from brinkpy.utils.profile_management import (
     save_yaml_profile,
     show_profile_rich,
 )
+from brinkpy.utils.terminal import figure_windows_available
 from brinkpy.utils.utilities import is_gnu_nano
 from brinkpy.utils import billing_cli
 
@@ -401,6 +408,11 @@ def plots(
 ):
     """Open the plots saved in a results pickle file."""
     if pickle_file is None:
+        if not figure_windows_available():
+            # No figure window can open, so choosing a file would lead nowhere: point to the latest PDF instead
+            report_no_figure_windows(latest_plots_pdf(get_results_dir()), most_recent=True)
+            console.print()
+            raise typer.Exit(code=1)
         pickle_file = get_pickle_file_name(get_results_dir())
         if pickle_file is None:
             console.print(f"{ICON_INFO} No file selected.")
@@ -411,7 +423,9 @@ def plots(
         console.print()
         raise typer.Exit(code=1)
 
-    console.print(f"{ICON_OK} Opening plots from: {pickle_file}")
+    # Without figure windows, show_figures_from_pickle only points to the PDF, so "Opening" would be misleading
+    if figure_windows_available():
+        console.print(f"{ICON_OK} Opening plots from: {pickle_file}")
     if not show_figures_from_pickle(pickle_file):
         console.print()
         raise typer.Exit(code=1)

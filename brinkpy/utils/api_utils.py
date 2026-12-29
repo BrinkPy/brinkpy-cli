@@ -36,9 +36,19 @@ from brinkpy.utils.auth_cli import get_token
 from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
 from brinkpy.utils.path_helpers import copy_examples_to_working_dir, get_problems_dir, get_results_dir
 from brinkpy.utils.profile_management import save_result_yaml_profile
+from brinkpy.utils.terminal import (
+    choose_file_in_terminal,
+    display_available,
+    figure_windows_available,
+    folder_markup,
+    shown_path,
+)
 from brinkpy.utils.utilities import safe_write_json
 
 console = Console()
+
+# Plots files listed by the terminal file prompt, most recent first, since results/ keeps every run
+MAX_LISTED_PLOT_FILES = 10
 
 
 def get_timestamped_results_dir(base_results_path: Path) -> Path:
@@ -535,14 +545,36 @@ def plot_version_advice(recorded: Dict | None) -> list[str]:
     return advice
 
 
+def latest_plots_pdf(results_path: Path) -> Path | None:
+    """The PDF of plots saved by the most recent run that made plots, or None."""
+    pdf_files = [p.with_suffix(".pdf") for p in results_path.rglob("*.pickle") if p.with_suffix(".pdf").is_file()]
+    return max(pdf_files, default=None, key=lambda p: p.stat().st_mtime)
+
+
+def report_no_figure_windows(pdf_path: Path | None, most_recent: bool = False) -> None:
+    """Say that figure windows can't open here and point to the PDF of the plots."""
+    console.print(
+        f"{ICON_WARN} Figure windows can't open in this terminal, for example in GitHub Codespaces or Google Colab."
+    )
+    if pdf_path is not None and pdf_path.is_file():
+        which = "The plots of the most recent run are" if most_recent else "The same plots are"
+        console.print(f"{ICON_INFO} {which} in the PDF file: {shown_path(pdf_path)}")
+    else:
+        console.print(f"{ICON_INFO} Each run that makes plots also saves them in a PDF file in its results folder.")
+
+
 def show_figures_from_pickle(pickle_path: Path, problem: Dict | None = None) -> bool:
     """
     Load the matplotlib figures pickled by the API, display them non-blocking,
     and wait for the user to hit return before closing.
     Returns True if the figures were displayed.
     """
-    advice = plot_version_advice(recorded_plot_versions(pickle_path, problem))
     pdf_path = pickle_path.with_suffix(".pdf")
+    if not figure_windows_available():
+        report_no_figure_windows(pdf_path)
+        return False
+
+    advice = plot_version_advice(recorded_plot_versions(pickle_path, problem))
     pdf_hint = f"The same plots are in the PDF file: {pdf_path}" if pdf_path.exists() else None
     for line in advice:
         console.print(f"{ICON_WARN} {line}")
@@ -704,7 +736,6 @@ def run_app(
 
     # 2b) Ask user for problem file
     if problem_file_path is None:
-        console.print(f"{ICON_INFO} Please select a problem file from the popup menu")
         selected_file = get_problem_file_name(Path(problems_path))
         if not selected_file:
             console.print(f"{ICON_ERR} No problem file selected. Exiting.\n")
@@ -834,9 +865,9 @@ def run_app(
     # 6) Create timestamped directory for this run
     timestamped_dir = get_timestamped_results_dir(results_path)
     rel_path = timestamped_dir.relative_to(results_path.parent)
-    file_uri = timestamped_dir.as_uri()
+    folder_link = folder_markup(timestamped_dir, str(rel_path))
     console.print(
-        f"{ICON_OK} Result files, a copy of the problem file, and the profile will be saved to: [link={file_uri}]{rel_path}[/link]\n"
+        f"{ICON_OK} Result files, a copy of the problem file, and the profile will be saved to: {folder_link}\n"
     )
 
     # 7) Save server returned problem to timestamped directory as JSON
@@ -885,7 +916,7 @@ def run_app(
     else:
         console.print()
         console.print(
-            f"{ICON_INFO} Results are ready in: [link={file_uri}]{rel_path}[/link]. Use --open-results or -o to open them automatically when running the command.\n"
+            f"{ICON_INFO} Results are ready in: {folder_link}. Use --open-results or -o to open them automatically when running the command.\n"
         )
 
     return problem_json
@@ -900,12 +931,26 @@ def get_problem_file_name(problems_path: Path) -> Path | None:
     py_files = [p for p in problems_path.glob("*.py") if p.is_file()]
     latest_py_file = max(py_files, default=None, key=lambda p: p.stat().st_mtime) if py_files else None
 
-    selected_file = filedialpy.openFile(
-        initial_dir=str(problems_path),
-        filter="*.py",
-        title="Select a problem file",
-        initial_file=str(latest_py_file) if latest_py_file else "",
-    )
+    if not display_available():
+        console.print(
+            f"{ICON_INFO} No file dialog can open in this terminal, so choose the problem file here. "
+            "To skip this step, pass the file with --problem-file."
+        )
+        return choose_file_in_terminal(py_files, "problem file")
+
+    console.print(f"{ICON_INFO} Please select a problem file from the popup menu")
+    try:
+        selected_file = filedialpy.openFile(
+            initial_dir=str(problems_path),
+            filter="*.py",
+            title="Select a problem file",
+            initial_file=str(latest_py_file) if latest_py_file else "",
+        )
+    except Exception as e:  # for example Tk's TclError when the dialog can't reach the display
+        console.print(
+            f"{ICON_WARN} The file dialog could not open ({type(e).__name__}: {e}). Choose the problem file here."
+        )
+        return choose_file_in_terminal(py_files, "problem file")
     if selected_file is not None and Path(selected_file).is_file():
         return Path(selected_file)
     return None
@@ -920,12 +965,18 @@ def get_pickle_file_name(results_path: Path) -> Path | None:
     pickle_files = [p for p in results_path.rglob("*.pickle") if p.is_file()]
     latest_pickle_file = max(pickle_files, default=None, key=lambda p: p.stat().st_mtime)
 
-    selected_file = filedialpy.openFile(
-        initial_dir=str(latest_pickle_file.parent if latest_pickle_file else results_path),
-        filter="*.pickle",
-        title="Select a plots file",
-        initial_file=str(latest_pickle_file) if latest_pickle_file else "",
-    )
+    try:
+        selected_file = filedialpy.openFile(
+            initial_dir=str(latest_pickle_file.parent if latest_pickle_file else results_path),
+            filter="*.pickle",
+            title="Select a plots file",
+            initial_file=str(latest_pickle_file) if latest_pickle_file else "",
+        )
+    except Exception as e:  # for example Tk's TclError when the dialog can't reach the display
+        console.print(
+            f"{ICON_WARN} The file dialog could not open ({type(e).__name__}: {e}). Choose the plots file here."
+        )
+        return choose_file_in_terminal(pickle_files, "plots file", max_listed=MAX_LISTED_PLOT_FILES, newest_first=True)
     if selected_file is not None and Path(selected_file).is_file():
         return Path(selected_file)
     return None
