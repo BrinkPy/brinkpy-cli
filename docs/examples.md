@@ -47,6 +47,8 @@ To see the files copied into your project folder, open `problems/` directly.
 
 Every example works with `analyze` and `simulate`. Examples marked in the **Design** column also define a `DesignProblem` and work with `design`. Eighteen examples have a step-by-step walkthrough in the documentation. Each example file also lists its source at the top.
 
+Examples from papers and books use the problem the source defines and the result it reports. Brinkpy solves the problem with its own methods, not with the algorithm a paper may propose, so the comparison checks the problem and the answer.
+
 | Example | Source | Design | Walkthrough |
 |---|---|:-:|---|
 | `AssemblyHallEvacuation` | [Magnusson et al. (1996)](https://doi.org/10.1016/S0379-7112(96)00050-1), scenario 6 | | [Uniform and Triangular Variables](problem-authoring/analyze/uniform-triangular-variables.md) |

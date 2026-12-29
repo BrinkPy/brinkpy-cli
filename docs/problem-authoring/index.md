@@ -494,6 +494,8 @@ Example pattern (`None` marks the unused pair for that variable):
 }
 ```
 
+For a packaged example that enters some variables by their natural parameters and others by their moments, see `HeterogeneousSoilHead.py` and its walkthrough, [Strongly Curved Limit State](analyze/strongly-curved-limit-state.md#problem-file-used).
+
 | Brinkpy `type` | `scipy.stats` equivalent | `mean` | `std` | `param1` | `param2` | `lb`/`ub` |
 |---|---|---|---|---|---|---|
 | `normal` | `norm` | Yes | Yes | `μ` (mean) | `σ` (standard deviation) | Optional |
