@@ -47,7 +47,6 @@ nav:
     - Release Notes: https://github.com/BrinkPy/brinkpy-cli/releases
   - CLI:
     - CLI Essentials: cli/index.md
-    - Running in a Browser: cli/browser.md
     - Analyze: cli/analyze.md
     - Design: cli/design.md
     - Simulate: cli/simulate.md
@@ -55,6 +54,7 @@ nav:
     - Profiles:
       - Profile Management: profiles/index.md
       - Profile Options Reference: profiles/profile-reference.md
+    - Running in a Browser: cli/browser.md
   - Problem Definition:
     - Overview: problem-authoring/index.md
     - Analyze Examples:
