@@ -1,6 +1,6 @@
 ---
 title: "Analyze Example: CutSlopeDrawdown (Probability of Exceeding a Target)"
-description: "A worked example from groundwater flow: the probability that the drawdown time behind a cut slope exceeds a target time, from two brinkpy analyze runs with correlated normal variables."
+description: "A worked example from groundwater flow: the probability that the drawdown time behind a cut slope exceeds a target time, with correlated normal variables."
 ---
 
 # Analyze Example: CutSlopeDrawdown (Probability of Exceeding a Target)

@@ -1,6 +1,6 @@
 ---
 title: "Analyze Example: HeterogeneousSoilHead (Strongly Curved Limit State)"
-description: "A worked example from groundwater flow where FORM and SORM both miss the probability by 28% to 52%, and a Monte Carlo simulation gives the reference value, from two brinkpy analyze runs with 12 variables."
+description: "A worked example from groundwater flow with 12 variables and a strongly curved limit state, where Monte Carlo gives the reference probability for FORM and SORM."
 ---
 
 # Analyze Example: HeterogeneousSoilHead (Strongly Curved Limit State)

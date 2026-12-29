@@ -1,6 +1,6 @@
 ---
 title: "Analyze Example: AssemblyHallEvacuation (Uniform and Triangular Variables)"
-description: "A worked example of fire evacuation safety in an assembly hall, with uniform, triangular, lognormal, and normal variables, comparing the FORM, SORM, and Monte Carlo estimates of the failure probability from one brinkpy analyze run."
+description: "A worked example of fire evacuation safety with uniform, triangular, lognormal, and normal variables, comparing FORM, SORM, and Monte Carlo failure probabilities."
 ---
 
 # Analyze Example: AssemblyHallEvacuation (Uniform and Triangular Variables)
