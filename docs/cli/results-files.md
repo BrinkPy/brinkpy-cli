@@ -74,7 +74,7 @@ To reopen the plots of an earlier run, use the `plots` command:
 brinkpy plots
 ```
 
-A file picker opens at the most recent run in `results/` that saved plots, where you choose a `.pickle` file. The figures open in Matplotlib windows. Press Enter in the terminal to close them. To skip the file picker, give the path of the file:
+A file picker opens at the most recent run in `results/` that saved plots, where you choose a `.pickle` file. The figures open in Matplotlib windows. Press Enter in the terminal to close them. Where no window can open, as in a cloud environment, `brinkpy plots` prints the path of the most recent run's PDF instead (see [Plots and Result Files](browser.md#plots-and-result-files)). To skip the file picker, give the path of the file:
 
 ```bash
 brinkpy plots results/2026-10-30/14-05-12/Beam_Plastic_Moment_Correlated-ab12c.pickle

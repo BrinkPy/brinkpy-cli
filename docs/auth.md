@@ -29,7 +29,7 @@ The sign-in flow works as follows:
 3. **First time:** select **Sign up** to create your account. On later sign-ins, select **Log in**.
 4. Return to the terminal. Sign-in completes automatically.
 
-The sign-in link already includes the user code, so you do not need to type it. If the browser doesn't open, for example on a remote server, copy the printed link into a browser.
+The sign-in link already includes the user code, so you do not need to type it. If the browser doesn't open, for example on a remote server or in Google Colab, select the printed link or copy it into a browser (see [Running Brinkpy in a Browser](cli/browser.md)).
 
 Auth0 also sends you an email with a verification link. You can run Brinkpy without clicking it. It's needed only for the Academic plan (see [Plans and Subscription](subscription.md)).
 

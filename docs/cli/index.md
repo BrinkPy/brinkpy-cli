@@ -76,6 +76,8 @@ brinkpy analyze default --include-sorm --plot-rfad
 
     The first time you run an analysis, Brinkpy asks you to sign in through your browser.
 
+    To run Brinkpy on a tablet, or on any device with only a web browser, see [Running Brinkpy in a Browser](browser.md).
+
 ## What the Terminal Shows
 
 The `analyze`, `design`, and `simulate` commands print the same kind of output while they run. This is a first analysis with the `default` profile and the packaged `BeamPlasticMoment.py`:
@@ -88,7 +90,7 @@ From top to bottom:
 2. **Command and profile.** The command that runs and the profile it uses.
 3. **Options table.** The command options of this run: `True` for each option that is on, `False` for the others. These options come from the command line, not from the profile. When an option needs another one, Brinkpy turns the other one on, prints a warning above the table, and shows it as `True`. The columns depend on the command (see [Analyze](analyze.md#terminal-output), [Design](design.md#terminal-output), and [Simulate](simulate.md#terminal-output)).
 4. **Sign-in.** On your first run, Brinkpy asks you to sign in through your browser. Later, when your sign-in has expired, it prints `Refreshing access token...` and renews it.
-5. **Problem file.** A file picker opens in the `problems/` folder. If the folder has no problem files, Brinkpy first offers to copy the packaged examples into it. If you decline, or you close the picker without choosing a file, Brinkpy stops with a message.
+5. **Problem file.** A file picker opens in the `problems/` folder. If the folder has no problem files, Brinkpy first offers to copy the packaged examples into it. If you decline, or you close the picker without choosing a file, Brinkpy stops with a message. Where no file picker can open, as in a cloud environment, Brinkpy lists the problem files in the terminal instead (see [Choosing a Problem File](browser.md#choosing-a-problem-file)).
 6. **Validated problem module.** Before sending the problem, Brinkpy loads the module and calls its `Problem()` function. If that fails, the message points to the line of your module that caused the error, and nothing is sent. On your first run, and again when the Terms of Service change, Brinkpy then asks you to accept them by typing `yes` (see [Terms of Service](../auth.md#terms-of-service)).
 7. **Processing.** While the problem runs, a spinner shows `Processing BeamPlasticMoment.py...`. It disappears when the run finishes, so it isn't in the picture above.
 8. **Run completed.** The problem name and the request ID of the run. The last five characters of the request ID end the names of the result files. Include the request ID when you contact support about a run.
