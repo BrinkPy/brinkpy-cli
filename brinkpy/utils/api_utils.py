@@ -41,7 +41,9 @@ from brinkpy.utils.terminal import (
     display_available,
     figure_windows_available,
     folder_markup,
+    notebook_backend,
     shown_path,
+    typed_answers_possible,
 )
 from brinkpy.utils.utilities import safe_write_json
 
@@ -473,7 +475,16 @@ def open_file_cross_platform(path: Path) -> None:
 def open_result_files(file_paths: List[Path], file_downloaded: List[bool]) -> None:
     """
     Open downloaded files (skips pickle) using the system viewer.
+    Without a display, as in GitHub Codespaces and Google Colab, no viewer can open them, so say where they are.
     """
+    if not display_available():
+        folder = next((path.parent for got, path in zip(file_downloaded, file_paths) if got), None)
+        where = f" in {shown_path(folder)}" if folder is not None else ""
+        console.print(
+            f"{ICON_INFO} The result files can't be opened on this computer, which has no display. "
+            f"Open or download them from the file panel{where}."
+        )
+        return
     for got, path in zip(file_downloaded, file_paths):
         if not got or path.suffix == ".pickle":
             continue
@@ -553,14 +564,33 @@ def latest_plots_pdf(results_path: Path) -> Path | None:
 
 def report_no_figure_windows(pdf_path: Path | None, most_recent: bool = False) -> None:
     """Say that figure windows can't open here and point to the PDF of the plots."""
-    console.print(
-        f"{ICON_WARN} Figure windows can't open in this terminal, for example in GitHub Codespaces or Google Colab."
-    )
+    if notebook_backend():
+        console.print(f"{ICON_WARN} Figure windows can't open from a command run in a notebook cell.")
+    else:
+        console.print(
+            f"{ICON_WARN} Figure windows can't open in this terminal, for example in GitHub Codespaces or Google Colab."
+        )
     if pdf_path is not None and pdf_path.is_file():
         which = "The plots of the most recent run are" if most_recent else "The same plots are"
         console.print(f"{ICON_INFO} {which} in the PDF file: {shown_path(pdf_path)}")
     else:
         console.print(f"{ICON_INFO} Each run that makes plots also saves them in a PDF file in its results folder.")
+    pickle_path = pdf_path.with_suffix(".pickle") if pdf_path is not None else None
+    if notebook_backend() and pickle_path is not None and pickle_path.is_file():
+        # The notebook's own Python can draw the figures. Loading them is enough, as the notebook draws the figures
+        # a cell opens, and display() would show each one twice.
+        console.print(f"{ICON_INFO} To show them in the notebook, run this in a code cell:")
+        code = f"import pickle; figs = pickle.load(open('{shown_path(pickle_path)}', 'rb'))"
+        console.print(code, markup=False, soft_wrap=True)
+        # A notebook keeps the Matplotlib it started with, and Google Colab starts with an older one, which can't load
+        # these figures until the session restarts
+        import matplotlib
+
+        series = ".".join(str(n) for n in _major_minor(matplotlib.__version__))
+        console.print(
+            f"{ICON_INFO} This needs Matplotlib {series}, which Brinkpy installed. If you installed Brinkpy after the "
+            "notebook started, restart its session first (in Colab: Runtime, then Restart session)."
+        )
 
 
 def show_figures_from_pickle(pickle_path: Path, problem: Dict | None = None) -> bool:
@@ -720,6 +750,9 @@ def run_app(
     # 2a) If problems directory is empty, give users option to copy examples
     if not any(problems_path.glob("*.py")):
         console.print(f"{ICON_INFO} Problems directory is empty: {problems_path}")
+        if not typed_answers_possible():
+            console.print(f"{ICON_INFO} Copy the example problems with 'brinkpy examples copy', or add your own.\n")
+            raise SystemExit(1)
         if console.input(
             f"{ICON_ASK} Would you like to copy example problem files to this directory? [Y/n]: "
         ).strip().lower() in [

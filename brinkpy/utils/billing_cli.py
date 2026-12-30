@@ -13,7 +13,7 @@ from rich.table import Table
 from brinkpy.utils.api_utils import get_api_url
 from brinkpy.utils.auth_cli import get_token
 from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
-from brinkpy.utils.terminal import print_link
+from brinkpy.utils.terminal import print_link, typed_answers_possible
 
 console = Console()
 
@@ -210,6 +210,9 @@ def handle_run_refused(response: requests.Response) -> bool:
     console.print(f"{ICON_WARN} {message}")
     if code == "subscription_not_active":
         console.print(f"{ICON_INFO} {action or 'Run brinkpy user billing to update your payment method.'}")
+        return True
+    if not typed_answers_possible():
+        console.print(f"{ICON_INFO} To subscribe, run 'brinkpy user subscribe'. See {PRICING_URL}")
         return True
     answer = console.input(f"{ICON_ASK} Open the checkout page to subscribe now? [Y/n]: ").strip().lower()
     if answer not in {"", "y", "yes"}:

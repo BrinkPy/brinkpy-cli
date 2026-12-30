@@ -19,6 +19,9 @@ console = Console()
 # Tries allowed for a number typed at the file prompt before it gives up
 CHOICE_TRIES = 3
 
+# Start of the messages shown instead of a question where typed answers can't reach the command
+NO_TYPED_ANSWERS = "A notebook cell can't take a typed answer,"
+
 
 def display_available() -> bool:
     """
@@ -30,12 +33,37 @@ def display_available() -> bool:
     return True
 
 
+def notebook_backend() -> bool:
+    """
+    True in a command run from a Jupyter notebook, including Google Colab. The notebook's Python (ipykernel) sets
+    MPLBACKEND to its inline backend, and the commands run from its cells inherit it.
+    """
+    return os.environ.get("MPLBACKEND", "").lower().startswith("module://matplotlib_inline")
+
+
+def typed_answers_possible() -> bool:
+    """
+    False in a command run from a cell of a Jupyter notebook on the user's computer or a Jupyter server, which shows
+    the output but can't pass typed answers to the command, so a question would wait forever. Google Colab's notebook
+    passes them, as a terminal does.
+    """
+    if not notebook_backend():
+        return True
+    return any(name.startswith("COLAB_") for name in os.environ)
+
+
 def figure_windows_available() -> bool:
-    """True when Matplotlib's backend can open figure windows, False for a file-only backend such as Agg."""
+    """
+    True when Matplotlib's backend can open figure windows. False for a file-only backend such as Agg, and for the
+    inline backend of a notebook, which draws only in the notebook's own Python, not in a command run from it.
+    """
     import matplotlib
     from matplotlib.backends import BackendFilter, backend_registry
 
-    return matplotlib.get_backend().lower() not in backend_registry.list_builtin(BackendFilter.NON_INTERACTIVE)
+    backend = matplotlib.get_backend().lower()
+    if "matplotlib_inline" in backend:
+        return False
+    return backend not in backend_registry.list_builtin(BackendFilter.NON_INTERACTIVE)
 
 
 def print_link(url: str, style: str = "bold blue") -> None:
@@ -75,6 +103,12 @@ def choose_file_in_terminal(
     newest_first, and max_listed keeps only the newest files. Returns None when there are no files or no valid answer.
     """
     if not files:
+        return None
+    if not typed_answers_possible():
+        hint = ""
+        if what == "problem file":
+            hint = " Give it in the command instead, with --problem-file problems/<name>.py"
+        console.print(f"{ICON_WARN} {NO_TYPED_ANSWERS} so Brinkpy can't ask for the {what}.{hint}")
         return None
     by_age = sorted(files, key=lambda p: p.stat().st_mtime, reverse=True)
     kept = by_age[:max_listed] if max_listed else by_age

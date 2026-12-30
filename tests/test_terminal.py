@@ -28,15 +28,31 @@ if "filedialpy" not in sys.modules:
     sys.modules["filedialpy"] = filedialpy
 
 from brinkpy.brinkpy import app
-from brinkpy.utils import api_utils, terminal
+from brinkpy.utils import api_utils, billing_cli, terminal, terms_cli
 from brinkpy.utils.api_utils import get_pickle_file_name, get_problem_file_name, show_figures_from_pickle
 from brinkpy.utils.terminal import (
     choose_file_in_terminal,
     display_available,
     figure_windows_available,
     folder_markup,
+    notebook_backend,
     print_link,
+    typed_answers_possible,
 )
+
+
+# The environment a command run from a Jupyter notebook cell inherits from the notebook's Python (ipykernel)
+NOTEBOOK = {"MPLBACKEND": "module://matplotlib_inline.backend_inline"}
+
+
+def local_notebook():
+    """Run as a command from a local Jupyter notebook cell: the inline backend, and no Google Colab variables."""
+    colab = [name for name in os.environ if name.startswith("COLAB_")]
+    patcher = patch.dict(os.environ, NOTEBOOK)
+    patcher.start()
+    for name in colab:
+        del os.environ[name]
+    return patcher
 
 
 class TclError(Exception):
@@ -75,6 +91,118 @@ class TestDisplayAvailable(unittest.TestCase):
         self.assertFalse(figure_windows_available())
         with patch("matplotlib.get_backend", return_value="macosx"):
             self.assertTrue(figure_windows_available())
+
+
+class TestNotebookCommands(unittest.TestCase):
+    """Commands run with ! from a notebook cell: Jupyter on the user's computer can't pass typed answers, Colab can."""
+
+    def setUp(self):
+        self.addCleanup(local_notebook().stop)
+
+    def test_notebook_backend_is_seen(self):
+        self.assertTrue(notebook_backend())
+        with patch.dict(os.environ, {"MPLBACKEND": "agg"}):
+            self.assertFalse(notebook_backend())
+
+    def test_local_notebook_takes_no_typed_answers(self):
+        self.assertFalse(typed_answers_possible())
+
+    def test_colab_notebook_takes_typed_answers(self):
+        with patch.dict(os.environ, {"COLAB_RELEASE_TAG": "release-colab"}):
+            self.assertTrue(typed_answers_possible())
+
+    def test_terminal_takes_typed_answers(self):
+        with patch.dict(os.environ, {"MPLBACKEND": ""}):
+            self.assertTrue(typed_answers_possible())
+
+    def test_inline_backend_has_no_figure_windows(self):
+        with patch("matplotlib.get_backend", return_value="module://matplotlib_inline.backend_inline"):
+            self.assertFalse(figure_windows_available())
+
+    def test_file_list_is_not_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            files = make_files(Path(tmp), ["A.py"])
+            with patch.object(terminal.console, "input") as input_mock, patch.object(terminal.console, "print") as out:
+                self.assertIsNone(choose_file_in_terminal(files, "problem file"))
+        input_mock.assert_not_called()
+        self.assertIn("--problem-file", str(out.call_args.args[0]))
+
+    def test_terms_are_not_asked(self):
+        with (
+            patch.object(terms_cli.sys.stdin, "isatty", return_value=True),  # a notebook runs commands in a terminal
+            patch.object(terms_cli.console, "input") as input_mock,
+            patch.object(terms_cli.console, "print") as out,
+        ):
+            self.assertFalse(terms_cli.ask_to_accept())
+        input_mock.assert_not_called()
+        self.assertIn("brinkpy user terms --yes", str(out.call_args.args[0]))
+
+    def test_checkout_is_not_offered_as_a_question(self):
+        with (
+            patch.object(billing_cli, "error_detail", return_value=("Your free trial ended.", None, "trial_ended")),
+            patch.object(billing_cli.console, "input") as input_mock,
+            patch.object(billing_cli, "subscribe") as subscribe_mock,
+            patch.object(billing_cli.console, "print") as out,
+        ):
+            self.assertTrue(billing_cli.handle_run_refused(None))
+        input_mock.assert_not_called()
+        subscribe_mock.assert_not_called()
+        self.assertIn("brinkpy user subscribe", str(out.call_args.args[0]))
+
+    def test_copying_examples_is_not_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            problems = Path(tmp, "problems")
+            problems.mkdir()
+            with (
+                patch.object(api_utils, "setup_paths", return_value=("http://api", Path(tmp, "results"), problems)),
+                patch.object(api_utils, "get_token", return_value="token"),
+                patch.object(api_utils.console, "input") as input_mock,
+                patch.object(api_utils, "copy_examples_to_working_dir") as copy_mock,
+            ):
+                with self.assertRaises(SystemExit):
+                    api_utils.run_app({"run_type": "analyze"}, {}, {}, {}, {})
+        input_mock.assert_not_called()
+        copy_mock.assert_not_called()
+
+    def test_profile_delete_is_not_asked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            profile = Path(tmp, "mine.yaml")
+            profile.write_text("{}")
+            with patch("brinkpy.brinkpy.get_profiles_dir", return_value=Path(tmp)):
+                result = CliRunner().invoke(app, ["profile", "delete", "mine"])
+            self.assertTrue(profile.exists())
+        self.assertEqual(result.exit_code, 1, result.output)
+        self.assertIn("can't ask you to", " ".join(result.output.split()))  # the console wraps the line
+
+    def test_plots_message_gives_code_for_the_notebook(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pickle_file = Path(tmp, "Run-ab12c.pickle")
+            pickle_file.touch()
+            pickle_file.with_suffix(".pdf").write_bytes(b"%PDF")
+            with patch.object(api_utils.console, "print") as out:
+                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
+        printed = [str(call.args[0]) for call in out.call_args_list]
+        self.assertTrue(any("figs = pickle.load(open(" in line and "Run-ab12c.pickle" in line for line in printed))
+
+    def test_plots_message_says_which_matplotlib_and_to_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pickle_file = Path(tmp, "Run-ab12c.pickle")
+            pickle_file.touch()
+            with patch.object(api_utils.console, "print") as out:
+                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
+        printed = " ".join(str(call.args[0]) for call in out.call_args_list)
+        series = ".".join(matplotlib.__version__.split(".")[:2])
+        self.assertIn(f"Matplotlib {series}", printed)
+        self.assertIn("Restart session", printed)
+
+    def test_plots_message_has_no_notebook_code_in_a_terminal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pickle_file = Path(tmp, "Run-ab12c.pickle")
+            pickle_file.touch()
+            pickle_file.with_suffix(".pdf").write_bytes(b"%PDF")
+            with patch.dict(os.environ, {"MPLBACKEND": ""}), patch.object(api_utils.console, "print") as out:
+                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
+        self.assertFalse(any("pickle.load" in str(call.args[0]) for call in out.call_args_list))
 
 
 class TestChooseFileInTerminal(unittest.TestCase):
@@ -218,6 +346,28 @@ class TestPlotsWithoutFigureWindows(unittest.TestCase):
             api_utils.report_no_figure_windows(None, most_recent=True)
         printed = " ".join(str(call.args[0]) for call in print_mock.call_args_list)
         self.assertIn("PDF file in its results folder", printed)
+
+
+class TestOpenResultFiles(unittest.TestCase):
+    def run_open(self, display: bool):
+        files = [Path("results/x/Run-ab12c.json"), Path("results/x/Run-ab12c.xlsx"), Path("results/x/Run-ab12c.pickle")]
+        with (
+            patch.object(api_utils, "display_available", return_value=display),
+            patch.object(api_utils, "open_file_cross_platform") as open_mock,
+            patch.object(api_utils.console, "print") as out,
+        ):
+            api_utils.open_result_files(files, [True, True, True])
+        return open_mock, " ".join(str(call.args[0]) for call in out.call_args_list)
+
+    def test_without_a_display_files_are_not_opened(self):
+        open_mock, printed = self.run_open(display=False)
+        open_mock.assert_not_called()
+        self.assertIn("can't be opened on this computer", printed)
+        self.assertIn("results/x", printed)
+
+    def test_with_a_display_files_are_opened_except_the_pickle(self):
+        open_mock, _ = self.run_open(display=True)
+        self.assertEqual([call.args[0].suffix for call in open_mock.call_args_list], [".json", ".xlsx"])
 
 
 class TestFolderMarkup(unittest.TestCase):

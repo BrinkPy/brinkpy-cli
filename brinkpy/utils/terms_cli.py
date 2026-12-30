@@ -12,6 +12,7 @@ from rich.console import Console
 from brinkpy.utils.api_utils import get_api_url
 from brinkpy.utils.auth_cli import get_token
 from brinkpy.utils.icons import ICON_ASK, ICON_ERR, ICON_INFO, ICON_OK, ICON_WARN
+from brinkpy.utils.terminal import typed_answers_possible
 
 console = Console()
 
@@ -41,9 +42,14 @@ def show_terms(terms_url: str) -> None:
 
 
 def ask_to_accept() -> bool:
-    """Ask the user to type yes. Without a terminal to type in, explain how to accept and return False."""
-    if not sys.stdin.isatty():
-        console.print(f"{ICON_WARN} Accept the Terms of Service first by running: brinkpy user terms")
+    """
+    Ask the user to type yes. Without a terminal to type in, or in a notebook cell that can't pass a typed answer,
+    explain how to accept and return False.
+    """
+    if not sys.stdin.isatty() or not typed_answers_possible():
+        console.print(
+            f"{ICON_WARN} Review the terms at the link above, then accept them by running: brinkpy user terms --yes"
+        )
         return False
     answer = console.input(f"{ICON_ASK} Type yes to accept the Terms of Service: ").strip().lower()
     if answer != "yes":

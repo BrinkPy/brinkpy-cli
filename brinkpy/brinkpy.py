@@ -53,7 +53,7 @@ from brinkpy.utils.profile_management import (
     save_yaml_profile,
     show_profile_rich,
 )
-from brinkpy.utils.terminal import figure_windows_available
+from brinkpy.utils.terminal import NO_TYPED_ANSWERS, figure_windows_available, typed_answers_possible
 from brinkpy.utils.utilities import is_gnu_nano
 from brinkpy.utils import billing_cli
 
@@ -764,6 +764,13 @@ def delete(ctx: typer.Context, name: Annotated[str, typer.Argument(help="Name of
         raise typer.Exit(code=1)
 
     # Request confirmation
+    if not typed_answers_possible():
+        console.print(
+            f"{ICON_WARN} {NO_TYPED_ANSWERS} so Brinkpy can't ask you to confirm. "
+            f"Delete the profile from a terminal, or delete the file {file_path}."
+        )
+        console.print()
+        raise typer.Exit(code=1)
     confirm = console.input(
         f"{ICON_ASK} Are you sure you want to delete profile '{name}'? [y/N]: ", markup=False
     ).strip().lower() in [
