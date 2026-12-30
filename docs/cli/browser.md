@@ -6,7 +6,7 @@ description: "Run Brinkpy from a web browser, on a tablet or any computer, with 
 # Running Brinkpy in a Browser
 
 !!! note "A computer gives the best experience"
-    This page is for when a computer with Python isn't at hand, for example in a class where students bring tablets. On a computer, Brinkpy opens a file dialog for choosing the problem file, shows the plots in windows you can zoom and pan, and opens the result files when a run finishes. An editor such as VS Code with a full keyboard also makes writing problem files easier. When you can, install Brinkpy on a computer (see [CLI Essentials](index.md)).
+    This page is for when a computer with Python isn't at hand, for example in a class where students bring tablets. On a computer, Brinkpy opens a file dialog for choosing the problem file, shows the plots in windows you can zoom and pan, and opens the result files when a run finishes. An editor such as VS Code or PyCharm with a full keyboard also makes writing problem files easier. When you can, install Brinkpy on a computer (see [CLI Essentials](index.md)).
 
 Brinkpy runs on any device with a web browser, including an iPad or another tablet, through a cloud environment: a computer on the internet that you use from a browser tab. The problems still run on the Brinkpy service, so the cloud environment only needs to run the CLI. This page describes two free options, [GitHub Codespaces](https://github.com/features/codespaces) and [Google Colab](https://colab.research.google.com/). Both were tested from Safari on an iPad.
 
