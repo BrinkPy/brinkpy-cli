@@ -10,7 +10,7 @@ The "py" is for Python.
 Copyright (c) 2025 Cesar Carrasco. Licensed under the Apache License, Version 2.0 (see LICENSE).
 """
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 __author__ = "Cesar Carrasco"
 __email__ = "brinkpy.app@gmail.com"  # Optional
 __description__ = "Command-line interface for reliability analysis and design using the Brinkpy API"
