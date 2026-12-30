@@ -12,9 +12,9 @@ Legal terms can be long, so here is what matters most. With Brinkpy:
 - **We don't train AI on your problems or results.**
 - **We never sell your problems or results.** Our request logs keep only the details listed in the [Privacy Policy](privacy.md).
 
-Last updated: December 25, 2026
+Last updated: December 30, 2026
 
-These terms apply to Brinkpy CLI, the Brinkpy API that the CLI sends problems to, and the website at brinkpy.app (together, "Brinkpy"). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms, including the arbitration of disputes described in [Disputes](#disputes). Brinkpy CLI asks you to confirm your agreement before your first run, and again when these terms change. If you do not agree, do not use Brinkpy.
+These terms apply to the Brinkpy API, the website at brinkpy.app, and Brinkpy CLI when you use it to access the Brinkpy API (together, "Brinkpy"). The Brinkpy CLI source code and the packaged example problems are licensed separately under the Apache License 2.0, as described in [Brinkpy CLI, Documentation, and API](#brinkpy-cli-documentation-and-api). Brinkpy is developed and operated by Cesar Carrasco ("we", "us"). By creating an account or using Brinkpy, you agree to these terms, including the arbitration of disputes described in [Disputes](#disputes). Brinkpy CLI asks you to confirm your agreement before your first run, and again when these terms change. If you do not agree, do not use Brinkpy.
 
 ## Accounts
 
@@ -47,7 +47,7 @@ Academic prices include any sales tax or value-added tax. Professional prices ar
 
 ## Your Problems and Results
 
-Your problem files, profiles, and results remain yours. We use an uploaded problem file only to run the request you sent it with. The API deletes it when the run finishes, and deletes the result files as soon as it sends them back to the CLI. See the [Privacy Policy](privacy.md).
+Your problem files, profiles, and results remain yours. You grant us a limited, temporary license to host, copy, and process your uploaded problem file solely as needed to run your request and return the results to you. We use an uploaded problem file only to run the request you sent it with. The API deletes it when the run finishes, and deletes the result files as soon as it sends them back to the CLI. See the [Privacy Policy](privacy.md).
 
 ## Acceptable Use
 
@@ -58,7 +58,7 @@ Do not:
 - Send requests designed to overload the service, or use automated means to send requests at a rate no person running the CLI would.
 - Resell, rent, or share access to Brinkpy, or use it to offer a competing service.
 - Send requests to the Brinkpy API other than through Brinkpy CLI, a version of it that you changed for your own use, or other software we provide.
-- Distribute or offer changed versions of Brinkpy CLI, or other software or services, that send requests to the Brinkpy API for other people. Sharing unchanged copies of Brinkpy CLI is fine.
+- Use a changed version of Brinkpy CLI, or any other software or service, to send requests to the Brinkpy API for other people. You may distribute changed versions of Brinkpy CLI under the Apache License 2.0, but only the person who changed a version may use it with the Brinkpy API. Sharing unchanged copies of Brinkpy CLI is fine.
 - Use Brinkpy for anything unlawful.
 
 We may suspend or close an account that breaks these rules, with notice where reasonable.
@@ -69,11 +69,11 @@ Brinkpy computes reliability estimates from the problem you define. The results 
 
 You are responsible for checking that the problem you define represents your system, and for verifying the results before relying on them. Brinkpy does not replace professional engineering judgment, design codes, or review by a qualified engineer. Do not use Brinkpy as the only basis for a decision where a failure could cause injury, death, or significant property damage.
 
-## Brinkpy CLI and Documentation
+## Brinkpy CLI, Documentation, and API
 
-Brinkpy CLI and the packaged examples are open source under the [Apache License 2.0](https://github.com/BrinkPy/brinkpy-cli/blob/main/LICENSE). You may use, copy, change, and distribute them under that license. The license covers the code, not the Brinkpy service: using the service is governed by these terms, including the Acceptable Use rules above.
+Brinkpy CLI and the packaged example problems are open source under the [Apache License 2.0](https://github.com/BrinkPy/brinkpy-cli/blob/main/LICENSE). You may use, copy, modify, and distribute them under that license. The license covers only that code. It gives no copyright, patent, or other rights to the Brinkpy API, the service it provides, or the documentation, even though the documentation's source files are in the same repository (see its [NOTICE](https://github.com/BrinkPy/brinkpy-cli/blob/main/NOTICE) file). Using the Brinkpy service is governed by these terms, including the Acceptable Use rules above.
 
-The Brinkpy API and the documentation are owned by us and protected by copyright. You may not copy, change, or distribute the documentation except as the law permits. The Brinkpy name and logo are ours, and changed versions of the CLI must not be presented as Brinkpy.
+The Brinkpy API and the documentation are owned by us and protected by copyright. You may not copy, modify, or distribute the documentation except as the law permits. The Brinkpy name and logo are our trademarks. Modified versions of the CLI must not be named, branded, or presented as Brinkpy, or as endorsed by us.
 
 ## Feedback
 
@@ -89,7 +89,7 @@ Brinkpy is provided "as is" and "as available". To the extent the law allows, we
 
 ## Limitation of Liability
 
-To the extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or business, arising from your use of Brinkpy, including any decision based on its results. Our total liability for any claim relating to Brinkpy is limited to the amount you paid for Brinkpy in the 12 months before the claim.
+To the extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or business, arising from your use of Brinkpy, including any decision based on its results. Our total liability for any claim relating to Brinkpy is limited to the greater of US$100 or the amount you paid for Brinkpy in the 12 months before the claim.
 
 Some places do not allow some of these limits. Where that is the case, they apply only as far as the law allows.
 
