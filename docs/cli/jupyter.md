@@ -85,9 +85,12 @@ data = json.loads(next(run.glob("*.json")).read_text())
 results = data["AnalysisResults"]["components"]["LSF"]
 print("FORM:", results["FORMdata"]["beta"], results["FORMdata"]["pf"])
 print("SORM:", results["SORMdata"]["beta"], results["SORMdata"]["pf"])
+
+mc = data["SimulationResults"]["MonteCarlo"]
+print("Monte Carlo:", mc["beta"], mc["pf"], "coefficient of variation:", mc["cv"])
 ```
 
-For a problem with one limit state function, its results are under `LSF`. `SORMdata` is there only when the run included SORM (`-s`). The other values of the results tables, described in the [Results Tables Reference](../problem-authoring/results-tables.md), are in the same dictionary.
+For a problem with one limit state function, its FORM and SORM results are under `LSF`. `SORMdata` is there only when the run included SORM (`-s`), and `SimulationResults` only when it included Monte Carlo, with `-m` or with `simulate`. A `simulate` run that doesn't include FORM has no `AnalysisResults`. The other values of the results tables, described in the [Results Tables Reference](../problem-authoring/results-tables.md), are in the same dictionary.
 
 To show the plots of the newest run below a cell, use `show_plots`:
 
@@ -115,4 +118,4 @@ A notebook cell shows the output of a command but, in Jupyter on your computer, 
 
 Colab passes typed answers to commands, so there Brinkpy asks its questions as it would in a terminal.
 
-A notebook also makes it easy to run a problem many times, for example in a loop over the mean of a variable. Each run counts toward the [usage limits](index.md#usage-limits), which allow 4 runs a minute, so a loop of 20 runs takes about 5 minutes.
+A notebook also makes it easy to run a problem many times, for example in a loop over the mean of a variable. Each run counts toward the [usage limits](index.md#usage-limits): 20 runs a minute and 500 a day, with 2 in progress at a time.

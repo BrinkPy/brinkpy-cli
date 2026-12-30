@@ -31,20 +31,21 @@ from pathlib import Path
 from rich.console import Console
 
 import brinkpy.brinkpy as cli
-from brinkpy.utils import api_utils, auth_cli, profile_management, utilities
+from brinkpy.utils import api_utils, auth_cli, profile_management, terminal, utilities
+from brinkpy.utils.icons import ICON_INFO
 
 TERMINAL_WIDTH = 100
 
-# The 429 response the API sends when a user starts a fifth run within a minute (api/fastapi_app.py,
+# The 429 response the API sends when a user starts a 21st run within a minute (api/fastapi_app.py,
 # enhanced_rate_limit_handler, with the default limits)
 RATE_LIMIT_RESPONSE = {
     "error": "Rate limit exceeded",
     "endpoint": "/run_app",
-    "limit_exceeded": "4 requests per minute per user",
+    "limit_exceeded": "20 requests per minute per user",
     "limit_type": "per_minute",
     "all_limits": (
-        "4 requests per minute per user, 200 requests per day per user, "
-        "60 requests per minute per network address, 2000 requests per day per network address"
+        "20 requests per minute per user, 500 requests per day per user, "
+        "240 requests per minute per network address, 5000 requests per day per network address"
     ),
     "reason": "This endpoint performs intensive computations",
     "suggestion": "Wait a minute, then try again",
@@ -89,7 +90,7 @@ def main() -> None:
 
     # One recording console in place of the console of each CLI module
     console = Console(record=True, width=TERMINAL_WIDTH, force_terminal=True, color_system="truecolor")
-    for module in (cli, api_utils, auth_cli, profile_management, utilities):
+    for module in (cli, api_utils, auth_cli, profile_management, terminal, utilities):
         module.console = console
     # A spinner redraws itself in place and disappears when its task ends, but a recording keeps every frame on
     # one line. Leave it out, so the image shows the terminal as it looks when the command finishes.
@@ -101,7 +102,12 @@ def main() -> None:
         problem_file = options.run_with.resolve()
         if not problem_file.is_file():
             parser.error(f"Problem file not found: {problem_file}")
-        api_utils.get_problem_file_name = lambda problems_path: problem_file  # In place of the file picker
+        def choose_problem_file(problems_path):
+            # In place of the file picker, with the line it prints before the dialog opens
+            console.print(f"{ICON_INFO} Please select a problem file from the popup menu")
+            return problem_file
+
+        api_utils.get_problem_file_name = choose_problem_file
         if options.rate_limited:
             api_utils.requests.post = rate_limited_post(api_utils.requests.post)
 

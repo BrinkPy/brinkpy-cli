@@ -114,15 +114,15 @@ The Brinkpy service runs problems for many users on shared servers. These limits
 | Limit | Value |
 |---|---|
 | Runs in progress at the same time | 2 per user |
-| Runs started (`analyze`, `design`, `simulate`) | 4 per minute and 200 per day, per user |
-| Runs started from one network address, all users together | 60 per minute and 2,000 per day |
+| Runs started (`analyze`, `design`, `simulate`) | 20 per minute and 500 per day, per user |
+| Runs started from one network address, all users together | 240 per minute and 5,000 per day |
 | Other requests (`brinkpy user status`, accepting the terms) | 10 per minute and 500 per day, per network address |
 | `brinkpy user subscribe` and `brinkpy user billing` | 5 per minute and 20 per day, per network address |
 | Time for one run | 4 minutes 45 seconds |
 
-Each per-minute and per-day limit starts counting at the first request it covers. After one minute or 24 hours, the count goes back to zero, and the next request starts a new count. So the daily limit resets 24 hours after the request that started its count, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts, names the limit, and suggests what to do. For example, a fifth run started within a minute:
+Each per-minute and per-day limit starts counting at the first request it covers. After one minute or 24 hours, the count goes back to zero, and the next request starts a new count. So the daily limit resets 24 hours after the request that started its count, not at midnight. When a run would go over a limit, Brinkpy refuses it before it starts, names the limit, and suggests what to do. For example, a 21st run started within a minute:
 
-![Terminal output of brinkpy analyze refused by the rate limit: the profile notice, the options table, the file picker prompt and validation, then a yellow Rate limit exceeded panel naming the endpoint, the minute limit of 4 requests per minute per user, all the limits, the reason, and the suggestion to wait a minute and try again](images/rate-limit-terminal.svg)
+![Terminal output of brinkpy analyze refused by the rate limit: the profile notice, the options table, the file picker prompt and validation, then a yellow Rate limit exceeded panel naming the endpoint, the minute limit of 20 requests per minute per user, all the limits, the reason, and the suggestion to wait a minute and try again](images/rate-limit-terminal.svg)
 
 Refused attempts count toward the limits too, so trying again right away doesn't help. Wait as the message suggests, then run the command again. A run that takes longer than the time limit in the table, including any wait for a free server, ends with a timeout error and no results. A Monte Carlo simulation usually stops in time instead: when its next cycle of samples wouldn't leave time to report the results, it stops and returns them. A note then gives the number of samples the target coefficient of variation would need and what to try, such as importance sampling (`-i`). To shorten a run, reduce the problem's size or the number of Monte Carlo samples (see [Monte Carlo Settings](../profiles/profile-reference.md#monte-carlo-settings)). The size of a problem has its own limits (see [Problem Size Limits](../problem-authoring/index.md#problem-size-limits)).
 
