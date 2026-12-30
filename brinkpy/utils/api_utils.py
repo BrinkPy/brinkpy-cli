@@ -577,21 +577,11 @@ def report_no_figure_windows(pdf_path: Path | None, most_recent: bool = False) -
         console.print(f"{ICON_INFO} Each run that makes plots also saves them in a PDF file in its results folder.")
     pickle_path = pdf_path.with_suffix(".pickle") if pdf_path is not None else None
     if notebook_backend() and pickle_path is not None and pickle_path.is_file():
-        # The notebook's own Python can draw the figures. Loading them is enough, as the notebook draws the figures
-        # a cell opens, and display() would show each one twice.
+        # The notebook's own Python can draw the figures, with the helper in brinkpy.notebook. It also checks that the
+        # notebook has loaded the Matplotlib Brinkpy installed, which Google Colab has not until its session restarts.
+        call = "show_plots()" if most_recent else f"show_plots('{shown_path(pickle_path.parent)}')"
         console.print(f"{ICON_INFO} To show them in the notebook, run this in a code cell:")
-        code = f"import pickle; figs = pickle.load(open('{shown_path(pickle_path)}', 'rb'))"
-        console.print(code, markup=False, soft_wrap=True)
-        # A notebook keeps the Matplotlib it started with, and Google Colab starts with an older one, which can't load
-        # these figures until the session restarts
-        import matplotlib
-
-        series = ".".join(str(n) for n in _major_minor(matplotlib.__version__))
-        console.print(
-            f"{ICON_INFO} This needs Matplotlib {series}, which Brinkpy installed. If you installed Brinkpy after the "
-            "notebook started, restart its session first (in Colab: Runtime, then Restart session)."
-        )
-
+        console.print(f"from brinkpy.notebook import show_plots; {call}", markup=False, soft_wrap=True)
 
 def show_figures_from_pickle(pickle_path: Path, problem: Dict | None = None) -> bool:
     """

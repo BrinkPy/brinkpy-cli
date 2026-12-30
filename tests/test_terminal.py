@@ -174,26 +174,26 @@ class TestNotebookCommands(unittest.TestCase):
         self.assertEqual(result.exit_code, 1, result.output)
         self.assertIn("can't ask you to", " ".join(result.output.split()))  # the console wraps the line
 
-    def test_plots_message_gives_code_for_the_notebook(self):
+    def report(self, most_recent: bool) -> list[str]:
         with tempfile.TemporaryDirectory() as tmp:
-            pickle_file = Path(tmp, "Run-ab12c.pickle")
+            run = Path(tmp, "results", "2026-12-30", "11-37-35")
+            run.mkdir(parents=True)
+            pickle_file = run / "Run-ab12c.pickle"
             pickle_file.touch()
             pickle_file.with_suffix(".pdf").write_bytes(b"%PDF")
             with patch.object(api_utils.console, "print") as out:
-                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
-        printed = [str(call.args[0]) for call in out.call_args_list]
-        self.assertTrue(any("figs = pickle.load(open(" in line and "Run-ab12c.pickle" in line for line in printed))
+                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"), most_recent=most_recent)
+        return [str(call.args[0]) for call in out.call_args_list]
 
-    def test_plots_message_says_which_matplotlib_and_to_restart(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            pickle_file = Path(tmp, "Run-ab12c.pickle")
-            pickle_file.touch()
-            with patch.object(api_utils.console, "print") as out:
-                api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
-        printed = " ".join(str(call.args[0]) for call in out.call_args_list)
-        series = ".".join(matplotlib.__version__.split(".")[:2])
-        self.assertIn(f"Matplotlib {series}", printed)
-        self.assertIn("Restart session", printed)
+    def test_plots_message_gives_the_helper_for_the_newest_run(self):
+        printed = self.report(most_recent=True)
+        self.assertIn("from brinkpy.notebook import show_plots; show_plots()", printed)
+
+    def test_plots_message_gives_the_helper_with_the_run_folder(self):
+        printed = self.report(most_recent=False)
+        line = next(text for text in printed if "show_plots(" in text)
+        self.assertTrue(line.startswith("from brinkpy.notebook import show_plots; show_plots('"), line)
+        self.assertIn("2026-12-30/11-37-35')", line)
 
     def test_plots_message_has_no_notebook_code_in_a_terminal(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -202,7 +202,7 @@ class TestNotebookCommands(unittest.TestCase):
             pickle_file.with_suffix(".pdf").write_bytes(b"%PDF")
             with patch.dict(os.environ, {"MPLBACKEND": ""}), patch.object(api_utils.console, "print") as out:
                 api_utils.report_no_figure_windows(pickle_file.with_suffix(".pdf"))
-        self.assertFalse(any("pickle.load" in str(call.args[0]) for call in out.call_args_list))
+        self.assertFalse(any("show_plots" in str(call.args[0]) for call in out.call_args_list))
 
 
 class TestChooseFileInTerminal(unittest.TestCase):
