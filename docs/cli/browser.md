@@ -49,7 +49,7 @@ A codespace stops after 30 minutes without use, by default, for example when you
 ## Google Colab
 
 1. Open [colab.research.google.com](https://colab.research.google.com/), sign in with a Google account, and create a new notebook.
-2. Open the terminal with the **Terminal** button at the bottom left of the window. You can also type the commands in a code cell, each one with an exclamation mark in front, such as `!brinkpy analyze`.
+2. Open the terminal with the **Terminal** button at the bottom left of the window. You can also type the commands in a code cell, each one with an exclamation mark in front, such as `!brinkpy analyze` (see [Using Brinkpy in a Jupyter Notebook](jupyter.md)).
 3. Install Brinkpy and copy the examples:
 
     ```bash
@@ -99,7 +99,7 @@ Each run saves its result files in a timestamped folder in `results/` (see [Resu
 
 On an iPad, downloaded files go to the **Downloads** folder, in iCloud Drive by default, which you open in the Files app. The Excel workbook opens in Microsoft Excel, Apple Numbers, or Google Sheets, and the PDF opens in Files itself.
 
-The `plots` command opens the plots in Matplotlib windows, which a cloud environment can't show. There, `brinkpy plots` prints the path of the most recent run's PDF instead. Don't use `--open-results` (`-o`) in a cloud environment. It opens the files in the programs of the computer that runs Brinkpy, and the cloud computer has none.
+The `plots` command opens the plots in Matplotlib windows, which a cloud environment can't show. There, `brinkpy plots` prints the path of the most recent run's PDF instead. With `--open-results` (`-o`), Brinkpy opens the result files in the programs of the computer that runs it. A cloud computer has none, so there Brinkpy only says where the files are.
 
 ## Running a Command Again
 

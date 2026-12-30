@@ -55,6 +55,7 @@ nav:
       - Profile Management: profiles/index.md
       - Profile Options Reference: profiles/profile-reference.md
     - Running in a Browser: cli/browser.md
+    - Using in a Jupyter Notebook: cli/jupyter.md
   - Problem Definition:
     - Overview: problem-authoring/index.md
     - Analyze Examples:

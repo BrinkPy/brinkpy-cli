@@ -76,7 +76,7 @@ brinkpy analyze default --include-sorm --plot-rfad
 
     The first time you run an analysis, Brinkpy asks you to sign in through your browser.
 
-    To run Brinkpy on a tablet, or on any device with only a web browser, see [Running Brinkpy in a Browser](browser.md).
+    To run Brinkpy on a tablet, or on any device with only a web browser, see [Running Brinkpy in a Browser](browser.md). To run it from a notebook, see [Using Brinkpy in a Jupyter Notebook](jupyter.md).
 
 ## What the Terminal Shows
 
