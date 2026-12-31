@@ -22,6 +22,9 @@ FULL_REFERENCE_CHECKS = {
     "a page range uses a hyphen instead of an en dash (–)": re.compile(r"(?<![\d.])\d{1,5}-\d{1,5}\.(?:\s|$)"),
     "the title is in quotation marks": re.compile(r"\)\. [\"“]"),
 }
+# The start of a full reference, its author list and year: "Hu, Z., and Du, X. (2019)."
+AUTHORS_AND_YEAR = re.compile(r"[A-ZÀ-Ž][\w'’\-À-ž]+, [A-Z]\.[^\n]{0,200}?\((?:19|20)\d\d[a-z]?\)\.")
+RECOMMENDED_TEXTS = "problem-authoring/recommended-texts.md"
 VISIBLE_DOI = re.compile(r"<https?://(?:dx\.)?doi\.org/")
 ARROW_LINK = re.compile(r"\[→\]\(")
 
@@ -74,6 +77,19 @@ class TestDocsCitations(unittest.TestCase):
                 for match in LOWERCASE_EQUATION.finditer(line):
                     found.append(f"docs/{page}:{n}: '{match.group()}' is capitalized, 'Equation'")
         self.assert_none(found, "These citations in the text don't follow the style")
+
+    def test_every_reference_is_listed_in_the_recommended_texts(self):
+        # The pages of citations to copy cite Brinkpy and its software, not the literature
+        listed = (DOCS / RECOMMENDED_TEXTS).read_text(encoding="utf-8")
+        found = [
+            f"docs/{page}:{n}: {match.group()}"
+            for page, lines in pages()
+            if page != RECOMMENDED_TEXTS and page not in COPY_PAGES
+            for n, line in enumerate(lines, 1)
+            for match in AUTHORS_AND_YEAR.finditer(line)
+            if match.group() not in listed
+        ]
+        self.assert_none(found, f"These references are not listed in docs/{RECOMMENDED_TEXTS}")
 
     def test_the_copy_pages_exist(self):
         # A renamed page would otherwise drop out of the exception without a word

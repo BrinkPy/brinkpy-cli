@@ -20,7 +20,7 @@ The rules:
 - Two authors are joined with "and", and three or more end with "et al." after the first three.
 - Papers link to their DOI. A book gets a link only when it has a verified DOI or an official free copy. Otherwise it has no link, and the page gives its full details in a plain sentence.
 - Every page gives the full reference of each work it cites, on that page. A short citation linked straight to the source, as in a table, is enough.
-- Every literature reference in the docs is also listed in Recommended Texts, under "Additional References Used in Documentation".
+- Every literature reference in the docs is also listed in Recommended Texts, under "Additional References Used in Documentation" (tested: the author list and year must appear there exactly as on the page).
 
 ### Links
 
