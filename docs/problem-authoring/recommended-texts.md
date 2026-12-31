@@ -60,6 +60,15 @@ The packaged example problems come from these sources. [Packaged Example Problem
 - Zhao, Y.-G., and Ono, T. (1999a). New approximations for SORM: Part 1. *Journal of Engineering Mechanics*, 125(1), 79–85. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2879%29)
 - Zhao, Y.-G., and Ono, T. (1999b). New approximations for SORM: Part 2. *Journal of Engineering Mechanics*, 125(1), 86–93. [→](https://ascelibrary.org/doi/10.1061/%28ASCE%290733-9399%281999%29125%3A1%2886%29)
 
+### Monte Carlo and Importance Sampling
+
+- Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+- Au, S. K., and Beck, J. L. (2003). Important sampling in high dimensions. *Structural Safety*, 25(2), 139–163. [→](https://doi.org/10.1016/S0167-4730(02)00047-4)
+- Dai, H., Zhang, H., Rasmussen, K. J. R., and Wang, W. (2015). Wavelet density-based adaptive importance sampling method. *Structural Safety*, 52, 161–169. [→](https://doi.org/10.1016/j.strusafe.2014.02.003)
+- McKay, M. D., Beckman, R. J., and Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. *Technometrics*, 21(2), 239–245. [→](https://doi.org/10.1080/00401706.1979.10489755)
+- Robert, C. P., and Casella, G. (2004). *Monte Carlo Statistical Methods* (2nd ed.). Springer. [→](https://doi.org/10.1007/978-1-4757-4145-2)
+- Schuëller, G. I., Bucher, C. G., Bourgund, U., and Ouypornprasert, W. (1989). On efficient computational schemes to calculate structural failure probabilities. *Probabilistic Engineering Mechanics*, 4(1), 10–18. [→](https://doi.org/10.1016/0266-8920(89)90003-9)
+
 ### Reliability Sensitivity, Importance Measures, and MCMC
 
 - Cotter, S. L., Roberts, G. O., Stuart, A. M., and White, D. (2013). MCMC methods for functions: Modifying old algorithms to make them faster. *Statistical Science*, 28(3), 424–446. [→](https://doi.org/10.1214/13-STS421)

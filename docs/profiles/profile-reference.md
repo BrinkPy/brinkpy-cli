@@ -187,7 +187,7 @@ Used by: `analyze --include-mc` and `simulate`.
 When `mc_n` is `null`, Brinkpy sizes the run to reach a CV of at most `mc_max_cv`:
 
 - `analyze --include-mc` runs FORM, and SORM with `--include-sorm`, before Monte Carlo. From their estimate of the probability of failure, Brinkpy computes the number of samples needed, adds a margin because the estimate is approximate, and runs them in as few cycles as the server's memory allows. Each cycle size is rounded down to its leading digit, for example from 1,433 to 1,000 samples.
-- `simulate` runs Monte Carlo first, even with `--include-form`, so there's no estimate yet. Brinkpy sizes the cycles as the run goes. The first cycle has 10,000 samples. After each cycle, Brinkpy uses the probability of failure estimated so far to compute how many more samples are needed, and runs them all in the next cycle. While no sample has failed yet, each next cycle is 10 times larger than the last.
+- `simulate` runs Monte Carlo first, even with `--include-form`, so there's no estimate yet. Brinkpy sizes the cycles as the run goes. The first cycle has 10,000 samples. After each cycle, Brinkpy uses the probability of failure estimated so far to compute how many more samples are needed, and runs them all in the next cycle. While no sample has failed yet, each next cycle is 10 times larger than the last. To size the run from the FORM estimate instead, use `analyze --include-mc`, which runs FORM, and SORM with `--include-sorm`, before Monte Carlo.
 
 In both cases the run continues until the CV is at most `mc_max_cv`. The memory available on the server also limits the size of each cycle. Importance sampling chooses its sample sizes differently (see [Importance Sampling Settings](#importance-sampling-settings)).
 
@@ -203,13 +203,15 @@ Used by: `analyze --mc-with-is` and `simulate --mc-with-is`.
 | `is_mixture_cov_type` | str | `full` | `full`, `tied`, `diag`, `spherical` | Covariance type for mixture importance sampling methods |
 | `is_fit_samples` | int | `2000` | [100, 100000] | Number of samples to collect for fitting the proposal distribution (for KDE and mixture importance sampling) |
 
+The `kde`, `mixture`, and `mcmc` proposals are fitted to samples, and a proposal fitted to samples loses efficiency as the number of stochastic variables grows, an effect known as the curse of dimensionality. The run then needs more importance samples to reach `mc_max_cv`, and fitting the proposal takes longer. Au and Beck (2003) find that importance sampling densities built from samples are generally not suitable in high dimensions, while a density centered at the design points remains usable when its covariance stays close to the identity, as in `mpp_normal`. For a problem with many variables, start with `mpp_normal` if FORM finds the design points, and check the estimate with plain Monte Carlo when the probability of failure allows it.
+
 ### MCMC Importance Sampling Settings
 
 Used by: importance sampling runs with `is_method: mcmc`.
 
 | Option | Type | Default | Range | Description |
 |--------|------|---------|-------|-------------|
-| `is_mcmc_chains` | int | `8` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. Each chain usually stays in the part of the failure region where it starts, so more chains make it more likely that every part gets one. For problems with many stochastic variables, a practical value is about 2 times their number. |
+| `is_mcmc_chains` | int | `8` | [1, 100] | Number of parallel Metropolis chains to run during MCMC proposal fitting. Each chain usually stays in the part of the failure region where it starts, so use about 4 chains for each separate part. With fewer, a part can get no chain, and pf comes out too low without the cv showing it. Components whose failure regions overlap need no extra chains. |
 | `is_mcmc_chain_length` | int | `500` | [100, 10000] | Number of samples kept from each MCMC chain after burn-in and thinning. Each chain runs `is_mcmc_burnin + is_mcmc_chain_length × is_mcmc_thinning` steps. |
 | `is_mcmc_thinning` | int | `3` | [1, 100] | Thinning interval: after burn-in, every `is_mcmc_thinning`-th step of each chain is kept. `1` keeps every step. |
 | `is_mcmc_burnin` | int | `200` | [100, 1000] | Number of initial steps discarded from each MCMC chain as burn-in. |
@@ -234,6 +236,10 @@ Use these references as starting points for method details and implementation ba
 - Roberts, G. O., and Rosenthal, J. S. (2007). Coupling and ergodicity of adaptive Markov chain Monte Carlo algorithms. *Journal of Applied Probability*, 44(2), 458–475. [→](https://www.jstor.org/stable/27595854)
 - McKay, M. D., Beckman, R. J., and Conover, W. J. (1979). A comparison of three methods for selecting values of input variables in the analysis of output from a computer code. *Technometrics*, 21(2), 239–245. [→](https://doi.org/10.1080/00401706.1979.10489755)
 - `LatinHypercube` from SciPy, the implementation Brinkpy uses for the chains' starting points: [scipy.stats.qmc.LatinHypercube](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.LatinHypercube.html).
+
+**Importance sampling with many variables**
+
+- Au, S. K., and Beck, J. L. (2003). Important sampling in high dimensions. *Structural Safety*, 25(2), 139–163. [→](https://doi.org/10.1016/S0167-4730(02)00047-4)
 
 **`is_method: mpp_normal`**
 
