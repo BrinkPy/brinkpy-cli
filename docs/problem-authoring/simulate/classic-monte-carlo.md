@@ -30,7 +30,7 @@ The limit state function is strongly nonlinear, mostly through the bearing capac
 
 Problem module:
 
-- `problems/FootingBearingCapacity.py`
+- [`problems/FootingBearingCapacity.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/FootingBearingCapacity.py)
 
 Recorded result set: `Footing_Bearing_Capacity-92792` (.xlsx, .json, .py, .pickle, .pdf) and `profile-92792.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

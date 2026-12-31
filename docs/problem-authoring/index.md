@@ -81,7 +81,7 @@ The sections below describe each key in detail. The keys of type `bool` are call
 
 ## Names in Your Functions
 
-Brinkpy calls the functions your problem file defines: the limit state function and, depending on the problem, the design objective function, constraint functions, and plot axis functions. It passes their arguments by position and reads the values they return by position, so the names are yours to choose. These pages write `X` and `D` for the arguments of a limit state function and `g`, `gg`, `gh`, `L`, and `R` for its returned values only as a convention: a function `def LSF(x, det)` that returns `margin, grad, hess, load, resistance` works the same. What matters is the order, which each function's contract gives. The names you unpack the variables into, as in `Y, Z, M = X`, don't have to match the names in `StochasticVariables` either, though matching them makes the function easier to read. In `FootingBearingCapacity.py`, for example, `g` is the unit weight of the soil, one of the stochastic variables, so the limit state function returns its value as `margin`.
+Brinkpy calls the functions your problem file defines: the limit state function and, depending on the problem, the design objective function, constraint functions, and plot axis functions. It passes their arguments by position and reads the values they return by position, so the names are yours to choose. These pages write `X` and `D` for the arguments of a limit state function and `g`, `gg`, `gh`, `L`, and `R` for its returned values only as a convention: a function `def LSF(x, det)` that returns `margin, grad, hess, load, resistance` works the same. What matters is the order, which each function's contract gives. The names you unpack the variables into, as in `Y, Z, M = X`, don't have to match the names in `StochasticVariables` either, though matching them makes the function easier to read. In [`FootingBearingCapacity.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/FootingBearingCapacity.py), for example, `g` is the unit weight of the soil, one of the stochastic variables, so the limit state function returns its value as `margin`.
 
 ## Limit State Function Contract
 
@@ -105,7 +105,7 @@ Expected shape behavior:
     - Some steps still evaluate a single point, with `X` of shape `(n_var,)` and `D` as in most calls. This is why the worked example below checks `X.ndim == 1`.
 - **`LSFisVectorized=False`:** Brinkpy evaluates one point at a time. `X` has shape `(n_var,)`, and `D` holds one value per deterministic variable, a number when there is one, and an empty array when there are none.
 
-Read each variable from its row of `X`, either by unpacking, as in `Y, Z, M = X` in the worked example below, or by indexing, as in `X[0]` for the first variable. Both work for a single point and for a batch of points. Read the deterministic variables by unpacking too, as in `C, Lambda = D`, or `c = D` when there is one. Unpacking works for every shape of `D`, while indexing such as `D[0]` fails when `D` is a number. To learn how indexing works, see NumPy's [Indexing on ndarrays](https://numpy.org/doc/stable/user/basics.indexing.html#basic-indexing), or start with the beginner's guide, [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html#indexing-and-slicing). For a packaged example that reads a group of variables with a slice, as in `K = X[:10]`, and uses the same code for a single point and a batch of points, see `HeterogeneousSoilHead.py` and its walkthrough, [Strongly Curved Limit State](analyze/strongly-curved-limit-state.md#problem-file-used).
+Read each variable from its row of `X`, either by unpacking, as in `Y, Z, M = X` in the worked example below, or by indexing, as in `X[0]` for the first variable. Both work for a single point and for a batch of points. Read the deterministic variables by unpacking too, as in `C, Lambda = D`, or `c = D` when there is one. Unpacking works for every shape of `D`, while indexing such as `D[0]` fails when `D` is a number. To learn how indexing works, see NumPy's [Indexing on ndarrays](https://numpy.org/doc/stable/user/basics.indexing.html#basic-indexing), or start with the beginner's guide, [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html#indexing-and-slicing). For a packaged example that reads a group of variables with a slice, as in `K = X[:10]`, and uses the same code for a single point and a batch of points, see [`HeterogeneousSoilHead.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/HeterogeneousSoilHead.py) and its walkthrough, [Strongly Curved Limit State](analyze/strongly-curved-limit-state.md#problem-file-used).
 
 ### Required return values
 
@@ -222,7 +222,7 @@ Use `SystemProblem` rather than combining the modes in one function, such as the
 
 ## Worked LSF Example (`BeamPlasticMomentCorrelated.py`)
 
-In `BeamPlasticMomentCorrelated.py`, the stochastic variables are `Y`, `Z`, and `M`, and there are no deterministic variables:
+In [`BeamPlasticMomentCorrelated.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/BeamPlasticMomentCorrelated.py), the stochastic variables are `Y`, `Z`, and `M`, and there are no deterministic variables:
 
 - `StochasticVariables.name = ["Y", "Z", "M"]`
 - `DeterministicVariables.name = []`
@@ -410,7 +410,7 @@ Statistics texts often call this value the location parameter, the name SciPy us
 
 ### Constraints on Stochastic Variables
 
-Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In `CorrodedPipeRemainingLife.py`, the ratio of the defect depth to the wall thickness, `d / t`, must stay below 0.8, the range where the failure pressure model of the limit state function applies. The function `depth_ratio` returns the ratio (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
+Bounds limit each variable on its own. Constraints limit functions of several variables, for example a ratio between two dimensions. In [`CorrodedPipeRemainingLife.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CorrodedPipeRemainingLife.py), the ratio of the defect depth to the wall thickness, `d / t`, must stay below 0.8, the range where the failure pressure model of the limit state function applies. The function `depth_ratio` returns the ratio (see [Stochastic Variable Constraints Example](design/stochastic-constraints.md)):
 
 ```python
 "StochasticVariables": {
@@ -617,7 +617,7 @@ These blocks are optional for computation but needed for plot commands and riche
 - Return a scalar value or array to be plotted.
 - Typical use: combine multiple variables (e.g., `lambda S, D: S[0] * S[1]` for resistance as product) or apply scaling/Log transforms.
 
-**Example from `BeamPlasticMoment.py`:**
+**Example from [`BeamPlasticMoment.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/BeamPlasticMoment.py):**
 
 ```python
 "LSFplot": {

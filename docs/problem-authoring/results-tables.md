@@ -96,8 +96,8 @@ The design point, also called the most probable point (MPP), is the point of the
 
 The problem defines the correlations between stochastic variables in real space, with one of two keys of `StochasticVariables` (see [`StochasticVariables` Keys](index.md#stochasticvariables-keys)):
 
-- `cor_list`: a list of `[var_1, var_2, value]` entries, for example `"cor_list": [["Y", "Z", 0.4]]` in `BeamPlasticMomentCorrelated.py`.
-- `cor`: the full n × n correlation matrix, in the same variable order as `name`, as in `FootingBearingCapacity.py`.
+- `cor_list`: a list of `[var_1, var_2, value]` entries, for example `"cor_list": [["Y", "Z", 0.4]]` in [`BeamPlasticMomentCorrelated.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/BeamPlasticMomentCorrelated.py).
+- `cor`: the full n × n correlation matrix, in the same variable order as `name`, as in [`FootingBearingCapacity.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/FootingBearingCapacity.py).
 
 FORM transforms the variables to standard normal space with the Nataf transformation, which changes the correlations. The result file reports both:
 

@@ -35,7 +35,7 @@ The example combines the three features that FORM is built to handle: distributi
 
 Problem module:
 
-- `problems/BeamPlasticMomentCorrelated.py`
+- [`problems/BeamPlasticMomentCorrelated.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/BeamPlasticMomentCorrelated.py)
 
 Recorded result set: `Beam_Plastic_Moment_Correlated-58ff5` (.xlsx, .json, .py, .pickle, .pdf) and `profile-58ff5.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

@@ -39,7 +39,7 @@ The head is a ratio of sums of the reciprocals of 10 widely scattered conductivi
 
 Problem module:
 
-- `problems/HeterogeneousSoilHead.py`
+- [`problems/HeterogeneousSoilHead.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/HeterogeneousSoilHead.py)
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 

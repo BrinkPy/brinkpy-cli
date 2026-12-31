@@ -38,7 +38,7 @@ The two soil properties are correlated, with a correlation coefficient of 0.5. S
 
 Problem module:
 
-- `problems/CutSlopeDrawdown.py`
+- [`problems/CutSlopeDrawdown.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CutSlopeDrawdown.py)
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 

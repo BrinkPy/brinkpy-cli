@@ -22,7 +22,7 @@ The four parts are separate, so a method that searches the failure region can mi
 
 Problem module:
 
-- `problems/Dai1.py`
+- [`problems/Dai1.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/Dai1.py)
 
 Recorded result set: `Dai_1-4fd55` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4fd55.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
@@ -208,7 +208,7 @@ For a series system, the value at each sample is the smallest of the four compon
 
 ## Second Problem: AuBeck2 (A Component with Two Design Points)
 
-This section runs the `AuBeck2` problem (`problems/AuBeck2.py`), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components) and described in the [Importance Sampling](../simulate/importance-sampling.md#the-modeling-problem) example, with the same profile. The run (`Au_and_Beck_2-4ddbc.xlsx`) gave:
+This section runs the `AuBeck2` problem ([`problems/AuBeck2.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/AuBeck2.py)), the series system of Au and Beck (1999) shown in [One Function for All Components](index.md#one-function-for-all-components) and described in the [Importance Sampling](../simulate/importance-sampling.md#the-modeling-problem) example, with the same profile. The run (`Au_and_Beck_2-4ddbc.xlsx`) gave:
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|

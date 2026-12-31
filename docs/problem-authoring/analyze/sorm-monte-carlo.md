@@ -35,7 +35,7 @@ The limit state function is linear in the variables, but the transformation of b
 
 Problem module:
 
-- `problems/PileAxialCapacity.py`
+- [`problems/PileAxialCapacity.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/PileAxialCapacity.py)
 
 Recorded result set: `Pile_Axial_Capacity-4d5df` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4d5df.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

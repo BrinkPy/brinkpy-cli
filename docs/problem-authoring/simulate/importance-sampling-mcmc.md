@@ -27,7 +27,7 @@ FORM finds one design point, the most probable point, and misses the other three
 
 Problem module:
 
-- `problems/Dai1.py`
+- [`problems/Dai1.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/Dai1.py)
 
 Recorded result set: `Dai_1-aba20` (.xlsx, .json, .py, .pickle, .pdf) and `profile-aba20.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

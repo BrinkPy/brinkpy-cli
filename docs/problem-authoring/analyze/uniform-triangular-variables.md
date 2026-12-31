@@ -46,7 +46,7 @@ The limit state function is smooth, but the transformation of uniform, triangula
 
 Problem module:
 
-- `problems/AssemblyHallEvacuation.py`
+- [`problems/AssemblyHallEvacuation.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/AssemblyHallEvacuation.py)
 
 Recorded result set: `Assembly_Hall_Evacuation-733a2` (.xlsx, .json, .py, .pickle, .pdf) and `profile-733a2.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

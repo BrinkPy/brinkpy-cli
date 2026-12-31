@@ -69,7 +69,7 @@ The transformation to standard normal space gives the same result as well. A poi
 
 Problem module:
 
-- `problems/Ji1.py`
+- [`problems/Ji1.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/Ji1.py)
 
 Recorded result set: `Ji_1-f5f4b` (.xlsx, .json, .py) and `profile-f5f4b.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

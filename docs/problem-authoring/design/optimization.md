@@ -35,7 +35,7 @@ The permanent load hardly varies. The variable load varies most, and the Gumbel 
 
 Problem module:
 
-- `problems/MemberDesignDeadLive.py`
+- [`problems/MemberDesignDeadLive.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/MemberDesignDeadLive.py)
 
 Recorded result set: `Member_Design_Dead_Live-90946` (.xlsx, .json, .py) and `profile-90946.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

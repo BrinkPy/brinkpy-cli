@@ -33,7 +33,7 @@ This problem is a common benchmark for reliability-based design optimization. Ku
 
 Problem module:
 
-- `problems/ShortColumn.py`
+- [`problems/ShortColumn.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/ShortColumn.py)
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 

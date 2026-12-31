@@ -45,7 +45,7 @@ The yield strength and the section modulus vary little and are lognormal, which 
 
 Problem module:
 
-- `problems/BeamPlasticMoment.py`
+- [`problems/BeamPlasticMoment.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/BeamPlasticMoment.py)
 
 Recorded result set: `Beam_Plastic_Moment-3123e` (.xlsx, .json, .py, .pickle, .pdf) and `profile-3123e.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

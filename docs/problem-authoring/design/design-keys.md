@@ -27,7 +27,7 @@ If `cases` is omitted, Brinkpy builds a `default` case from the top-level `Stoch
 
 ## Additional Keys For Objective Optimization
 
-When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in `MemberDesignDeadLive.py`), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). Without `DesignObjectiveFunction`, the design is a calibration, and any of the other keys below stops the run with an error. The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
+When `DesignProblem` defines a `DesignObjectiveFunction`, Brinkpy runs objective optimization (as in [`MemberDesignDeadLive.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/MemberDesignDeadLive.py)), and `DesignProblem` also takes the keys below, in addition to the [core keys](#core-designproblem-keys). Without `DesignObjectiveFunction`, the design is a calibration, and any of the other keys below stops the run with an error. The Required column shows which keys must be defined. Keys that start with `DOF` refer to the design objective function (DOF).
 
 | Key | Required | Type | Meaning |
 |---|---|---|---|

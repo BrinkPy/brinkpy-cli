@@ -32,7 +32,7 @@ The variables are uncorrelated, and the table gives case 2. The four cases chang
 
 Problem module:
 
-- `problems/FoundationSettlementDesign.py`
+- [`problems/FoundationSettlementDesign.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/FoundationSettlementDesign.py)
 
 Recorded result set: `Foundation_Settlement_Design-bb301` (.xlsx, .json, .py) and `profile-bb301.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

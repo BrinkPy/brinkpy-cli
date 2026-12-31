@@ -32,7 +32,7 @@ FORM finds one design point and approximates the failure region near it, so it m
 
 Problem module:
 
-- `problems/AuBeck2.py`
+- [`problems/AuBeck2.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/AuBeck2.py)
 
 Recorded result set: `Au_and_Beck_2-08f85` (.xlsx, .json, .py, .pickle, .pdf) and `profile-08f85.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

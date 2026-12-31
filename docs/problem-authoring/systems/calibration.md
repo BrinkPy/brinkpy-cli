@@ -46,7 +46,7 @@ With `--use-sorm`, Brinkpy runs Inverse SORM for each component instead, so that
 
 Problem module:
 
-- `problems/CantileverBeamCalibration.py`
+- [`problems/CantileverBeamCalibration.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CantileverBeamCalibration.py)
 
 Recorded result set: `Cantilever_Beam_Calibration-f3d6b` (.xlsx, .json, .py) and `profile-f3d6b.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

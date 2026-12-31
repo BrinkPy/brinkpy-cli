@@ -27,7 +27,7 @@ Ahammed adds that defects deeper than 0.8 times the wall thickness are not consi
 
 Problem module:
 
-- `problems/CorrodedPipeRemainingLife.py`
+- [`problems/CorrodedPipeRemainingLife.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CorrodedPipeRemainingLife.py)
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 

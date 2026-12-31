@@ -36,7 +36,7 @@ The system limit state function combines the values of the components by the sys
 
 Problem module:
 
-- `problems/Dai1.py`
+- [`problems/Dai1.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/Dai1.py)
 
 Recorded result set: `Dai_1-faa72` (.xlsx, .json, .py, .pickle, .pdf) and `profile-faa72.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
@@ -95,7 +95,7 @@ A cantilever beam with a rectangular cross section fails if the bending stress a
 
 Problem module:
 
-- `problems/CantileverBeamCalibration.py`
+- [`problems/CantileverBeamCalibration.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CantileverBeamCalibration.py)
 
 Recorded result set: `Cantilever_Beam_Calibration-4a0d1` (.xlsx, .json, .py, .pickle, .pdf) and `profile-4a0d1.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 

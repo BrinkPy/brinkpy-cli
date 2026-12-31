@@ -30,7 +30,7 @@ Hu and Du (2019) use this beam as an example of reliability-based design optimiz
 
 Problem module:
 
-- `problems/CantileverBeam.py`
+- [`problems/CantileverBeam.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/CantileverBeam.py)
 
 Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 

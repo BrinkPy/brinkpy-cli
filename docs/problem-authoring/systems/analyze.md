@@ -36,7 +36,7 @@ The frame fails when any mechanism forms, so it is a series system of the three 
 
 Problem module:
 
-- `problems/RigidPlasticFrame.py`
+- [`problems/RigidPlasticFrame.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/RigidPlasticFrame.py)
 
 Recorded result set: `Rigid_Plastic_Frame-ebfda` (.xlsx, .json, .py, .pickle, .pdf) and `profile-ebfda.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
