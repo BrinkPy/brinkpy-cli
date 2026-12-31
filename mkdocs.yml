@@ -8,6 +8,10 @@ hooks:
 # Notes for the people who write the docs, not pages of the site
 exclude_docs: |
   STYLE.md
+# Report a link to a heading that doesn't exist, as in page.md#old-heading (a strict build then fails)
+validation:
+  links:
+    anchors: warn
 copyright: Copyright &copy; 2025&ndash;2026 Cesar Carrasco. All rights reserved. <a href="/legal/terms/">Terms</a> &middot; <a href="/legal/privacy/">Privacy</a> &middot; <a href="/legal/refunds/">Refunds</a>
 theme:
   name: material
