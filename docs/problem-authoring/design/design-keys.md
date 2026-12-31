@@ -133,10 +133,11 @@ This means `d` holds the values the optimizer changes, while `D` holds the remai
 
 Expected shape behavior:
 
-- With `DOFisVectorized=True`, Brinkpy evaluates many points in a single call whenever it can. `d` then has shape `(n_design, n_samples)`, and each row corresponds to one design variable in `DesignVariables` order.
-- Your function must still accept a single point, `d` with shape `(n_design,)`, because some steps evaluate one point at a time even with `DOFisVectorized=True`. This is why the worked example below checks `d.ndim == 1`.
-- With `DOFisVectorized=False`, Brinkpy evaluates one point at a time, so `d` always has shape `(n_design,)`.
-- `D` holds the remaining deterministic values in the order of `DeterministicVariables.name`, the same for all the points: an array with one value per remaining deterministic variable, a number when one remains, and an empty array when none remain.
+- **`DOFisVectorized=True`:** the function must work on many points of `d` in one call. Brinkpy evaluates many points at once whenever it can.
+    - `d` has shape `(n_design, n_points)`, one row per design variable in `DesignVariables` order.
+    - `D` holds the remaining deterministic values in the order of `DeterministicVariables.name`, the same for all the points: an array with one value per remaining deterministic variable, a number when one remains, and an empty array when none remain. Unlike in the limit state function plot, `D` never has one column per point here.
+    - Some steps still evaluate a single point, with `d` of shape `(n_design,)`. This is why the worked example below checks `d.ndim == 1`.
+- **`DOFisVectorized=False`:** Brinkpy evaluates one point at a time. `d` has shape `(n_design,)`, and `D` is the same as above.
 
 Read each design variable from its row of `d`, for example `d[0]` for the first one. This works for a single point and for a batch of points. Read the remaining deterministic variables by unpacking, as in `L, Do = D`, or `c = D` when one remains. See [Limit State Function Contract](../index.md#limit-state-function-contract) for the same rule for `X`, with links to NumPy's guides on indexing.
 
