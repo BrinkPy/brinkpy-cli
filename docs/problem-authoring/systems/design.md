@@ -36,6 +36,7 @@ Recorded result sets, each in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`:
 
 - Design: `Cantilever_Beam-dde84` (.xlsx, .json, .py) and `profile-dde84.yaml`
 - Monte Carlo at the optimal design: `Cantilever_Beam-efc15` (.xlsx, .json, .py, .pickle, .pdf) and `profile-efc15.yaml`
+- Monte Carlo at Hu and Du's design: `Cantilever_Beam-93c6c` (.xlsx, .json, .py, .pickle, .pdf) and `profile-93c6c.yaml`
 
 Profile used: `default`.
 
@@ -175,7 +176,51 @@ A system has no single design point. The table gives the design point of each co
 
 ## Comparison With a Target for Each Mode
 
-Hu and Du (2019) require a reliability index of 3 for each mode. With FORM, they report a volume of 890.77 at `mb = 2.2507` and `mh = 3.9577`. Analyzing their design with this problem file shows what that target means for the whole beam: both modes are at a reliability index of 3 (2.9997 for stress, 2.9994 for deflection), and the beam fails when either one does, so its probability of failure is 2.22 × 10⁻³ (`beta = 2.845`), 1.6 times the 1.35 × 10⁻³ that each mode reaches.
+Hu and Du (2019) require a reliability index of 3 for each mode. To see what that target means for the whole beam, set `mb` and `mh` in `DeterministicVariables` to their published design and run `analyze` with Monte Carlo:
+
+```python
+"DeterministicVariables": {
+    "name": ["mb", "mh", "L", "Do"],
+    "value": [2.2507, 3.9577, 100.0, 2.25],
+},
+```
+
+The tables below are transcribed from the `Results` worksheet in `Cantilever_Beam-93c6c.xlsx` (Request ID `686d107b1a944075a2290b7e62e93c6c`). The run took `00 min 01.79 sec`.
+
+### FORM Results of Each Component (Hu and Du's Design)
+
+| component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| stress | 3.000 | 1.351e−3 | 6 | 6 | 41 | 0 | 0 | tr_interior_point |
+| deflection | 2.999 | 1.352e−3 | 8 | 8 | 55 | 0 | 0 | tr_interior_point |
+
+### System Results (Hu and Du's Design)
+
+| beta | pf | use_sorm | logic | lsf_calls |
+|---:|---:|---|---|---:|
+| 2.845 | 2.218e−3 | False | series | 85 |
+
+| component_cor | stress | deflection |
+|---|---:|---:|
+| stress | 1 | 0.8544 |
+| deflection | 0.8544 | 1 |
+
+### Monte Carlo Results (Hu and Du's Design)
+
+| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
+|---:|---:|---:|---:|---:|---:|---:|---|---|
+| 2.836 | 2.285e−3 | 0.04672 | 0.05 | 200,000 | 0 | 1 | True | False |
+
+### Notes Reported by Brinkpy (Hu and Du's Design)
+
+1. Validation (components 'stress', 'deflection'): Limit state function 'cantilever_beam_func' output shape validation required 2 function calls.
+2. Monte Carlo: Completed 1 cycle with `2.00e+05` samples.
+3. Monte Carlo: Load and resistance histograms are not available for system problems.
+
+!!! note "Comparison with the paper"
+    Hu and Du (2019) report, with FORM, a volume of 890.77 at `mb = 2.2507` and `mh = 3.9577` for a reliability index of 3 in each mode. Brinkpy's FORM analysis of that design above gives 2.9997 for stress and 2.9994 for deflection, both the target of 3 to 3 significant figures, so it confirms that the published design meets it.
+
+Both modes are at the target, and the beam fails when either one does, so its probability of failure is 2.218 × 10⁻³ (`beta = 2.845`), 1.6 times the 1.35 × 10⁻³ that each mode reaches. Monte Carlo confirms it: 2.285 × 10⁻³ with `cv = 0.047`, a standard error of about 1.1 × 10⁻⁴, lies 0.6 standard errors from FORM.
 
 The system design gives the whole beam the target instead. It moves the deflection mode away from failure (`beta = 3.514`) and keeps the stress mode a little above the target (`beta = 3.015`), for a volume of 892.8, 0.23% more than the design for each mode.
 
