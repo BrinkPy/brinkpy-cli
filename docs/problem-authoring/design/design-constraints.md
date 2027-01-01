@@ -27,7 +27,7 @@ The variables are:
 
 The bending moment and the axial load are correlated, with a correlation coefficient of 0.5. The design variables are `b` and `h`, in m, and the objective is the area of the section, `b × h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
 
-This problem is a common benchmark for reliability-based design optimization. Kuschel and Rackwitz (1997) define it with bounds on `b` and `h` only. Royset et al. (2001) solve a version of the column with two bending moments that also limits the aspect ratio of the section, 1/2 ≤ b/h ≤ 2. The second part of this page adds that limit to the problem of Kuschel and Rackwitz.
+This problem is a common benchmark for reliability-based design optimization. Kuschel and Rackwitz (1997) define it with bounds on `b` and `h` only, 5 ≤ `b` ≤ 15 and 15 ≤ `h` ≤ 25, and at their optimum `h` is at its upper bound. Royset et al. (2001) solve a version of the column with two bending moments that also limits the aspect ratio of the section, 1/2 ≤ b/h ≤ 2. The second part of this page adds that limit to the problem of Kuschel and Rackwitz.
 
 ## Run Context
 
@@ -212,7 +212,7 @@ The derivative checks use a random point, so their number of calls can change fr
 
 ## Interpretation Snapshot
 
-- The first design reproduces the published optimum. Its active limit is the upper bound of `h`: a deeper section resists the bending moment with less area, so the search pushes `h` to its bound. Its `bnds_mult` of 2.50 means that raising the bound by 1 would reduce the area by about 2.50 (note 4).
-- With the aspect ratio constraint, the active limit moves from the bound to the constraint. The section is now as narrow as allowed, `b/h = 0.5`, and `h = 21.33` is below its bound, whose multiplier is now zero. The area rises by 5%, from 216.7 to 227.6. Its `constr_mult` of −65.4 means that lowering the limit of 0.5 by 0.01 would reduce the area by about 0.65 (note 5).
+- The first design reproduces the published optimum. Its active limit is the upper bound of `h`: a deeper section resists the bending moment with less area, so the search pushes `h` to its bound. Its `bnds_mult` of 2.50 means that raising the bound by 1 would reduce the area by about 2.50 (note 4 of the first design).
+- With the aspect ratio constraint, the active limit moves from the bound to the constraint. The section is now as narrow as allowed, `b/h = 0.5`, and `h = 21.33` is below its bound, whose multiplier is now zero. The area rises by 5%, from 216.7 to 227.6. Its `constr_mult` of −65.4 means that lowering the limit of 0.5 by 0.01 would reduce the area by about 0.65 (note 5 of the design with the constraint).
 - Both designs reach the target reliability index of 2.5 within the 0.001 tolerance. The design points are almost the same, because the failure mode is the same: the yield stress about 1.4 standard deviations below its mean, and the moment and the load about 1.5 and 1.9 standard deviations above theirs.
 - The constrained search took 60 iterations and 3,434 limit state function calls in FORM, against 9 and 454 without the constraint, because the optimizer moves along the constraint to the optimum.

@@ -414,7 +414,7 @@ Bounds limit each variable on its own. Constraints limit functions of several va
 
 ```python
 "StochasticVariables": {
-    ...
+    # ...
     "constraints": [
         {"fun": depth_ratio, "lb": [0.0], "ub": [0.8], "jac": depth_ratio_jacobian, "hess": depth_ratio_hessian},
     ],

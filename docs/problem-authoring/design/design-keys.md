@@ -22,8 +22,7 @@ When `fractiles` is provided, the results also include the characteristic values
 
 A fractile p gives the characteristic value x_k of a variable, the value with P(X ≤ x_k) = p. For example, 0.05 gives the value a strength falls below with a probability of 5%, and 0.95 the value a load stays below with a probability of 95%. Fractile is the term of ISO 2394 and the Eurocodes (EN 1990). Other texts call the same value a quantile, or a percentile when it is written in percent (the 95th percentile for 0.95), and some codes speak of an exclusion limit, such as the 5% exclusion limit of a strength.
 
-`cases` is not limited to Inverse FORM. It can be used in both Inverse FORM and objective optimization runs.
-If `cases` is omitted, Brinkpy builds a `default` case from the top-level `StochasticVariables` definition.
+`cases` works in both Inverse FORM and objective optimization runs. If `cases` is omitted, Brinkpy builds a `default` case from the top-level `StochasticVariables` definition.
 
 ## Additional Keys For Objective Optimization
 
@@ -79,7 +78,6 @@ Rules:
 - A case replaces keys of the top-level `StochasticVariables`, such as `mean`, `std`, `cv` (coefficient of variation), or `type`. The keys a case leaves out keep their top-level values.
 - A case can use only keys that the top-level `StochasticVariables` has. So a case gives `std` if the top level uses `std`, or `cv` if it uses `cv`.
 - Cases do not need to list variable names. Each list in a case has one value per variable, in the order of `StochasticVariables.name`.
-- If `cases` is not provided, a `default` case is created from `StochasticVariables`.
 
 ## Objective Optimization Pattern
 
@@ -108,7 +106,6 @@ Rules:
 - Objective return contract must match `DOFreturnsGradient` and `DOFreturnsHessian` flags.
 - Reliability target (`TargetBeta` or `TargetPf`) is still required because optimization is reliability-constrained.
 - Keep naming and order consistent with how `D` is used in `LSF(X, D)`.
-- `cases` can also be used here for multi-scenario optimization. If omitted, a `default` case is created from `StochasticVariables`.
 
 ## Design Objective Function Contract
 

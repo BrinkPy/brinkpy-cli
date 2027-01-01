@@ -123,7 +123,7 @@ The constraint function `depth_ratio` returns `d / t`, with an upper limit of 0.
 ```python
 "StochasticVariables": {
     "name": ["d0", "Dp", "L0", "pa", "Rd", "RL", "sy", "t"],
-    ...
+    # ...
     "constraints": [
         {"fun": depth_ratio, "lb": [0.0], "ub": [0.8], "jac": depth_ratio_jacobian, "hess": depth_ratio_hessian},
     ],
@@ -173,7 +173,7 @@ The design maximizes the exposure period `T`, so the design objective function r
 ```python
 "DesignProblem": {
     "DesignObjectiveFunction": DOF,
-    ...
+    # ...
     "DesignVariables": ["T"],
     "InitialGuess": [20.0],
     "lb": [10.0],
@@ -344,4 +344,4 @@ The PDF result files of these runs are `Corroded_Pipe_Remaining_Life-8184c.pdf` 
 - Of the 2,500,000 samples, 448 (0.01792%) have `d / t > 0.8`. With `mc-keep-oob`, 3,546 samples fail. With `mc-remove-oob`, 3,141 of the remaining samples fail, so 405 of the 448 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 0.001418 to 0.001257, which makes it smaller than FORM's.
 - With every sample kept, FORM's 0.001350 is 5% below Monte Carlo's 0.001418, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
 - Removing samples that violate a constraint is right when the limit marks values the model can't describe, so that their outcome is unknown. Here the limit marks defects that Ahammed considers unsafe, so these samples are failures and should stay in the statistics, as with `mc_remove_oob: false`. A limit like this can also be modeled as a second failure mode, `0.8 - d / t`, of a series system with the burst (see [Systems: Overview and Keys](../systems/index.md)). The constraint still serves FORM and the design, because it is inactive at the design point.
-- `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3). The limit state function has no analytic gradient, so the design needed 1,900 calls to it for the gradients by finite differences.
+- `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3 of the design results). The limit state function has no analytic gradient, so the design needed 1,900 calls to it for the gradients by finite differences.

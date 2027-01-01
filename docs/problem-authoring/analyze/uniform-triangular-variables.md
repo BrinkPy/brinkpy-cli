@@ -16,11 +16,11 @@ This page documents an `analyze` run with both SORM and Monte Carlo enabled (`-s
 A fire starts in an assembly hall, such as a theater, a restaurant, or a shopping center. The people inside are safe if they leave before the smoke comes down to 1.6 m above the floor. The time available is the smoke filling time `Ms × S`, and the time needed is the sum of the detection time `MD × Dt`, the time people take to respond `R`, and the time they take to walk out through the doors `ME × E`. Evacuation fails when the time needed exceeds the time available:
 
 ```python
-g = Ms * S - MD * Dt - R - ME * E
-
 S = 1.67 * alpha**-0.26 * H**0.44 * A**0.54
 Dt = 5.36 * alpha**-0.478 * H**0.7
 E = N * A / (F * W)
+
+g = Ms * S - MD * Dt - R - ME * E
 ```
 
 The fire grows as `Q = alpha × t²`, with a fire growth rate `alpha`. `S` and `Dt` are response surfaces, equations fitted to the results of a fire model and of a detector model over the range of the variables. `E` is the time for `N × A` people to pass through doors of total width `W` = 4.8 m at a flow of `F` = 1.0 person per second per meter of width. The model factors `Ms`, `MD`, and `ME` correct each time for the error of its model.

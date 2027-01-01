@@ -191,7 +191,7 @@ Partial factors are not calculated because `Ji1.py` does not define `fractiles`.
 4. Validation: Validation of the design objective function analytic gradient and Hessian required 31 function calls.
 
 !!! note "Comparison with the paper"
-    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3998 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³. The design points agree too. In standard normal space, Brinkpy's is (0.2129, 0.4257, 0.6386, 1.780, 0.4462) for `x1` to `x4` and `t0`, and the paper's FSL method gives (0.2131, 0.4261, 0.6392, 1.7792, 0.4460). The paper's conjugate FORM method differs from both only in the last value, 0.4253.
+    The paper reports a mean of 0.400389 for `t`, which gives a reliability index just below 2.0. Brinkpy's 0.3998 gives a reliability index just above 2.0. Both are within the paper's convergence tolerance of 10⁻³. The design points agree too. In standard normal space, Brinkpy's is (0.2129, 0.4257, 0.6386, 1.780, 0.4462) for `x1` to `x4` and `t0`, and the paper's FSL method gives (0.2131, 0.4261, 0.6392, 1.7792, 0.4460). The first four values equal the real values in the table above, because `x1` to `x4` are standard normal. The last one is the standard normal value of `t0`, and also of `t`, because `t = Lambda × t0` only rescales `t0`. In real space, `t` is 0.4272. The paper's conjugate FORM method differs from both only in the last value, 0.4253.
 
 ## Interpretation Snapshot
 

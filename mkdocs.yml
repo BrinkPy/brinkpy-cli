@@ -106,6 +106,8 @@ nav:
       - Privacy Policy: legal/privacy.md
       - Refund Policy: legal/refunds.md
 markdown_extensions:
+  # Keep the first number of an ordered list, as in notes that continue from 3, instead of starting every list at 1
+  - sane_lists
   - toc:
       title: On this page
   - admonition
