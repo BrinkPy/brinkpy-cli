@@ -75,14 +75,14 @@ The tables below are transcribed from the `Results` worksheet in `Beam_Plastic_M
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| 2.664 | 0.003857 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 0.01110 |
+| 2.664 | 3.857e−3 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 0.01110 |
 
 ### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Y | LogNormal | 40 | 5 | 33.78 | -1.294 | -0.4858 | -0.4307 |
-| Z | LogNormal | 50 | 2.5 | 47.75 | -0.4098 | -0.1538 | -0.1728 |
+| Y | LogNormal | 40 | 5 | 33.78 | −1.294 | −0.4858 | −0.4307 |
+| Z | LogNormal | 50 | 2.5 | 47.75 | −0.4098 | −0.1538 | −0.1728 |
 | M | GumbelMax | 1,000 | 200 | 1,613 | 2.293 | 0.8605 | 0.8858 |
 
 ### Correlations
@@ -104,8 +104,8 @@ Brinkpy reports no note about active bounds because the problem does not define 
 ## Interpretation Snapshot
 
 - This run isolates FORM behavior (no SORM, no Monte Carlo), which is useful for quick reliability screening.
-- The reliability index is `beta = 2.664` with `pf = 3.857e-3`.
-- The applied moment `M` dominates the importance factors (0.8858), because of its large coefficient of variation and the long upper tail of its Gumbel distribution. The yield strength `Y` follows (-0.4307), and the section modulus `Z`, with the smallest coefficient of variation, contributes least (-0.1728). The signs show that a larger moment, and a smaller yield strength or section modulus, move the beam toward failure.
+- The reliability index is `beta = 2.664` with `pf` = 3.857 × 10⁻³.
+- The applied moment `M` dominates the importance factors (0.8858), because of its large coefficient of variation and the long upper tail of its Gumbel distribution. The yield strength `Y` follows (−0.4307), and the section modulus `Z`, with the smallest coefficient of variation, contributes least (−0.1728). The signs show that a larger moment, and a smaller yield strength or section modulus, move the beam toward failure.
 
 ## Generated Figures
 

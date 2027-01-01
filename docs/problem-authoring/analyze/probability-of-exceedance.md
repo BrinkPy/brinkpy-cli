@@ -27,7 +27,7 @@ g = t_target - t
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
-| `S` | Storage coefficient | | Normal | 0.05 | 0.005 | 0.1 |
+| `S` | Storage coefficient | | Normal | 0.05 | 5e−3 | 0.1 |
 | `K` | Hydraulic conductivity | m/day | Normal | 0.1 | 0.01 | 0.1 |
 
 The two soil properties are correlated, with a correlation coefficient of 0.5. Sitar et al. keep the distributions and the correlation of an earlier Monte Carlo study of the same problem, to compare their results with it. At the mean values, the drawdown takes 45.78 days.
@@ -102,26 +102,26 @@ The tables below are transcribed from the `Results` worksheets in `Cut_Slope_Dra
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| 2.618 | 4.420e-03 | 5 | 5 | 4 | 5 | 5 | 5 | 1 | equality_constrained_sqp | 0.7917 |
+| 2.618 | 4.420e−3 | 5 | 5 | 4 | 5 | 5 | 5 | 1 | equality_constrained_sqp | 0.7917 |
 
 #### SORM Results
 
 | beta | pf | minR | Ravg | maxR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| 2.618 | 4.420e-03 | inf | -3.938e+07 | inf | -2.539e-08 | Plane | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| 2.618 | 4.420e−3 | inf | −3.938e7 | inf | −2.539e−8 | Plane | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
 #### Monte Carlo Results
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 2.619 | 4.410e-03 | 0.04751 | 0.05 | 100,000 | 0 | 1 | True | False |
+| 2.619 | 4.410e−3 | 0.04751 | 0.05 | 100,000 | 0 | 1 | True | False |
 
 #### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
-| S | Normal | 0.05 | 0.005 | 0.05380 | 0.7609 | 0.2906 | 0.6066 |
-| K | Normal | 0.1 | 0.01 | 0.08211 | -2.505 | -0.9568 | -0.7950 |
+| S | Normal | 0.05 | 5e−3 | 0.05380 | 0.7609 | 0.2906 | 0.6066 |
+| K | Normal | 0.1 | 0.01 | 0.08211 | −2.505 | −0.9568 | −0.7950 |
 
 #### Correlations
 
@@ -137,7 +137,7 @@ The tables below are transcribed from the `Results` worksheets in `Cut_Slope_Dra
 4. Monte Carlo: Completed 1 cycle with `1.00e+05` samples.
 
 !!! note "Comparison with the paper"
-    For a target of 60 days, Sitar et al. give β = 2.62 and pf ≈ 0.004, with the design point `S` = 0.054 and `K` = 0.082 and the sensitivities 0.607 for `S` and 0.795 for `K`. Brinkpy's FORM results above agree to every printed digit. Brinkpy's `importance` column is the same vector as the paper's sensitivities. The paper prints their magnitudes, while Brinkpy gives `K` a negative sign because a larger conductivity shortens the drawdown.
+    For a target of 60 days, Sitar et al. give β = 2.62 and pf ≈ 4 × 10⁻³, with the design point `S` = 0.054 and `K` = 0.082 and the sensitivities 0.607 for `S` and 0.795 for `K`. Brinkpy's FORM results above agree to every printed digit. Brinkpy's `importance` column is the same vector as the paper's sensitivities. The paper prints their magnitudes, while Brinkpy gives `K` a negative sign because a larger conductivity shortens the drawdown.
 
 ### Target of 40 Days
 
@@ -162,38 +162,38 @@ The tables below are transcribed from the `Results` worksheets in `Cut_Slope_Dra
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| -1.339 | 0.9097 | 4 | 4 | 3 | 4 | 4 | 4 | 1 | equality_constrained_sqp | -0.6530 |
+| −1.339 | 0.9097 | 4 | 4 | 3 | 4 | 4 | 4 | 1 | equality_constrained_sqp | −0.6530 |
 
 #### SORM Results
 
 | beta | pf | minR | Ravg | maxR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| -1.339 | 0.9097 | inf | 1.021e+06 | inf | 9.792e-07 | Plane | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| −1.339 | 0.9097 | inf | 1.021e6 | inf | 9.792e−7 | Plane | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
 #### Monte Carlo Results
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| -1.311 | 0.9050 | 0.01025 | 0.05 | 1,000 | 0 | 1 | True | False |
+| −1.311 | 0.9050 | 0.01025 | 0.05 | 1,000 | 0 | 1 | True | False |
 
 #### Stochastic Variable Inputs and FORM Design Point Outputs
 
 | var_name | var_type | mean | std | x | u | alpha | importance |
 |---|---|---:|---:|---:|---:|---:|---:|
-| S | Normal | 0.05 | 0.005 | 0.04600 | -0.7994 | 0.5970 | 0.7531 |
-| K | Normal | 0.1 | 0.01 | 0.1053 | 1.074 | -0.8022 | -0.6580 |
+| S | Normal | 0.05 | 5e−3 | 0.04600 | −0.7994 | 0.5970 | 0.7531 |
+| K | Normal | 0.1 | 0.01 | 0.1053 | 1.074 | −0.8022 | −0.6580 |
 
 The correlations and the notes reported by Brinkpy are the same as for the target of 60 days.
 
 !!! note "Comparison with the paper"
-    For a target of 40 days, Sitar et al. give β = -1.339 and pf ≈ 0.910, with the design point `S` = 0.046 and `K` = 0.105 and the sensitivities 0.753 for `S` and 0.658 for `K`. Brinkpy's FORM results above agree to every printed digit, with the same sign convention as for 60 days.
+    For a target of 40 days, Sitar et al. give β = −1.339 and pf ≈ 0.910, with the design point `S` = 0.046 and `K` = 0.105 and the sensitivities 0.753 for `S` and 0.658 for `K`. Brinkpy's FORM results above agree to every printed digit, with the same sign convention as for 60 days.
 
 ## Interpretation Snapshot
 
-- The probability of failure here is the probability that the drawdown takes longer than the target: 0.9097 for 40 days and 4.420e-03 for 60 days. A target below the mean time of 45.78 days is likely to be exceeded, so its β is negative. Running more targets traces the whole distribution of the drawdown time, as Sitar et al. do to plot its density.
-- SORM finds a plane (`lsf_class` = Plane, curvature `Ks` near 0) and gives the same result as FORM, as expected for this limit state. Monte Carlo confirms it: for 60 days, `pf = 4.410e-03` with `cv = 0.04751` lies 0.05 standard errors from FORM, and for 40 days, `pf = 0.9050` lies 0.5 standard errors from it.
+- The probability of failure here is the probability that the drawdown takes longer than the target: 0.9097 for 40 days and 4.420 × 10⁻³ for 60 days. A target below the mean time of 45.78 days is likely to be exceeded, so its β is negative. Running more targets traces the whole distribution of the drawdown time, as Sitar et al. do to plot its density.
+- SORM finds a plane (`lsf_class` = Plane, curvature `Ks` near 0) and gives the same result as FORM, as expected for this limit state. Monte Carlo confirms it: for 60 days, `pf` = 4.410 × 10⁻³ with `cv = 0.04751` lies 0.05 standard errors from FORM, and for 40 days, `pf = 0.9050` lies 0.5 standard errors from it.
 - For 60 days, the design point, the most likely way the drawdown takes longer than 60 days, has a storage coefficient 7.6% above its mean and a conductivity 18% below its mean. More water to drain and slower drainage both lengthen the drawdown. For 40 days, the design point lies on the other side of the means, with less storage and faster drainage.
-- The conductivity matters more for the long target (importance -0.80 against 0.61) and the storage coefficient for the short one (0.75 against -0.66). Sitar et al. draw the same conclusion from these sensitivities.
+- The conductivity matters more for the long target (importance −0.80 against 0.61) and the storage coefficient for the short one (0.75 against −0.66). Sitar et al. draw the same conclusion from these sensitivities.
 - The `alpha` values differ from the `importance` values because of the correlation. `alpha` describes the design point in the uncorrelated standard normal space that FORM works in, while `importance` describes it in terms of the variables themselves (see [Results Tables Reference](../results-tables.md)). For independent variables the two are equal, as in [AssemblyHallEvacuation](uniform-triangular-variables.md).
 
 ## Generated Figures

@@ -107,7 +107,7 @@ The tables below are transcribed from the `Results` worksheet in `Member_Design_
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 15.58 | 3.8 | 3.8 | 7.235e-05 | 7.236e-05 | False | 7 | 16 | 11 | 2 | tr_interior_point |
+| 15.58 | 3.8 | 3.8 | 7.235e−5 | 7.236e−5 | False | 7 | 16 | 11 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
@@ -133,7 +133,7 @@ The tables below are transcribed from the `Results` worksheet in `Member_Design_
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 3.8 | 7.236e-05 | 96 | 96 | 96 | 96 | 96 | equality_constrained_sqp |
+| 3.8 | 7.236e−5 | 96 | 96 | 96 | 96 | 96 | equality_constrained_sqp |
 
 ### Notes Reported by Brinkpy
 

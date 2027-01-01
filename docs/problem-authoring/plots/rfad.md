@@ -104,7 +104,7 @@ The PDF result file of this run is `Beam_Plastic_Moment-3123e.pdf`. Because `ana
 
 ![BeamPlasticMoment RFAD probability of failure](../images/beam-plastic-moment-3123e-07-rfad-pf.png)
 
-The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf = 0.0031`. Because most of the surface is nearly flat at zero, the reliability index in Figure 8 is easier to read.
+The FORM probability of failure over the grid. It is close to zero for most of the grid and rises steeply toward 1 where the mean resistance is small and the mean load is large. At the base point, `pf` = 3.1 × 10⁻³. Because most of the surface is nearly flat at zero, the reliability index in Figure 8 is easier to read.
 
 ### Figure 8: Reliability Index
 

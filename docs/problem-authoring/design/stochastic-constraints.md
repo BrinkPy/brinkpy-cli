@@ -214,7 +214,7 @@ The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| -34.80 | 3 | 3.000 | 0.001350 | 0.001350 | False | 15 | 32 | 23 | 2 | tr_interior_point |
+| −34.80 | 3 | 3.000 | 1.350e−3 | 1.350e−3 | False | 15 | 32 | 23 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
@@ -239,7 +239,7 @@ The tables below are transcribed from the `Results` worksheet in `Corroded_Pipe_
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 3.000 | 0.001350 | 11 | 11 | 1,900 | 0 | 0 | tr_interior_point |
+| 3.000 | 1.350e−3 | 11 | 11 | 1,900 | 0 | 0 | tr_interior_point |
 
 ### Stochastic Variables Constraints
 
@@ -261,8 +261,8 @@ See [Stochastic Variables Constraints](../results-tables.md#stochastic-variables
 
     | `T` (years) | β, paper | β, Brinkpy | pf, paper | pf, Brinkpy |
     |---:|---:|---:|---:|---:|
-    | 20 | 5.442 | 5.442 | 2.642e-8 | 2.636e-8 |
-    | 30 | 3.777 | 3.777 | 7.95e-5 | 7.933e-5 |
+    | 20 | 5.442 | 5.442 | 2.642e−8 | 2.636e−8 |
+    | 30 | 3.777 | 3.777 | 7.95e−5 | 7.933e−5 |
     | 40 | 2.226 | 2.226 | 0.0130 | 0.01302 |
     | 50 | 0.973 | 0.973 | 0.1653 | 0.1653 |
 
@@ -297,7 +297,7 @@ Both runs give the same FORM results:
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 3.000 | 0.001350 | 11 | 11 | 98 | 0 | 0 | 16 | 2 | tr_interior_point |
+| 3.000 | 1.350e−3 | 11 | 11 | 98 | 0 | 0 | 16 | 2 | tr_interior_point |
 
 ### Stochastic Variables Constraints
 
@@ -311,8 +311,8 @@ Both runs give the same constraint value at the design point:
 
 | Profile | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `mc-remove-oob` | 3.022 | 0.001257 | 0.01783 | 0.05 | 2,500,000 | 0.01792 | 4 | False | False |
-| `mc-keep-oob` | 2.985 | 0.001418 | 0.01678 | 0.05 | 2,500,000 | 0 | 4 | False | False |
+| `mc-remove-oob` | 3.022 | 1.257e−3 | 0.01783 | 0.05 | 2,500,000 | 0.01792 | 4 | False | False |
+| `mc-keep-oob` | 2.985 | 1.418e−3 | 0.01678 | 0.05 | 2,500,000 | 0 | 4 | False | False |
 
 `max_cv` doesn't apply, because `mc_n` sets the number of samples (`auto_size` is `False`).
 
@@ -341,7 +341,7 @@ The PDF result files of these runs are `Corroded_Pipe_Remaining_Life-8184c.pdf` 
 - The pipeline reaches the target reliability index of 3 up to an exposure period of 34.80 years, 24.80 years after the last inspection, within the 0.001 tolerance of the design.
 - At the design point, `d / t` is 0.7356, below the limit of 0.8, so the reliability index comes from the range where the failure pressure model applies. No limit is active, so Brinkpy reports no note about the constraint. The constraint would become active only near an exposure period of 60 years.
 - At the design point, the wall thickness `t`, the corrosion rate `Rd`, the defect depth `d0`, and the fluid pressure `pa` contribute most to the reliability index, with 41%, 33%, 12%, and 9% of the squared alpha values.
-- Of the 2,500,000 samples, 448 (0.01792%) have `d / t > 0.8`. With `mc-keep-oob`, 3,546 samples fail. With `mc-remove-oob`, 3,141 of the remaining samples fail, so 405 of the 448 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 0.001418 to 0.001257, which makes it smaller than FORM's.
-- With every sample kept, FORM's 0.001350 is 5% below Monte Carlo's 0.001418, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
+- Of the 2,500,000 samples, 448 (0.01792%) have `d / t > 0.8`. With `mc-keep-oob`, 3,546 samples fail. With `mc-remove-oob`, 3,141 of the remaining samples fail, so 405 of the 448 removed samples, 90%, are failures. Removing them lowers the probability of failure by 11%, from 1.418 × 10⁻³ to 1.257 × 10⁻³, which makes it smaller than FORM's.
+- With every sample kept, FORM's 1.350 × 10⁻³ is 5% below Monte Carlo's 1.418 × 10⁻³, about 2.9 standard errors. This is the error of the first-order approximation of FORM.
 - Removing samples that violate a constraint is right when the limit marks values the model can't describe, so that their outcome is unknown. Here the limit marks defects that Ahammed considers unsafe, so these samples are failures and should stay in the statistics, as with `mc_remove_oob: false`. A limit like this can also be modeled as a second failure mode, `0.8 - d / t`, of a series system with the burst (see [Systems: Overview and Keys](../systems/index.md)). The constraint still serves FORM and the design, because it is inactive at the design point.
 - `depth_ratio` provides its Jacobian and Hessian. Checking both against finite differences before the run took 773 calls (note 3 of the design results). The limit state function has no analytic gradient, so the design needed 1,900 calls to it for the gradients by finite differences.

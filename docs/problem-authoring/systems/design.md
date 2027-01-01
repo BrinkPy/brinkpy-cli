@@ -21,10 +21,10 @@ A cantilever beam of length `L` carries a horizontal load `Px` and a vertical lo
 | `h` | Height of the cross section | in | Normal | `mh` | 0.01 | |
 | `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
 | `Py` | Vertical load at the free end | lb | Normal | 1,000 | 100 | 0.10 |
-| `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
+| `E` | Modulus of elasticity | psi | Normal | 2.9e7 | 1e5 | 3.4e−3 |
 | `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
-Hu and Du (2019) use this beam as an example of reliability-based design optimization, with a reliability index of 3 for each failure mode. A failure in either mode is a failure of the beam, so the beam is a series system, and this page asks instead for a reliability index of 3 for the beam as a whole: a probability of failure of 1.35e-3. The two targets give different designs, as the [Comparison With a Target for Each Mode](#comparison-with-a-target-for-each-mode) shows.
+Hu and Du (2019) use this beam as an example of reliability-based design optimization, with a reliability index of 3 for each failure mode. A failure in either mode is a failure of the beam, so the beam is a series system, and this page asks instead for a reliability index of 3 for the beam as a whole: a probability of failure of 1.35 × 10⁻³. The two targets give different designs, as the [Comparison With a Target for Each Mode](#comparison-with-a-target-for-each-mode) shows.
 
 ## Run Context
 
@@ -124,7 +124,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 892.8 | 3.000 | 3.000 | 0.00135 | 0.001350 | False | 124 | 375 | 101 | 1 | tr_interior_point |
+| 892.8 | 3.000 | 3.000 | 1.35e−3 | 1.350e−3 | False | 124 | 375 | 101 | 1 | tr_interior_point |
 
 For a system, `actual_beta` and `actual_pf` are those of the system.
 
@@ -141,18 +141,18 @@ A system has no single design point. The table gives the design point of each co
 
 | var_name | x (stress) | x (deflection) |
 |---|---:|---:|
-| b | -0.003104 | -0.006057 |
-| h | -0.002006 | -0.002340 |
+| b | −3.104e−3 | −6.057e−3 |
+| h | −2.006e−3 | −2.340e−3 |
 | Px | 593.4 | 657.0 |
 | Py | 1,225 | 1,142 |
-| E | 2.900e+07 | 2.898e+07 |
+| E | 2.900e7 | 2.898e7 |
 | Sy | 38,680 | 39,000 |
 
 ### System Results
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 3.000 | 0.001350 | False | series | 34,254 |
+| 3.000 | 1.350e−3 | False | series | 34,254 |
 
 | component_cor | stress | deflection |
 |---|---:|---:|
@@ -163,8 +163,8 @@ A system has no single design point. The table gives the design point of each co
 
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| stress | 3.015 | 0.001286 | 6 | 6 | 41 | 0 | 0 | tr_interior_point |
-| deflection | 3.514 | 2.204e-4 | 9 | 9 | 62 | 0 | 0 | tr_interior_point |
+| stress | 3.015 | 1.286e−3 | 6 | 6 | 41 | 0 | 0 | tr_interior_point |
+| deflection | 3.514 | 2.204e−4 | 9 | 9 | 62 | 0 | 0 | tr_interior_point |
 
 ### Notes Reported by Brinkpy
 
@@ -175,7 +175,7 @@ A system has no single design point. The table gives the design point of each co
 
 ## Comparison With a Target for Each Mode
 
-Hu and Du (2019) require a reliability index of 3 for each mode. With FORM, they report a volume of 890.77 at `mb = 2.2507` and `mh = 3.9577`. Analyzing their design with this problem file shows what that target means for the whole beam: both modes are at a reliability index of 3 (2.9997 for stress, 2.9994 for deflection), and the beam fails when either one does, so its probability of failure is 2.22e-3 (`beta = 2.845`), 1.6 times the 1.35e-3 that each mode reaches.
+Hu and Du (2019) require a reliability index of 3 for each mode. With FORM, they report a volume of 890.77 at `mb = 2.2507` and `mh = 3.9577`. Analyzing their design with this problem file shows what that target means for the whole beam: both modes are at a reliability index of 3 (2.9997 for stress, 2.9994 for deflection), and the beam fails when either one does, so its probability of failure is 2.22 × 10⁻³ (`beta = 2.845`), 1.6 times the 1.35 × 10⁻³ that each mode reaches.
 
 The system design gives the whole beam the target instead. It moves the deflection mode away from failure (`beta = 3.514`) and keeps the stress mode a little above the target (`beta = 3.015`), for a volume of 892.8, 0.23% more than the design for each mode.
 
@@ -196,13 +196,13 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 3.000 | 0.001351 | False | series | 92 |
+| 3.000 | 1.351e−3 | False | series | 92 |
 
 ### Monte Carlo Results
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is |
 |---:|---:|---:|---:|---:|---:|---:|---|---|
-| 3.010 | 0.001308 | 0.04370 | 0.05 | 400,000 | 0 | 1 | True | False |
+| 3.010 | 1.308e−3 | 0.04370 | 0.05 | 400,000 | 0 | 1 | True | False |
 
 ### Notes Reported by Brinkpy
 
@@ -212,8 +212,8 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 ## Interpretation Snapshot
 
-- The design reaches the system target: `beta = 3.000` (`pf = 0.00135`) for the beam as a whole, with a volume of 892.8.
-- Monte Carlo gives `pf = 0.001308` with `cv = 0.0437`, a standard error of about 0.00006. The target, 0.00135, is within 0.7 standard errors of it, so the simulation confirms that the whole beam reaches the target.
+- The design reaches the system target: `beta = 3.000` (`pf` = 1.35 × 10⁻³) for the beam as a whole, with a volume of 892.8.
+- Monte Carlo gives `pf` = 1.308 × 10⁻³ with `cv = 0.0437`, a standard error of about 6 × 10⁻⁵. The target, 1.35 × 10⁻³, is within 0.7 standard errors of it, so the simulation confirms that the whole beam reaches the target.
 - The two modes are strongly correlated (`0.878`): both fail when the loads are high. At their design points, the stress mode fails with both loads about 2 standard deviations above their means and `Sy` below its mean, and the deflection mode with `Px` about 3 standard deviations above its mean, while `Sy` plays no part in it.
 - Each design iteration analyzes both components, so the design needed 34,254 calls to the limit state function in 101 iterations (`lsf_calls`). The `lsf_count` of each component counts only its last analysis, at the optimum.
 - A target for each mode, as in Hu and Du (2019), leaves the beam 1.6 times as likely to fail as each mode. A target for the system, as here, holds the beam itself to the target, for 0.23% more volume.

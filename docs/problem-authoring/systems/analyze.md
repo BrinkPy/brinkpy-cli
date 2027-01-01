@@ -117,16 +117,16 @@ The tables below are transcribed from the `Results` worksheet in `Rigid_Plastic_
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
 | mode1 | 2.323 | 0.01008 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05643 |
-| mode2 | 2.935 | 0.001666 | 9 | 7 | 9 | 9 | 9 | 9 | 1 | equality_constrained_sqp | 0.07765 |
+| mode2 | 2.935 | 1.666e−3 | 9 | 7 | 9 | 9 | 9 | 9 | 1 | equality_constrained_sqp | 0.07765 |
 | mode3 | 2.238 | 0.01262 | 7 | 6 | 7 | 7 | 7 | 7 | 1 | equality_constrained_sqp | 0.05856 |
 
 ### SORM Results of Each Component
 
 | component | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| mode1 | 2.196 | 0.01405 | -734.3 | -31.85 | inf | -4.601 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode2 | 2.947 | 0.001604 | 130.2 | 252.0 | inf | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
-| mode3 | 2.247 | 0.01233 | -2,977 | 322.7 | inf | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode1 | 2.196 | 0.01405 | −734.3 | −31.85 | inf | −4.601 | −0.1884 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode2 | 2.947 | 1.604e−3 | 130.2 | 252.0 | inf | 130.2 | 0.02381 | Convex ellipsoid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+| mode3 | 2.247 | 0.01233 | −2,977 | 322.7 | inf | 88.58 | 0.01859 | Hyperboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
 
 `maxR` is infinite because each component is flat in the directions of the variables it doesn't use (see [SORM Results](../results-tables.md#sorm-results)).
 
@@ -142,11 +142,11 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 | var_name | var_type | mean | std | alpha (mode1) | alpha (mode2) | alpha (mode3) |
 |---|---|---:|---:|---:|---:|---:|
-| T1 | LogNormal | 60 | 6 | -0.07113 | -0.07702 | 0 |
-| T2 | LogNormal | 60 | 6 | 0 | -0.07702 | -0.07661 |
-| T3 | LogNormal | 60 | 6 | -0.1400 | 0 | -0.1507 |
-| T4 | LogNormal | 60 | 6 | -0.1400 | -0.07702 | -0.07661 |
-| T5 | LogNormal | 60 | 6 | -0.07113 | -0.07702 | 0 |
+| T1 | LogNormal | 60 | 6 | −0.07113 | −0.07702 | 0 |
+| T2 | LogNormal | 60 | 6 | 0 | −0.07702 | −0.07661 |
+| T3 | LogNormal | 60 | 6 | −0.1400 | 0 | −0.1507 |
+| T4 | LogNormal | 60 | 6 | −0.1400 | −0.07702 | −0.07661 |
+| T5 | LogNormal | 60 | 6 | −0.07113 | −0.07702 | 0 |
 | T6 | GumbelMax | 20 | 6 | 0.5046 | 0.9881 | 0 |
 | T7 | GumbelMax | 25 | 7.5 | 0.8343 | 0 | 0.9826 |
 
@@ -168,7 +168,7 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 14. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 2.0 × 10⁻². Brinkpy's Monte Carlo gives 0.0213 with `cv = 0.048`, 1.2 standard errors from it, and SORM gives 0.0214, 7% higher.
+    Au and Beck (1999) take this frame from Schuëller, Bucher, Bourgund, and Ouypornprasert (1989), who show the three mechanisms only in a figure and give the exact probability of failure as 0.020. Brinkpy's Monte Carlo gives 0.0213 with `cv = 0.048`, 1.2 standard errors from it, and SORM gives 0.0214, 7% higher.
 
     Au and Beck's equation (30) prints the sway mechanism as `T1 + 2 × T2 + T4 + T5 - 5 × T6`. In a sway mechanism, all four hinges rotate by the same angle, so the coefficient of `T2` is 1, as in `mode2` above. Dai et al. (2015) write the sway mechanism of the same frame, with other statistics, with a coefficient of 1 as well (their Example 2). With the printed coefficient of 2, the sway mechanism is about 12 times less likely to form, with a probability of failure of 1.4 × 10⁻⁴ instead of 1.6 × 10⁻³.
 
@@ -176,8 +176,8 @@ The worksheet gives this table for each component. The `alpha` columns of the th
 
 ## Interpretation Snapshot
 
-- The system reliability index from SORM, `beta = 2.026` (`pf = 0.0214`), agrees with Monte Carlo, `beta = 2.029` (`pf = 0.0213` with `cv = 0.048`, a standard error of about 0.0010). The two probabilities differ by 0.1 standard errors.
-- The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 34%. The sum of the three components' probabilities, 0.0280, would overestimate it by about 31%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the vertical load `T7`, so a large load at midspan tends to form both mechanisms. `mode2`, the sway mechanism, depends mostly on the horizontal load `T6`. Its probability of failure, 0.0016, is about 13 times smaller than the system's, and it shares `T6` with `mode1` (correlation `0.520`), so it adds little.
+- The system reliability index from SORM, `beta = 2.026` (`pf = 0.0214`), agrees with Monte Carlo, `beta = 2.029` (`pf = 0.0213` with `cv = 0.048`, a standard error of about 1.0 × 10⁻³). The two probabilities differ by 0.1 standard errors.
+- The weakest component alone, `mode1` with `pf = 0.0141` from SORM, would underestimate the probability of failure of the system by about 34%. The sum of the three components' probabilities, 0.0280, would overestimate it by about 31%. The system lies between the two because `mode1` and `mode3` are strongly correlated (`0.852`): both depend mostly on the vertical load `T7`, so a large load at midspan tends to form both mechanisms. `mode2`, the sway mechanism, depends mostly on the horizontal load `T6`. Its probability of failure, 1.6 × 10⁻³, is about 13 times smaller than the system's, and it shares `T6` with `mode1` (correlation `0.520`), so it adds little.
 - A variable that a component doesn't use has `alpha = 0` in that component, for example `T2` in `mode1`. SORM then perturbs the zero components of `alpha` slightly, which notes 8, 10, and 12 report. The correlations between components come from these `alpha` vectors, so components that share no variable are uncorrelated.
 - For `mode1`, SORM gives a larger probability of failure than FORM (`0.0141` against `0.0101`), because its limit state surface curves toward the origin in one direction (radius `-4.6`). For `mode2` and `mode3`, SORM and FORM agree closely.
 - `lsf_calls = 428` is the cost of the run. Most of it, 399 calls, went to checking the analytic gradients and Hessians that each component returns (notes 4 to 6, see [Derivative Checking](../../profiles/profile-reference.md#derivative-checking)). FORM needed 7 to 9 calls per component, and SORM none, because it used the returned Hessians.

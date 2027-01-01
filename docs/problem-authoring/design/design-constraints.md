@@ -25,7 +25,7 @@ The variables are:
 | `M` | Bending moment | MN·m | Normal | 2,000 | 400 | 0.20 |
 | `P` | Axial load | MN | Normal | 500 | 100 | 0.20 |
 
-The bending moment and the axial load are correlated, with a correlation coefficient of 0.5. The design variables are `b` and `h`, in m, and the objective is the area of the section, `b × h`. The design must reach a reliability index of 2.5, a probability of failure of 0.0062.
+The bending moment and the axial load are correlated, with a correlation coefficient of 0.5. The design variables are `b` and `h`, in m, and the objective is the area of the section, `b × h`. The design must reach a reliability index of 2.5, a probability of failure of 6.2 × 10⁻³.
 
 This problem is a common benchmark for reliability-based design optimization. Kuschel and Rackwitz (1997) define it with bounds on `b` and `h` only, 5 ≤ `b` ≤ 15 and 15 ≤ `h` ≤ 25, and at their optimum `h` is at its upper bound. Royset et al. (2001) solve a version of the column with two bending moments that also limits the aspect ratio of the section, 1/2 ≤ b/h ≤ 2. The second part of this page adds that limit to the problem of Kuschel and Rackwitz.
 
@@ -107,13 +107,13 @@ The tables below are transcribed from the `Results` worksheet in `Short_Column-6
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 216.7 | 2.5 | 2.500 | 0.006210 | 0.006209 | False | 6 | 21 | 9 | 2 | tr_interior_point |
+| 216.7 | 2.5 | 2.500 | 6.210e−3 | 6.209e−3 | False | 6 | 21 | 9 | 2 | tr_interior_point |
 
 ### Design Variables Result
 
 | var_name | opt_value | lb | ub | bnds_mult |
 |---|---:|---:|---:|---:|
-| b | 8.669 | 5 | 15 | -6.635e-8 |
+| b | 8.669 | 5 | 15 | −6.635e−8 |
 | h | 25.00 | 15 | 25 | 2.504 |
 
 ### Design Point Stochastic Variables Result
@@ -128,7 +128,7 @@ The tables below are transcribed from the `Results` worksheet in `Short_Column-6
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.500 | 0.006209 | 7 | 7 | 454 | 0 | 0 | equality_constrained_sqp |
+| 2.500 | 6.209e−3 | 7 | 7 | 454 | 0 | 0 | equality_constrained_sqp |
 
 ### Notes Reported by Brinkpy
 
@@ -179,18 +179,18 @@ The tables below are transcribed from the `Results` worksheet in `Short_Column-e
 
 | obj_value | target_beta | actual_beta | target_pf | actual_pf | use_sorm | dof_count | beta_count | nit | min_tries | min_method |
 |---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---|
-| 227.6 | 2.5 | 2.500 | 0.006210 | 0.006215 | False | 58 | 174 | 60 | 2 | tr_interior_point |
+| 227.6 | 2.5 | 2.500 | 6.210e−3 | 6.215e−3 | False | 58 | 174 | 60 | 2 | tr_interior_point |
 
 | var_name | opt_value | lb | ub | bnds_mult |
 |---|---:|---:|---:|---:|
-| b | 10.67 | 5 | 15 | 5.447e-10 |
-| h | 21.33 | 15 | 25 | 1.151e-9 |
+| b | 10.67 | 5 | 15 | 5.447e−10 |
+| h | 21.33 | 15 | 25 | 1.151e−9 |
 
 See [Design Constraints Result](../results-tables.md#objective-optimization-design-constraints-result) for the columns:
 
 | constr_name | constr_row | lb | ub | value | constr_count | constr_mult |
 |---|---:|---:|---:|---:|---:|---:|
-| b_over_h | 1 | 0.5 | 2 | 0.5000 | 58 | -65.39 |
+| b_over_h | 1 | 0.5 | 2 | 0.5000 | 58 | −65.39 |
 
 | var_name | x |
 |---|---:|
@@ -200,7 +200,7 @@ See [Design Constraints Result](../results-tables.md#objective-optimization-desi
 
 | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | min_method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 2.500 | 0.006215 | 7 | 7 | 3,434 | 0 | 0 | equality_constrained_sqp |
+| 2.500 | 6.215e−3 | 7 | 7 | 3,434 | 0 | 0 | equality_constrained_sqp |
 
 The notes repeat notes 1 and 2 of the first run, and continue:
 

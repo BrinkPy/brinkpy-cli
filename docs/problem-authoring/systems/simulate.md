@@ -116,7 +116,7 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 | beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|
-| 2.861 | 0.002111 | 0.03881 | 0.05 | 3,000 | 0 | 3 | True | True | mpp_normal |
+| 2.861 | 2.111e−3 | 0.03881 | 0.05 | 3,000 | 0 | 3 | True | True | mpp_normal |
 
 ### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
 
@@ -125,8 +125,8 @@ The tables below are transcribed from the `Results` worksheet in `Dai_1-4fd55.xl
 
 | var_name | mean | std | %_oob | cor_x | X1 | X2 |
 |---|---:|---:|---:|---|---:|---:|
-| X1 | -0.03619 | 2.399 | 0 | X1 | 1 | 0.4897 |
-| X2 | -0.01034 | 2.385 | 0 | X2 | 0.4897 | 1 |
+| X1 | −0.03619 | 2.399 | 0 | X1 | 1 | 0.4897 |
+| X2 | −0.01034 | 2.385 | 0 | X2 | 0.4897 | 1 |
 
 ### Design Points of the Proposal
 
@@ -141,34 +141,34 @@ These tables appear in the worksheet under **Importance sampling method-specific
 
 | var_name | g1 | g2 | g3 | g4 |
 |---|---:|---:|---:|---:|
-| X1 | 2.121 | -2.121 | -2.475 | 2.475 |
-| X2 | 2.121 | -2.121 | 2.475 | -2.475 |
+| X1 | 2.121 | −2.121 | −2.475 | 2.475 |
+| X2 | 2.121 | −2.121 | 2.475 | −2.475 |
 
 ### System Results
 
-These are the results of the FORM analysis that the proposal is built on, not of the simulation. Its system probability of failure, 0.003164, is larger than the importance sampling estimate, because FORM puts a plane in place of the curved surfaces of `g1` and `g2` (see the [Interpretation Snapshot](#interpretation-snapshot)).
+These are the results of the FORM analysis that the proposal is built on, not of the simulation. Its system probability of failure, 3.164 × 10⁻³, is larger than the importance sampling estimate, because FORM puts a plane in place of the curved surfaces of `g1` and `g2` (see the [Interpretation Snapshot](#interpretation-snapshot)).
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 2.730 | 0.003164 | False | series | 31 |
+| 2.730 | 3.164e−3 | False | series | 31 |
 
 | component_cor | g1 | g2 | g3 | g4 |
 |---|---:|---:|---:|---:|
-| g1 | 1 | -1 | 0 | 0 |
-| g2 | -1 | 1 | 0 | 0 |
-| g3 | 0 | 0 | 1 | -1 |
-| g4 | 0 | 0 | -1 | 1 |
+| g1 | 1 | −1 | 0 | 0 |
+| g2 | −1 | 1 | 0 | 0 |
+| g3 | 0 | 0 | 1 | −1 |
+| g4 | 0 | 0 | −1 | 1 |
 
-The worksheet gives correlations of `2e-8` or less instead of `0`, from rounding.
+The worksheet gives correlations of 2 × 10⁻⁸ or less instead of `0`, from rounding.
 
 ### FORM Results of Each Component
 
 | component | beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
-| g1 | 3.000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
-| g2 | 3.000 | 0.001350 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
-| g3 | 3.500 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
-| g4 | 3.500 | 2.326e-4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
+| g1 | 3.000 | 1.350e−3 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
+| g2 | 3.000 | 1.350e−3 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 6.000 |
+| g3 | 3.500 | 2.326e−4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
+| g4 | 3.500 | 2.326e−4 | 3 | 3 | 11 | 0 | 0 | 3 | 1 | equality_constrained_sqp | 4.950 |
 
 The worksheet also gives the design point and `alpha` of each component. The design points are the centers in [Design Points of the Proposal](#design-points-of-the-proposal).
 
@@ -181,15 +181,15 @@ The worksheet also gives the design point and `alpha` of each component. The des
 5. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 !!! note "Comparison with the paper"
-    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The `mpp_normal` importance sampling estimate above, 0.002111 with `cv = 0.039`, is 4.5% lower, 1.05 standard errors of the difference between the two estimates. FORM gives 0.003164, 43% higher, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The `mpp_normal` importance sampling estimate above, 2.111 × 10⁻³ with `cv = 0.039`, is 4.5% lower, 1.05 standard errors of the difference between the two estimates. FORM gives 3.164 × 10⁻³, 43% higher, because the surfaces of `g1` and `g2` curve away from the origin (see the [Interpretation Snapshot](#interpretation-snapshot)).
 
 ## Interpretation Snapshot
 
-- Importance sampling gives `pf = 0.002111` (`beta = 2.861`) with `cv = 0.039`, a standard error of about `8.2e-5`, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison above). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
+- Importance sampling gives `pf` = 2.111 × 10⁻³ (`beta = 2.861`) with `cv = 0.039`, a standard error of about 8.2 × 10⁻⁵, 4.5% below Dai et al.'s Monte Carlo value, 2.21 × 10⁻³, 1.05 standard errors of the difference (see the comparison above). The run needed 3,000 samples, plus 31 calls to the limit state function for the analysis that found the design points (`lsf_calls`).
 - The four components count 44 calls (`lsf_count`), more than the 31 actual calls, because they share one function, and a call at a point gives the values of all four (see [System Results](../results-tables.md#system-results)).
-- The FORM system probability of failure, `0.003164`, is 43% higher than Dai et al.'s 2.21 × 10⁻³. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact: Φ(−3.5) = 2.326 × 10⁻⁴ each. The excess, about 0.00095, comes from `g1` and `g2`, with `0.001350` each. Their surfaces curve away from the origin, so the plane FORM puts in their place also includes points that don't fail. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
-- SORM accounts for that curvature. An `analyze -s` run of the same file (`Dai_1-bc33a.xlsx`) gives SORM's system `pf = 0.002222` (`beta = 2.845`), 0.5% from Dai et al.'s value and 5.3% above the importance sampling estimate, 1.4 of its standard errors. SORM lowers `g1` and `g2` to `8.787e-4` each and leaves `g3` and `g4` unchanged. It needed 127 calls to the limit state function, because the function returns no derivatives and SORM computes them by finite differences.
-- The mixture weights in [Design Points of the Proposal](#design-points-of-the-proposal) are each component's share of the FORM probabilities of failure, so they share FORM's error. `g1` and `g2` get 0.4265 each, but with the SORM probabilities of failure above, each holds about 0.40 (`8.787e-4` of `0.002222`). The mixture weights only decide how many samples come from each center. Each sample also has its own weight, the ratio of the original density to the mixture density, which corrects for that choice, so the estimate is unbiased whatever the mixture weights are. They only need to put enough samples in every part of the failure region.
+- The FORM system probability of failure, 3.164 × 10⁻³, is 43% higher than Dai et al.'s 2.21 × 10⁻³. For `g3` and `g4`, whose limit state surfaces are flat, FORM is exact: Φ(−3.5) = 2.326 × 10⁻⁴ each. The excess, about 9.5 × 10⁻⁴, comes from `g1` and `g2`, with 1.350 × 10⁻³ each. Their surfaces curve away from the origin, so the plane FORM puts in their place also includes points that don't fail. Importance sampling evaluates the limit state function itself, so the curvature doesn't affect it.
+- SORM accounts for that curvature. An `analyze -s` run of the same file (`Dai_1-bc33a.xlsx`) gives SORM's system `pf` = 2.222 × 10⁻³ (`beta = 2.845`), 0.5% from Dai et al.'s value and 5.3% above the importance sampling estimate, 1.4 of its standard errors. SORM lowers `g1` and `g2` to 8.787 × 10⁻⁴ each and leaves `g3` and `g4` unchanged. It needed 127 calls to the limit state function, because the function returns no derivatives and SORM computes them by finite differences.
+- The mixture weights in [Design Points of the Proposal](#design-points-of-the-proposal) are each component's share of the FORM probabilities of failure, so they share FORM's error. `g1` and `g2` get 0.4265 each, but with the SORM probabilities of failure above, each holds about 0.40 (8.787 × 10⁻⁴ of 2.222 × 10⁻³). The mixture weights only decide how many samples come from each center. Each sample also has its own weight, the ratio of the original density to the mixture density, which corrects for that choice, so the estimate is unbiased whatever the mixture weights are. They only need to put enough samples in every part of the failure region.
 - The pairs `g1`, `g2` and `g3`, `g4` have correlations of `-1`, because each pair fails in opposite directions from the origin, and the pairs are uncorrelated with each other. A sample can't fail two components of a pair at the same time, so the system probability of failure is close to the sum of the four components'.
 - The variable statistics describe the proposal samples, which spread over the four parts of the failure region, so their standard deviations are about 2.4.
 
@@ -241,7 +241,7 @@ The MCMC diagnostics summarize the norm of the MCMC samples in standard normal s
 
 | mean | sd | eti89_lb | eti89_ub | ess_bulk | ess_tail | r_hat | mcse_mean | mcse_sd |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3.641 | 0.3778 | 3.102 | 4.277 | 21.56 | 97.38 | 1.287 | 0.08089 | 0.008435 |
+| 3.641 | 0.3778 | 3.102 | 4.277 | 21.56 | 97.38 | 1.287 | 0.08089 | 8.435e−3 |
 
 The statistics of the proposal samples are means of 0.6167 and 0.5755 and standard deviations of 2.467 and 2.569 for `X1` and `X2`, with a correlation of −0.1275.
 
@@ -253,11 +253,11 @@ Notes reported by Brinkpy:
 4. Monte Carlo: Load and resistance histograms are not available for system problems.
 
 !!! note "Comparison with the paper"
-    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The MCMC importance sampling estimate above, 2.238 × 10⁻³ with `cv = 0.029`, is 1.3% higher, 0.4 standard errors of the difference between the two estimates. The `mpp_normal` estimate of the first run, 0.002111, is 4.5% lower.
+    Dai et al. (2015) report 2.21 × 10⁻³ from 10⁶ direct Monte Carlo samples, with a standard error of about 2%. The MCMC importance sampling estimate above, 2.238 × 10⁻³ with `cv = 0.029`, is 1.3% higher, 0.4 standard errors of the difference between the two estimates. The `mpp_normal` estimate of the first run, 2.111 × 10⁻³, is 4.5% lower.
 
 ### MCMC Run Interpretation
 
-- The estimate, `pf ≈ 2.24 × 10⁻³` (`beta ≈ 2.84`), reached `cv = 0.0293` after one cycle of 2,000 samples (note 3). Building the proposal took 13,697 calls to the limit state function (note 2), which `mpp_normal` doesn't need.
+- The estimate, `pf` ≈ 2.24 × 10⁻³ (`beta ≈ 2.84`), reached `cv = 0.0293` after one cycle of 2,000 samples (note 3). Building the proposal took 13,697 calls to the limit state function (note 2), which `mpp_normal` doesn't need.
 - **Figure 5** shows where each chain went. Every part of the failure region has at least one chain: chains 1, 5, and 6 in the upper-right curved part, chain 0 in the lower-left curved part, chains 3 and 4 in the upper-left band, and chains 2 and 7 in the lower-right band.
 - `r_hat = 1.287` is far above the 1.01 often recommended in the MCMC literature, and `ess_bulk` is only 22. Both come from the two distances: the chains in the curved parts stay just above 3 from the origin, and those in the bands just above 3.5 (**Figures 1 to 3**). In the rank plot of **Figure 4**, chains 0, 1, 5, and 6 hold all the low ranks and the other chains all the high ranks.
 - Each chain mixes within its part: its trace moves around a stable level without trends, and its autocorrelation decays within about 20 steps (**Figure 4**). Longer chains would not lower `r_hat`, because the chains would still sample different parts.
@@ -308,7 +308,7 @@ With the `mpp-normal` profile of the first run (`Au_and_Beck_2-4ddbc.xlsx`), it 
 
 | beta | pf | cv | size | method |
 |---:|---:|---:|---:|---|
-| 4.839 | 6.529e-7 | 0.04481 | 4,000 | mpp_normal |
+| 4.839 | 6.529e−7 | 0.04481 | 4,000 | mpp_normal |
 
 The mixture has two centers, one for each component, each with a weight of 0.5:
 
@@ -317,8 +317,8 @@ The mixture has two centers, one for each component, each with a weight of 0.5:
 | T1 | 0 | 3.536 |
 | T2 | 5.000 | 3.536 |
 
-- The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (-3.54, -3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
-- The estimate, `6.529e-7`, matches the probability of failure without the part where both variables are negative: 0.9 standard errors of the difference from Brinkpy's estimate of the probability of failing with `T2 ≥ 0`, `6.822e-7`, and 6.3% below Au and Beck's published `6.97e-7` for that region. It is 29% below the MCMC estimate over the whole failure region below, `9.186e-7`, 6.9 standard errors of the difference: it leaves out the part the mixture misses.
+- The second component, `g2 = c²/2 - T1·T2` with `c = 5`, fails where `T1·T2 > 12.5`. That happens in two parts, one where both variables are positive and one where both are negative. Each part has its own design point, (3.54, 3.54) and (−3.54, −3.54), both at a distance of 5 from the origin. FORM finds one design point per component, here the first, so the mixture has no center near the second.
+- The estimate, 6.529 × 10⁻⁷, matches the probability of failure without the part where both variables are negative: 0.9 standard errors of the difference from Brinkpy's estimate of the probability of failing with `T2 ≥ 0`, 6.822 × 10⁻⁷, and 6.3% below Au and Beck's published 6.97 × 10⁻⁷ for that region. It is 29% below the MCMC estimate over the whole failure region below, 9.186 × 10⁻⁷, 6.9 standard errors of the difference: it leaves out the part the mixture misses.
 - The small `cv` doesn't reveal the missing part. It measures the precision of the estimate over the parts the proposal reaches. Few samples ever land in a part the proposal leaves out, so the estimate is too low with a small `cv`.
 
 !!! tip "When to use `mpp_normal` for a system"
@@ -335,9 +335,9 @@ With the `mcmc` profile of the [second proposal](#second-proposal-mcmc) above (`
 - Building the proposal with MCMC took 13,918 limit state function calls. That cost matters most when each call is expensive.
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) build the proposal distribution with MCMC and publish `pf = 6.97e−7`. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **AuBeck2 Figure 5**.
+    Au and Beck (1999) build the proposal distribution with MCMC and publish `pf` = 6.97 × 10⁻⁷. The paper names two design points, (0, 5) and (5/√2, 5/√2), and its figures show only `T2 ≥ 0`. The second limit state, c²/2 − `T1`·`T2`, also fails where both variables are negative, so there is a third design point, (−5/√2, −5/√2), at the same distance from the origin. That is the lower-left part in **AuBeck2 Figure 5**.
 
-    With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the region the paper's figures show, the `mcmc` profile (`Au_and_Beck_2_T2_bounded-da2df.xlsx`) gives `pf = 1.362e−6` with `cv = 0.025`. That is the probability of failure given `T2 ≥ 0`, because Brinkpy removes the samples outside the bounds (see [Bounds and Truncation](../index.md#bounds-and-truncation)). To get it, Brinkpy divided by the probability of `T2 ≥ 0`, which it estimated as 0.5008 and reports in a note. Multiplied back, the probability of failing with `T2 ≥ 0`, the quantity the paper publishes, is 6.822e−7, 2.1% below the published value. Over all values of the variables, the MCMC estimate above, `9.186e−7`, is 35% above 6.822e−7: the lower-left part adds about a quarter of the probability of failure.
+    With `T2` bounded below by 0 (`"lb": [-np.inf, 0.0]` in `StochasticVariables`), the region the paper's figures show, the `mcmc` profile (`Au_and_Beck_2_T2_bounded-da2df.xlsx`) gives `pf` = 1.362 × 10⁻⁶ with `cv = 0.025`. That is the probability of failure given `T2 ≥ 0`, because Brinkpy removes the samples outside the bounds (see [Bounds and Truncation](../index.md#bounds-and-truncation)). To get it, Brinkpy divided by the probability of `T2 ≥ 0`, which it estimated as 0.5008 and reports in a note. Multiplied back, the probability of failing with `T2 ≥ 0`, the quantity the paper publishes, is 6.822 × 10⁻⁷, 2.1% below the published value. Over all values of the variables, the MCMC estimate above, 9.186 × 10⁻⁷, is 35% above 6.822 × 10⁻⁷: the lower-left part adds about a quarter of the probability of failure.
 
 ### AuBeck2 Figure 5: MCMC Samples by Chain (u-space)
 

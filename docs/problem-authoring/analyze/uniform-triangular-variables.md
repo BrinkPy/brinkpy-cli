@@ -27,7 +27,7 @@ The fire grows as `Q = alpha × t²`, with a fire growth rate `alpha`. `S` and `
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
-| `alpha` | Fire growth rate | kW/s² | Uniform, from 0.001 to 0.1 | 0.0505 | 0.02858 | 0.5659 |
+| `alpha` | Fire growth rate | kW/s² | Uniform, from 1e−3 to 0.1 | 0.0505 | 0.02858 | 0.5659 |
 | `R` | Response time | s | Lognormal | 130 | 120 | 0.9231 |
 | `N` | Number of people per square meter | persons/m² | Triangular, from 0.1 to 1.0, mode 0.8 | 0.6333 | 0.1929 | 0.3046 |
 | `A` | Floor area | m² | Uniform, from 200 to 1,200 | 700 | 288.7 | 0.4124 |
@@ -109,7 +109,7 @@ The tables below are transcribed from the `Results` worksheet in `Assembly_Hall_
 
 | beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
 |---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
-| 0.7533 | 0.2256 | -438.6 | -37.16 | 86.81 | -3.250 | -0.1884 | Hyperboloid | SOSPA_H | Paraboloid | FiniteDiff | 48 |
+| 0.7533 | 0.2256 | −438.6 | −37.16 | 86.81 | −3.250 | −0.1884 | Hyperboloid | SOSPA_H | Paraboloid | FiniteDiff | 48 |
 
 ### Monte Carlo Results
 
@@ -124,9 +124,9 @@ The tables below are transcribed from the `Results` worksheet in `Assembly_Hall_
 | alpha | Uniform | 0.0505 | 0.02858 | 0.05734 | 0.1740 | 0.2000 | 0.2000 |
 | R | LogNormal | 130 | 120 | 165.2 | 0.6975 | 0.8017 | 0.8017 |
 | N | Triangular | 0.6333 | 0.1929 | 0.6916 | 0.1397 | 0.1606 | 0.1606 |
-| A | Uniform | 700 | 288.7 | 569.9 | -0.3320 | -0.3816 | -0.3816 |
-| H | Uniform | 7.5 | 2.598 | 6.600 | -0.2534 | -0.2913 | -0.2913 |
-| Ms | Normal | 1.35 | 0.11 | 1.334 | -0.1467 | -0.1686 | -0.1686 |
+| A | Uniform | 700 | 288.7 | 569.9 | −0.3320 | −0.3816 | −0.3816 |
+| H | Uniform | 7.5 | 2.598 | 6.600 | −0.2534 | −0.2913 | −0.2913 |
+| Ms | Normal | 1.35 | 0.11 | 1.334 | −0.1467 | −0.1686 | −0.1686 |
 | MD | Normal | 1 | 0.2 | 1.017 | 0.08475 | 0.09740 | 0.09740 |
 | ME | Normal | 1 | 0.3 | 1.040 | 0.1325 | 0.1523 | 0.1523 |
 
@@ -154,9 +154,9 @@ The tables below are transcribed from the `Results` worksheet in `Assembly_Hall_
 ## Interpretation Snapshot
 
 - FORM gives `beta = 0.8701` (`pf ≈ 0.1921`). SORM gives a smaller reliability index, `beta = 0.7533`, and therefore a larger probability of failure, `pf ≈ 0.2256`. A larger β always means a smaller probability of failure, since `pf = Φ(-β)`.
-- Monte Carlo (`pf = 0.2180` with `cv = 0.04235`, so a standard error of about 0.0092) lies 0.8 standard errors from SORM and 2.8 standard errors from FORM. The SORM estimate is more accurate than FORM for this problem. The principal curvatures of the limit state surface range from -0.31 to 0.15 (`k` in the Excel file), with both signs, so the surface is a hyperboloid rather than a plane.
+- Monte Carlo (`pf = 0.2180` with `cv = 0.04235`, so a standard error of about 9.2 × 10⁻³) lies 0.8 standard errors from SORM and 2.8 standard errors from FORM. The SORM estimate is more accurate than FORM for this problem. The principal curvatures of the limit state surface range from −0.31 to 0.15 (`k` in the Excel file), with both signs, so the surface is a hyperboloid rather than a plane.
 - At the mean values, the time available is 409 s and the time needed 314 s. At the FORM design point, the most likely way the evacuation fails, both are 331 s. People take 165 s to respond, 27% more than the mean of 130 s, and the room is smaller than average (570 m² and 6.6 m high), so the smoke fills it sooner. The response time is half of the time needed at the design point.
-- The response time dominates the importance factors (0.80, so 64% of the total when squared), followed by the floor area (-0.38) and the room height (-0.29). The authors draw the same conclusion: human behavior controls evacuation safety, and better data on response times would reduce the uncertainty most. The three model factors together account for about 6% of the squared total, so the uncertainty about the models matters much less than the variability among buildings and people.
+- The response time dominates the importance factors (0.80, so 64% of the total when squared), followed by the floor area (−0.38) and the room height (−0.29). The authors draw the same conclusion: human behavior controls evacuation safety, and better data on response times would reduce the uncertainty most. The three model factors together account for about 6% of the squared total, so the uncertainty about the models matters much less than the variability among buildings and people.
 - With `mc_n` set to `null`, Brinkpy chose the number of samples from the SORM probability of failure (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)). The run used 2,000 samples in one cycle and reached `cv = 0.04235`, below the target of 0.05, so it stopped. For a more precise estimate, set a smaller `mc_max_cv` (see [Precision of the default settings](../simulate/classic-monte-carlo.md#interpretation-snapshot)).
 
 ## Generated Figures

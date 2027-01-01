@@ -18,14 +18,14 @@ The beam is the one of the [Systems Design Example](design.md), with its cross s
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
-| `b` | Width of the cross section | in | Normal | 2.3 | 0.01 | 0.0043 |
-| `h` | Height of the cross section | in | Normal | 3.9 | 0.01 | 0.0026 |
+| `b` | Width of the cross section | in | Normal | 2.3 | 0.01 | 4.3e−3 |
+| `h` | Height of the cross section | in | Normal | 3.9 | 0.01 | 2.6e−3 |
 | `Px` | Horizontal load at the free end | lb | Normal | 500 | 50 | 0.10 |
 | `Py` | Vertical load at the free end | lb | Normal | 1,000 | 100 | 0.10 |
-| `E` | Modulus of elasticity | psi | Normal | 2.9 × 10⁷ | 1 × 10⁵ | 0.0034 |
+| `E` | Modulus of elasticity | psi | Normal | 2.9e7 | 1e5 | 3.4e−3 |
 | `Sy` | Yield strength | psi | Normal | 39,000 | 500 | 0.013 |
 
-A calibration asks a different question than a design. It doesn't change the beam. It finds the partial factors that a designer would apply to the characteristic values, the loads at their 95% fractiles and the strengths at their 5% fractiles, so that a design check with those factors gives the target reliability. Here the target is a probability of failure of 1.35e-3 (a reliability index of 3) for the beam as a whole.
+A calibration asks a different question than a design. It doesn't change the beam. It finds the partial factors that a designer would apply to the characteristic values, the loads at their 95% fractiles and the strengths at their 5% fractiles, so that a design check with those factors gives the target reliability. Here the target is a probability of failure of 1.35 × 10⁻³ (a reliability index of 3) for the beam as a whole.
 
 This is a made-up example: no published calibration of this beam as a system is known. Its variables come from Hu and Du (2019), as in the design example.
 
@@ -138,7 +138,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 
 | target_beta | actual_beta | target_pf | actual_pf | use_sorm | nit | root_method |
 |---:|---:|---:|---:|---|---:|---|
-| 3.000 | 3.000 | 0.00135 | 0.001350 | False | 2 | fixed_point |
+| 3.000 | 3.000 | 1.35e−3 | 1.350e−3 | False | 2 | fixed_point |
 
 `actual_beta` is the reliability index of the system with both components at the component reliability index. `nit` is the number of repetitions of steps 2 and 3, and `root_method` says that the repetition converged.
 
@@ -150,7 +150,7 @@ The tables below are transcribed from the `Results` worksheet in `Cantilever_Bea
 | h | 0.5 | 3.9 | 3.898 | 0.9995 | 3.898 | 0.9995 |
 | Px | 0.95 | 582.2 | 598.6 | 1.028 | 642.5 | 1.103 |
 | Py | 0.95 | 1,164 | 1,232 | 1.058 | 1,119 | 0.9612 |
-| E | 0.05 | 2.884e+07 | 2.900e+07 | | 2.898e+07 | 1.005 |
+| E | 0.05 | 2.884e7 | 2.900e7 | | 2.898e7 | 1.005 |
 | Sy | 0.05 | 38,180 | 38,660 | 1.013 | 39,000 | |
 
 The empty partial factors are those of variables a component doesn't use: the stress doesn't depend on `E`, and the deflection doesn't depend on `Sy`. Such a variable stays at its mean in the component's design point.
@@ -166,7 +166,7 @@ The empty partial factors are those of variables a component doesn't use: the st
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 3.000 | 0.001350 | False | series | 118 |
+| 3.000 | 1.350e−3 | False | series | 118 |
 
 | component_cor | stress | deflection |
 |---|---:|---:|
@@ -177,8 +177,8 @@ The empty partial factors are those of variables a component doesn't use: the st
 
 | component | beta | pf | lsf_value | lsf_count | beta_count | hbeta_count | nit | min_tries | min_method |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| stress | 3.146 | 8.271e-4 | 3.955 | 18 | 5 | 8 | 6 | 2 | tr_interior_point |
-| deflection | 3.146 | 8.271e-4 | 0.05078 | 18 | 5 | 12 | 10 | 2 | tr_interior_point |
+| stress | 3.146 | 8.271e−4 | 3.955 | 18 | 5 | 8 | 6 | 2 | tr_interior_point |
+| deflection | 3.146 | 8.271e−4 | 0.05078 | 18 | 5 | 12 | 10 | 2 | tr_interior_point |
 
 `glsf_count` and `hlsf_count` are 0, because the function returns no derivatives. The worksheet also gives each component's design point in standard normal space, with its `alpha`.
 
@@ -188,7 +188,7 @@ The empty partial factors are those of variables a component doesn't use: the st
 
 ## Interpretation Snapshot
 
-- Both components are at a reliability index of 3.146 (`pf = 8.27e-4` each), and the beam as a whole at 3.000, the target. The component reliability index lies between the target, 3.000, and the 3.205 that two independent components would need. The two modes are strongly correlated (`0.870`), because both fail when the loads are high, so the component reliability index is close to the target: the system probability of failure, 0.00135, is well below the 0.00165 sum of the two components'.
+- Both components are at a reliability index of 3.146 (`pf` = 8.271 × 10⁻⁴ each), and the beam as a whole at 3.000, the target. The component reliability index lies between the target, 3.000, and the 3.205 that two independent components would need. The two modes are strongly correlated (`0.870`), because both fail when the loads are high, so the component reliability index is close to the target: the system probability of failure, 1.35 × 10⁻³, is well below the 1.65 × 10⁻³ sum of the two components'.
 - The partial factors differ between the modes. The stress check needs `Px` 2.8% and `Py` 5.8% above their characteristic values. The deflection check needs `Px` 10.3% above, and `Py` 3.9% below its characteristic value, because at the deflection design point `Py` is only 1.2 standard deviations above its mean, below its 95% fractile. A design code uses one factor for each load in every check. Choosing such factors is an optimization across the failure modes, which Brinkpy doesn't do: it gives each mode its own factors.
 - The load and resistance factors give one design check for each mode: the load at the characteristic values times the load factor must not exceed the resistance at the characteristic values times the resistance factor. For the stress, the stress at the characteristic values times 1.047 must not exceed 1.013 × 38,180 psi. The resistance factor of the deflection is 1, because the allowed deflection `Do` is not random.
 - Each factor is the design point value divided by the characteristic value, so the check with the factors is the check at the design point: the beam passes when its limit state function is not negative there. `lsf_value` is 3.955 psi for the stress (of a yield strength of 38,660 psi) and 0.05078 in for the deflection (of 2.25 in), so this beam passes both checks with a small margin.
@@ -217,7 +217,7 @@ def g1(X, D):
 },
 ```
 
-Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact component reliability index β solves 1 − Φ₂(β, β; 0.3922) = 0.001, where Φ₂ is the bivariate standard normal distribution. The run (`Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
+Both limit state functions are linear in normal variables, so Inverse FORM is exact. The correlation of the components is σ_S² / √((σ_R1² + σ_S²)(σ_R2² + σ_S²)) = 0.3922, and the exact component reliability index β solves 1 − Φ₂(β, β; 0.3922) = 1 × 10⁻³, where Φ₂ is the bivariate standard normal distribution. The run (`Linear_Series_Calibration-89239.xlsx`) matches the exact solution to the 7 significant figures shown:
 
 | Value | Brinkpy | Exact |
 |---|---:|---:|

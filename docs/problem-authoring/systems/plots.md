@@ -131,7 +131,7 @@ At every grid point, Brinkpy runs FORM for both components and computes the reli
 
 | beta | pf | use_sorm | logic | lsf_calls |
 |---:|---:|---|---|---:|
-| 3.116 | 9.159e-4 | False | series | 92 |
+| 3.116 | 9.159e−4 | False | series | 92 |
 
 The notes include `RFADplot: Alpha plots are not available for system problems, which have no single design point.`
 
