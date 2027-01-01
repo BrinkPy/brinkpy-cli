@@ -51,4 +51,5 @@ This list includes the packages above. To cite a package without a published cit
 - `stripe`: <https://pypi.org/project/stripe/>
 - `uvicorn`: <https://www.uvicorn.org/>
 - `xarray`: <https://docs.xarray.dev/>
+- `xarray-einstats`: <https://pypi.org/project/xarray-einstats/>
 - `xlsxwriter`: <https://pypi.org/project/xlsxwriter/>
