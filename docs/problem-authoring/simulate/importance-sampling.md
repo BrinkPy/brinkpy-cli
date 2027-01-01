@@ -1,177 +1,159 @@
 ---
-title: "Simulate Example: AuBeck2 (Importance Sampling)"
-description: "A worked importance sampling example with the AuBeck2 problem: a brinkpy simulate run that estimates a small failure probability around the design point."
+title: "Simulate Example: SumOfExponentials (Importance Sampling)"
+description: "Importance sampling for a failure probability near one in a million in 20 variables, where FORM and SORM are far off, compared with the exact benchmark result."
 ---
 
-# Simulate Example: AuBeck2 (Importance Sampling)
+# Simulate Example: SumOfExponentials (Importance Sampling)
 
-This page documents a simulate run with importance sampling enabled (`-i`).
+This page documents a `simulate` run with importance sampling (`-i`), together with FORM and SORM (`-f -s`), on a problem whose probability of failure is about one in a million.
 
 !!! note "About the tables on this page"
     - Table values are rounded to 4 significant figures for readability. Very small/large values use scientific notation. Refer to the Excel/JSON result files for full precision.
+    - The `bnds_mult` Lagrange multipliers are in the Excel/JSON result files but are not shown in the tables below.
 
 ## The Modeling Problem
 
-This example is a mathematical benchmark, not a physical model. Au and Beck (1999) designed it to test importance sampling methods on a failure region with several parts at the same distance from the origin. It is a series system of two components with two standard normal variables, `T1` and `T2`, and the constant `c` = 5:
+This example is a mathematical benchmark, not a physical model. Engelund and Rackwitz (1993) include it in a set of standard tests for importance sampling methods, each with an exact solution. Twenty independent variables, `X1` to `X20`, each exponential with a rate of 1, add up to less than a threshold `C` = 5.343:
 
 ```python
-g1 = c - 1 - T2 + np.exp(-T1**2 / 10) + (T1 / 5)**4
-g2 = c**2 / 2 - T1 * T2
+g = np.sum(X, axis=0) - C
 ```
 
 | Variable | Description | Units | Distribution | Mean | Standard deviation | Coefficient of variation |
 |---|---|---|---|---:|---:|---:|
-| `T1` | First variable | none | Standard normal | 0 | 1 | |
-| `T2` | Second variable | none | Standard normal | 0 | 1 | |
+| `X1` to `X20` | Independent variables, all with the same distribution | none | Exponential, rate 1 | 1 | 1 | 1 |
 
-The system fails when either component fails. `g1` fails above a curve near `T2 = 5`, with its design point at (0, 5). `g2` fails beyond the two branches of a hyperbola, with two design points, at (3.54, 3.54) and (−3.54, −3.54). All three design points are 5 from the origin, and the probability of failure of the system is about 9 × 10⁻⁷.
+The same sum gives, for example, the total life of 20 spare parts used one after another, each with an exponential life: the system fails before the required time `C`. The sum has a gamma distribution with a shape of 20, so its probability of falling below `C` is known exactly. Engelund and Rackwitz list the values of `C` for probabilities from 10⁻¹ to 10⁻⁶. This example uses their smallest, `C` = 5.343.
 
-FORM finds one design point and approximates the failure region near it, so it misses the other two parts. Plain Monte Carlo would need about 10⁸ samples to estimate a probability this small with a coefficient of variation of 0.1. Importance sampling draws its samples from a proposal distribution concentrated on the failure region, so it needs far fewer, but only if the proposal covers all three parts.
+The limit state is linear in the variables, but the transformation of exponential variables to standard normal variables is not, so the limit state surface is strongly curved in standard normal space. FORM replaces it with a plane at the design point and SORM with a paraboloid, and both can be far off. Plain Monte Carlo would need about 4 × 10⁸ samples for a coefficient of variation of 0.05. Importance sampling draws its samples near the design point instead, where the failures are, and weights each sample to correct for it.
 
 ## Run Context
 
 Problem module:
 
-- [`problems/AuBeck2.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/AuBeck2.py)
+- [`problems/SumOfExponentials.py`](https://github.com/BrinkPy/brinkpy-cli/blob/main/brinkpy/examples/problems/SumOfExponentials.py)
 
-Recorded result set: `Au_and_Beck_2-08f85` (.xlsx, .json, .py, .pickle, .pdf) and `profile-08f85.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
+Recorded result set: `Sum_of_Exponentials-845f6` (.xlsx, .json, .py, .pickle, .pdf) and `profile-845f6.yaml`, in a run folder `results/<YYYY-MM-DD>/<HH-MM-SS>/`.
 
-Profile used: `default`.
+Profile used: `is-mpp-normal`, a custom profile shown under [Profile Customization](#profile-customization) below.
 
 For results-folder and filename conventions, see [CLI Result Files](../../cli/results-files.md).
 
 Equivalent command:
 
 ```bash
-brinkpy simulate -i
+brinkpy simulate is-mpp-normal -i -f -s
 ```
 
-The `-i` flag enables **importance sampling (IS)**, which drastically reduces the number of samples needed to estimate very small failure probabilities by concentrating samples near the failure region.
+`-i` enables importance sampling, and `-f` and `-s` add FORM and SORM, whose estimates the page compares with the simulation.
 
 !!! tip "Other proposal methods"
-    This example uses the default proposal method, kernel density estimation (KDE). For a Markov chain Monte Carlo (MCMC) proposal distribution, see [MCMC Importance Sampling](importance-sampling-mcmc.md), which also runs this problem in a [short section](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance).
+    This example uses a normal proposal distribution centered at the design point (`mpp_normal`). For a proposal built by Markov chain Monte Carlo (MCMC), which can find several separate parts of the failure region, see [MCMC Importance Sampling](importance-sampling-mcmc.md).
 
 ## Profile Customization
 
-This example uses the `default` profile. Importance sampling and Monte Carlo behavior can be adjusted in a custom profile:
+The profile was created with `brinkpy profile new` and changes one option (see [Importance Sampling Settings](../../profiles/profile-reference.md#importance-sampling-settings)):
 
-- Importance sampling: `reliability_options.is_method`, `is_kde_bandwidth`, `is_fit_samples`, `is_mixture_components`, `is_mcmc_*`. See [Importance Sampling Settings](../../profiles/profile-reference.md#importance-sampling-settings).
-- Monte Carlo: `reliability_options.mc_n`, `mc_max_cv`, `mc_seed`, `mc_remove_oob`. See [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings).
+```yaml
+# profiles/is-mpp-normal.yaml
+reliability_options:
+  is_method: mpp_normal
+```
+
+`mpp_normal` centers a standard normal proposal distribution at the design point that FORM finds. The default, `kde`, fits a proposal to samples in the failure region. With 20 variables, proposals fitted to samples lose efficiency, while a proposal centered at the design point remains usable (see the paragraph after the [Importance Sampling Settings](../../profiles/profile-reference.md#importance-sampling-settings) table). Monte Carlo behavior can also be adjusted through `mc_n`, `mc_max_cv`, and `mc_seed` (see [Monte Carlo Settings](../../profiles/profile-reference.md#monte-carlo-settings)).
 
 ## Problem File Used
 
-**Source:** Au, S. K., and Beck, J. L. (1999). A new adaptive importance sampling scheme for reliability calculations. *Structural Safety*, 21(2), 135–158. [→](https://people.duke.edu/~hpgavin/risk/Au-1999.pdf)
+**Source:** Engelund, S., and Rackwitz, R. (1993). A benchmark study on importance sampling techniques in structural reliability. *Structural Safety*, 12(4), 255–276. [→](https://doi.org/10.1016/0167-4730(93)90056-7) Example 2 (Section 5.2), pp. 265–267, Table 2.
 
-`AuBeck2.py` defines:
-
-- Stochastic variables: `T1`, `T2`, both standard normal (μ = 0, σ = 1)
-- Deterministic variables: `c = 5`
-- A series system of the two components above, defined with the `SystemProblem` key by one function that returns the value of each component.
-
-  The system fails when either component fails. Importance sampling evaluates both components at each sample and takes the smaller value as the value of the system. For the keys of a system and the function that returns both components, see [Systems: Overview and Keys](../systems/index.md#one-function-for-all-components).
-
-- `ISplot` key defined, required for the importance sampling diagnostics plots
-
-!!! note "`ISplot` key"
-    The `ISplot` key works like `LSFplot` and `RFADplot`: it specifies the axis variables and plot extents used to render the IS proposal distribution diagnostics. When running with `-i`, Brinkpy uses `ISplot` to produce the **IS Proposal Diagnostics** figures (both u-space and x-space views), and with `is_method: mcmc` also the **MCMC: Samples by Chain** figures. If the problem has no `ISplot`, Brinkpy skips these figures and adds a note to the run's notes.
-    
-    **Important:** If samples from the proposal distribution fall outside the specified plot limits, the axis ranges will be automatically expanded to include all samples. This ensures the entire sampled region is visible in the diagnostics plots.
-
-```python
-"ISplot": {
-    "x_var": "T1",
-    "x_lim": [-5.0, 5.0],
-    "y_var": "T2",
-    "y_lim": [-5.0, 5.0],
-},
-```
+`SumOfExponentials.py` defines the 20 variables by their mean alone, because an exponential variable has one parameter, and `C` as a deterministic variable, so a different `C` gives a different probability level. The limit state function returns its gradient, a vector of ones, and its Hessian, a matrix of zeros.
 
 ## Extracted Results Worksheet Tables
 
-The tables below are transcribed from the `Results` worksheet in `Au_and_Beck_2-08f85.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
+The tables below are transcribed from the `Results` worksheet in `Sum_of_Exponentials-845f6.xlsx`. For the meaning of each column, see [Results Tables Reference](../results-tables.md#monte-carlo).
 
 ### Header Information
 
 | Field | Value |
 |---|---|
-| Problem | `Au and Beck 2` |
-| Request ID | `029f21720b7044ee93a64c3f3a908f85` |
-| Run time | `00 min 01.44 sec` |
+| Problem | `Sum of Exponentials` |
+| Request ID | `bfa1d347ecd54686807d13f02d1845f6` |
+| Run time | `00 min 02.30 sec` |
 
 ### Deterministic Variables
 
 | var_name | value |
 |---|---:|
-| c | 5 |
-
-### Stochastic Variables Definition
-
-| var_name | var_type | mean | std | param1 | param2 |
-|---|---|---:|---:|---:|---:|
-| T1 | Normal | 0 | 1 | 0 | 1 |
-| T2 | Normal | 0 | 1 | 0 | 1 |
+| C | 5.343 |
 
 ### Monte Carlo Results (with Importance Sampling)
 
-| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method | bandwidth | fit_samples |
-|---:|---:|---:|---:|---:|---:|---:|---|---|---|---:|---:|
-| 4.773 | 9.077e−7 | 0.03691 | 0.05 | 4,000 | 0 | 2 | True | True | kde | 0.2817 | 2,000 |
+| beta | pf | cv | max_cv | size | %_removed | cycles | auto_size | mc_with_is | method |
+|---:|---:|---:|---:|---:|---:|---:|---|---|---|
+| 4.766 | 9.396e−7 | 0.04095 | 0.05 | 90,000 | 0 | 3 | True | True | mpp_normal |
 
-### Monte Carlo Variable Statistics and Correlations (Proposal Samples)
+### FORM Results
+
+| beta | pf | beta_count | hbeta_count | lsf_count | glsf_count | hlsf_count | nit | min_tries | min_method | lsf_mult |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| 3.239 | 5.994e−4 | 6 | 6 | 6 | 6 | 6 | 6 | 1 | equality_constrained_sqp | 3.614 |
+
+### SORM Results
+
+| beta | pf | minR | Ravg | maxR | minabsR | Ks | lsf_class | sor_method | sor_approximation | sor_fit_method | lsf_count |
+|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---:|
+| 4.821 | 7.156e−7 | 3.975 | 3.975 | 3.975 | 3.975 | 4.780 | Convex paraboloid | SOSPA_H | Paraboloid | AnalyticAll | 0 |
+
+### Stochastic Variable Inputs and FORM Design Point Outputs
+
+All 20 variables have the same values:
+
+| var_name | var_type | mean | std | x | u | alpha | importance |
+|---|---|---:|---:|---:|---:|---:|---:|
+| X1 to X20 | Exponential | 1 | 1 | 0.2672 | −0.7243 | −0.2236 | −0.2236 |
+
+### Monte Carlo Variable Statistics (Proposal Samples)
 
 !!! warning "Statistics describe the proposal samples"
-    With importance sampling, the samples are drawn from the **proposal distribution**, which concentrates them near the failure region. The means, standard deviations, and correlations in this table describe those samples, so they do not match the original input distributions. This is expected.
-
-    The histograms in **Figures 3, 4, and 5** also show the proposal samples, not the original input distributions.
-
-| var_name | mean | std | %_oob | cor_x | T1 | T2 |
-|---|---:|---:|---:|---|---:|---:|
-| T1 | −0.2374 | 3.625 | 0 | T1 | 1 | 0.5441 |
-| T2 | 2.492 | 4.277 | 0 | T2 | 0.5441 | 1 |
+    With importance sampling, the samples are drawn from the **proposal distribution**, which concentrates them near the failure region. The statistics in the Excel file describe those samples, so they do not match the original distributions. For all 20 variables, the means are between 0.4866 and 0.4920, the standard deviations between 0.6152 and 0.6278, and the correlations between −0.0102 and 0.0102, against a mean and standard deviation of 1 and no correlation in the problem.
 
 ### Notes Reported by Brinkpy
 
-1. Validation (components 'g1', 'g2'): Limit state function 'LSF' output shape validation required 2 function calls.
-2. Monte Carlo: Creation of importance sampling proposal distribution required 120000 calls to the limit state function.
-3. Monte Carlo: Completed 2 cycles with `2.00e+03` samples per cycle.
-4. Monte Carlo: Load and resistance histograms are not available for system problems.
+1. Monte Carlo: Running FORM/SORM to find the design point that the mpp_normal importance sampling method is centered on.
+2. Validation: Limit state function 'LSF' output shape validation required 2 function calls.
+3. Validation: Validation of limit state function 'LSF' analytic gradient and Hessian required 37 function calls.
+4. Validation: SORM used sor_fit_method = 'AnalyticAll' because the limit state function returns both its gradient and Hessian.
+5. Monte Carlo: Creation of importance sampling proposal distribution required 0 calls to the limit state function.
+6. Monte Carlo: Completed 3 cycles with 3.00e+04 samples per cycle.
+7. Monte Carlo: Load and resistance histograms are not available since the limit state function does not return load and resistance values.
 
 !!! note "Comparison with the paper"
-    Au and Beck (1999) build the importance sampling proposal with Markov chain Monte Carlo (MCMC). Brinkpy's estimate differs from the published one for a known reason. See [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance) for the comparison.
+    Engelund and Rackwitz (1993) give the exact reliability index for `C` = 5.343 as 4.765 (Table 2), a probability of failure of Φ(−4.765) = 9.443 × 10⁻⁷. Brinkpy's importance sampling estimate above, 9.396 × 10⁻⁷ with β = 4.766, differs from it by 0.5%, 0.12 times its standard error of 3.85 × 10⁻⁸. The radius of curvature of the limit state surface at the design point, 3.975 in the SORM results above, matches the magnitude of the paper's 3.976, which the paper lists with a negative sign.
 
 ## Interpretation Snapshot
 
-- The probability of failure is very small (`pf ≈ 9.08 × 10⁻⁷`, `beta ≈ 4.77`), so plain Monte Carlo is impractical: it would need on the order of 10⁸ samples for a coefficient of variation of 0.05. Importance sampling reaches `cv = 0.0369`, below `max_cv = 0.05`, with 4,000 weighted samples. After the first cycle of 2,000 samples the coefficient of variation was still above 0.05, so a second cycle ran (note 3).
-- The same problem with an MCMC proposal gives `9.186 × 10⁻⁷` with `cv = 0.028` (see [MCMC Importance Sampling](importance-sampling-mcmc.md#second-problem-aubeck2-parts-at-the-same-distance)). The two estimates differ by 1.2%, 0.26 standard errors of their difference.
-- Building the proposal distribution took 120,000 calls to the limit state function, to find failed samples and fit the KDE to them before the weighted sampling began.
-- The failure region has three parts (**Figure 1**): the arc of `g1` along the top, the upper-right part of `g2`, and the lower-left part of `g2`, where both variables are negative. The KDE proposal covers all three. The `mpp_normal` method, centered on one design point per component, misses the lower-left part (see the [Systems Simulate Example](../systems/simulate.md#second-problem-aubeck2-a-component-with-two-design-points)).
-- The variable statistics (`T1` mean ≈ −0.24, `T2` mean ≈ 2.49) describe the proposal samples, which are shifted toward the failure region. This is expected.
+- Importance sampling reached `cv = 0.041` with 90,000 samples in 3 cycles, a few thousand times fewer than the 4 × 10⁸ plain Monte Carlo would need. Its estimate, 9.396 × 10⁻⁷, agrees with the exact value.
+- FORM's probability of failure, 5.994 × 10⁻⁴, is about 635 times the exact value, and SORM's, 7.156 × 10⁻⁷, is 24% below it. In standard normal space the limit state surface curves around the design point, and neither a plane nor a paraboloid fitted at one point follows it well enough at this probability level.
+- The design point has every variable at 0.2672, which is 5.343 / 20: the failure is most likely when all 20 variables are equally small. The 20 importance factors are equal, each 5% of the total (**Figure 1**).
+- Creating the proposal needed no calls to the limit state function (note 5), because `mpp_normal` uses the design point that FORM found in 6 calls. The whole run took 2.3 seconds.
+- The proposal samples of each variable have a mean near 0.49, against 1 in the problem, because the proposal is centered at the design point (**Figure 2**). The importance sampling weights correct for the shift.
 
 ## Generated Figures
 
-The PDF result file of this run is `Au_and_Beck_2-08f85.pdf`.
+The PDF result file of this run, `Sum_of_Exponentials-845f6.pdf`, has 23 figures: the SORM cumulant generating function, the importance factors, a histogram of each of the 20 variables, and the histogram of the limit state function. The three below summarize them.
 
-### Figure 1: IS Proposal Diagnostics (u-space)
+### Figure 1: Importance Factors
 
-The samples in the failure region that the KDE proposal distribution was fitted to, in standard normal space, colored by the proposal density. The red curve is the limit state surface, and the dash-dot curves are contours of the standard normal probability density.
+![SumOfExponentials importance factors, 20 equal shares of 5%](../images/sumexp-845f6-01-importance-factors.png)
 
-![AuBeck2 IS proposal diagnostics u-space](../images/au2-08f85-01-is-proposal-u-space.png)
+### Figure 2: Importance Sampling Histogram of `X1`
 
-### Figure 2: IS Proposal Diagnostics (x-space)
+The proposal samples of `X1`, with the bars below the design point value, 0.27, in red and that value marked on the axis. The other 19 variables look the same.
 
-The same samples in the original variable space (`T1`, `T2`).
+![SumOfExponentials importance sampling histogram of X1](../images/sumexp-845f6-02-X1-histogram.png)
 
-![AuBeck2 IS proposal diagnostics x-space](../images/au2-08f85-02-is-proposal-x-space.png)
+### Figure 3: Limit State Function Histogram (Importance Sampling)
 
-### Figure 3: IS Histogram — `T1`
+The values of `g` at the proposal samples. The samples with `g < 0`, in blue, are the failures that the weighted estimate counts.
 
-![AuBeck2 IS histogram for T1](../images/au2-08f85-03-T1-histogram.png)
-
-### Figure 4: IS Histogram — `T2`
-
-![AuBeck2 IS histogram for T2](../images/au2-08f85-04-T2-histogram.png)
-
-### Figure 5: Limit State Function Histogram (Importance Sampling)
-
-![AuBeck2 limit state function histogram with IS](../images/au2-08f85-05-lsf-histogram.png)
-
+![SumOfExponentials limit state function histogram with importance sampling](../images/sumexp-845f6-03-lsf-histogram.png)

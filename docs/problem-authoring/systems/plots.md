@@ -30,7 +30,7 @@ The system limit state function combines the values of the components by the sys
 
 ### The Modeling Problem
 
-`Dai1` is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, described in the [MCMC Importance Sampling](../simulate/importance-sampling-mcmc.md#the-modeling-problem) example. Its failure region has four separate parts, two curved and two straight. A plot of the system limit state function, the smallest of the four components, shows all four parts and the boundary between the safe region and the failures in one picture.
+`Dai1` is the mathematical benchmark of Dai et al. (2015), a series system of four components with two standard normal variables, described in the [Systems Simulate](simulate.md#the-modeling-problem) example. Its failure region has four separate parts, two curved and two straight. A plot of the system limit state function, the smallest of the four components, shows all four parts and the boundary between the safe region and the failures in one picture.
 
 ### Run Context
 

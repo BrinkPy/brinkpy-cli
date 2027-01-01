@@ -132,12 +132,26 @@ A system can have up to 8 components and 8 failure events, the components of a s
 
 Each component's notes are tagged with its name, for example `SORM (component 'g1'): ...`, so the Notes section shows which component a note is about.
 
+### Importance Sampling at the Design Points
+
+For a problem with one limit state function, the `mpp_normal` importance sampling proposal is a standard normal distribution centered at the design point that FORM finds. For a system, it is a mixture of standard normal distributions, one centered at each design point that leads to failure:
+
+| `logic` | Centers of the mixture |
+|---|---|
+| `"series"` | The design point of each component |
+| `"parallel"` | The joint design point of all the components |
+| `"cut_sets"` | The design point of each cut set: its component's own for a cut set of one component, the joint design point of its components otherwise |
+
+Each center is weighted by its probability of failure from FORM, or from SORM if the run includes SORM. A center whose probability of failure is 0, such as a group of components that can't fail together, is left out. If no center remains, the run stops with a message to use the `mcmc` method instead.
+
+Building this proposal needs no calls to the limit state function beyond those of FORM, while the `kde`, `mixture`, and `mcmc` methods first search for failed samples to fit the proposal to. For a series system with both methods, see the [Simulate Example](simulate.md).
+
 ## What Runs on a System
 
 | Command | For a system |
 |---|---|
 | `analyze` | FORM and SORM for each component, and the system probability of failure. With `-m`, Monte Carlo simulation of the system. |
-| `simulate` | Monte Carlo simulation and importance sampling of the system. The `mpp_normal` proposal is a mixture of normal distributions centered on the design points of the components or of the cut sets (see the [Simulate Example](simulate.md)). |
+| `simulate` | Monte Carlo simulation and importance sampling of the system. The `mpp_normal` proposal is a mixture of normal distributions centered on the design points of the components or of the cut sets (see [Importance Sampling at the Design Points](#importance-sampling-at-the-design-points) and the [Simulate Example](simulate.md)). |
 | `design` with a design objective function | The system reliability index is the reliability constraint. It always uses the reliability index approach (RIA), because the performance measure approach (PMA) has no system form. |
 | `design` without a design objective function (calibration) | Series systems only. Every component gets the same reliability index, chosen so that the system reaches the target, and the partial factors are given for each component (see the [Calibration Example](calibration.md)). |
 | Plots | The limit state function plot and the failure assessment diagram show the system. The probability density function plots leave out the design point, since a system has none (see the [Plot Examples](plots.md)). |
