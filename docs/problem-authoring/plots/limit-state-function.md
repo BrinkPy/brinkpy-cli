@@ -142,7 +142,7 @@ lsf_plot_options:
 | `plot_failure_point` | Hide the design point and the red line with `false`. With `simulate`, this also stops Brinkpy from turning on FORM. |
 | `with_labels` | Hide the `BP` and `MPP` labels with `false`. |
 | `ignore_axis_funcs` | Plot `x_var` and `y_var` directly with `true`, ignoring `x_func` and `y_func`. In this example the x axis would show `Y` instead of `Y × Z`. |
-| `view` | The viewing angle of the 3D plot. `auto` (the default) chooses the elevation and azimuth that best show the details of the figure. `default` uses the Matplotlib default view. `XY`, `XZ`, and `YZ` look straight at that plane, and the versions with a minus sign (for example `-XY`) look at it from the opposite side. A tuple sets the elevation, azimuth, and roll in degrees, for example `(30, 120, 0)`. |
+| `view` | The viewing angle of the 3D plot. `auto` (the default) turns the figure around its vertical axis to an angle chosen from the positions of the surface's highest and lowest points, and keeps Matplotlib's default elevation of 30°. `default` uses the Matplotlib default view. `XY`, `XZ`, and `YZ` look straight at that plane, and the versions with a minus sign (for example `-XY`) look at it from the opposite side. A tuple sets the elevation, azimuth, and roll in degrees, for example `(30, 120, 0)`. |
 | `cmap` | The colormap of the surface, as a Matplotlib colormap name. |
 | `type` | `contour` to draw only the contour lines of `g`, still in a 3D plot, instead of the shaded surface. |
 

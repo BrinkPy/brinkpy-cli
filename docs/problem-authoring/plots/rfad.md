@@ -94,7 +94,7 @@ With the default profile, the grid has 30 × 29 = 870 points, so this run made 8
 
 - **Surface:** the plotted quantity over the grid, colored by its value. The lines on the surface are contour lines of constant value.
 - **BP (base point):** the means defined in `StochasticVariables`, here `μ(Y) * μ(Z) = 2000` and `μ(M) = 1000`. Its value matches the FORM result of a normal `analyze` run.
-- **Views:** with `view: auto`, Brinkpy chooses the viewing angle for each figure, so the axes may point in different directions from one figure to the next. Check the axis labels before comparing figures.
+- **Views:** with `view: auto`, Brinkpy chooses the viewing angle for each figure, so the axes may point in different directions from one figure to the next. Check the axis labels before comparing figures, or use a fixed view (see [Changing the View](#changing-the-view)).
 
 ## Generated Figures
 
@@ -130,6 +130,23 @@ The alpha values show which variable controls the reliability in each part of th
 - Where the mean resistance is small, `α(Y)` approaches −1 and `α(M)` drops to about 0.2. With its standard deviation fixed at 5, `Y` becomes relatively more uncertain as its mean drops, so it takes over.
 - `α(Z)` stays small, between −0.24 and −0.08, over the whole grid. `Z` has the smallest coefficient of variation (0.05) and never controls the reliability.
 
+### Changing the View
+
+With `view: auto`, each figure gets its own viewing angle, chosen from its own surface. The figures above show the same grid from different sides: the resistance axis runs from 3.5 down to 0.5 in Figure 8, for example. Two more runs of the same command, each with a custom profile created with `brinkpy profile new` that changes only `view` under `rfad_plot_options`, show the reliability index of Figure 8 from fixed angles:
+
+- `view: default`: `Beam_Plastic_Moment-36fd0`, profile `rfad-view-default`, command `brinkpy analyze rfad-view-default -r`
+- `view: XY`: `Beam_Plastic_Moment-06834`, profile `rfad-view-xy`, command `brinkpy analyze rfad-view-xy -r`
+
+These runs make only the failure assessment diagram, so the reliability index is Figure 3 of their PDF result files.
+
+![BeamPlasticMoment RFAD reliability index with view default](../images/beam-plastic-moment-36fd0-03-rfad-beta-view-default.png)
+
+With `view: default`, Matplotlib's standard angle, every figure is seen from the same side, with the resistance increasing from left to right, so figures can be compared directly. For this surface, the default angle looks along it almost edge-on and mostly hides the base point behind it. A tuple of elevation, azimuth, and roll, such as `(30, 120, 0)`, also keeps the same angle for every figure and can be chosen to show the surface better.
+
+![BeamPlasticMoment RFAD reliability index with view XY](../images/beam-plastic-moment-06834-03-rfad-beta-view-xy.png)
+
+With `view: XY`, the plot looks straight down on the plane of the two parameters, and the surface reads like a contour map. The contour lines of constant `β` and the base point show directly where a design stands, for example the `β = 3` contour crossing `μ(M) = 1000` near a mean resistance of 2130. It shows the values of `β` only through the colors and the contour lines.
+
 ## Profile Options
 
 The `rfad_plot_options` section of the profile controls how the plots are drawn. This run uses the defaults:
@@ -156,7 +173,7 @@ rfad_plot_options:
 | `plot_base_point` | Hide the base point with `false`. |
 | `with_labels` | Hide the `BP` label with `false`. |
 | `ignore_axis_funcs` | Plot the swept parameters directly with `true`, ignoring `x_func` and `y_func`. In this example the x axis would show `μ(Y)` instead of `μ(Y) * μ(Z)`. |
-| `view` | The viewing angle of the 3D plots. `auto` (the default) chooses the elevation and azimuth that best show the details of each figure. `default` uses the Matplotlib default view. `XY`, `XZ`, and `YZ` look straight at that plane, and the versions with a minus sign (for example `-XY`) look at it from the opposite side. A tuple sets the elevation, azimuth, and roll in degrees, for example `(30, 120, 0)`. With `XY`, the plots look like a classic contour map of the two parameters. |
+| `view` | The viewing angle of the 3D plots. `auto` (the default) turns each figure around its vertical axis to an angle chosen from the positions of the surface's highest and lowest points, and keeps Matplotlib's default elevation of 30°. `default` uses the Matplotlib default view. `XY`, `XZ`, and `YZ` look straight at that plane, and the versions with a minus sign (for example `-XY`) look at it from the opposite side. A tuple sets the elevation, azimuth, and roll in degrees, for example `(30, 120, 0)`. With `XY`, the plots look like a classic contour map of the two parameters. |
 | `cmap` | The colormap of the surfaces, as a Matplotlib colormap name. |
 | `type` | `contour` to draw only the contour lines, still in a 3D plot, instead of the shaded surface. |
 

@@ -108,13 +108,13 @@ The subtitle values follow from the mean and coefficient of variation of `Y`: `�
 
 ![BeamPlasticMoment probability density function of Z](../images/beam-plastic-moment-3123e-03-Z-pdf.png)
 
-`Z` is also part of the resistance, so the lower tail is shaded. The design point value `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the design point value of the variable is not unusual.
+The subtitle values follow from the mean and coefficient of variation of `Z`, as for `Y`: `σ = √ln(1 + 0.05²) = 0.04997` and `μ = ln(50) − σ²/2 = 3.911`. `Z` is also part of the resistance, so the lower tail is shaded. The design point value `Z = 48.78` is close to the mean of 50, so the shaded area is large, about 0.32. A large shaded area means the design point value of the variable is not unusual.
 
 ### Figure 4: `M` (Gumbel Maximum)
 
 ![BeamPlasticMoment probability density function of M](../images/beam-plastic-moment-3123e-04-M-pdf.png)
 
-`M` is the load, so failure lies toward large values and the upper tail is shaded. The design point value `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
+The subtitle values are the location and scale of the Gumbel distribution, which follow from the mean of 1,000 and the standard deviation of 200: `β = 200 × √6 / π = 155.9` and `μ = 1000 − 0.5772 × β = 910.0`, with 0.5772 the Euler–Mascheroni constant. This β is the scale of the distribution, not the reliability index. `M` is the load, so failure lies toward large values and the upper tail is shaded. The design point value `M = 1673` is far in the upper tail, and the shaded area is only about 0.0075. The axes use scientific notation, shown by the `×10⁻³` and `×10³` labels at the ends of the axes.
 
 !!! note "Comparison with the book"
     Brinkpy's results agree with the book's. Ang and Tang (1984) solve this example by hand, with equivalent normal distributions at each assumed design point, and stop after four iterations with β = 2.745, which still changed by 0.01 in the last one. Brinkpy converges to β = 2.742, with the design point `Y` = 34.30, `Z` = 48.78, and `M` = 1673, against 34.22, 48.77, and 1670 after the book's fourth iteration. The book's direction cosines, 0.432, 0.173, and −0.885, match Brinkpy's alpha values, −0.428, −0.172, and 0.888, with the opposite sign. Brinkpy's default, `alpha_direction: outward`, points from the origin toward the design point, and the book's points the other way, which Brinkpy gives with `inward` (see [Alpha Direction](../../profiles/profile-reference.md#alpha-direction)).
